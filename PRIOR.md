@@ -25,5 +25,6 @@
 | [A Tilted Bowl Is Not a Slippery Slope](https://arxiv.org/abs/2609.39277) · [LoopSkim](https://arxiv.org/abs/2611.19896) | 先低精度迭代再用高精度末轮修正、基于共享 Gumbel 的跨深度抽样验证已有。不能单独作为新机制。 |
 | [Architectures and KV Replay](https://arxiv.org/abs/2611.19446) | 作者已训练带周期性注意力锚点的循环混合架构，也研究不同轮次读取同一组 KV。冻结模型里每次重用 K/V 的当前查询响应及其可折叠近似需额外检验。 |
 | [Fast Transformers with Clustered Attention](https://arxiv.org/abs/2007.04825) · [WISE](https://arxiv.org/abs/2609.27373) | 复用近邻查询的注意力、早期选出支撑后继续重算其中的权重均已有。E017 测的是同一锚点路由一次汇集历史词多个模拟深度的低维值。单独的线性注意力或固定路由不构成新颖性。 |
+| [MoDr](https://proceedings.iclr.cc/paper_files/paper/2026/hash/8a81180649011d1690e05c68bfeaa57c-Abstract-Conference.html) · [LoopFold](https://arxiv.org/html/2610.35556v1) | Huginn 上 LoRA 分支与可学习路由已有；预测后并行跑真 Core 并用刚得到的结果校正也已有。E019 检验只生成一次、输入每个后续真实非线性的低维控制，与一次注入、终端和普通内部适配比较。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。当前尚无可主张的新颖性结论。
