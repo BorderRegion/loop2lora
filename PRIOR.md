@@ -77,4 +77,6 @@
 | [SuffixDecoding](https://arxiv.org/abs/2411.04975) · [PagedAttention](https://arxiv.org/abs/2309.06180) · [FlashLoop](https://arxiv.org/abs/2609.29812) · [LoopKV](https://arxiv.org/abs/2611.04137) | 按最长重复片段草拟、物理页共享、按循环做稀疏更新和按层轮选择量化/共享缓存分别已有。E098 给精确匹配触发的单词更新定覆盖上限，E099 将部分第三轮的真实更新值直接写入 BF16 紧凑地址，未更新行指向第二份历史，在同一近似器上检验实付容量、请求时间和逐元素精确性。分页或缓存共享本身不主张新颖性。 |
 | [FlashLoop §4.1、§4.3 及附录](https://arxiv.org/html/2609.29812v1#S4) · [E079 对照](experiments/079-block-replacement/review.md) | 已明确核对原文：未活动行不产生新 KV 载荷，只为活动词保存跨轮更新。E099–102 所实现的稀疏存储原则与之直接重合。48 GiB 卡在 32K 条件下从 2 到 3 个实际请求、额外工作区的限制和 1.200× 暖吞吐是硬件和实现实测；不足以单独支持新算法。E079 只在已知真实深行的条件下比较过论文的排序。 |
 
+E103–106 进一步落实了三项强对照。FlashLoop 附录 D.1 的归一化状态变化，在 Ouro 第三轮的 25% 预算下已逐词和成块实算；本文本中按提示活跃读取选行的 KL 更低，但其位置明显偏后。SpecPrefill 已有依据预计重要性筛选提示位置。Looped Latent Attention 已有跨循环低秩 KV 编解码，并在其他设备实测容量。用完整第三轮的普通四位残差就能在近等容量下通过三本质量线，后续必须区分生成深信息的计算和存储/读取这些信息的成本。[FlashLoop 公式 5 及表 5](https://arxiv.org/html/2609.29812v2#A4) · [SpecPrefill](https://proceedings.mlr.press/v267/liu25g.html) · [Looped Latent Attention](https://arxiv.org/abs/2607.15456) · [同卡四位实测](experiments/106-packed-third/review.md)
+
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。目前尚无可主张的新颖性结论。

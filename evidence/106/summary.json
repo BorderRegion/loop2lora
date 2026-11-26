@@ -1,0 +1,96 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "books": {
+    "test/6941.txt": {
+      "packed": {
+        "kl": 0.014381879641448558,
+        "nll_excess": -0.04965260447970072,
+        "cache_bytes": 14618394624,
+        "peak_bytes": 19417629184,
+        "total_s": 38.55156292812899,
+        "build_s": 11.097643392160535,
+        "first_s": 2.4938020589761436,
+        "directory_s": 0.02072090795263648,
+        "decode_s": 24.939396569039673,
+        "median_decode_ms": 391.27870090305805,
+        "top_matches": 60
+      },
+      "physical_base_bytes": 12910460928,
+      "code_bytes": 1607467008,
+      "scale_bytes": 100466688,
+      "sparse_cache_bytes": 14521663488,
+      "sparse_total_s": 17.2492957059294,
+      "sparse_kl": 0.03489854195028047,
+      "native_three_kl": 0.014368879016945443,
+      "native_three_total_s": 18.465621022041887,
+      "native_three_build_s": 10.442854522261769,
+      "relative_bytes": 1.006661160829125,
+      "gate": true
+    },
+    "test/28988.txt": {
+      "packed": {
+        "kl": 0.005425436724849641,
+        "nll_excess": -0.01572222469680207,
+        "cache_bytes": 14618394624,
+        "peak_bytes": 19417629184,
+        "total_s": 38.48348049027845,
+        "build_s": 11.115969774313271,
+        "first_s": 2.491006684023887,
+        "directory_s": 0.020679732784628868,
+        "decode_s": 24.855824299156666,
+        "median_decode_ms": 391.1897768266499,
+        "top_matches": 61
+      },
+      "physical_base_bytes": 12910460928,
+      "code_bytes": 1607467008,
+      "scale_bytes": 100466688,
+      "sparse_cache_bytes": 14521663488,
+      "sparse_total_s": 16.657370721921325,
+      "sparse_kl": 0.009069505736270292,
+      "native_three_kl": 0.005104636400495738,
+      "native_three_total_s": 18.49257566500455,
+      "native_three_build_s": 10.461839925032109,
+      "relative_bytes": 1.006661160829125,
+      "gate": true
+    },
+    "test/55339.txt": {
+      "packed": {
+        "kl": 0.009500939161517593,
+        "nll_excess": -0.01425656451211248,
+        "cache_bytes": 14618394624,
+        "peak_bytes": 19417629184,
+        "total_s": 39.37370549701154,
+        "build_s": 11.122590875253081,
+        "first_s": 2.490501598920673,
+        "directory_s": 0.020988109055906534,
+        "decode_s": 25.73962491378188,
+        "median_decode_ms": 407.729365862906,
+        "top_matches": 58
+      },
+      "physical_base_bytes": 12910460928,
+      "code_bytes": 1607467008,
+      "scale_bytes": 100466688,
+      "sparse_cache_bytes": 14521663488,
+      "sparse_total_s": 16.54340684507042,
+      "sparse_kl": 0.014846302453348934,
+      "native_three_kl": 0.009489794006405703,
+      "native_three_total_s": 18.50229238625616,
+      "native_three_build_s": 10.466999480035156,
+      "relative_bytes": 1.006661160829125,
+      "gate": true
+    }
+  },
+  "all_gate": true,
+  "serving_geometry": {
+    "prior_ready_bytes": 47643834880,
+    "delta_payload_three": 290193408,
+    "ready_if_only_payload_changes": 47934028288,
+    "device_bytes": 51432370176,
+    "measured_packed_concurrency": false
+  },
+  "complete": {
+    "kind": "complete",
+    "seconds": 197.56656390288845,
+    "reason": null
+  }
+}
