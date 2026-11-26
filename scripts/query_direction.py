@@ -39,15 +39,18 @@ def first_attention():
         yield captured
 
 
-def first_query(model, state, embeds, freqs):
-    block = model.transformer.core_block[0]
-    attn = block.attn
-    x = model.transformer.adapter(torch.cat((state, embeds), dim=-1))
-    q = F.linear(block.norm_1(x), attn.Wqkv.weight[:attn.chunks[0]])
+def rotated_query(attn, normalized, freqs):
+    q = F.linear(normalized, attn.Wqkv.weight[:attn.chunks[0]])
     q = q.unflatten(-1, (attn.n_head, attn.head_dim))
     q = (q + attn.qk_bias[:1]).to(q.dtype)
     rotate = attn.forward.__globals__["apply_rotary_emb_complex_like"]
     return rotate(q, q, freqs_cis=freqs)[0].transpose(1, 2)
+
+
+def first_query(model, state, embeds, freqs):
+    block = model.transformer.core_block[0]
+    x = model.transformer.adapter(torch.cat((state, embeds), dim=-1))
+    return rotated_query(block.attn, block.norm_1(x), freqs)
 
 
 def observations(q3, q4, q5, k, v, window=WINDOW):

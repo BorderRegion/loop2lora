@@ -4,6 +4,7 @@
 
 | 工作 | 已覆盖的机制及本实验的对照 |
 |---|---|
+| [Loopback Transformer](https://arxiv.org/abs/2611.07226) · [Learning-to-Cache](https://arxiv.org/abs/2406.01733) · [Chipmunk](https://arxiv.org/abs/2506.03275) | 在循环中记忆原始层更新、按层复用扩散 Transformer 计算、跨步按变化计算稀疏增量均有先例。E128 对冻结模型相同上轮 K/V 枚举四个物理层的全部干预，用同位置的旧变化和重新计算 Coda 的混选路径分解实际候选分差。 |
 | [快照动力学辨识](https://arxiv.org/abs/1312.0041) · [TAPS](https://arxiv.org/abs/2609.36653) · [LoopFold](https://arxiv.org/abs/2610.35556) | 从高维连续快照识别低维线性演化，利用过去循环调整步长，以及预测后续轮输入都已有先例。E127 对每个词独立拟合二阶递推，并在同一原生非线性输出段交换真实未来运动的平面内与平面外分量，核查哪些分量承载选词变化。 |
 | [Transformer Circuits](https://transformer-circuits.pub/2021/framework/index.html) · [LoopCD](https://arxiv.org/abs/2610.02185) | 沿注意力值、输出矩阵及词表投影跟踪各候选的分数、对早晚循环作分数对比，均已有先例。E125 在同一批旧方向未恢复的教师选择上，对真正的下一轮首层查询、过去两轮查询、倒序历史值分别给全词表的二维可达上界。 |
 | [Cabay 与 Jackson](https://doi.org/10.1137/0713060) · [LoopCD](https://arxiv.org/abs/2610.02185) · [区间最大覆盖](https://research.chalmers.se/en/publication/245969) | 数值分析长期使用早期向量外推仿射迭代，LoopCD 已将早晚轮分数或隐状态对比用于推理。E123 单独对比前两轮的一个原始分数方向，在完整词表求模仿八轮首选的精确上下界。E124 用现有区间覆盖动态规划给有限常数的理想选择计价，两种数学工具均有先例。 |

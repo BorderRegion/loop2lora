@@ -1,0 +1,1054 @@
+{
+  "corpora": {
+    "pg19": {
+      "n": 2048,
+      "documents": 8,
+      "hard_pair": 598,
+      "arms": {
+        "native4": {
+          "kl": 0.41567593540135306,
+          "nll": 3.670448396127995,
+          "teacher_top": 1319,
+          "text_top": 667,
+          "repairs": 0,
+          "losses": 0,
+          "native5_kl_gain_fraction": 0.0,
+          "native5_top_gain_fraction": 0.0
+        },
+        "native5": {
+          "kl": 0.24344769281506373,
+          "nll": 3.5126460028791247,
+          "teacher_top": 1460,
+          "text_top": 711,
+          "repairs": 243,
+          "losses": 102,
+          "native5_kl_gain_fraction": 1.0,
+          "native5_top_gain_fraction": 1.0
+        },
+        "native6": {
+          "kl": 0.12963179973234773,
+          "nll": 3.409430455803406,
+          "teacher_top": 1616,
+          "text_top": 738,
+          "repairs": 385,
+          "losses": 88,
+          "native5_kl_gain_fraction": 1.6608433748935938,
+          "native5_top_gain_fraction": 2.106382978723404
+        },
+        "native8": {
+          "kl": 0.0,
+          "nll": 3.2779340754182655,
+          "teacher_top": 2048,
+          "text_top": 772,
+          "repairs": 729,
+          "losses": 0,
+          "native5_kl_gain_fraction": 2.4135178363275247,
+          "native5_top_gain_fraction": 5.170212765957447
+        },
+        "mask0": {
+          "kl": 0.42297095549650976,
+          "nll": 3.674790116268852,
+          "teacher_top": 1300,
+          "text_top": 672,
+          "repairs": 92,
+          "losses": 111,
+          "native5_kl_gain_fraction": -0.042356700536509105,
+          "native5_top_gain_fraction": -0.1347517730496454
+        },
+        "mask1": {
+          "kl": 0.39367715711399853,
+          "nll": 3.6408140943941696,
+          "teacher_top": 1342,
+          "text_top": 677,
+          "repairs": 125,
+          "losses": 102,
+          "native5_kl_gain_fraction": 0.12773037660378353,
+          "native5_top_gain_fraction": 0.16312056737588654
+        },
+        "mask2": {
+          "kl": 0.3999378736120036,
+          "nll": 3.6581898671812922,
+          "teacher_top": 1323,
+          "text_top": 678,
+          "repairs": 102,
+          "losses": 98,
+          "native5_kl_gain_fraction": 0.09137909992586961,
+          "native5_top_gain_fraction": 0.028368794326241134
+        },
+        "mask3": {
+          "kl": 0.36821204037255484,
+          "nll": 3.621330809984997,
+          "teacher_top": 1347,
+          "text_top": 684,
+          "repairs": 127,
+          "losses": 99,
+          "native5_kl_gain_fraction": 0.2755871761567676,
+          "native5_top_gain_fraction": 0.19858156028368795
+        },
+        "mask4": {
+          "kl": 0.3976737267798569,
+          "nll": 3.6561082200277966,
+          "teacher_top": 1330,
+          "text_top": 683,
+          "repairs": 113,
+          "losses": 102,
+          "native5_kl_gain_fraction": 0.10452529940016507,
+          "native5_top_gain_fraction": 0.07801418439716312
+        },
+        "mask5": {
+          "kl": 0.36269418924172214,
+          "nll": 3.6169732686307494,
+          "teacher_top": 1364,
+          "text_top": 685,
+          "repairs": 143,
+          "losses": 98,
+          "native5_kl_gain_fraction": 0.3076251918037551,
+          "native5_top_gain_fraction": 0.3191489361702128
+        },
+        "mask6": {
+          "kl": 0.3720759016088948,
+          "nll": 3.6363852098965737,
+          "teacher_top": 1344,
+          "text_top": 693,
+          "repairs": 122,
+          "losses": 97,
+          "native5_kl_gain_fraction": 0.2531526370921069,
+          "native5_top_gain_fraction": 0.1773049645390071
+        },
+        "mask7": {
+          "kl": 0.33633421290847565,
+          "nll": 3.595724628845998,
+          "teacher_top": 1379,
+          "text_top": 695,
+          "repairs": 154,
+          "losses": 94,
+          "native5_kl_gain_fraction": 0.4606777686483437,
+          "native5_top_gain_fraction": 0.425531914893617
+        },
+        "mask8": {
+          "kl": 0.39940822045003443,
+          "nll": 3.6564707628555198,
+          "teacher_top": 1320,
+          "text_top": 674,
+          "repairs": 103,
+          "losses": 102,
+          "native5_kl_gain_fraction": 0.09445439787941991,
+          "native5_top_gain_fraction": 0.0070921985815602835
+        },
+        "mask9": {
+          "kl": 0.3582378254458618,
+          "nll": 3.612269075928644,
+          "teacher_top": 1357,
+          "text_top": 680,
+          "repairs": 131,
+          "losses": 93,
+          "native5_kl_gain_fraction": 0.333499948051283,
+          "native5_top_gain_fraction": 0.2695035460992908
+        },
+        "mask10": {
+          "kl": 0.36620233376893907,
+          "nll": 3.6322151319157996,
+          "teacher_top": 1361,
+          "text_top": 682,
+          "repairs": 122,
+          "losses": 80,
+          "native5_kl_gain_fraction": 0.28725603239913955,
+          "native5_top_gain_fraction": 0.2978723404255319
+        },
+        "mask11": {
+          "kl": 0.3261328989421557,
+          "nll": 3.589219905118723,
+          "teacher_top": 1399,
+          "text_top": 690,
+          "repairs": 158,
+          "losses": 78,
+          "native5_kl_gain_fraction": 0.5199091340337794,
+          "native5_top_gain_fraction": 0.5673758865248227
+        },
+        "mask12": {
+          "kl": 0.3710667356933648,
+          "nll": 3.634440193364629,
+          "teacher_top": 1352,
+          "text_top": 691,
+          "repairs": 132,
+          "losses": 99,
+          "native5_kl_gain_fraction": 0.2590121053208697,
+          "native5_top_gain_fraction": 0.23404255319148937
+        },
+        "mask13": {
+          "kl": 0.32664936317947024,
+          "nll": 3.5861853450827113,
+          "teacher_top": 1394,
+          "text_top": 701,
+          "repairs": 163,
+          "losses": 88,
+          "native5_kl_gain_fraction": 0.5169104142561227,
+          "native5_top_gain_fraction": 0.5319148936170213
+        },
+        "mask14": {
+          "kl": 0.3370883574371675,
+          "nll": 3.608397997947769,
+          "teacher_top": 1381,
+          "text_top": 692,
+          "repairs": 152,
+          "losses": 90,
+          "native5_kl_gain_fraction": 0.4562990180011379,
+          "native5_top_gain_fraction": 0.4397163120567376
+        },
+        "mask15": {
+          "kl": 0.2963952433109398,
+          "nll": 3.5651724814168624,
+          "teacher_top": 1417,
+          "text_top": 704,
+          "repairs": 186,
+          "losses": 88,
+          "native5_kl_gain_fraction": 0.692573356722557,
+          "native5_top_gain_fraction": 0.6950354609929078
+        },
+        "past0": {
+          "kl": 0.5435076977647242,
+          "nll": 3.791494073713693,
+          "teacher_top": 1219,
+          "text_top": 640,
+          "repairs": 110,
+          "losses": 210,
+          "native5_kl_gain_fraction": -0.7422229969009014,
+          "native5_top_gain_fraction": -0.7092198581560284
+        },
+        "past1": {
+          "kl": 0.5057130754257031,
+          "nll": 3.759650861914281,
+          "teacher_top": 1261,
+          "text_top": 646,
+          "repairs": 117,
+          "losses": 175,
+          "native5_kl_gain_fraction": -0.5227780221890139,
+          "native5_top_gain_fraction": -0.41134751773049644
+        },
+        "past2": {
+          "kl": 0.5046219893753516,
+          "nll": 3.758165568526806,
+          "teacher_top": 1265,
+          "text_top": 645,
+          "repairs": 117,
+          "losses": 171,
+          "native5_kl_gain_fraction": -0.516442905288516,
+          "native5_top_gain_fraction": -0.3829787234042553
+        },
+        "past3": {
+          "kl": 0.5559880931282777,
+          "nll": 3.805226248357826,
+          "teacher_top": 1239,
+          "text_top": 642,
+          "repairs": 137,
+          "losses": 217,
+          "native5_kl_gain_fraction": -0.814687275558919,
+          "native5_top_gain_fraction": -0.5673758865248227
+        },
+        "motion": {
+          "kl": 0.39455351387695714,
+          "nll": 3.6467837471993256,
+          "teacher_top": 1338,
+          "text_top": 685,
+          "repairs": 120,
+          "losses": 101,
+          "native5_kl_gain_fraction": 0.12264203133706843,
+          "native5_top_gain_fraction": 0.1347517730496454
+        },
+        "past_motion": {
+          "kl": 0.5386475876758396,
+          "nll": 3.7851113432295733,
+          "teacher_top": 1221,
+          "text_top": 635,
+          "repairs": 107,
+          "losses": 205,
+          "native5_kl_gain_fraction": -0.7140039892869235,
+          "native5_top_gain_fraction": -0.6950354609929078
+        },
+        "cycle": {
+          "kl": 0.3963321203901131,
+          "nll": 3.649109883208144,
+          "teacher_top": 1326,
+          "text_top": 672,
+          "repairs": 112,
+          "losses": 105,
+          "native5_kl_gain_fraction": 0.11231499968159028,
+          "native5_top_gain_fraction": 0.04964539007092199
+        },
+        "target_route": {
+          "kl": 0.3519036233713706,
+          "nll": 3.6100552940153214,
+          "teacher_top": 1401,
+          "text_top": 693,
+          "repairs": 148,
+          "losses": 66,
+          "native5_kl_gain_fraction": 0.37027790025803364,
+          "native5_top_gain_fraction": 0.5815602836879432
+        }
+      },
+      "signs": {
+        "mask1": {
+          "groups": {
+            "positive": {
+              "n": 303,
+              "correct": 177,
+              "tie": 27
+            },
+            "negative": {
+              "n": 295,
+              "correct": 166,
+              "tie": 35
+            }
+          },
+          "balanced_accuracy": 0.6253733847961067
+        },
+        "mask2": {
+          "groups": {
+            "positive": {
+              "n": 303,
+              "correct": 142,
+              "tie": 66
+            },
+            "negative": {
+              "n": 295,
+              "correct": 165,
+              "tie": 40
+            }
+          },
+          "balanced_accuracy": 0.602338199921687
+        },
+        "mask4": {
+          "groups": {
+            "positive": {
+              "n": 303,
+              "correct": 152,
+              "tie": 63
+            },
+            "negative": {
+              "n": 295,
+              "correct": 171,
+              "tie": 33
+            }
+          },
+          "balanced_accuracy": 0.6206018906975443
+        },
+        "mask8": {
+          "groups": {
+            "positive": {
+              "n": 303,
+              "correct": 172,
+              "tie": 23
+            },
+            "negative": {
+              "n": 295,
+              "correct": 148,
+              "tie": 38
+            }
+          },
+          "balanced_accuracy": 0.5858561279856799
+        },
+        "past0": {
+          "groups": {
+            "positive": {
+              "n": 303,
+              "correct": 140,
+              "tie": 20
+            },
+            "negative": {
+              "n": 295,
+              "correct": 139,
+              "tie": 22
+            }
+          },
+          "balanced_accuracy": 0.5017620406108407
+        },
+        "past1": {
+          "groups": {
+            "positive": {
+              "n": 303,
+              "correct": 140,
+              "tie": 31
+            },
+            "negative": {
+              "n": 295,
+              "correct": 141,
+              "tie": 17
+            }
+          },
+          "balanced_accuracy": 0.5099904905744812
+        },
+        "past2": {
+          "groups": {
+            "positive": {
+              "n": 303,
+              "correct": 145,
+              "tie": 23
+            },
+            "negative": {
+              "n": 295,
+              "correct": 150,
+              "tie": 17
+            }
+          },
+          "balanced_accuracy": 0.5268948928791184
+        },
+        "past3": {
+          "groups": {
+            "positive": {
+              "n": 303,
+              "correct": 159,
+              "tie": 18
+            },
+            "negative": {
+              "n": 295,
+              "correct": 158,
+              "tie": 16
+            }
+          },
+          "balanced_accuracy": 0.5585836549756671
+        },
+        "motion": {
+          "groups": {
+            "positive": {
+              "n": 303,
+              "correct": 171,
+              "tie": 37
+            },
+            "negative": {
+              "n": 295,
+              "correct": 159,
+              "tie": 41
+            }
+          },
+          "balanced_accuracy": 0.6169435587626559
+        },
+        "past_motion": {
+          "groups": {
+            "positive": {
+              "n": 303,
+              "correct": 124,
+              "tie": 26
+            },
+            "negative": {
+              "n": 295,
+              "correct": 147,
+              "tie": 17
+            }
+          },
+          "balanced_accuracy": 0.4896319292946244
+        },
+        "cycle": {
+          "groups": {
+            "positive": {
+              "n": 303,
+              "correct": 172,
+              "tie": 36
+            },
+            "negative": {
+              "n": 295,
+              "correct": 159,
+              "tie": 40
+            }
+          },
+          "balanced_accuracy": 0.6169211836437881
+        },
+        "target_route": {
+          "groups": {
+            "positive": {
+              "n": 303,
+              "correct": 190,
+              "tie": 30
+            },
+            "negative": {
+              "n": 295,
+              "correct": 197,
+              "tie": 20
+            }
+          },
+          "balanced_accuracy": 0.689131286009957
+        },
+        "mask15": {
+          "groups": {
+            "positive": {
+              "n": 303,
+              "correct": 218,
+              "tie": 16
+            },
+            "negative": {
+              "n": 295,
+              "correct": 207,
+              "tie": 21
+            }
+          },
+          "balanced_accuracy": 0.7415813615259832
+        }
+      },
+      "qualifying_sign": [],
+      "qualifying_next_round": [],
+      "interactions": {
+        "increment_ss": 1100.04296875,
+        "relative_error_sq_by_max_order": [
+          0.46021994879461386,
+          0.16004080096303056,
+          0.03985728540433435,
+          0.0
+        ],
+        "signed_mean_shapley": [
+          0.013072967529296852,
+          0.006768544514973962,
+          0.008146921793619782,
+          0.01775741577148436
+        ]
+      },
+      "route_counts": {
+        "2": 248,
+        "1": 423,
+        "0": 1370,
+        "3": 7
+      },
+      "teacher_route_counts": {
+        "2": 410,
+        "0": 600,
+        "3": 617,
+        "1": 421
+      }
+    },
+    "wiki_test": {
+      "n": 1536,
+      "documents": 16,
+      "hard_pair": 397,
+      "arms": {
+        "native4": {
+          "kl": 0.3832041515613203,
+          "nll": 3.8691650504231156,
+          "teacher_top": 1073,
+          "text_top": 528,
+          "repairs": 0,
+          "losses": 0,
+          "native5_kl_gain_fraction": 0.0,
+          "native5_top_gain_fraction": 0.0
+        },
+        "native5": {
+          "kl": 0.22285366466648307,
+          "nll": 3.7028270109652417,
+          "teacher_top": 1149,
+          "text_top": 540,
+          "repairs": 142,
+          "losses": 66,
+          "native5_kl_gain_fraction": 1.0,
+          "native5_top_gain_fraction": 1.0
+        },
+        "native6": {
+          "kl": 0.11875357958243644,
+          "nll": 3.6004275133070585,
+          "teacher_top": 1247,
+          "text_top": 561,
+          "repairs": 238,
+          "losses": 64,
+          "native5_kl_gain_fraction": 1.6492034236997275,
+          "native5_top_gain_fraction": 2.289473684210526
+        },
+        "native8": {
+          "kl": 0.0,
+          "nll": 3.4674178125221906,
+          "teacher_top": 1536,
+          "text_top": 577,
+          "repairs": 463,
+          "losses": 0,
+          "native5_kl_gain_fraction": 2.3897910070746295,
+          "native5_top_gain_fraction": 6.092105263157895
+        },
+        "mask0": {
+          "kl": 0.383780460548157,
+          "nll": 3.8664188536501407,
+          "teacher_top": 1064,
+          "text_top": 523,
+          "repairs": 58,
+          "losses": 67,
+          "native5_kl_gain_fraction": -0.0035940582283024458,
+          "native5_top_gain_fraction": -0.11842105263157894
+        },
+        "mask1": {
+          "kl": 0.3568789661350517,
+          "nll": 3.8368310756272734,
+          "teacher_top": 1072,
+          "text_top": 529,
+          "repairs": 68,
+          "losses": 69,
+          "native5_kl_gain_fraction": 0.16417278136195163,
+          "native5_top_gain_fraction": -0.013157894736842105
+        },
+        "mask2": {
+          "kl": 0.36494743837943605,
+          "nll": 3.8474584883228147,
+          "teacher_top": 1070,
+          "text_top": 515,
+          "repairs": 63,
+          "losses": 66,
+          "native5_kl_gain_fraction": 0.11385505298688352,
+          "native5_top_gain_fraction": -0.039473684210526314
+        },
+        "mask3": {
+          "kl": 0.3369819279530546,
+          "nll": 3.8181750282273677,
+          "teacher_top": 1085,
+          "text_top": 522,
+          "repairs": 82,
+          "losses": 70,
+          "native5_kl_gain_fraction": 0.28825745716992845,
+          "native5_top_gain_fraction": 0.15789473684210525
+        },
+        "mask4": {
+          "kl": 0.3654334303040798,
+          "nll": 3.8504258166627303,
+          "teacher_top": 1091,
+          "text_top": 522,
+          "repairs": 76,
+          "losses": 58,
+          "native5_kl_gain_fraction": 0.11082424257866506,
+          "native5_top_gain_fraction": 0.23684210526315788
+        },
+        "mask5": {
+          "kl": 0.33263915638334157,
+          "nll": 3.8193493372904697,
+          "teacher_top": 1087,
+          "text_top": 524,
+          "repairs": 82,
+          "losses": 68,
+          "native5_kl_gain_fraction": 0.3153404530111643,
+          "native5_top_gain_fraction": 0.18421052631578946
+        },
+        "mask6": {
+          "kl": 0.3435527432966836,
+          "nll": 3.8299061531742544,
+          "teacher_top": 1098,
+          "text_top": 522,
+          "repairs": 83,
+          "losses": 58,
+          "native5_kl_gain_fraction": 0.24727962497950695,
+          "native5_top_gain_fraction": 0.32894736842105265
+        },
+        "mask7": {
+          "kl": 0.3111065170876657,
+          "nll": 3.797224827837276,
+          "teacher_top": 1102,
+          "text_top": 525,
+          "repairs": 95,
+          "losses": 66,
+          "native5_kl_gain_fraction": 0.44962529188288947,
+          "native5_top_gain_fraction": 0.3815789473684211
+        },
+        "mask8": {
+          "kl": 0.3519158020307221,
+          "nll": 3.8319769154989367,
+          "teacher_top": 1083,
+          "text_top": 529,
+          "repairs": 64,
+          "losses": 54,
+          "native5_kl_gain_fraction": 0.19512475538111762,
+          "native5_top_gain_fraction": 0.13157894736842105
+        },
+        "mask9": {
+          "kl": 0.31481603909351463,
+          "nll": 3.7937629339816206,
+          "teacher_top": 1096,
+          "text_top": 528,
+          "repairs": 78,
+          "losses": 55,
+          "native5_kl_gain_fraction": 0.4264914550128975,
+          "native5_top_gain_fraction": 0.3026315789473684
+        },
+        "mask10": {
+          "kl": 0.32717290771739727,
+          "nll": 3.808070162244386,
+          "teacher_top": 1098,
+          "text_top": 525,
+          "repairs": 74,
+          "losses": 49,
+          "native5_kl_gain_fraction": 0.3494298329176266,
+          "native5_top_gain_fraction": 0.32894736842105265
+        },
+        "mask11": {
+          "kl": 0.2902448371372941,
+          "nll": 3.7707724111319103,
+          "teacher_top": 1113,
+          "text_top": 533,
+          "repairs": 91,
+          "losses": 51,
+          "native5_kl_gain_fraction": 0.579725800801539,
+          "native5_top_gain_fraction": 0.5263157894736842
+        },
+        "mask12": {
+          "kl": 0.33216213672928535,
+          "nll": 3.818963998336566,
+          "teacher_top": 1102,
+          "text_top": 528,
+          "repairs": 81,
+          "losses": 52,
+          "native5_kl_gain_fraction": 0.3183153092981244,
+          "native5_top_gain_fraction": 0.3815789473684211
+        },
+        "mask13": {
+          "kl": 0.2906738544384429,
+          "nll": 3.7780912098719788,
+          "teacher_top": 1111,
+          "text_top": 532,
+          "repairs": 94,
+          "losses": 56,
+          "native5_kl_gain_fraction": 0.5770503034615767,
+          "native5_top_gain_fraction": 0.5
+        },
+        "mask14": {
+          "kl": 0.30545516748670803,
+          "nll": 3.792038279751201,
+          "teacher_top": 1105,
+          "text_top": 524,
+          "repairs": 91,
+          "losses": 59,
+          "native5_kl_gain_fraction": 0.4848690239749783,
+          "native5_top_gain_fraction": 0.42105263157894735
+        },
+        "mask15": {
+          "kl": 0.26574840077698053,
+          "nll": 3.756084370158637,
+          "teacher_top": 1120,
+          "text_top": 535,
+          "repairs": 106,
+          "losses": 59,
+          "native5_kl_gain_fraction": 0.732493882986279,
+          "native5_top_gain_fraction": 0.618421052631579
+        },
+        "past0": {
+          "kl": 0.509096290649893,
+          "nll": 4.005449228461122,
+          "teacher_top": 996,
+          "text_top": 495,
+          "repairs": 62,
+          "losses": 139,
+          "native5_kl_gain_fraction": -0.7851060606453701,
+          "native5_top_gain_fraction": -1.013157894736842
+        },
+        "past1": {
+          "kl": 0.4585632384331764,
+          "nll": 3.9505335637077983,
+          "teacher_top": 1020,
+          "text_top": 497,
+          "repairs": 57,
+          "losses": 110,
+          "native5_kl_gain_fraction": -0.4699648147702782,
+          "native5_top_gain_fraction": -0.6973684210526315
+        },
+        "past2": {
+          "kl": 0.47302991080664,
+          "nll": 3.9613221311235614,
+          "teacher_top": 999,
+          "text_top": 495,
+          "repairs": 67,
+          "losses": 141,
+          "native5_kl_gain_fraction": -0.5601838883359933,
+          "native5_top_gain_fraction": -0.9736842105263158
+        },
+        "past3": {
+          "kl": 0.49989765604170583,
+          "nll": 3.9856678950903492,
+          "teacher_top": 1004,
+          "text_top": 505,
+          "repairs": 77,
+          "losses": 146,
+          "native5_kl_gain_fraction": -0.7277402566099889,
+          "native5_top_gain_fraction": -0.9078947368421053
+        },
+        "motion": {
+          "kl": 0.3556054638276673,
+          "nll": 3.841508376308262,
+          "teacher_top": 1074,
+          "text_top": 524,
+          "repairs": 66,
+          "losses": 65,
+          "native5_kl_gain_fraction": 0.1721147735070683,
+          "native5_top_gain_fraction": 0.013157894736842105
+        },
+        "past_motion": {
+          "kl": 0.5100142954470263,
+          "nll": 4.005326805145036,
+          "teacher_top": 999,
+          "text_top": 492,
+          "repairs": 66,
+          "losses": 140,
+          "native5_kl_gain_fraction": -0.7908310497920216,
+          "native5_top_gain_fraction": -0.9736842105263158
+        },
+        "cycle": {
+          "kl": 0.36000359539411875,
+          "nll": 3.848488747437026,
+          "teacher_top": 1080,
+          "text_top": 520,
+          "repairs": 70,
+          "losses": 63,
+          "native5_kl_gain_fraction": 0.14468653395743789,
+          "native5_top_gain_fraction": 0.09210526315789473
+        },
+        "target_route": {
+          "kl": 0.31779223053107825,
+          "nll": 3.8011669778964645,
+          "teacher_top": 1103,
+          "text_top": 538,
+          "repairs": 83,
+          "losses": 53,
+          "native5_kl_gain_fraction": 0.4079309161882446,
+          "native5_top_gain_fraction": 0.39473684210526316
+        }
+      },
+      "signs": {
+        "mask1": {
+          "groups": {
+            "positive": {
+              "n": 203,
+              "correct": 120,
+              "tie": 23
+            },
+            "negative": {
+              "n": 194,
+              "correct": 110,
+              "tie": 20
+            }
+          },
+          "balanced_accuracy": 0.6331699761312275
+        },
+        "mask2": {
+          "groups": {
+            "positive": {
+              "n": 203,
+              "correct": 114,
+              "tie": 30
+            },
+            "negative": {
+              "n": 194,
+              "correct": 100,
+              "tie": 31
+            }
+          },
+          "balanced_accuracy": 0.6154144025189172
+        },
+        "mask4": {
+          "groups": {
+            "positive": {
+              "n": 203,
+              "correct": 114,
+              "tie": 25
+            },
+            "negative": {
+              "n": 194,
+              "correct": 105,
+              "tie": 29
+            }
+          },
+          "balanced_accuracy": 0.6195660454014524
+        },
+        "mask8": {
+          "groups": {
+            "positive": {
+              "n": 203,
+              "correct": 96,
+              "tie": 23
+            },
+            "negative": {
+              "n": 194,
+              "correct": 101,
+              "tie": 17
+            }
+          },
+          "balanced_accuracy": 0.5469948199685135
+        },
+        "past0": {
+          "groups": {
+            "positive": {
+              "n": 203,
+              "correct": 94,
+              "tie": 16
+            },
+            "negative": {
+              "n": 194,
+              "correct": 79,
+              "tie": 17
+            }
+          },
+          "balanced_accuracy": 0.47674699101112183
+        },
+        "past1": {
+          "groups": {
+            "positive": {
+              "n": 203,
+              "correct": 92,
+              "tie": 18
+            },
+            "negative": {
+              "n": 194,
+              "correct": 92,
+              "tie": 19
+            }
+          },
+          "balanced_accuracy": 0.5103664110507339
+        },
+        "past2": {
+          "groups": {
+            "positive": {
+              "n": 203,
+              "correct": 91,
+              "tie": 15
+            },
+            "negative": {
+              "n": 194,
+              "correct": 91,
+              "tie": 14
+            }
+          },
+          "balanced_accuracy": 0.4951881570260525
+        },
+        "past3": {
+          "groups": {
+            "positive": {
+              "n": 203,
+              "correct": 102,
+              "tie": 12
+            },
+            "negative": {
+              "n": 194,
+              "correct": 89,
+              "tie": 10
+            }
+          },
+          "balanced_accuracy": 0.5082778934538622
+        },
+        "motion": {
+          "groups": {
+            "positive": {
+              "n": 203,
+              "correct": 114,
+              "tie": 30
+            },
+            "negative": {
+              "n": 194,
+              "correct": 116,
+              "tie": 15
+            }
+          },
+          "balanced_accuracy": 0.6360329592199482
+        },
+        "past_motion": {
+          "groups": {
+            "positive": {
+              "n": 203,
+              "correct": 99,
+              "tie": 17
+            },
+            "negative": {
+              "n": 194,
+              "correct": 85,
+              "tie": 12
+            }
+          },
+          "balanced_accuracy": 0.4993144075973795
+        },
+        "cycle": {
+          "groups": {
+            "positive": {
+              "n": 203,
+              "correct": 120,
+              "tie": 21
+            },
+            "negative": {
+              "n": 194,
+              "correct": 104,
+              "tie": 25
+            }
+          },
+          "balanced_accuracy": 0.6216863033873343
+        },
+        "target_route": {
+          "groups": {
+            "positive": {
+              "n": 203,
+              "correct": 119,
+              "tie": 28
+            },
+            "negative": {
+              "n": 194,
+              "correct": 116,
+              "tie": 17
+            }
+          },
+          "balanced_accuracy": 0.6484624955563456
+        },
+        "mask15": {
+          "groups": {
+            "positive": {
+              "n": 203,
+              "correct": 139,
+              "tie": 13
+            },
+            "negative": {
+              "n": 194,
+              "correct": 139,
+              "tie": 11
+            }
+          },
+          "balanced_accuracy": 0.7307970646488243
+        }
+      },
+      "qualifying_sign": [],
+      "qualifying_next_round": [],
+      "interactions": {
+        "increment_ss": 731.650390625,
+        "relative_error_sq_by_max_order": [
+          0.49254815071875707,
+          0.1622338863602995,
+          0.04168023651579664,
+          0.0
+        ],
+        "signed_mean_shapley": [
+          0.00724707709418403,
+          0.014667934841579876,
+          0.010929531521267377,
+          0.023755391438802054
+        ]
+      },
+      "route_counts": {
+        "2": 268,
+        "0": 1154,
+        "1": 105,
+        "3": 9
+      },
+      "teacher_route_counts": {
+        "3": 547,
+        "0": 440,
+        "1": 272,
+        "2": 277
+      }
+    }
+  },
+  "process_s": 30.087223019916564,
+  "injection": 111513600,
+  "one_block": 679219200,
+  "one_extra_pass": 790732800,
+  "zero_overhead_matrix_ratios": {
+    "5": {
+      "1": 1.139978669916965,
+      "2": 1.0913433488914819
+    },
+    "6": {
+      "1": 1.3245219776034127,
+      "2": 1.2680134189031504
+    },
+    "8": {
+      "1": 1.6936085929763083,
+      "2": 1.6213535589264878
+    }
+  },
+  "inputs_sha256": {
+    "evidence/128/blocks.jsonl": "6eda2e98d09cfd2d217b767fa557f38c02a1545f2035c001aeb1a59ff5485523",
+    "evidence/114/margins.jsonl": "0897d19dd22c0abcdf83c3a678eea74fee1d22c4876b3c725bcaf9018b23125a",
+    "evidence/002/bounds.json": "e1d90e8499c636e675f15b467b4f113594ba8d9661702b03691f345c94603ef0",
+    "evidence/117/summary.json": "b29a491337212dd0781704947b960a24d0f176734b10f6e20f1f106d9b1b7d1e"
+  }
+}
