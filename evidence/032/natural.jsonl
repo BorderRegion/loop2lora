@@ -1,0 +1,123 @@
+{"kind": "setup", "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1", "wiki": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91", "books": "df092833f5f1497441d38f6a9866bb23d836607b30f396411db1d2c0d2664d56", "arms": ["window", "early", "even", "geometry", "reverse", "even_replay", "geometry_replay"], "length": 512, "score_tail": 128, "block_size": 16, "full48_sparse48_pairs": 3102720, "full96_pairs": 5511168, "heads": 16, "torch": "2.11.0.post1"}
+{"kind": "document", "corpus": "wiki", "i": 0, "token_sha256": "6d5b753f3cde5604ee8f16c75132fc4192a60db0d430e528f6627517e680f3f8", "metadata": {"article": "Temple Beth Israel ( Eugene , Oregon )", "offset": 1707, "sha256": "6d5b753f3cde5604ee8f16c75132fc4192a60db0d430e528f6627517e680f3f8"}}
+{"kind": "article", "corpus": "wiki", "i": 0, "arm": "native3", "nll": 2.972163438796997, "kl": 0.08868008852005005, "top1": 0.875}
+{"kind": "article", "corpus": "wiki", "i": 0, "arm": "native4", "nll": 2.891855001449585, "kl": 0.0, "top1": 1.0}
+{"kind": "article", "corpus": "wiki", "i": 0, "arm": "window", "nll": 2.993180274963379, "kl": 0.06829021871089935, "top1": 0.875}
+{"kind": "article", "corpus": "wiki", "i": 0, "arm": "early", "nll": 3.026902198791504, "kl": 0.1080288290977478, "top1": 0.84375}
+{"kind": "article", "corpus": "wiki", "i": 0, "arm": "even", "nll": 3.0226025581359863, "kl": 0.08082820475101471, "top1": 0.890625}
+{"kind": "article", "corpus": "wiki", "i": 0, "arm": "geometry", "nll": 3.0514535903930664, "kl": 0.13641351461410522, "top1": 0.859375}
+{"kind": "article", "corpus": "wiki", "i": 0, "arm": "reverse", "nll": 2.98396372795105, "kl": 0.08913393318653107, "top1": 0.859375}
+{"kind": "article", "corpus": "wiki", "i": 0, "arm": "even_replay", "nll": 2.9658021926879883, "kl": 0.03554059565067291, "top1": 0.9296875}
+{"kind": "article", "corpus": "wiki", "i": 0, "arm": "geometry_replay", "nll": 3.3796193599700928, "kl": 0.5099368095397949, "top1": 0.609375}
+{"kind": "check", "reconstruction_relative_rms": 0.0027515769470483065, "causal_logit_error": 0.0}
+{"kind": "document", "corpus": "pg19", "i": 2, "token_sha256": "7fbbdfe1ca15e11e4ed4f9bab2c32d06b2e7181457449c46d31ede177473af0e", "metadata": {"source_sha256": "23935eb122717a05d7153e7c6ab95a9000c116139fa5af4b403513ead6f0c61a", "id": 9931, "ouro_offset": 320, "text_sha256": "40b17885f41ac1ac3f37ffae9578f3972007b49329bd26165dbd2fa63eae4ac2"}}
+{"kind": "article", "corpus": "pg19", "i": 2, "arm": "native3", "nll": 2.6014244556427, "kl": 0.025172337889671326, "top1": 0.859375}
+{"kind": "article", "corpus": "pg19", "i": 2, "arm": "native4", "nll": 2.595916509628296, "kl": 0.0, "top1": 1.0}
+{"kind": "article", "corpus": "pg19", "i": 2, "arm": "window", "nll": 2.789393663406372, "kl": 0.08642731606960297, "top1": 0.84375}
+{"kind": "article", "corpus": "pg19", "i": 2, "arm": "early", "nll": 2.6765315532684326, "kl": 0.061891697347164154, "top1": 0.8984375}
+{"kind": "article", "corpus": "pg19", "i": 2, "arm": "even", "nll": 2.663790702819824, "kl": 0.052791696041822433, "top1": 0.8671875}
+{"kind": "article", "corpus": "pg19", "i": 2, "arm": "geometry", "nll": 2.694680690765381, "kl": 0.08054420351982117, "top1": 0.8203125}
+{"kind": "article", "corpus": "pg19", "i": 2, "arm": "reverse", "nll": 2.626237392425537, "kl": 0.06372327357530594, "top1": 0.84375}
+{"kind": "article", "corpus": "pg19", "i": 2, "arm": "even_replay", "nll": 2.5463056564331055, "kl": 0.03798661381006241, "top1": 0.8828125}
+{"kind": "article", "corpus": "pg19", "i": 2, "arm": "geometry_replay", "nll": 2.949054718017578, "kl": 0.45934128761291504, "top1": 0.640625}
+{"kind": "document", "corpus": "wiki", "i": 1, "token_sha256": "4aee1548bc5257ca9da5336c1c58ded331e46ff6217924281bf9d48a57258686", "metadata": {"article": "Dick Rifenburg", "offset": 1172, "sha256": "4aee1548bc5257ca9da5336c1c58ded331e46ff6217924281bf9d48a57258686"}}
+{"kind": "article", "corpus": "wiki", "i": 1, "arm": "native3", "nll": 2.368549346923828, "kl": 0.0656866580247879, "top1": 0.890625}
+{"kind": "article", "corpus": "wiki", "i": 1, "arm": "native4", "nll": 2.3509297370910645, "kl": 0.0, "top1": 1.0}
+{"kind": "article", "corpus": "wiki", "i": 1, "arm": "window", "nll": 2.518594741821289, "kl": 0.15001174807548523, "top1": 0.859375}
+{"kind": "article", "corpus": "wiki", "i": 1, "arm": "early", "nll": 2.58962345123291, "kl": 0.15620866417884827, "top1": 0.8203125}
+{"kind": "article", "corpus": "wiki", "i": 1, "arm": "even", "nll": 2.480922222137451, "kl": 0.11124500632286072, "top1": 0.875}
+{"kind": "article", "corpus": "wiki", "i": 1, "arm": "geometry", "nll": 2.490147590637207, "kl": 0.145250603556633, "top1": 0.828125}
+{"kind": "article", "corpus": "wiki", "i": 1, "arm": "reverse", "nll": 2.4061713218688965, "kl": 0.08603580296039581, "top1": 0.8515625}
+{"kind": "article", "corpus": "wiki", "i": 1, "arm": "even_replay", "nll": 2.3024613857269287, "kl": 0.07374182343482971, "top1": 0.8828125}
+{"kind": "article", "corpus": "wiki", "i": 1, "arm": "geometry_replay", "nll": 2.887352228164673, "kl": 0.566110372543335, "top1": 0.6875}
+{"kind": "document", "corpus": "pg19", "i": 3, "token_sha256": "50f49538474f58e8e0480c67eedf4941b7c2f5b32e6b05d167029fb3d6366741", "metadata": {"source_sha256": "c19a6febe9781833f02598cf157fc1c45b65d8994f2674e88410cd00eea7ad6d", "id": 5962, "ouro_offset": 320, "text_sha256": "32976f63f7e76e2ea2e5b54b13652c6ad98fd34f9e53c006b6fdc7f6642cb20b"}}
+{"kind": "article", "corpus": "pg19", "i": 3, "arm": "native3", "nll": 2.346930742263794, "kl": 0.06185167282819748, "top1": 0.890625}
+{"kind": "article", "corpus": "pg19", "i": 3, "arm": "native4", "nll": 2.27431583404541, "kl": 0.0, "top1": 1.0}
+{"kind": "article", "corpus": "pg19", "i": 3, "arm": "window", "nll": 2.3267340660095215, "kl": 0.05482081323862076, "top1": 0.90625}
+{"kind": "article", "corpus": "pg19", "i": 3, "arm": "early", "nll": 2.282775402069092, "kl": 0.04377146437764168, "top1": 0.9140625}
+{"kind": "article", "corpus": "pg19", "i": 3, "arm": "even", "nll": 2.308086633682251, "kl": 0.04871586710214615, "top1": 0.890625}
+{"kind": "article", "corpus": "pg19", "i": 3, "arm": "geometry", "nll": 2.3168435096740723, "kl": 0.05237472429871559, "top1": 0.90625}
+{"kind": "article", "corpus": "pg19", "i": 3, "arm": "reverse", "nll": 2.3345913887023926, "kl": 0.05213532596826553, "top1": 0.90625}
+{"kind": "article", "corpus": "pg19", "i": 3, "arm": "even_replay", "nll": 2.3613638877868652, "kl": 0.06400405615568161, "top1": 0.8828125}
+{"kind": "article", "corpus": "pg19", "i": 3, "arm": "geometry_replay", "nll": 2.6292672157287598, "kl": 0.407693088054657, "top1": 0.734375}
+{"kind": "document", "corpus": "wiki", "i": 2, "token_sha256": "287c7c34970abeb93fd90c97517fb2f9ec4061d772f282d119a4d8e23f430102", "metadata": {"article": "Constant k filter", "offset": 65, "sha256": "287c7c34970abeb93fd90c97517fb2f9ec4061d772f282d119a4d8e23f430102"}}
+{"kind": "article", "corpus": "wiki", "i": 2, "arm": "native3", "nll": 2.853854179382324, "kl": 0.10880748927593231, "top1": 0.828125}
+{"kind": "article", "corpus": "wiki", "i": 2, "arm": "native4", "nll": 2.7256762981414795, "kl": 0.0, "top1": 1.0}
+{"kind": "article", "corpus": "wiki", "i": 2, "arm": "window", "nll": 2.7509608268737793, "kl": 0.07483207434415817, "top1": 0.8515625}
+{"kind": "article", "corpus": "wiki", "i": 2, "arm": "early", "nll": 2.820347309112549, "kl": 0.1541489213705063, "top1": 0.8203125}
+{"kind": "article", "corpus": "wiki", "i": 2, "arm": "even", "nll": 2.795178174972534, "kl": 0.11878877133131027, "top1": 0.78125}
+{"kind": "article", "corpus": "wiki", "i": 2, "arm": "geometry", "nll": 2.7958202362060547, "kl": 0.10986311733722687, "top1": 0.7890625}
+{"kind": "article", "corpus": "wiki", "i": 2, "arm": "reverse", "nll": 2.790604591369629, "kl": 0.09445896744728088, "top1": 0.84375}
+{"kind": "article", "corpus": "wiki", "i": 2, "arm": "even_replay", "nll": 2.8068299293518066, "kl": 0.032725147902965546, "top1": 0.8671875}
+{"kind": "article", "corpus": "wiki", "i": 2, "arm": "geometry_replay", "nll": 3.089416265487671, "kl": 0.488288551568985, "top1": 0.6640625}
+{"kind": "document", "corpus": "pg19", "i": 4, "token_sha256": "d9691de9f6b9a238537d1cf6dff11bcaba7959859e631c68a25209812e35cc2c", "metadata": {"source_sha256": "acfd0b06c2fea46583b113cf10df45d83f24f3b85bf2d8ccd22d2f0a1127dc9a", "id": 3608, "ouro_offset": 320, "text_sha256": "44d4170200b8cef9ba0722357e36600ff93f4fb5e10dd8e2d206bb63626bc587"}}
+{"kind": "article", "corpus": "pg19", "i": 4, "arm": "native3", "nll": 2.079333782196045, "kl": 0.12088286876678467, "top1": 0.9296875}
+{"kind": "article", "corpus": "pg19", "i": 4, "arm": "native4", "nll": 1.9405465126037598, "kl": 0.0, "top1": 1.0}
+{"kind": "article", "corpus": "pg19", "i": 4, "arm": "window", "nll": 2.4385082721710205, "kl": 0.44280654191970825, "top1": 0.8203125}
+{"kind": "article", "corpus": "pg19", "i": 4, "arm": "early", "nll": 1.9956543445587158, "kl": 0.09217149019241333, "top1": 0.875}
+{"kind": "article", "corpus": "pg19", "i": 4, "arm": "even", "nll": 2.0205116271972656, "kl": 0.0682709813117981, "top1": 0.8671875}
+{"kind": "article", "corpus": "pg19", "i": 4, "arm": "geometry", "nll": 2.0216479301452637, "kl": 0.10709766298532486, "top1": 0.875}
+{"kind": "article", "corpus": "pg19", "i": 4, "arm": "reverse", "nll": 1.999153971672058, "kl": 0.07034909725189209, "top1": 0.8828125}
+{"kind": "article", "corpus": "pg19", "i": 4, "arm": "even_replay", "nll": 2.061767578125, "kl": 0.06282258778810501, "top1": 0.9296875}
+{"kind": "article", "corpus": "pg19", "i": 4, "arm": "geometry_replay", "nll": 2.415921926498413, "kl": 0.5092020034790039, "top1": 0.75}
+{"kind": "document", "corpus": "wiki", "i": 3, "token_sha256": "e19f181aa4bfa277ac4c142864c5a4359697e50df9f103874d853e05e7f04887", "metadata": {"article": "Come What ( ever ) May", "offset": 83, "sha256": "e19f181aa4bfa277ac4c142864c5a4359697e50df9f103874d853e05e7f04887"}}
+{"kind": "article", "corpus": "wiki", "i": 3, "arm": "native3", "nll": 2.1965622901916504, "kl": 0.05225023627281189, "top1": 0.9140625}
+{"kind": "article", "corpus": "wiki", "i": 3, "arm": "native4", "nll": 2.2244977951049805, "kl": 0.0, "top1": 1.0}
+{"kind": "article", "corpus": "wiki", "i": 3, "arm": "window", "nll": 2.2724084854125977, "kl": 0.0710243210196495, "top1": 0.8828125}
+{"kind": "article", "corpus": "wiki", "i": 3, "arm": "early", "nll": 2.3051562309265137, "kl": 0.08309963345527649, "top1": 0.8828125}
+{"kind": "article", "corpus": "wiki", "i": 3, "arm": "even", "nll": 2.3507766723632812, "kl": 0.07189399003982544, "top1": 0.8984375}
+{"kind": "article", "corpus": "wiki", "i": 3, "arm": "geometry", "nll": 2.429872512817383, "kl": 0.10929413139820099, "top1": 0.859375}
+{"kind": "article", "corpus": "wiki", "i": 3, "arm": "reverse", "nll": 2.3108699321746826, "kl": 0.06683950871229172, "top1": 0.90625}
+{"kind": "article", "corpus": "wiki", "i": 3, "arm": "even_replay", "nll": 2.218313217163086, "kl": 0.06801682710647583, "top1": 0.9140625}
+{"kind": "article", "corpus": "wiki", "i": 3, "arm": "geometry_replay", "nll": 2.8942995071411133, "kl": 0.6185851097106934, "top1": 0.6875}
+{"kind": "document", "corpus": "pg19", "i": 5, "token_sha256": "267e5282841d5c92df1ad3c08bdd3dedc192987eab18255e1d86dcd0a2745598", "metadata": {"source_sha256": "6c5056dc6c3b1f04ff44c4e7ed081c699fdce974bde23443c9a67902b7710757", "id": 47581, "ouro_offset": 320, "text_sha256": "6c31a628c90d9d9aa1bc9e91e4664a0b363ed92ba5042ac13c38a7a8fcb69a43"}}
+{"kind": "article", "corpus": "pg19", "i": 5, "arm": "native3", "nll": 2.6275746822357178, "kl": 0.039931900799274445, "top1": 0.90625}
+{"kind": "article", "corpus": "pg19", "i": 5, "arm": "native4", "nll": 2.630089044570923, "kl": 0.0, "top1": 1.0}
+{"kind": "article", "corpus": "pg19", "i": 5, "arm": "window", "nll": 2.6192409992218018, "kl": 0.015030207112431526, "top1": 0.953125}
+{"kind": "article", "corpus": "pg19", "i": 5, "arm": "early", "nll": 2.6672754287719727, "kl": 0.047774143517017365, "top1": 0.8828125}
+{"kind": "article", "corpus": "pg19", "i": 5, "arm": "even", "nll": 2.67061448097229, "kl": 0.05139147862792015, "top1": 0.921875}
+{"kind": "article", "corpus": "pg19", "i": 5, "arm": "geometry", "nll": 2.712918996810913, "kl": 0.07401169836521149, "top1": 0.9296875}
+{"kind": "article", "corpus": "pg19", "i": 5, "arm": "reverse", "nll": 2.690722942352295, "kl": 0.05307532846927643, "top1": 0.921875}
+{"kind": "article", "corpus": "pg19", "i": 5, "arm": "even_replay", "nll": 2.6501433849334717, "kl": 0.07941646128892899, "top1": 0.875}
+{"kind": "article", "corpus": "pg19", "i": 5, "arm": "geometry_replay", "nll": 3.0257928371429443, "kl": 0.4951360821723938, "top1": 0.6484375}
+{"kind": "document", "corpus": "wiki", "i": 4, "token_sha256": "4a05730aff53d7bd5e500ac7449e84ea62b5d9fc76f4d43f1ea1ea1f96de211a", "metadata": {"article": "Josepha Petrick Kemarre", "offset": 621, "sha256": "4a05730aff53d7bd5e500ac7449e84ea62b5d9fc76f4d43f1ea1ea1f96de211a"}}
+{"kind": "article", "corpus": "wiki", "i": 4, "arm": "native3", "nll": 2.8763961791992188, "kl": 0.05347404628992081, "top1": 0.8984375}
+{"kind": "article", "corpus": "wiki", "i": 4, "arm": "native4", "nll": 2.779562473297119, "kl": 0.0, "top1": 1.0}
+{"kind": "article", "corpus": "wiki", "i": 4, "arm": "window", "nll": 2.825532913208008, "kl": 0.05683539807796478, "top1": 0.921875}
+{"kind": "article", "corpus": "wiki", "i": 4, "arm": "early", "nll": 2.9921627044677734, "kl": 0.1008034348487854, "top1": 0.8671875}
+{"kind": "article", "corpus": "wiki", "i": 4, "arm": "even", "nll": 2.9304256439208984, "kl": 0.07346542924642563, "top1": 0.8828125}
+{"kind": "article", "corpus": "wiki", "i": 4, "arm": "geometry", "nll": 2.932168483734131, "kl": 0.10169754922389984, "top1": 0.859375}
+{"kind": "article", "corpus": "wiki", "i": 4, "arm": "reverse", "nll": 2.8981070518493652, "kl": 0.07517846673727036, "top1": 0.875}
+{"kind": "article", "corpus": "wiki", "i": 4, "arm": "even_replay", "nll": 2.8409347534179688, "kl": 0.050455398857593536, "top1": 0.90625}
+{"kind": "article", "corpus": "wiki", "i": 4, "arm": "geometry_replay", "nll": 3.414353132247925, "kl": 0.5982233881950378, "top1": 0.6015625}
+{"kind": "document", "corpus": "pg19", "i": 6, "token_sha256": "c626e60e1a102a32743a8410b2bb42a5e73678116e6eb8dd1dc965027fd6607a", "metadata": {"source_sha256": "4786e48c791bb791957b629eee30de504a8e03fb35fa0092bef278c8ed10ee83", "id": 46915, "ouro_offset": 320, "text_sha256": "16ccebd667d66f5df7b5d03de1b36f0ef9e1543167a8284b2de7d6046249e29d"}}
+{"kind": "article", "corpus": "pg19", "i": 6, "arm": "native3", "nll": 1.9702589511871338, "kl": 0.027881860733032227, "top1": 0.90625}
+{"kind": "article", "corpus": "pg19", "i": 6, "arm": "native4", "nll": 1.933415174484253, "kl": 0.0, "top1": 1.0}
+{"kind": "article", "corpus": "pg19", "i": 6, "arm": "window", "nll": 1.938659429550171, "kl": 0.03480646759271622, "top1": 0.8984375}
+{"kind": "article", "corpus": "pg19", "i": 6, "arm": "early", "nll": 1.9630811214447021, "kl": 0.05499276891350746, "top1": 0.890625}
+{"kind": "article", "corpus": "pg19", "i": 6, "arm": "even", "nll": 1.9557592868804932, "kl": 0.048245713114738464, "top1": 0.8984375}
+{"kind": "article", "corpus": "pg19", "i": 6, "arm": "geometry", "nll": 1.9499682188034058, "kl": 0.057036325335502625, "top1": 0.8828125}
+{"kind": "article", "corpus": "pg19", "i": 6, "arm": "reverse", "nll": 1.9590774774551392, "kl": 0.05030457302927971, "top1": 0.9140625}
+{"kind": "article", "corpus": "pg19", "i": 6, "arm": "even_replay", "nll": 1.9695961475372314, "kl": 0.03208794444799423, "top1": 0.9140625}
+{"kind": "article", "corpus": "pg19", "i": 6, "arm": "geometry_replay", "nll": 2.222429037094116, "kl": 0.32728734612464905, "top1": 0.6875}
+{"kind": "document", "corpus": "wiki", "i": 5, "token_sha256": "f1ad86db07496e7e68801ef4bafc438236d32df9023b0a07b5978aa27b3b7d85", "metadata": {"article": "Hannah Dodd", "offset": 140, "sha256": "f1ad86db07496e7e68801ef4bafc438236d32df9023b0a07b5978aa27b3b7d85"}}
+{"kind": "article", "corpus": "wiki", "i": 5, "arm": "native3", "nll": 2.0969643592834473, "kl": 0.07647479325532913, "top1": 0.90625}
+{"kind": "article", "corpus": "wiki", "i": 5, "arm": "native4", "nll": 1.998917579650879, "kl": 0.0, "top1": 1.0}
+{"kind": "article", "corpus": "wiki", "i": 5, "arm": "window", "nll": 2.0745668411254883, "kl": 0.06083350256085396, "top1": 0.890625}
+{"kind": "article", "corpus": "wiki", "i": 5, "arm": "early", "nll": 2.061131000518799, "kl": 0.07555917650461197, "top1": 0.8671875}
+{"kind": "article", "corpus": "wiki", "i": 5, "arm": "even", "nll": 2.08502197265625, "kl": 0.07713958621025085, "top1": 0.859375}
+{"kind": "article", "corpus": "wiki", "i": 5, "arm": "geometry", "nll": 2.0511012077331543, "kl": 0.07304435968399048, "top1": 0.84375}
+{"kind": "article", "corpus": "wiki", "i": 5, "arm": "reverse", "nll": 2.06461763381958, "kl": 0.06556577235460281, "top1": 0.859375}
+{"kind": "article", "corpus": "wiki", "i": 5, "arm": "even_replay", "nll": 2.0295448303222656, "kl": 0.04313670098781586, "top1": 0.921875}
+{"kind": "article", "corpus": "wiki", "i": 5, "arm": "geometry_replay", "nll": 2.597174644470215, "kl": 0.5385754704475403, "top1": 0.65625}
+{"kind": "document", "corpus": "pg19", "i": 7, "token_sha256": "0cb56caafb9c70e95a534f2ad68f084caea54ce54a026fe780011e1fdf39b2de", "metadata": {"source_sha256": "3163b5e7a5ee8ca3eb44e7e647872b433cefc10877ad1299478acdf074a581fa", "id": 3890, "ouro_offset": 320, "text_sha256": "d9ee164c58b170f35a638306fccb7a3b985b8df5e0692fcddf87263731acc004"}}
+{"kind": "article", "corpus": "pg19", "i": 7, "arm": "native3", "nll": 2.6387314796447754, "kl": 0.04792879521846771, "top1": 0.8984375}
+{"kind": "article", "corpus": "pg19", "i": 7, "arm": "native4", "nll": 2.552992343902588, "kl": 0.0, "top1": 1.0}
+{"kind": "article", "corpus": "pg19", "i": 7, "arm": "window", "nll": 2.5752148628234863, "kl": 0.026051390916109085, "top1": 0.953125}
+{"kind": "article", "corpus": "pg19", "i": 7, "arm": "early", "nll": 2.6333343982696533, "kl": 0.066095732152462, "top1": 0.890625}
+{"kind": "article", "corpus": "pg19", "i": 7, "arm": "even", "nll": 2.635234832763672, "kl": 0.06259007006883621, "top1": 0.9140625}
+{"kind": "article", "corpus": "pg19", "i": 7, "arm": "geometry", "nll": 2.6423003673553467, "kl": 0.07954131066799164, "top1": 0.875}
+{"kind": "article", "corpus": "pg19", "i": 7, "arm": "reverse", "nll": 2.5984303951263428, "kl": 0.05381762608885765, "top1": 0.9296875}
+{"kind": "article", "corpus": "pg19", "i": 7, "arm": "even_replay", "nll": 2.621595859527588, "kl": 0.04242367669939995, "top1": 0.875}
+{"kind": "article", "corpus": "pg19", "i": 7, "arm": "geometry_replay", "nll": 3.0029919147491455, "kl": 0.3377591371536255, "top1": 0.75}
+{"kind": "complete", "seconds": 41.49308757390827}
