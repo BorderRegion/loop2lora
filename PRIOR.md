@@ -4,6 +4,7 @@
 
 | 工作 | 已覆盖的机制及本实验的对照 |
 |---|---|
+| [SkipBERT](https://aclanthology.org/2022.acl-long.503/) · [Engram](https://arxiv.org/abs/2601.07372) · [Late Entry](https://arxiv.org/html/2611.24576v1) | 按词串预存浅层表示、可扩展词串记忆、循环后几轮读取深层过去均已有。E005 已检查词型热启动。E156 在已知连续晚入上交叉干预早轮的 Prelude 和真实历史，加入置换词表、同训练量入口及等质成本。单词离线原生三轮校准仅有约 1% 的理论读量收益。 |
 | [Late Entry，正文第 3 节及附录 H](https://arxiv.org/html/2611.24576v1) | 原作在 Huginn 用标准初态进入最后若干 Core，按轮读正确历史并在后续步骤补齐已提交位置。E155 在冻权、相同七轮历史的新文本对比零、一、两个早期真轮及等容量入口校准。已有的连续末五轮在两域均胜，保留早轮或读取晚轮本身不构成相对该工作的增益。 |
 | [Late Entry](https://arxiv.org/html/2611.24576v1) · [DoLa](https://arxiv.org/abs/2309.03883) · [LoopFold](https://arxiv.org/abs/2610.35556) | 直接用末几轮的深度对齐历史、通过跨词流水完成缓存、跨层对比分数及并行多状态均已有先例。E154 保留开头两次真实计算，让上一词在相同扫描中提供所有分支共享的原生逐深度历史，量出两条不同地址路径实际能提供多少增量。单路留下的问题是其相对连续晚入的质量及成本。 |
 | [FREE](https://aclanthology.org/2023.emnlp-main.362/) · [Loop Behind](https://huggingface.co/blog/XijieGong/loop-behind-rethinking-where-extra-loops-pay-off-i) · [FlashLoop](https://arxiv.org/abs/2609.29812) | 攒起浅退词后同步补算、跨词延后完成循环、稀疏更新都已有。E153 用同一触发地址和收费将普通同步与浅后缀读取已补齐历史分开，按已经发出的分布计分，以最近已补完前缀为状态，在全部触发预算求严格的给定文本 KL/矩阵成本界。 |

@@ -26,7 +26,7 @@ def initialize(model,cpu,seed,device):
     return e,initial(model,e,seed),model.freqs_cis[:,:len(pos)]
 
 
-def fit(rows):
+def fit(rows, mappings=None):
     data = {k:np.concatenate([doc[k] for doc in rows]).astype(np.float32) for k in rows[0]}
     means = {n:value.mean(0,dtype=np.float64).astype(np.float32) for n,value in data.items()}
     scaled, scales = {},{}
@@ -35,41 +35,45 @@ def fit(rows):
         scales[n] = np.maximum(np.sqrt(np.einsum("nd,nd->d",value,value)/len(value)),1e-5)
         scaled[n] = value/scales[n]
     packed,info = {},{}
-    for early in range(3):
-        source,goal = str(early),str(early+2)
-        names = (source,"e")
+    if mappings is None:
+        mappings = [(str(i),str(i),str(i+2),(str(i),"e"),155000+i) for i in range(3)]
+    for key,source,goal,names,seed in mappings:
         y = data[goal]-data[source]
         center = y.mean(0,dtype=np.float64).astype(np.float32)
         y -= center
         coeff,residual = channel_fit(scaled,names,y)
-        u = basis(residual,155000+early)[:,:32].copy()
+        u = basis(residual,seed)[:,:32].copy()
         n,d = y.shape
-        gram = sum(scaled[name]@scaled[name].T for name in names)/(2*d)
+        gram = sum(scaled[name]@scaled[name].T for name in names)/(len(names)*d)
         gram.flat[::n+1] += RIDGE
         coordinates = residual@u
         alpha = cho_solve(cho_factor(gram),coordinates)
-        weights = np.stack([scaled[name].T@alpha/(2*d) for name in names])
+        weights = np.stack([scaled[name].T@alpha/(len(names)*d) for name in names])
         error = np.linalg.norm(gram@alpha-coordinates)/np.linalg.norm(coordinates)
         if not np.isfinite(error) or error>.001:
             raise ValueError("ridge solution changed")
         params = dict(gain=coeff,basis=u,weights=weights,bias=center,mean=np.stack([means[x] for x in names]),
                       scale=np.stack([scales[x] for x in names]))
-        for key,value in params.items():
+        for field,value in params.items():
             tensor = value.astype(np.float16)
-            if not np.isfinite(tensor).all() or (key=="scale" and np.any(tensor<=0)):
+            if not np.isfinite(tensor).all() or (field=="scale" and np.any(tensor<=0)):
                 raise ValueError("unrepresentable calibrated coefficients")
-            packed[f"{early}_{key}"] = tensor
-        info[str(early)] = dict(normal_relative=float(error),bytes=sum(packed[f"{early}_{k}"].nbytes for k in params),
-                                diagonal_bytes=sum(packed[f"{early}_{k}"].nbytes for k in ("gain","mean","scale","bias")))
+            packed[f"{key}_{field}"] = tensor
+        info[key] = dict(normal_relative=float(error),bytes=sum(packed[f"{key}_{k}"].nbytes for k in params),
+                         diagonal_bytes=sum(packed[f"{key}_{k}"].nbytes for k in ("gain","mean","scale","bias")))
     return packed,info
 
 
 def predict(weights,early,h,e):
+    return predict_inputs(weights,early,h,(h,e))
+
+
+def predict_inputs(weights,early,h,inputs):
     p = {key:weights[f"{early}_{key}"] for key in ("mean","scale","gain","bias","basis","weights")}
     local = p["bias"]
     coords = 0.
-    for i,value in enumerate((h.float(),e.float())):
-        normalized = (value-p["mean"][i])/p["scale"][i]
+    for i,value in enumerate(inputs):
+        normalized = (value.float()-p["mean"][i])/p["scale"][i]
         local = local + normalized*p["gain"][i]
         coords = coords + normalized@p["weights"][i]
     return (h.float()+local).to(h.dtype),(h.float()+local+coords@p["basis"].T).to(h.dtype)
