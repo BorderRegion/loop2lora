@@ -1,0 +1,1775 @@
+{
+  "corpora": {
+    "pg19": {
+      "documents": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7
+      ],
+      "targets": {
+        "native5": [
+          0.24344769281506373,
+          3.5126460028791247,
+          0.287109375
+        ],
+        "native6": [
+          0.12963179973234773,
+          3.409430455803406,
+          0.2109375
+        ]
+      },
+      "levels": {
+        "common_native5": {
+          "fits": {
+            "native": {
+              "mean_GB": 20.22721536,
+              "dual_lower_GB": 20.22721536,
+              "dual_gap_GB": 0.0,
+              "price_multipliers": [
+                19.01224068032538,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": 0.0,
+                "text_nll": 0.0,
+                "teacher_disagreement": 0.0
+              },
+              "shares": {
+                "native5": 1.0
+              },
+              "fractional_positions": 0,
+              "plan": [
+                {
+                  "native5": 1.0
+                }
+              ],
+              "certificate": {
+                "primal_GB": 20.22721536,
+                "dual_exact_GB": "626001994434806121502968566098141761/30948500982134506872478105600000000",
+                "gap_GB": 1.9869797948616723e-15
+              }
+            },
+            "native_lora": {
+              "mean_GB": 19.438954707640253,
+              "dual_lower_GB": 19.438954707640253,
+              "dual_gap_GB": 0.0,
+              "price_multipliers": [
+                35.69541425473122,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": -1.3877787807814457e-17,
+                "text_nll": -0.016280967749072044,
+                "teacher_disagreement": -0.011348522368548258
+              },
+              "shares": {
+                "native6": 0.3796344570597515,
+                "merged4": 0.6203655429402484
+              },
+              "fractional_positions": 1,
+              "plan": [
+                {
+                  "native6": 0.3796344570597515,
+                  "merged4": 0.6203655429402484
+                }
+              ],
+              "certificate": {
+                "primal_GB": 19.438954707640253,
+                "dual_exact_GB": "75200813607634066494631840331359517/3868562622766813359059763200000000",
+                "gap_GB": -4.927924221837125e-16
+              }
+            },
+            "native_partial": {
+              "mean_GB": 19.142883269693304,
+              "dual_lower_GB": 19.1428832696933,
+              "dual_gap_GB": 3.552713678800501e-15,
+              "price_multipliers": [
+                31.857535638574973,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": 0.0,
+                "text_nll": -0.007856122705325357,
+                "teacher_disagreement": -0.0010497824003393849
+              },
+              "shares": {
+                "history_new_kv2": 0.6822565921256472,
+                "history_write_kv2": 0.31774340787435296
+              },
+              "fractional_positions": 1,
+              "plan": [
+                {
+                  "history_new_kv2": 0.6822565921256472,
+                  "history_write_kv2": 0.31774340787435296
+                }
+              ],
+              "certificate": {
+                "primal_GB": 19.142883269693304,
+                "dual_exact_GB": "4628465169320228761310060542053967/241785163922925834941235200000000",
+                "gap_GB": 3.681975107541566e-15
+              }
+            },
+            "all": {
+              "mean_GB": 19.142883269693304,
+              "dual_lower_GB": 19.1428832696933,
+              "dual_gap_GB": 3.552713678800501e-15,
+              "price_multipliers": [
+                31.857535638574973,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": 0.0,
+                "text_nll": -0.007856122705325357,
+                "teacher_disagreement": -0.0010497824003393849
+              },
+              "shares": {
+                "history_new_kv2": 0.6822565921256472,
+                "history_write_kv2": 0.31774340787435296
+              },
+              "fractional_positions": 1,
+              "plan": [
+                {
+                  "history_new_kv2": 0.6822565921256472,
+                  "history_write_kv2": 0.31774340787435296
+                }
+              ],
+              "certificate": {
+                "primal_GB": 19.142883269693304,
+                "dual_exact_GB": "4628465169320228761310060542053967/241785163922925834941235200000000",
+                "gap_GB": 3.681975107541566e-15
+              }
+            }
+          },
+          "gain_over_native": 1.0566441363628536,
+          "gain_over_native_lora": 1.0154663972911377
+        },
+        "common_native6": {
+          "fits": {
+            "native": {
+              "mean_GB": 23.50166016,
+              "dual_lower_GB": 23.50166016,
+              "dual_gap_GB": 0.0,
+              "price_multipliers": [
+                50.51915975494876,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": 0.0,
+                "text_nll": 0.0,
+                "teacher_disagreement": 0.0
+              },
+              "shares": {
+                "native6": 1.0
+              },
+              "fractional_positions": 0,
+              "plan": [
+                {
+                  "native6": 1.0
+                }
+              ],
+              "certificate": {
+                "primal_GB": 23.50166016,
+                "dual_exact_GB": "9180336/390625",
+                "gap_GB": 0.0
+              }
+            },
+            "native_lora": {
+              "mean_GB": 23.50166016,
+              "dual_lower_GB": 23.50166016,
+              "dual_gap_GB": 0.0,
+              "price_multipliers": [
+                50.51915975494876,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": 0.0,
+                "text_nll": 0.0,
+                "teacher_disagreement": 0.0
+              },
+              "shares": {
+                "native6": 1.0
+              },
+              "fractional_positions": 0,
+              "plan": [
+                {
+                  "native6": 1.0
+                }
+              ],
+              "certificate": {
+                "primal_GB": 23.50166016,
+                "dual_exact_GB": "9180336/390625",
+                "gap_GB": 0.0
+              }
+            },
+            "native_partial": {
+              "mean_GB": 23.50166016,
+              "dual_lower_GB": 23.50166016,
+              "dual_gap_GB": 0.0,
+              "price_multipliers": [
+                50.51915975494876,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": 0.0,
+                "text_nll": 0.0,
+                "teacher_disagreement": 0.0
+              },
+              "shares": {
+                "native6": 1.0
+              },
+              "fractional_positions": 0,
+              "plan": [
+                {
+                  "native6": 1.0
+                }
+              ],
+              "certificate": {
+                "primal_GB": 23.50166016,
+                "dual_exact_GB": "9180336/390625",
+                "gap_GB": 0.0
+              }
+            },
+            "all": {
+              "mean_GB": 23.50166016,
+              "dual_lower_GB": 23.50166016,
+              "dual_gap_GB": 0.0,
+              "price_multipliers": [
+                50.51915975494876,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": 0.0,
+                "text_nll": 0.0,
+                "teacher_disagreement": 0.0
+              },
+              "shares": {
+                "native6": 1.0
+              },
+              "fractional_positions": 0,
+              "plan": [
+                {
+                  "native6": 1.0
+                }
+              ],
+              "certificate": {
+                "primal_GB": 23.50166016,
+                "dual_exact_GB": "9180336/390625",
+                "gap_GB": 0.0
+              }
+            }
+          },
+          "gain_over_native": 1.0,
+          "gain_over_native_lora": 1.0
+        },
+        "per_request_native5": {
+          "fits": {
+            "native": {
+              "mean_GB": 20.17921596768617,
+              "dual_lower_GB": 20.17921596768617,
+              "dual_gap_GB": 0.0,
+              "price_multipliers": [
+                23.019383231632744,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": -6.938893903907228e-18,
+                "text_nll": -0.011475362831293315,
+                "teacher_disagreement": -0.0034814843525673867
+              },
+              "shares": {
+                "native4": 0.125,
+                "native5": 0.7646587880528105,
+                "native6": 0.11034121194718942
+              },
+              "fractional_positions": 1,
+              "plan": [
+                {
+                  "native4": 1.0
+                },
+                {
+                  "native5": 0.9999999999999996
+                },
+                {
+                  "native5": 0.9999999999999998
+                },
+                {
+                  "native5": 1.0
+                },
+                {
+                  "native5": 1.0000000000000004
+                },
+                {
+                  "native5": 0.11727030442248465,
+                  "native6": 0.8827296955775153
+                },
+                {
+                  "native5": 1.0
+                },
+                {
+                  "native5": 0.9999999999999999
+                }
+              ],
+              "certificate": {
+                "primal_GB": 20.179215967686172,
+                "dual_exact_GB": "156129121298659950727929575464528289/7737125245533626718119526400000000",
+                "gap_GB": -9.953533784523758e-17
+              }
+            },
+            "native_lora": {
+              "mean_GB": 19.089284454962247,
+              "dual_lower_GB": 19.089284454962247,
+              "dual_gap_GB": 0.0,
+              "price_multipliers": [
+                34.42493003144962,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": -1.0408340855860843e-17,
+                "text_nll": -0.02166750419412962,
+                "teacher_disagreement": -0.0018838143884885843
+              },
+              "shares": {
+                "native6": 0.3262406339789645,
+                "merged4": 0.6737593660210355
+              },
+              "fractional_positions": 1,
+              "plan": [
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "native6": 0.609925071831716,
+                  "merged4": 0.39007492816828404
+                },
+                {
+                  "native6": 1.0
+                },
+                {
+                  "native6": 1.0
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "merged4": 0.9999999999999996
+                }
+              ],
+              "certificate": {
+                "primal_GB": 19.089284454962247,
+                "dual_exact_GB": "147696184675661017992580374472472949/7737125245533626718119526400000000",
+                "gap_GB": -6.113740445395002e-16
+              }
+            },
+            "native_partial": {
+              "mean_GB": 19.050991081099138,
+              "dual_lower_GB": 19.05099108109914,
+              "dual_gap_GB": -3.552713678800501e-15,
+              "price_multipliers": [
+                32.44958789916291,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": 0.0,
+                "text_nll": -0.012521617770117711,
+                "teacher_disagreement": -0.0027471898862384027
+              },
+              "shares": {
+                "native6": 0.015636970067463916,
+                "history_new_v2": 0.23436302993253588,
+                "history_new_kv2": 0.375,
+                "history_write_kv2": 0.375
+              },
+              "fractional_positions": 1,
+              "plan": [
+                {
+                  "history_write_kv2": 1.0
+                },
+                {
+                  "history_write_kv2": 1.0
+                },
+                {
+                  "history_write_kv2": 1.0
+                },
+                {
+                  "history_new_v2": 1.0
+                },
+                {
+                  "native6": 0.12509576053971133,
+                  "history_new_v2": 0.8749042394602872
+                },
+                {
+                  "history_new_kv2": 1.0
+                },
+                {
+                  "history_new_kv2": 1.0
+                },
+                {
+                  "history_new_kv2": 1.0
+                }
+              ],
+              "certificate": {
+                "primal_GB": 19.050991081099138,
+                "dual_exact_GB": "2303123500718876813718547781352981/120892581961462917470617600000000",
+                "gap_GB": -2.2277843956519337e-15
+              }
+            },
+            "all": {
+              "mean_GB": 18.746811834101308,
+              "dual_lower_GB": 18.746811834101287,
+              "dual_gap_GB": 2.1316282072803006e-14,
+              "price_multipliers": [
+                32.44958789916291,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": 0.0,
+                "text_nll": -0.022223377527533873,
+                "teacher_disagreement": -0.0052996902643076185
+              },
+              "shares": {
+                "native6": 0.08513236212790393,
+                "merged4": 0.25,
+                "history_new_v2": 0.16486763787209666,
+                "history_new_kv2": 0.125,
+                "history_write_kv2": 0.375
+              },
+              "fractional_positions": 1,
+              "plan": [
+                {
+                  "history_write_kv2": 1.0
+                },
+                {
+                  "history_write_kv2": 1.0
+                },
+                {
+                  "history_write_kv2": 1.0
+                },
+                {
+                  "history_new_v2": 1.0
+                },
+                {
+                  "native6": 0.6810588970232314,
+                  "history_new_v2": 0.3189411029767732
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "history_new_kv2": 1.0
+                }
+              ],
+              "certificate": {
+                "primal_GB": 18.746811834101308,
+                "dual_exact_GB": "2266350486170213017926758413215621/120892581961462917470617600000000",
+                "gap_GB": 1.8255474495736516e-14
+              }
+            }
+          },
+          "gain_over_native": 1.059221322491005,
+          "gain_over_native_lora": 1.0182683127078689
+        },
+        "per_request_native6": {
+          "fits": {
+            "native": {
+              "mean_GB": 23.50166016,
+              "dual_lower_GB": 23.50166016,
+              "dual_gap_GB": 0.0,
+              "price_multipliers": [
+                33.78342267313123,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": 0.0,
+                "text_nll": 0.0,
+                "teacher_disagreement": 0.0
+              },
+              "shares": {
+                "native6": 1.0
+              },
+              "fractional_positions": 0,
+              "plan": [
+                {
+                  "native6": 1.0
+                },
+                {
+                  "native6": 1.0000000000000004
+                },
+                {
+                  "native6": 0.9999999999999998
+                },
+                {
+                  "native6": 1.0
+                },
+                {
+                  "native6": 1.0000000000000002
+                },
+                {
+                  "native6": 0.9999999999999999
+                },
+                {
+                  "native6": 0.9999999999999999
+                },
+                {
+                  "native6": 0.9999999999999999
+                }
+              ],
+              "certificate": {
+                "primal_GB": 23.50166016,
+                "dual_exact_GB": "5682352754246495356538530535955637/241785163922925834941235200000000",
+                "gap_GB": 5.293671307246025e-16
+              }
+            },
+            "native_lora": {
+              "mean_GB": 23.33659380402223,
+              "dual_lower_GB": 23.33659380402223,
+              "dual_gap_GB": 0.0,
+              "price_multipliers": [
+                41.52828290309289,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": 6.938893903907228e-18,
+                "text_nll": 0.003059781031772943,
+                "teacher_disagreement": -0.022239969582443217
+              },
+              "shares": {
+                "native6": 0.7247947566595457,
+                "native8": 0.125,
+                "merged4": 0.15020524334045426
+              },
+              "fractional_positions": 1,
+              "plan": [
+                {
+                  "native6": 1.0
+                },
+                {
+                  "native6": 1.0
+                },
+                {
+                  "native6": 1.0
+                },
+                {
+                  "native6": 1.0
+                },
+                {
+                  "native8": 1.0
+                },
+                {
+                  "native6": 0.7983580532763658,
+                  "merged4": 0.20164194672363422
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "native6": 1.0000000000000002
+                }
+              ],
+              "certificate": {
+                "primal_GB": 23.33659380402223,
+                "dual_exact_GB": "22569768633233000965816688731696653/967140655691703339764940800000000",
+                "gap_GB": 4.375618078522985e-16
+              }
+            },
+            "native_partial": {
+              "mean_GB": 23.286350305787682,
+              "dual_lower_GB": 23.286350305787693,
+              "dual_gap_GB": -1.0658141036401503e-14,
+              "price_multipliers": [
+                41.861343213874804,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": -1.3183898417423734e-16,
+                "text_nll": -0.005682718452497782,
+                "teacher_disagreement": -0.01595415360799955
+              },
+              "shares": {
+                "native6": 0.6212966657861704,
+                "native8": 0.125,
+                "history_new_kv2": 0.25370333421382874
+              },
+              "fractional_positions": 1,
+              "plan": [
+                {
+                  "native6": 1.0
+                },
+                {
+                  "history_new_kv2": 1.0
+                },
+                {
+                  "native6": 0.9703733262893703,
+                  "history_new_kv2": 0.02962667371062966
+                },
+                {
+                  "native6": 0.9999999999999967
+                },
+                {
+                  "native8": 1.0
+                },
+                {
+                  "native6": 0.9999999999999954
+                },
+                {
+                  "native6": 1.0000000000000002
+                },
+                {
+                  "history_new_kv2": 1.0
+                }
+              ],
+              "certificate": {
+                "primal_GB": 23.286350305787682,
+                "dual_exact_GB": "90084704413624831596684380856628587/3868562622766813359059763200000000",
+                "gap_GB": -1.3673612783377465e-14
+              }
+            },
+            "all": {
+              "mean_GB": 23.246433093801073,
+              "dual_lower_GB": 23.246433093801073,
+              "dual_gap_GB": 0.0,
+              "price_multipliers": [
+                45.125421678734135,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": 1.0408340855860843e-17,
+                "text_nll": -0.0006132413992564548,
+                "teacher_disagreement": -0.027651673401186412
+              },
+              "shares": {
+                "native6": 0.5861861934882713,
+                "native8": 0.1638138065117287,
+                "merged4": 0.125,
+                "history_new_kv2": 0.125
+              },
+              "fractional_positions": 1,
+              "plan": [
+                {
+                  "native6": 1.0
+                },
+                {
+                  "history_new_kv2": 1.0
+                },
+                {
+                  "native6": 1.0
+                },
+                {
+                  "native6": 0.6894895479061707,
+                  "native8": 0.3105104520938296
+                },
+                {
+                  "native8": 1.0
+                },
+                {
+                  "native6": 1.0
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "native6": 1.0
+                }
+              ],
+              "certificate": {
+                "primal_GB": 23.246433093801073,
+                "dual_exact_GB": "44965141089664161150474770137007811/1934281311383406679529881600000000",
+                "gap_GB": 1.2281213306427e-15
+              }
+            }
+          },
+          "gain_over_native": 1.009246182909084,
+          "gain_over_native_lora": 1.003878475027001
+        }
+      },
+      "aggregate_merged4": [
+        0.31309765204787254,
+        3.5495648980140686,
+        0.3154296875
+      ],
+      "perfect_request_vs_fixed_reference": {
+        "native5": {
+          "fixed_native_to_all": 1.0789682821270852,
+          "common_native_lora_to_all": 1.03692056439591
+        },
+        "native6": {
+          "fixed_native_to_all": 1.01097919259996,
+          "common_native_lora_to_all": 1.01097919259996
+        }
+      },
+      "paid_four_pass_floor": {
+        "native5": {
+          "four_pass_floor_GB": 16.95277056,
+          "max_ratio_to_common_native_lora": 1.1466535595961167,
+          "extra_GB_for_1_15_vs_common_native_lora": -0.04933168379108466,
+          "extra_GB_for_1_15_vs_fixed_native": 0.63611236173913
+        },
+        "native6": {
+          "four_pass_floor_GB": 16.95277056,
+          "max_ratio_to_common_native_lora": 1.3863020251953435,
+          "extra_GB_for_1_15_vs_common_native_lora": 3.4834556660869573,
+          "extra_GB_for_1_15_vs_fixed_native": 3.4834556660869573
+        }
+      }
+    },
+    "wiki_test": {
+      "documents": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11,
+        12,
+        13,
+        14,
+        15
+      ],
+      "targets": {
+        "native5": [
+          0.22285366466648307,
+          3.7028270109652404,
+          0.251953125
+        ],
+        "native6": [
+          0.11875357958243646,
+          3.600427513307058,
+          0.18815104166666666
+        ]
+      },
+      "levels": {
+        "common_native5": {
+          "fits": {
+            "native": {
+              "mean_GB": 20.22721536,
+              "dual_lower_GB": 20.22721536,
+              "dual_gap_GB": 0.0,
+              "price_multipliers": [
+                20.420547909826283,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": 0.0,
+                "text_nll": 0.0,
+                "teacher_disagreement": 0.0
+              },
+              "shares": {
+                "native5": 1.0
+              },
+              "fractional_positions": 0,
+              "plan": [
+                {
+                  "native5": 1.0
+                }
+              ],
+              "certificate": {
+                "primal_GB": 20.22721536,
+                "dual_exact_GB": "20032063821913795622385351755859676977/990352031428304219919299379200000000",
+                "gap_GB": 2.255277969578464e-15
+              }
+            },
+            "native_lora": {
+              "mean_GB": 18.959573902860843,
+              "dual_lower_GB": 18.959573902860843,
+              "dual_gap_GB": 0.0,
+              "price_multipliers": [
+                43.631916856475584,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": -2.7755575615628914e-17,
+                "text_nll": -0.08485881915677682,
+                "teacher_disagreement": -0.010520344734187108
+              },
+              "shares": {
+                "native6": 0.3064341385233985,
+                "merged4": 0.6935658614766013
+              },
+              "fractional_positions": 1,
+              "plan": [
+                {
+                  "native6": 0.3064341385233985,
+                  "merged4": 0.6935658614766013
+                }
+              ],
+              "certificate": {
+                "primal_GB": 18.95957390286084,
+                "dual_exact_GB": "4694163132428324503134646421470680963/247588007857076054979824844800000000",
+                "gap_GB": -2.806683347195481e-15
+              }
+            },
+            "native_partial": {
+              "mean_GB": 18.874709239571047,
+              "dual_lower_GB": 18.874709239571047,
+              "dual_gap_GB": 0.0,
+              "price_multipliers": [
+                35.39874925611434,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": 0.0,
+                "text_nll": 0.009882527522022238,
+                "teacher_disagreement": 0.003981549911867603
+              },
+              "shares": {
+                "history_new_kv2": 0.38164972654798357,
+                "history_write_kv2": 0.6183502734520163
+              },
+              "fractional_positions": 1,
+              "plan": [
+                {
+                  "history_new_kv2": 0.38164972654798357,
+                  "history_write_kv2": 0.6183502734520163
+                }
+              ],
+              "certificate": {
+                "primal_GB": 18.874709239571047,
+                "dual_exact_GB": "1168287914876735716424472293064246367/61897001964269013744956211200000000",
+                "gap_GB": -1.1915750289623091e-15
+              }
+            },
+            "all": {
+              "mean_GB": 18.80035406475759,
+              "dual_lower_GB": 18.800354064757585,
+              "dual_gap_GB": 7.105427357601002e-15,
+              "price_multipliers": [
+                40.17015924941529,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": 0.0,
+                "text_nll": -0.023892596461828616,
+                "teacher_disagreement": -0.005457874450254668
+              },
+              "shares": {
+                "merged4": 0.2530713833561722,
+                "history_new_kv2": 0.7469286166438279
+              },
+              "fractional_positions": 1,
+              "plan": [
+                {
+                  "merged4": 0.2530713833561722,
+                  "history_new_kv2": 0.7469286166438279
+                }
+              ],
+              "certificate": {
+                "primal_GB": 18.800354064757588,
+                "dual_exact_GB": "581842776237626575080706959552829651/30948500982134506872478105600000000",
+                "gap_GB": 3.96631915942864e-15
+              }
+            }
+          },
+          "gain_over_native": 1.0716570572432134,
+          "gain_over_native_lora": 1.008468980826362
+        },
+        "common_native6": {
+          "fits": {
+            "native": {
+              "mean_GB": 23.50166016,
+              "dual_lower_GB": 23.50166016,
+              "dual_gap_GB": 0.0,
+              "price_multipliers": [
+                55.146881660555636,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": 0.0,
+                "text_nll": 0.0,
+                "teacher_disagreement": 0.0
+              },
+              "shares": {
+                "native6": 1.0
+              },
+              "fractional_positions": 0,
+              "plan": [
+                {
+                  "native6": 1.0
+                }
+              ],
+              "certificate": {
+                "primal_GB": 23.50166016,
+                "dual_exact_GB": "9180336/390625",
+                "gap_GB": 0.0
+              }
+            },
+            "native_lora": {
+              "mean_GB": 23.50166016,
+              "dual_lower_GB": 23.50166016,
+              "dual_gap_GB": 0.0,
+              "price_multipliers": [
+                55.146881660555636,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": 0.0,
+                "text_nll": 0.0,
+                "teacher_disagreement": 0.0
+              },
+              "shares": {
+                "native6": 1.0
+              },
+              "fractional_positions": 0,
+              "plan": [
+                {
+                  "native6": 1.0
+                }
+              ],
+              "certificate": {
+                "primal_GB": 23.50166016,
+                "dual_exact_GB": "9180336/390625",
+                "gap_GB": 0.0
+              }
+            },
+            "native_partial": {
+              "mean_GB": 23.50166016,
+              "dual_lower_GB": 23.50166016,
+              "dual_gap_GB": 0.0,
+              "price_multipliers": [
+                55.146881660555636,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": 0.0,
+                "text_nll": 0.0,
+                "teacher_disagreement": 0.0
+              },
+              "shares": {
+                "native6": 1.0
+              },
+              "fractional_positions": 0,
+              "plan": [
+                {
+                  "native6": 1.0
+                }
+              ],
+              "certificate": {
+                "primal_GB": 23.50166016,
+                "dual_exact_GB": "9180336/390625",
+                "gap_GB": 0.0
+              }
+            },
+            "all": {
+              "mean_GB": 23.50166016,
+              "dual_lower_GB": 23.50166016,
+              "dual_gap_GB": 0.0,
+              "price_multipliers": [
+                55.146881660555636,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": 0.0,
+                "text_nll": 0.0,
+                "teacher_disagreement": 0.0
+              },
+              "shares": {
+                "native6": 1.0
+              },
+              "fractional_positions": 0,
+              "plan": [
+                {
+                  "native6": 1.0
+                }
+              ],
+              "certificate": {
+                "primal_GB": 23.50166016,
+                "dual_exact_GB": "9180336/390625",
+                "gap_GB": 0.0
+              }
+            }
+          },
+          "gain_over_native": 1.0,
+          "gain_over_native_lora": 1.0
+        },
+        "per_request_native5": {
+          "fits": {
+            "native": {
+              "mean_GB": 20.107433922522368,
+              "dual_lower_GB": 20.107433922522365,
+              "dual_gap_GB": 3.552713678800501e-15,
+              "price_multipliers": [
+                24.77968416437325,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": 8.673617379884035e-18,
+                "text_nll": -0.0006999203408519887,
+                "teacher_disagreement": -0.00026999285281624404
+              },
+              "shares": {
+                "native4": 0.22408068612964094,
+                "native5": 0.5884193138703592,
+                "native6": 0.18750000000000003
+              },
+              "fractional_positions": 1,
+              "plan": [
+                {
+                  "native5": 1.0000000000000002
+                },
+                {
+                  "native4": 1.0
+                },
+                {
+                  "native5": 1.0
+                },
+                {
+                  "native6": 1.0000000000000002
+                },
+                {
+                  "native5": 1.0
+                },
+                {
+                  "native4": 1.0
+                },
+                {
+                  "native5": 1.0000000000000002
+                },
+                {
+                  "native5": 1.0000000000000002
+                },
+                {
+                  "native6": 1.0000000000000002
+                },
+                {
+                  "native6": 1.0
+                },
+                {
+                  "native5": 1.0
+                },
+                {
+                  "native4": 1.0
+                },
+                {
+                  "native4": 0.5852909780742548,
+                  "native5": 0.41470902192574527
+                },
+                {
+                  "native5": 1.0000000000000007
+                },
+                {
+                  "native5": 1.0000000000000002
+                },
+                {
+                  "native5": 1.0
+                }
+              ],
+              "certificate": {
+                "primal_GB": 20.107433922522368,
+                "dual_exact_GB": "79653752127921677698144628913427458673/3961408125713216879677197516800000000",
+                "gap_GB": 3.0363372202586936e-15
+              }
+            },
+            "native_lora": {
+              "mean_GB": 18.385379090869783,
+              "dual_lower_GB": 18.385379090869783,
+              "dual_gap_GB": 0.0,
+              "price_multipliers": [
+                37.399587809802995,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": 0.0,
+                "text_nll": -0.10013207472718766,
+                "teacher_disagreement": -0.0058594543079103665
+              },
+              "shares": {
+                "native5": 0.0625,
+                "native6": 0.18750594465201859,
+                "merged4": 0.7499940553479814
+              },
+              "fractional_positions": 1,
+              "plan": [
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "native6": 1.0
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "native6": 9.511443229726017e-05,
+                  "merged4": 0.9999048855677027
+                },
+                {
+                  "native6": 1.0
+                },
+                {
+                  "native6": 1.0
+                },
+                {
+                  "native5": 1.0
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "merged4": 1.0
+                }
+              ],
+              "certificate": {
+                "primal_GB": 18.38537909086978,
+                "dual_exact_GB": "36415995062444711435077641473079454219/1980704062856608439838598758400000000",
+                "gap_GB": -6.494037362169896e-19
+              }
+            },
+            "native_partial": {
+              "mean_GB": 18.74594931659026,
+              "dual_lower_GB": 18.74594931659026,
+              "dual_gap_GB": 0.0,
+              "price_multipliers": [
+                30.282974713427393,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": 0.0,
+                "text_nll": 0.013086334138287681,
+                "teacher_disagreement": 0.0014436890580036771
+              },
+              "shares": {
+                "history_new_v2": 0.22463528347721567,
+                "history_new_kv2": 0.125,
+                "history_write_v2": 0.21286471652278433,
+                "history_write_kv2": 0.4375
+              },
+              "fractional_positions": 1,
+              "plan": [
+                {
+                  "history_write_kv2": 1.0
+                },
+                {
+                  "history_write_kv2": 1.0
+                },
+                {
+                  "history_new_kv2": 1.0
+                },
+                {
+                  "history_new_v2": 1.0
+                },
+                {
+                  "history_write_kv2": 1.0
+                },
+                {
+                  "history_write_v2": 1.0
+                },
+                {
+                  "history_new_kv2": 1.0
+                },
+                {
+                  "history_new_v2": 0.5941645356354508,
+                  "history_write_v2": 0.40583546436454915
+                },
+                {
+                  "history_new_v2": 1.0
+                },
+                {
+                  "history_write_v2": 1.0
+                },
+                {
+                  "history_write_kv2": 1.0
+                },
+                {
+                  "history_write_kv2": 1.0
+                },
+                {
+                  "history_write_kv2": 1.0
+                },
+                {
+                  "history_write_kv2": 1.0
+                },
+                {
+                  "history_write_v2": 1.0
+                },
+                {
+                  "history_new_v2": 1.0
+                }
+              ],
+              "certificate": {
+                "primal_GB": 18.74594931659026,
+                "dual_exact_GB": "1160318061671074656064381099655947257/61897001964269013744956211200000000",
+                "gap_GB": -1.8637278105554205e-17
+              }
+            },
+            "all": {
+              "mean_GB": 17.948908692755936,
+              "dual_lower_GB": 17.948908692755932,
+              "dual_gap_GB": 3.552713678800501e-15,
+              "price_multipliers": [
+                33.0491394755297,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": -4.336808689942018e-19,
+                "text_nll": -0.05771754161850062,
+                "teacher_disagreement": 0.00047748242216012933
+              },
+              "shares": {
+                "merged4": 0.4261913407729969,
+                "history_new_v2": 0.07380865922700311,
+                "history_new_kv2": 0.0625,
+                "history_write_v2": 0.125,
+                "history_write_kv2": 0.3125
+              },
+              "fractional_positions": 1,
+              "plan": [
+                {
+                  "history_write_kv2": 1.0
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "history_write_kv2": 1.0
+                },
+                {
+                  "history_write_v2": 1.0
+                },
+                {
+                  "history_new_kv2": 1.0
+                },
+                {
+                  "merged4": 0.8190614523679502,
+                  "history_new_v2": 0.18093854763204975
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "history_new_v2": 1.0
+                },
+                {
+                  "history_write_kv2": 1.0
+                },
+                {
+                  "history_write_kv2": 1.0
+                },
+                {
+                  "history_write_kv2": 1.0
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "history_write_v2": 1.0
+                },
+                {
+                  "merged4": 1.0
+                }
+              ],
+              "certificate": {
+                "primal_GB": 17.948908692755932,
+                "dual_exact_GB": "142205905486335895175734741750824336501/7922816251426433759354395033600000000",
+                "gap_GB": 1.4197334295674148e-17
+              }
+            }
+          },
+          "gain_over_native": 1.072628202655343,
+          "gain_over_native_lora": 1.0243173780414854
+        },
+        "per_request_native6": {
+          "fits": {
+            "native": {
+              "mean_GB": 23.330681489121176,
+              "dual_lower_GB": 23.330681489121176,
+              "dual_gap_GB": 0.0,
+              "price_multipliers": [
+                40.4019116808583,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": 0.0,
+                "text_nll": -0.01025011908470544,
+                "teacher_disagreement": -0.008776617521575046
+              },
+              "shares": {
+                "native5": 0.1875,
+                "native6": 0.7448580398849332,
+                "native8": 0.06764196011506693
+              },
+              "fractional_positions": 1,
+              "plan": [
+                {
+                  "native6": 1.0
+                },
+                {
+                  "native6": 0.9999999999999999
+                },
+                {
+                  "native6": 1.000000000000001
+                },
+                {
+                  "native8": 1.0
+                },
+                {
+                  "native5": 1.0
+                },
+                {
+                  "native5": 1.0
+                },
+                {
+                  "native6": 0.9177286381589288,
+                  "native8": 0.08227136184107091
+                },
+                {
+                  "native6": 1.0
+                },
+                {
+                  "native6": 1.0
+                },
+                {
+                  "native6": 1.0
+                },
+                {
+                  "native6": 1.0
+                },
+                {
+                  "native5": 1.0
+                },
+                {
+                  "native6": 1.0
+                },
+                {
+                  "native6": 0.9999999999999993
+                },
+                {
+                  "native6": 1.0
+                },
+                {
+                  "native6": 1.0
+                }
+              ],
+              "certificate": {
+                "primal_GB": 23.330681489121176,
+                "dual_exact_GB": "1478757619670905014953813225951237787743/63382530011411470074835160268800000000",
+                "gap_GB": 2.229132403643469e-16
+              }
+            },
+            "native_lora": {
+              "mean_GB": 22.81708286846319,
+              "dual_lower_GB": 22.81708286846318,
+              "dual_gap_GB": 7.105427357601002e-15,
+              "price_multipliers": [
+                47.91608353772534,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": 6.938893903907228e-17,
+                "text_nll": -0.039512193847275855,
+                "teacher_disagreement": -0.009719799747898954
+              },
+              "shares": {
+                "native5": 0.062499999999999965,
+                "native6": 0.5107833382222265,
+                "native8": 0.17671666177777345,
+                "merged4": 0.25000000000000044
+              },
+              "fractional_positions": 1,
+              "plan": [
+                {
+                  "native6": 0.9999999999999932
+                },
+                {
+                  "native6": 1.000000000000002
+                },
+                {
+                  "merged4": 1.0000000000000007
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "native6": 1.0000000000000004
+                },
+                {
+                  "native5": 0.9999999999999994
+                },
+                {
+                  "native8": 0.9999999999999918
+                },
+                {
+                  "native6": 1.0000000000000002
+                },
+                {
+                  "native8": 0.9999999999999989
+                },
+                {
+                  "native6": 1.0000000000000124
+                },
+                {
+                  "native6": 0.17253341155561538,
+                  "native8": 0.8274665884443846
+                },
+                {
+                  "native6": 1.0000000000000002
+                },
+                {
+                  "native6": 1.0000000000000036
+                },
+                {
+                  "merged4": 1.0000000000000058
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "native6": 0.9999999999999989
+                }
+              ],
+              "certificate": {
+                "primal_GB": 22.817082868463185,
+                "dual_exact_GB": "180775554960403736191773953719555514101/7922816251426433759354395033600000000",
+                "gap_GB": 8.645652288300697e-15
+              }
+            },
+            "native_partial": {
+              "mean_GB": 22.765121587523666,
+              "dual_lower_GB": 22.765121587523694,
+              "dual_gap_GB": -2.842170943040401e-14,
+              "price_multipliers": [
+                47.32818633488421,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": -2.2898349882893854e-16,
+                "text_nll": 0.0005271389180156773,
+                "teacher_disagreement": -0.029841301229267033
+              },
+              "shares": {
+                "native6": 0.17013024199953988,
+                "native8": 0.2673697580004585,
+                "history_new_v2": 0.1875,
+                "history_new_kv2": 0.24999999999999936,
+                "history_write_v2": 0.0625,
+                "history_write_kv2": 0.0625
+              },
+              "fractional_positions": 1,
+              "plan": [
+                {
+                  "history_new_v2": 1.0000000000000009
+                },
+                {
+                  "history_new_kv2": 0.9999999999999902
+                },
+                {
+                  "native6": 0.7220838719926385,
+                  "native8": 0.27791612800735227
+                },
+                {
+                  "native8": 1.0
+                },
+                {
+                  "history_write_kv2": 1.0
+                },
+                {
+                  "history_write_v2": 1.0
+                },
+                {
+                  "native8": 0.999999999999998
+                },
+                {
+                  "history_new_v2": 1.0
+                },
+                {
+                  "native8": 0.9999999999999999
+                },
+                {
+                  "native6": 0.9999999999999997
+                },
+                {
+                  "history_new_kv2": 1.0
+                },
+                {
+                  "history_new_kv2": 1.0
+                },
+                {
+                  "history_new_kv2": 0.9999999999999996
+                },
+                {
+                  "native8": 0.9999999999999852
+                },
+                {
+                  "history_new_v2": 0.9999999999999989
+                },
+                {
+                  "native6": 1.0
+                }
+              ],
+              "certificate": {
+                "primal_GB": 22.76512158752367,
+                "dual_exact_GB": "11008537309529509095355277685029899/483570327845851669882470400000000",
+                "gap_GB": -2.873414822986587e-14
+              }
+            },
+            "all": {
+              "mean_GB": 22.450247996969683,
+              "dual_lower_GB": 22.450247996969676,
+              "dual_gap_GB": 7.105427357601002e-15,
+              "price_multipliers": [
+                50.65006085857797,
+                0.0,
+                0.0
+              ],
+              "quality_change": {
+                "teacher_kl": -1.7780915628762273e-16,
+                "text_nll": -0.01050792461787693,
+                "teacher_disagreement": -0.026165239413612228
+              },
+              "shares": {
+                "native6": 0.12499999999999865,
+                "native8": 0.27365065825629586,
+                "merged4": 0.125,
+                "history_new_v2": 0.18750000000000128,
+                "history_new_kv2": 0.2888493417437036
+              },
+              "fractional_positions": 1,
+              "plan": [
+                {
+                  "history_new_v2": 1.0000000000000253
+                },
+                {
+                  "history_new_kv2": 0.9999999999999994
+                },
+                {
+                  "native8": 1.0
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "native6": 1.0
+                },
+                {
+                  "history_new_v2": 1.0
+                },
+                {
+                  "native8": 1.0
+                },
+                {
+                  "history_new_kv2": 0.9999999999999989
+                },
+                {
+                  "native8": 1.0000000000000029
+                },
+                {
+                  "native8": 1.0000000000000027
+                },
+                {
+                  "native8": 0.3784105321007284,
+                  "history_new_kv2": 0.621589467899271
+                },
+                {
+                  "history_new_kv2": 1.0
+                },
+                {
+                  "history_new_kv2": 0.9999999999999885
+                },
+                {
+                  "merged4": 1.0
+                },
+                {
+                  "history_new_v2": 0.9999999999999953
+                },
+                {
+                  "native6": 0.9999999999999785
+                }
+              ],
+              "certificate": {
+                "primal_GB": 22.450247996969683,
+                "dual_exact_GB": "355738379357890143458608364957382966267/15845632502852867518708790067200000000",
+                "gap_GB": 7.59757494594108e-15
+              }
+            }
+          },
+          "gain_over_native": 1.0248432629460438,
+          "gain_over_native_lora": 1.0163399028617868
+        }
+      },
+      "aggregate_merged4": [
+        0.2688475949689746,
+        3.6257180869579315,
+        0.2649739384651184
+      ],
+      "perfect_request_vs_fixed_reference": {
+        "native5": {
+          "fixed_native_to_all": 1.1269328796665823,
+          "common_native_lora_to_all": 1.0563078918838562
+        },
+        "native6": {
+          "fixed_native_to_all": 1.0468329865742345,
+          "common_native_lora_to_all": 1.0468329865742345
+        }
+      },
+      "paid_four_pass_floor": {
+        "native5": {
+          "four_pass_floor_GB": 16.95277056,
+          "max_ratio_to_common_native_lora": 1.118376128300579,
+          "extra_GB_for_1_15_vs_common_native_lora": -0.46618455751231025,
+          "extra_GB_for_1_15_vs_fixed_native": 0.63611236173913
+        },
+        "native6": {
+          "four_pass_floor_GB": 16.95277056,
+          "max_ratio_to_common_native_lora": 1.3863020251953435,
+          "extra_GB_for_1_15_vs_common_native_lora": 3.4834556660869573,
+          "extra_GB_for_1_15_vs_fixed_native": 3.4834556660869573
+        }
+      }
+    }
+  },
+  "quality_fields": [
+    "teacher_kl",
+    "text_nll",
+    "teacher_disagreement"
+  ],
+  "quality_slack": [
+    0.0,
+    0.05,
+    0.01
+  ],
+  "cost_bytes": {
+    "native4": 16952770560,
+    "native5": 20227215360,
+    "native6": 23501660160,
+    "native8": 30050549760,
+    "merged4": 16952770560,
+    "blocks_0": 17064284160,
+    "blocks_1": 17743503360,
+    "blocks_2": 17743503360,
+    "blocks_3": 18422722560,
+    "blocks_4": 17743503360,
+    "blocks_5": 18422722560,
+    "blocks_6": 18422722560,
+    "blocks_7": 19101941760,
+    "blocks_8": 17743503360,
+    "blocks_9": 18422722560,
+    "blocks_10": 18422722560,
+    "blocks_11": 19101941760,
+    "blocks_12": 18422722560,
+    "blocks_13": 19101941760,
+    "blocks_14": 19101941760,
+    "blocks_15": 19781160960,
+    "blocks_motion": 17743503360,
+    "blocks_cycle": 17743503360,
+    "blocks_past0": 17064284160,
+    "blocks_past1": 17064284160,
+    "blocks_past2": 17064284160,
+    "blocks_past3": 17064284160,
+    "blocks_past_motion": 17064284160,
+    "spread_fixed1": 17743503360,
+    "spread_fixed2": 18534236160,
+    "spread_spread1": 17743503360,
+    "spread_spread2": 18534236160,
+    "spread_all_heads1": 17743503360,
+    "spread_all_heads2": 18534236160,
+    "spread_ffn_only1": 17743503360,
+    "spread_ffn_only2": 18534236160,
+    "spread_full2": 22609551360,
+    "history_new_k1": 17966530560,
+    "history_new_k2": 18980290560,
+    "history_new_v1": 17966530560,
+    "history_new_v2": 18980290560,
+    "history_new_kv1": 18189557760,
+    "history_new_kv2": 19426344960,
+    "history_write_k1": 17743503360,
+    "history_write_k2": 18534236160,
+    "history_write_v1": 17743503360,
+    "history_write_v2": 18534236160,
+    "history_write_kv1": 17743503360,
+    "history_write_kv2": 18534236160,
+    "history_shifted_kv1": 17743503360,
+    "history_shifted_kv2": 18534236160
+  },
+  "eligible_partial_actions": 46,
+  "inputs_sha256": {
+    "002/bounds.json": "e1d90e8499c636e675f15b467b4f113594ba8d9661702b03691f345c94603ef0",
+    "022/shortlist.jsonl": "38b0d8f604ba885e2d2a68219892e0ee5cac12291e2b34af37201fd40bf865a4",
+    "024/lora.pt": "0ca9d3a0022f5328c1a3b5460a5f5f730e5ec749e31cafeb8365c0702b30e4d8",
+    "025/text.jsonl": "927a27195e4d2885f895ff51c1a4f52b252a5587f6613e5eee2adb97d1762d3b",
+    "114/margins.jsonl": "0897d19dd22c0abcdf83c3a678eea74fee1d22c4876b3c725bcaf9018b23125a",
+    "117/summary.json": "b29a491337212dd0781704947b960a24d0f176734b10f6e20f1f106d9b1b7d1e",
+    "128/blocks.jsonl": "6eda2e98d09cfd2d217b767fa557f38c02a1545f2035c001aeb1a59ff5485523",
+    "128/summary.json": "f4424ec0bdf011e2192b24c2d8f8a5f7afed1ef4252c8659266a3281d338bcc1",
+    "129/refresh.jsonl": "e3ba222f888e3345d745a6368b9686c2719e08d840208a6bd35993099293141b",
+    "129/summary.json": "58ae177e8c383f810a866ce596bb6f41bd61b521a784c978a8c83875652798d5",
+    "130/history.jsonl": "eb74b5fd1c9853741a4a2191428d27fe6dfd8394feab44d7edbebe1aa6af91db",
+    "130/summary.json": "6ae466a871c7ea42ce7ed17607439db8ee89a8c203a16d68dc5a7d9526694a73"
+  },
+  "scipy": "1.18.1",
+  "numpy": "2.5.5"
+}

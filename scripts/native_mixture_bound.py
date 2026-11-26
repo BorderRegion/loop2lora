@@ -18,15 +18,16 @@ NATIVE = ["q11", "q12", "q14", "q15", "q16"]
 OBSERVED = ["level", "tangent", "age", "distance", "wide_distance", "sketch_absolute", "sketch_delta"]
 
 
-def solve(data, cost, names, target):
+def solve(data, cost, names, target, *, keys=KEYS, limit=None, record_plan=False):
     loss = np.stack([data[n] for n in names], axis=1)
     prices = np.array([cost[n]/1e9 for n in names])
     positions, actions, _ = loss.shape
-    # Subtract the target's cost in quality separately at each position, including for real-word NLL.
-    # The expected NLL may exceed the ordinary target by 0.03, both KLs have zero slack.
+    # Center each constraint on the native result for the same position or document.
     delta = loss - data[target][:, None, :]
-    limit = np.array([0., 0., .03])
-    answer = linprog(np.tile(prices, positions)/positions, A_ub=csr_matrix(delta.reshape(-1,3).T/positions),
+    limit = np.array([0., 0., .03]) if limit is None else np.asarray(limit)
+    if len(keys) != len(limit) or delta.shape[-1] != len(keys):
+        raise ValueError("quality constraints do not match the observations")
+    answer = linprog(np.tile(prices, positions)/positions, A_ub=csr_matrix(delta.reshape(-1, len(keys)).T/positions),
                      b_ub=limit, A_eq=kron(eye(positions), np.ones((1,actions)), format="csr"),
                      b_eq=np.ones(positions), bounds=(0, None), method="highs")
     if not answer.success:
@@ -39,10 +40,16 @@ def solve(data, cost, names, target):
     if (np.abs(weights.sum(axis=1)-1).max() > 1e-7 or weights.min() < -1e-8
             or (relative-limit).max() > 1e-7 or multipliers.min() < -1e-8 or abs(primal-lower) > 1e-6):
         raise ValueError("primal feasibility or dual bound failed")
-    return dict(mean_GB=primal, dual_lower_GB=lower, dual_gap_GB=primal-lower,
-                price_multipliers=multipliers.tolist(), quality_change=dict(zip(KEYS, relative.tolist())),
-                shares=dict(zip(names, weights.mean(axis=0).tolist())),
-                fractional_positions=int(((weights>1e-7).sum(axis=1)>1).sum()))
+    result = dict(mean_GB=primal, dual_lower_GB=lower, dual_gap_GB=primal-lower,
+                  price_multipliers=multipliers.tolist(), quality_change=dict(zip(keys, relative.tolist())),
+                  shares=dict(zip(names, weights.mean(axis=0).tolist())),
+                  fractional_positions=int(((weights>1e-7).sum(axis=1)>1).sum()))
+    if record_plan:
+        result["plan"] = [
+            {name: float(weight) for name, weight in zip(names, row, strict=True) if weight > 1e-12}
+            for row in weights
+        ]
+    return result
 
 
 def report(root):
