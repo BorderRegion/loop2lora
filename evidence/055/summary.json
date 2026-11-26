@@ -1,0 +1,147 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "seconds": 19.315565813798457,
+  "gate": {
+    "kind": "decision",
+    "four_document_quality_stop": true,
+    "resource_stop": false
+  },
+  "groups": {
+    "wiki": {
+      "full4": {
+        "kl": 0.0,
+        "nll": 2.037831582807712,
+        "nll_excess": 0.0,
+        "top_agreement": 1
+      },
+      "123": {
+        "kl": 0.0234804651453544,
+        "nll": 2.059934545407714,
+        "nll_excess": 0.022102962600001774,
+        "top_agreement": 0.984375
+      },
+      "14": {
+        "kl": 0.09885496472702471,
+        "nll": 2.166980449239418,
+        "nll_excess": 0.12914886643170576,
+        "top_agreement": 0.921875
+      },
+      "134": {
+        "kl": 0.012896351550153895,
+        "nll": 2.0438113082702785,
+        "nll_excess": 0.005979725462566421,
+        "top_agreement": 0.9609375
+      },
+      "repeat": {
+        "kl": 0.11215932972072551,
+        "nll": 2.1621078974208103,
+        "nll_excess": 0.1242763146130983,
+        "top_agreement": 0.8984375,
+        "attention_sse_over_mean": 1.4934192895889282
+      },
+      "mean": {
+        "kl": 0.3803946323459968,
+        "nll": 2.524580238228623,
+        "nll_excess": 0.48674865542091084,
+        "top_agreement": 0.7421875,
+        "attention_sse_over_mean": 1.0
+      },
+      "bias": {
+        "kl": 0.15724013469275633,
+        "nll": 2.2175965415264045,
+        "nll_excess": 0.17976495871869247,
+        "top_agreement": 0.8984375,
+        "attention_sse_over_mean": 0.9987843632698059
+      },
+      "fitted": {
+        "kl": 0.156862606810364,
+        "nll": 2.1854278794880315,
+        "nll_excess": 0.14759629668031948,
+        "top_agreement": 0.859375,
+        "attention_sse_over_mean": 0.8953172564506531
+      },
+      "projected": {
+        "kl": 0.1600900785324484,
+        "nll": 2.200765983819565,
+        "nll_excess": 0.16293440101185297,
+        "top_agreement": 0.8671875,
+        "attention_sse_over_mean": 0.8513672053813934
+      },
+      "teacher": {
+        "kl": 0.0,
+        "nll": 2.037831582807712,
+        "nll_excess": 0.0,
+        "top_agreement": 1,
+        "attention_sse_over_mean": 0.0
+      }
+    },
+    "pg19": {
+      "full4": {
+        "kl": 0.0,
+        "nll": 2.3264405685811624,
+        "nll_excess": 0.0,
+        "top_agreement": 1
+      },
+      "123": {
+        "kl": 0.02491034017518956,
+        "nll": 2.3574378347987306,
+        "nll_excess": 0.030997266217568153,
+        "top_agreement": 0.9453125
+      },
+      "14": {
+        "kl": 0.09364487181514392,
+        "nll": 2.41656423735418,
+        "nll_excess": 0.09012366877301758,
+        "top_agreement": 0.8515625
+      },
+      "134": {
+        "kl": 0.021168756581491976,
+        "nll": 2.3423802966773906,
+        "nll_excess": 0.015939728096228123,
+        "top_agreement": 0.90625
+      },
+      "repeat": {
+        "kl": 0.1181098963572822,
+        "nll": 2.396260885336517,
+        "nll_excess": 0.06982031675535438,
+        "top_agreement": 0.8359375,
+        "attention_sse_over_mean": 1.3612433671951294
+      },
+      "mean": {
+        "kl": 0.3954295696701138,
+        "nll": 2.8612581960394436,
+        "nll_excess": 0.5348176274582812,
+        "top_agreement": 0.6796875,
+        "attention_sse_over_mean": 1.0
+      },
+      "bias": {
+        "kl": 0.15725030255066486,
+        "nll": 2.4567181024949036,
+        "nll_excess": 0.1302775339137412,
+        "top_agreement": 0.8359375,
+        "attention_sse_over_mean": 0.9901031255722046
+      },
+      "fitted": {
+        "kl": 0.16038349139938646,
+        "nll": 2.508745436659865,
+        "nll_excess": 0.1823048680787025,
+        "top_agreement": 0.828125,
+        "attention_sse_over_mean": 0.8810833692550659
+      },
+      "projected": {
+        "kl": 0.1482594092022964,
+        "nll": 2.4715041364827357,
+        "nll_excess": 0.14506356790157326,
+        "top_agreement": 0.8125,
+        "attention_sse_over_mean": 0.8345015347003937
+      },
+      "teacher": {
+        "kl": 0.0,
+        "nll": 2.3264405685811624,
+        "nll_excess": 0.0,
+        "top_agreement": 1,
+        "attention_sse_over_mean": 0.0
+      }
+    }
+  }
+}

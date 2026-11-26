@@ -49,5 +49,8 @@
 | [The Unreasonable Ineffectiveness of the Deeper Layers](https://arxiv.org/abs/2403.17887) · [A Mechanistic Analysis of Looped Reasoning Language Models](https://arxiv.org/abs/2604.11791) | 按层间相似度寻找可省的连续深度，以及研究循环内不同物理层的轨迹均已有。E052/053 检验以本请求已写出的跨轮信息挑选跳过 24 层的位置，与显式整轮边界和等成本中点相比，下一词分布能否受益。 |
 | [Loop Behind 作者技术报告，2026-11-24](https://huggingface.co/blog/XijieGong/loop-behind-rethinking-where-extra-loops-pay-off-i) | 在 Dory/Huginn 上已直接把当前词深度与历史 KV 深度解耦，把后续轮改为随新词并行执行。作者在 Ouro-1.4B Base 上观察到两种模型家族的效果有别。读深历史、跨词延后计算本身均已有先例；E049/051 在长篇 Ouro 上的分解适合作对照。 |
 | [SkipDecode](https://arxiv.org/abs/2307.02628) | 令逐词深度单调以避免补算历史 KV 已有。E054 将可读性落实到循环深度和物理层的具体地址集合，对非连续的三轮路径与常规早退路径共同计算冻结逐词表上可达的质量、时间界。单调性本身已有先例。 |
+| [How to Loop Your Transformer](https://arxiv.org/abs/2610.40325) · [Reusing Attention](https://arxiv.org/abs/2110.06821) | 独立循环注意力或 MLP 的训练布局、跨层复用注意力权重均有先例。E055 冻结已训练 Ouro，复用当前词已计算的首轮注意力输出残差，考察保留两轮完整 FFN 是否足以恢复最终输出。 |
+| [Depth-Attention](https://arxiv.org/abs/2606.05014) · [Looped Latent Attention](https://arxiv.org/abs/2607.15456) | 在历史词写入时做深度方向的值混合、把跨轮 K/V 轨迹编码为低维表示均已有。E056 在新查询到达后比较每个历史词的两份表示，专门比较独立的路由/值混合与额外的同词联合变化。不能仅以沿深度混合本身主张创新。 |
+| [WaveFront](https://arxiv.org/abs/2609.23033) · [LoopSpec](https://arxiv.org/abs/2609.17184) · [LoopCache](https://arxiv.org/abs/2611.24301) | 跨词、跨循环合批草稿与验证，使用多个深度的预测，以及令同时更新的词分享循环 KV 工作集均有先例。E059 只测当前词的 h1 能否利用与上一词验证同拍的末轮读取显著超越普通两轮草稿。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。当前尚无可主张的新颖性结论。

@@ -1,0 +1,95 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "books": {
+    "test/45313.txt": {
+      "arms": {
+        "wide_own": {
+          "kl": 0.04172346902088889,
+          "nll_excess": -0.009849653455257013,
+          "top_matches": 53,
+          "median_ms": 93.98447046987712,
+          "deployable": true,
+          "speed_over_dense": 2.0232967589348356,
+          "speed_over_wide": 1.3085611776163422
+        },
+        "full_teacher": {
+          "kl": 0.011706666638517726,
+          "nll_excess": -0.033565174758324545,
+          "top_matches": 61,
+          "median_ms": 142.80490344390273,
+          "deployable": false
+        },
+        "wide_teacher": {
+          "kl": 0.026411255025676737,
+          "nll_excess": -0.025654019434157238,
+          "top_matches": 56,
+          "median_ms": 94.05416855588555,
+          "deployable": false
+        },
+        "full_own": {
+          "kl": 0.02401806529762383,
+          "nll_excess": -0.005605342359760623,
+          "top_matches": 57,
+          "median_ms": 142.79665588401258,
+          "deployable": true,
+          "speed_over_dense": 1.3316731635954169,
+          "speed_over_wide": 0.8612556687294244
+        }
+      },
+      "missing_current_depth": 0.011706666638517726,
+      "sparsity_at_teacher_history": 0.01470458838715901,
+      "history_at_full_read": 0.012311398659106104,
+      "interaction": 0.003000815336106046,
+      "history_at_sparse_read": 0.01531221399521215
+    },
+    "test/30312.txt": {
+      "arms": {
+        "wide_own": {
+          "kl": 0.04502874811690899,
+          "nll_excess": 0.14782031529740913,
+          "top_matches": 59,
+          "median_ms": 93.98385928943753,
+          "deployable": true,
+          "speed_over_dense": 2.0227427501786526,
+          "speed_over_wide": 1.3045379980233842
+        },
+        "full_teacher": {
+          "kl": 0.01605543927434379,
+          "nll_excess": 0.04773590404940675,
+          "top_matches": 61,
+          "median_ms": 142.72893057204783,
+          "deployable": false
+        },
+        "wide_teacher": {
+          "kl": 0.02835864703432536,
+          "nll_excess": 0.08445246977396259,
+          "top_matches": 58,
+          "median_ms": 93.91715959645808,
+          "deployable": false
+        },
+        "full_own": {
+          "kl": 0.022305691490685835,
+          "nll_excess": 0.062412008818668374,
+          "top_matches": 58,
+          "median_ms": 142.80042494647205,
+          "deployable": true,
+          "speed_over_dense": 1.3312647359612568,
+          "speed_over_wide": 0.8585794873503512
+        }
+      },
+      "missing_current_depth": 0.01605543927434379,
+      "sparsity_at_teacher_history": 0.01230320775998157,
+      "history_at_full_read": 0.006250252216342046,
+      "interaction": 0.010419848866241584,
+      "history_at_sparse_read": 0.01667010108258363
+    }
+  },
+  "registered_decisions": [
+    "sparse_read"
+  ],
+  "book_seconds": [
+    67.28433184698224,
+    54.25246678292751
+  ],
+  "total_seconds": 123.93224692810327
+}

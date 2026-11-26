@@ -1,0 +1,199 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "books": {
+    "test/45313.txt": {
+      "references": {
+        "wide_teacher": 0.026411255025676737,
+        "full_teacher": 0.011706666638517726
+      },
+      "arms": {
+        "early_exact": {
+          "kl": 0.021358508044281663,
+          "nll_excess": -0.03593787496587509,
+          "top_matches": 57,
+          "recovered_fraction": 0.34361702948499095,
+          "visits": [
+            1
+          ],
+          "retained": {
+            "optimal_block": [
+              0.9374192234069582
+            ]
+          }
+        },
+        "middle_only": {
+          "kl": 0.023357463396100755,
+          "nll_excess": -0.023486238890322895,
+          "top_matches": 56,
+          "recovered_fraction": 0.20767610416370094,
+          "visits": [
+            3
+          ],
+          "retained": {
+            "optimal_block": [
+              0.9496710536971925
+            ]
+          }
+        },
+        "final_only": {
+          "kl": 0.016334420144630712,
+          "nll_excess": -0.04118612949951923,
+          "top_matches": 58,
+          "recovered_fraction": 0.685285069920472,
+          "visits": [
+            4
+          ],
+          "retained": {
+            "optimal_block": [
+              0.9379831022686429
+            ]
+          }
+        },
+        "each_block": {
+          "kl": 0.014830518511110039,
+          "nll_excess": -0.043999892791838476,
+          "top_matches": 58,
+          "recovered_fraction": 0.7875593800830045,
+          "visits": [
+            1,
+            3,
+            4
+          ],
+          "retained": {
+            "optimal_block": [
+              0.9374192196225363,
+              0.9498130073623051,
+              0.9391058863155426
+            ],
+            "optimal_word": [
+              0.9626631604300605,
+              0.9721432810737973,
+              0.9663636230287098
+            ]
+          }
+        },
+        "each_token": {
+          "kl": 0.013037750106897355,
+          "nll_excess": -0.03766049878692092,
+          "top_matches": 60,
+          "recovered_fraction": 0.9094783591805932,
+          "visits": [
+            1,
+            3,
+            4
+          ],
+          "retained": {
+            "optimal_block": [
+              0.9422670801480612,
+              0.9543560327045502,
+              0.9447019156955537
+            ],
+            "optimal_word": [
+              0.9655582507451376,
+              0.9747036411648705,
+              0.9695215575278752
+            ]
+          }
+        }
+      }
+    },
+    "test/30312.txt": {
+      "references": {
+        "wide_teacher": 0.02835864703432536,
+        "full_teacher": 0.01605543927434379
+      },
+      "arms": {
+        "early_exact": {
+          "kl": 0.02355254903672706,
+          "nll_excess": 0.08384892063071357,
+          "top_matches": 61,
+          "recovered_fraction": 0.39063779880487826,
+          "visits": [
+            1
+          ],
+          "retained": {
+            "optimal_block": [
+              0.9311373801458449
+            ]
+          }
+        },
+        "final_only": {
+          "kl": 0.023931398274923833,
+          "nll_excess": 0.049973900991221495,
+          "top_matches": 61,
+          "recovered_fraction": 0.35984507827316065,
+          "visits": [
+            4
+          ],
+          "retained": {
+            "optimal_block": [
+              0.9329297334428818
+            ]
+          }
+        },
+        "each_block": {
+          "kl": 0.02241399742351336,
+          "nll_excess": 0.04453833154930758,
+          "top_matches": 61,
+          "recovered_fraction": 0.48317883651026816,
+          "visits": [
+            1,
+            3,
+            4
+          ],
+          "retained": {
+            "optimal_block": [
+              0.9311373877146888,
+              0.9420517011294289,
+              0.9344108596680656
+            ],
+            "optimal_word": [
+              0.9581092331144545,
+              0.9664037114097959,
+              0.9620459221658253
+            ]
+          }
+        },
+        "each_token": {
+          "kl": 0.01960269702276997,
+          "nll_excess": 0.05700831670412934,
+          "top_matches": 60,
+          "recovered_fraction": 0.7116802530178932,
+          "visits": [
+            1,
+            3,
+            4
+          ],
+          "retained": {
+            "optimal_block": [
+              0.9364456080255055,
+              0.9470881867030311,
+              0.9402912769998822
+            ],
+            "optimal_word": [
+              0.9613522092501322,
+              0.9693982922841632,
+              0.9655563074444967
+            ]
+          }
+        }
+      }
+    }
+  },
+  "decision": {
+    "kind": "decision",
+    "second_arms": [
+      "early_exact",
+      "final_only",
+      "each_block",
+      "each_token"
+    ],
+    "first_qualified": true
+  },
+  "quality_eligible": [],
+  "book_seconds": [
+    83.66174270911142,
+    64.5549535821192
+  ],
+  "total_seconds": 150.53107963781804
+}

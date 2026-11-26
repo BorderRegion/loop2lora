@@ -23,13 +23,15 @@ def main(args):
                 if r.get("kind")=="document" and r.get("corpus")=="pg19"}
         if len(used)!=8:
             raise ValueError("incomplete exclusion panel")
+        if args.exclude_panel:
+            used.update(int(Path(r["name"]).stem) for r in json.loads(args.exclude_panel.read_text())["books"])
         query = urlencode(dict(prefix="test/",fields="items(name,generation,size,md5Hash),nextPageToken",maxResults=200))
         with urlopen(API+"?"+query,timeout=30) as response:
             listing = json.load(response)
         if "nextPageToken" in listing or len(listing["items"])!=100:
             raise ValueError("incomplete official test listing")
         eligible = sorted((r for r in listing["items"] if int(Path(r["name"]).stem) not in used),key=lambda r:r["name"])
-        panel = random.Random(63411).sample(eligible,8)
+        panel = random.Random(args.seed).sample(eligible,args.count)
 
     def fetch(record):
         path = args.texts/Path(record["name"]).name
@@ -51,7 +53,7 @@ def main(args):
 
     with ThreadPoolExecutor(max_workers=4) as pool:
         verified = list(pool.map(fetch,panel))
-    data = dict(source="google-deepmind/pg19 public test",bucket="deepmind-gutenberg",seed=63411,books=verified)
+    data = dict(source="google-deepmind/pg19 public test",bucket="deepmind-gutenberg",seed=args.seed,books=verified)
     if args.manifest.exists() and data!=json.loads(args.manifest.read_text()):
         raise ValueError("existing book panel changed")
     args.manifest.parent.mkdir(exist_ok=True,parents=True)
@@ -62,4 +64,7 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for name in ("previous","texts","manifest"):
         p.add_argument(name,type=Path)
+    p.add_argument("--exclude-panel",type=Path)
+    p.add_argument("--seed",type=int,default=63411)
+    p.add_argument("--count",type=int,default=8)
     main(p.parse_args())

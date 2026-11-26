@@ -1,0 +1,244 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "weights": 2466250752,
+  "kv_per_position": 196608,
+  "first_directory": 402653184,
+  "head": 201326592,
+  "books": {
+    "test/45313.txt": {
+      "outputs": 63,
+      "max_control_error": 0.0,
+      "ends_at_eos": false,
+      "current_kv_fraction_in_previous": 0.7283667388776092,
+      "late_only_hits": 3,
+      "early_only_hits": 2,
+      "sequential_bytes_per_output": 13721965129.142857,
+      "arms": {
+        "early": {
+          "hits": 58,
+          "recoveries": 5,
+          "scenarios": {
+            "free": {
+              "bytes_per_output": 9439555779.047619,
+              "relative_to_early": 1.0,
+              "relative_to_sequential": 1.4536664065909362
+            },
+            "pending_free": {
+              "bytes_per_output": 9439555779.047619,
+              "relative_to_early": 1.0,
+              "relative_to_sequential": 1.4536664065909362
+            },
+            "shared_best": {
+              "bytes_per_output": 9439555779.047619,
+              "relative_to_early": 1.0,
+              "relative_to_sequential": 1.4536664065909362
+            },
+            "shared_worst": {
+              "bytes_per_output": 9439555779.047619,
+              "relative_to_early": 1.0,
+              "relative_to_sequential": 1.4536664065909362
+            }
+          }
+        },
+        "late": {
+          "hits": 59,
+          "recoveries": 4,
+          "scenarios": {
+            "free": {
+              "bytes_per_output": 9325772800.0,
+              "relative_to_early": 1.0122009169092796,
+              "relative_to_sequential": 1.471402469631563
+            },
+            "pending_free": {
+              "bytes_per_output": 9390307035.428572,
+              "relative_to_early": 1.0052446361373741,
+              "relative_to_sequential": 1.4612903579586298
+            },
+            "shared_best": {
+              "bytes_per_output": 9591118701.714285,
+              "relative_to_early": 0.984197576176429,
+              "relative_to_sequential": 1.4306949539358988
+            },
+            "shared_worst": {
+              "bytes_per_output": 9642767311.238094,
+              "relative_to_early": 0.9789260151540062,
+              "relative_to_sequential": 1.4230318627673084
+            }
+          }
+        },
+        "margin": {
+          "hits": 57,
+          "recoveries": 6,
+          "scenarios": {
+            "free": {
+              "bytes_per_output": 9553207686.095238,
+              "relative_to_early": 0.9881032726617008,
+              "relative_to_sequential": 1.4363725337108786
+            },
+            "pending_free": {
+              "bytes_per_output": 9643578709.333334,
+              "relative_to_early": 0.9788436495998881,
+              "relative_to_sequential": 1.4229121307282269
+            },
+            "shared_best": {
+              "bytes_per_output": 9836961987.047619,
+              "relative_to_early": 0.9596007173227601,
+              "relative_to_sequential": 1.3949393265126615
+            },
+            "shared_worst": {
+              "bytes_per_output": 9914447384.380953,
+              "relative_to_early": 0.952101051433137,
+              "relative_to_sequential": 1.3840373141482603
+            }
+          }
+        },
+        "oracle": {
+          "hits": 61,
+          "recoveries": 2,
+          "scenarios": {
+            "free": {
+              "bytes_per_output": 9098375363.047619,
+              "relative_to_early": 1.0374990481691577,
+              "relative_to_sequential": 1.508177513193576
+            },
+            "pending_free": {
+              "bytes_per_output": 9137091535.238094,
+              "relative_to_early": 1.0331029017979125,
+              "relative_to_sequential": 1.5017869828952402
+            },
+            "shared_best": {
+              "bytes_per_output": 9343935049.142857,
+              "relative_to_early": 1.0102334540428481,
+              "relative_to_sequential": 1.4685424349564167
+            },
+            "shared_worst": {
+              "bytes_per_output": 9369765595.428572,
+              "relative_to_early": 1.007448444991313,
+              "relative_to_sequential": 1.4644939608561485
+            }
+          }
+        }
+      },
+      "eligible": [],
+      "seconds": 43.458537246100605
+    },
+    "test/30312.txt": {
+      "outputs": 63,
+      "max_control_error": 0.0,
+      "ends_at_eos": false,
+      "current_kv_fraction_in_previous": 0.7220398241129945,
+      "late_only_hits": 5,
+      "early_only_hits": 3,
+      "sequential_bytes_per_output": 13721965129.142857,
+      "arms": {
+        "early": {
+          "hits": 48,
+          "recoveries": 15,
+          "scenarios": {
+            "free": {
+              "bytes_per_output": 10576499273.142857,
+              "relative_to_early": 1.0,
+              "relative_to_sequential": 1.2974014156070859
+            },
+            "pending_free": {
+              "bytes_per_output": 10576499273.142857,
+              "relative_to_early": 1.0,
+              "relative_to_sequential": 1.2974014156070859
+            },
+            "shared_best": {
+              "bytes_per_output": 10576499273.142857,
+              "relative_to_early": 1.0,
+              "relative_to_sequential": 1.2974014156070859
+            },
+            "shared_worst": {
+              "bytes_per_output": 10576499273.142857,
+              "relative_to_early": 1.0,
+              "relative_to_sequential": 1.2974014156070859
+            }
+          }
+        },
+        "late": {
+          "hits": 50,
+          "recoveries": 13,
+          "scenarios": {
+            "free": {
+              "bytes_per_output": 10349101836.190475,
+              "relative_to_early": 1.0219726736244086,
+              "relative_to_sequential": 1.325908793472066
+            },
+            "pending_free": {
+              "bytes_per_output": 10529837641.142857,
+              "relative_to_early": 1.00443137240955,
+              "relative_to_sequential": 1.303150684444318
+            },
+            "shared_best": {
+              "bytes_per_output": 10706092292.063492,
+              "relative_to_early": 0.9878953949409998,
+              "relative_to_sequential": 1.2816968838681742
+            },
+            "shared_worst": {
+              "bytes_per_output": 10873942471.11111,
+              "relative_to_early": 0.9726462413463678,
+              "relative_to_sequential": 1.2619126104076888
+            }
+          }
+        },
+        "margin": {
+          "hits": 53,
+          "recoveries": 10,
+          "scenarios": {
+            "free": {
+              "bytes_per_output": 10007940144.761906,
+              "relative_to_early": 1.056810804237127,
+              "relative_to_sequential": 1.3711078334461113
+            },
+            "pending_free": {
+              "bytes_per_output": 10149916086.857143,
+              "relative_to_early": 1.0420282475870009,
+              "relative_to_sequential": 1.3519289235219458
+            },
+            "shared_best": {
+              "bytes_per_output": 10336822353.269842,
+              "relative_to_early": 1.0231867117071234,
+              "relative_to_sequential": 1.327483888199181
+            },
+            "shared_worst": {
+              "bytes_per_output": 10465912669.460318,
+              "relative_to_early": 1.0105663602568777,
+              "relative_to_sequential": 1.3111102263621737
+            }
+          }
+        },
+        "oracle": {
+          "hits": 53,
+          "recoveries": 10,
+          "scenarios": {
+            "free": {
+              "bytes_per_output": 10007940144.761906,
+              "relative_to_early": 1.056810804237127,
+              "relative_to_sequential": 1.3711078334461113
+            },
+            "pending_free": {
+              "bytes_per_output": 10149916086.857143,
+              "relative_to_early": 1.0420282475870009,
+              "relative_to_sequential": 1.3519289235219458
+            },
+            "shared_best": {
+              "bytes_per_output": 10336822353.269842,
+              "relative_to_early": 1.0231867117071234,
+              "relative_to_sequential": 1.327483888199181
+            },
+            "shared_worst": {
+              "bytes_per_output": 10465912669.460318,
+              "relative_to_early": 1.0105663602568777,
+              "relative_to_sequential": 1.3111102263621737
+            }
+          }
+        }
+      },
+      "eligible": [],
+      "seconds": 31.320379839278758
+    }
+  },
+  "seconds": 77.08480985742062
+}
