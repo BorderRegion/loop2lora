@@ -54,6 +54,11 @@ def budgets(folder):
                     depth:(row["estimated_fixed_ms"]+depth*row["estimated_ms_per_round"])/candidate
                     for depth in (11,12,14,15)
                 }
+                geometry[name][label]["quality_matched_extra_budget_ms"] = {
+                    f"native{depth}_at_{target}":(row["estimated_fixed_ms"]+
+                        depth*row["estimated_ms_per_round"])/target-candidate
+                    for depth,target in ((14,1.2),(15,1.3))
+                }
     return dict(ouro_revision=geo["revision"], ouro_warm=stages, four_lanes_vs_packed_three=fourth,
                 observed_second_to_third_ms=three-serving["timing"]["packed2"]["ms_per_step"],
                 huginn_short=geometry)
