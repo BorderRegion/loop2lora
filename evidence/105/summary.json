@@ -1,0 +1,35 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "books": {
+    "test/6941.txt": {
+      "arms": {
+        "native": {
+          "kl": 0.0,
+          "nll_excess": 0.0,
+          "quality": true,
+          "top_matches": 63
+        },
+        "paid": {
+          "kl": 0.03489854195028047,
+          "nll_excess": -0.04140207885488746,
+          "quality": false,
+          "top_matches": 58
+        },
+        "exact4": {
+          "kl": 0.020579885897729713,
+          "nll_excess": 0.008453698083723708,
+          "quality": false,
+          "top_matches": 59
+        }
+      },
+      "accurate_fourth_on_paid_gate": false,
+      "accurate_fourth_on_exact_third_kl": 0.019601086780127504,
+      "margin_to_kl_limit": -0.0005798858977297122
+    }
+  },
+  "complete": {
+    "kind": "complete",
+    "seconds": 60.23070468287915,
+    "reason": "accurate fourth on paid third misses gate"
+  }
+}
