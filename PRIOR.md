@@ -22,5 +22,7 @@
 | [Loop Behind 作者发布](https://huggingface.co/blog/XijieGong/loop-behind-rethinking-where-extra-loops-pay-off-i) · [WaveFront](https://arxiv.org/abs/2609.23033) · [LoopCache](https://arxiv.org/abs/2611.24301) | 浅读出后延迟完成历史词循环、跨位置批处理与按循环验证已有。不能把深前缀有效或时间轴重排本身作为贡献。 |
 | [Trajectory GPTQ](https://arxiv.org/abs/2609.30820) · [LoopQuant](https://arxiv.org/abs/2610.16368) | 冻结循环模型的低比特权重、跨轮校准、注入算子敏感性及按轮分配激活精度已有。 |
 | [Ditto](https://arxiv.org/abs/2501.11211) · [ICC](https://openaccess.thecvf.com/content/CVPR2025/papers/Chen_Accelerating_Diffusion_Transformer_via_Increment-Calibrated_Caching_with_Channel-Aware_Singular_Value_Decomposition_CVPR_2025_paper.pdf) · [CacheQuant](https://openaccess.thecvf.com/content/CVPR2025/papers/Liu_CacheQuant_Comprehensively_Accelerated_Diffusion_Models_CVPR_2025_paper.pdf) | 利用步间增量、用低价算子计算输入差分和联合缓存量化已有。下一步要单独验证当前词收集的权重残差乘积能否在多个输入方向上复用，并与单锚点加差分和相同位宽对照。 |
+| [A Tilted Bowl Is Not a Slippery Slope](https://arxiv.org/abs/2609.39277) · [LoopSkim](https://arxiv.org/abs/2611.19896) | 先低精度迭代再用高精度末轮修正、基于共享 Gumbel 的跨深度抽样验证已有。不能单独作为新机制。 |
+| [Architectures and KV Replay](https://arxiv.org/abs/2611.19446) | 作者已训练带周期性注意力锚点的循环混合架构，也研究不同轮次读取同一组 KV。冻结模型里每次重用 K/V 的当前查询响应及其可折叠近似需额外检验。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。当前尚无可主张的新颖性结论。

@@ -41,14 +41,17 @@ class DirectSwitch:
             anchors = (1, 5, 9, 14)
         else:
             anchors = ANCHORS
+        return self.from_anchor(x, anchors, 2, direct=self.mode == "switch")
+
+    def from_anchor(self, x, anchors, low_bits, direct=False):
         if self.depth in anchors:
             self.x0 = x
             self.y0 = F.linear(x, self.banks[4])
             return self.y0
-        if self.mode == "switch":
-            return F.linear(x, self.banks[2])
+        if direct:
+            return F.linear(x, self.banks[low_bits])
         delta = (x.float() - self.x0.float()).to(x.dtype)
-        return (self.y0.float() + F.linear(delta, self.banks[2]).float()).to(x.dtype)
+        return (self.y0.float() + F.linear(delta, self.banks[low_bits]).float()).to(x.dtype)
 
 
 def score(model, layers, modes, e, h0, target, labels, pos, freq, write, i, corpus):
