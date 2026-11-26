@@ -31,5 +31,6 @@
 | [Revisiting the Architectures like Pointer Networks](https://aclanthology.org/2023.findings-acl.805/) · [DeLTa](https://aclanthology.org/2025.uncertainlp-main.26/) | 词表候选分区、逐词重打分和从若干层预测 logits 轨迹均已有先例。E022 先量化冻结循环模型的额外深度在候选相对顺序、候选总质量和尾部相对概率上分别贡献多少。 |
 | [FFN Key-Value Memories](https://arxiv.org/abs/2012.14913) · [TaylorSeer](https://openaccess.thecvf.com/content/ICCV2025/papers/Liu_From_Reusing_to_Forecasting_Accelerating_Diffusion_Models_with_TaylorSeers_ICCV_2025_paper.pdf) | 分解 FFN 对候选词的贡献以及在重复模型特征上作差分外推均已有。E023–024 用第三、四轮真实上投影构造同一冻结 SwiGLU 在外推输入上的二阶差分，同候选的普通外推或同物理层的一阶信号必须作对照。 |
 | [ResidualQuant](https://arxiv.org/abs/2610.10381) · [ZipFusion](https://arxiv.org/abs/2610.33719) · [AnchorKV](https://arxiv.org/abs/2611.00117) | 跨轮低位残差、无损解压与注意力融合、从隐藏锚点无损重算 KV 均已有。相邻 looped-rope-quant 仓库另有跨轮 INT4 精确码流的实测，此处不重新开展同一条缓存编码路线。 |
+| [Normalized Attention Without Probability Cage](https://arxiv.org/abs/2005.09561) · [End-To-End Memory Networks](https://arxiv.org/abs/1503.08895) | softmax 注意力的值凸包限制、多跳条件读内存都是已知机制。E026 允许每个因果查询、每个头自行重选旧值权重，以冻结 Wₒ 的输出距离给将来每轮注意力的恢复比例设上下界。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。当前尚无可主张的新颖性结论。

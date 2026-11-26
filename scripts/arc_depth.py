@@ -84,10 +84,10 @@ def option_scores(logits, indices, lengths):
 
 
 @torch.inference_mode()
-def main(args):
+def main(args, model_tokenizer=None, depths=DEPTHS, model_tag=None):
     if hashlib.sha256(args.parquet.read_bytes()).hexdigest() != SHA256:
         raise ValueError("ARC-Challenge test fingerprint mismatch")
-    model, tokenizer = load_model(args.assets / "huginn", args.device)
+    model, tokenizer = model_tokenizer if model_tokenizer is not None else load_model(args.assets / "huginn", args.device)
     records = prepare(tokenizer, args.parquet)
     if len(records) != 1172:
         raise ValueError("unexpected dataset cardinality")
@@ -95,7 +95,8 @@ def main(args):
     resume = args.output.exists()
     if resume:
         rows = [json.loads(s) for s in args.output.read_text().splitlines()]
-        if rows[0]["sha256"] != SHA256 or rows[0]["cap"] != args.cap or rows[-1]["kind"] == "complete":
+        if (rows[0]["sha256"] != SHA256 or rows[0]["cap"] != args.cap or rows[-1]["kind"] == "complete"
+            or list(depths) != rows[0]["depths"] or rows[0].get("model_tag") != model_tag):
             raise ValueError("existing file has incompatible or complete measurements")
         already = {r["id"] for r in rows if r["kind"] == "question"}
     started = perf_counter()
@@ -103,7 +104,7 @@ def main(args):
         def write(**row):
             out.write(json.dumps(row, allow_nan=False)+"\n")
         if not resume:
-            write(kind="setup", sha256=SHA256, cap=args.cap, depths=DEPTHS, seed_base=3211600,
+            write(kind="setup", sha256=SHA256, cap=args.cap, depths=depths, model_tag=model_tag, seed_base=3211600,
                   bos=False, padding="right, ordinary token ID 0", samples=len(records), normalized="option character length",
                   data_revision="210d026faf9955653af8916fad021475a3f00453")
         check = not already
@@ -116,9 +117,9 @@ def main(args):
             freq = model.freqs_cis.index_select(1, pos)
             e, _ = model.embed_inputs(ids, position_ids=pos)
             h, scores = h0, {}
-            for t in range(1, max(DEPTHS)+1):
+            for t in range(1, max(depths)+1):
                 h = step(model, h, e, freq, t)
-                if t in DEPTHS:
+                if t in depths:
                     logits = model.predict_from_latents(h, position_ids=pos).logits
                     scores[t] = option_scores(logits, indices, lengths)
                     if check:

@@ -12,7 +12,9 @@
 
 [E022](experiments/022-shortlist-bound/review.md) 在 WikiText 官方 test、PG-19 上，四轮 top 32 覆盖 98.63%/98.98% 的八轮首选词，但即使赋予它们精确教师概率，剩余 KL 仍有 0.1378/0.1424，原生六轮是 0.1188/0.1296。关闭只改这 32 个候选以恢复六轮分布的路线。[E023](experiments/023-gate-curvature/review.md) 将四个真实 FFN 的局部二阶门响应投影到同一候选，开发首选词一致率 63.54%，与只用一阶信号持平，原生五轮为 72.01%。已核查 BF16 同分处理，停止该候选读出。
 
-[E024](experiments/024-internal-gates/protocol.md) 补齐可合并的全 Core 秩八 LoRA 强对照，并将门校正放进原下投影。各臂共享一次初始化和完全相同的训练预算。接续时先核对远端 evidence/024/internal.jsonl、模型快照及实际进程。
+[E024](experiments/024-internal-gates/review.md) 补齐可合并的全 Core 秩八 LoRA，开发 KL 为 0.26871，相同训练预算下再加一阶/二阶门校正为 0.26860/0.26894。内部二阶分支关闭。[E025](experiments/025-merged-frontier/review.md) 将常规 LoRA 真正合并，对独立 WikiText 的真实词 NLL 优于原生五轮 0.077，跨到 PG-19 却落后 0.037，未触发 ARC 与计时。
+
+[E026](experiments/026-value-hull/protocol.md) 在冻结旧值向量和原输出投影时，放宽所有路由为任意因果凸权重，用可行解及对偶界分别给出恢复未来真实注意力的两端。核对远端 evidence/026/hull.jsonl 和实际进程后接续。
 
 ## 已复盘的分支
 
