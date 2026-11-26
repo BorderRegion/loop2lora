@@ -1,0 +1,75 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "length": 32768,
+  "common_tokens_mean": 40.38095238095238,
+  "assumption": "BF16 B=1, one read per matrix and used KV, 8-token block mean K, one full head, no activation, allocation, launch or layout costs; payload ratios only",
+  "full_bytes": 35836133376,
+  "reference_bytes": 13721965129.142857,
+  "per_loop_attention_matrices": 805306368,
+  "per_loop_ffn_matrices": 1660944384,
+  "per_loop_kv_all": 6442450944,
+  "per_loop_kv_used": 813245586.2857143,
+  "first_loop_key_directory": 402653184,
+  "head_bytes": 201326592,
+  "ffn_fraction_core": 0.673469387755102,
+  "scenarios": {
+    "shared4096": {
+      "bytes": 13721965129.142857,
+      "relative_to_dense": 2.611589013580193,
+      "relative_to_shared4096": 1.0
+    },
+    "shared2560": {
+      "bytes": 12514005577.142857,
+      "relative_to_dense": 2.8636820684701942,
+      "relative_to_shared4096": 1.0965286090495572
+    },
+    "shared1024": {
+      "bytes": 11306046025.142857,
+      "relative_to_dense": 3.1696433303301714,
+      "relative_to_shared4096": 1.2136838200222588
+    },
+    "four_core_zero_attention_bytes": {
+      "bytes": 10066329600,
+      "relative_to_dense": 3.56,
+      "relative_to_shared4096": 1.363154761904762
+    },
+    "four_core_no_index_keep_4096": {
+      "bytes": 13319311945.142857,
+      "relative_to_dense": 2.6905393854874267,
+      "relative_to_shared4096": 1.0302307796122183
+    },
+    "reuse_two_of_four_ffn_keep_attention": {
+      "bytes": 10400076361.142857,
+      "relative_to_dense": 3.4457567551996315,
+      "relative_to_shared4096": 1.319410036296595
+    },
+    "reuse_three_of_four_ffn_keep_attention": {
+      "bytes": 8739131977.142857,
+      "relative_to_dense": 4.100651354130957,
+      "relative_to_shared4096": 1.5701748371614672
+    },
+    "two_real_core_with_shared4096": {
+      "bytes": 7162972452.571428,
+      "relative_to_dense": 5.0029695930402776,
+      "relative_to_shared4096": 1.9156802877577481
+    }
+  },
+  "measured": {
+    "test/45313.txt": {
+      "median_full4": 190.12306188233197,
+      "median_shared4096": 122.98442935571074,
+      "speed_to_2560": 1.080719154507027,
+      "speed_to_1024": 1.0893255187622186,
+      "extra_ms_at_1_5_vs_dense": 3.7642785658438953,
+      "limit_ms_at_1_3_vs_shared": 94.60340719670057
+    },
+    "test/30312.txt": {
+      "median_full4": 190.177490003407,
+      "median_shared4096": 122.60551564395428,
+      "speed_to_2560": 1.076121522329085,
+      "speed_to_1024": 1.0915662874976082,
+      "extra_ms_at_1_5_vs_dense": 4.179477691650391,
+      "limit_ms_at_1_3_vs_shared": 94.31193511073405
+    }
+  }
+}

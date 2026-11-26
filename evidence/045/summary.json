@@ -1,0 +1,198 @@
+{
+  "seconds": 147.87901529623196,
+  "native_gate": {
+    "kind": "native_gate",
+    "quality": true,
+    "seconds": 46.971061148215085,
+    "time_gate": true
+  },
+  "results": {
+    "full3": {
+      "0": {
+        "matched": {
+          "binary": 8,
+          "ties": 0,
+          "complete_pairs": 4,
+          "free_top": 6,
+          "mean_margin": 10.33789074915694,
+          "mean_gold_nll": 0.803529376804363
+        },
+        "swapped": {
+          "binary": 7,
+          "ties": 0,
+          "complete_pairs": 3,
+          "free_top": 0,
+          "mean_margin": 2.285156160593033,
+          "mean_gold_nll": 4.119348734617233
+        },
+        "context_gain": 8.052734588563908,
+        "native_gate": true
+      },
+      "1": {
+        "matched": {
+          "binary": 8,
+          "ties": 0,
+          "complete_pairs": 4,
+          "free_top": 6,
+          "mean_margin": 9.281250053900294,
+          "mean_gold_nll": 1.307055061799474
+        },
+        "swapped": {
+          "binary": 8,
+          "ties": 0,
+          "complete_pairs": 4,
+          "free_top": 3,
+          "mean_margin": 3.0781248658895493,
+          "mean_gold_nll": 4.187480166554451
+        },
+        "context_gain": 6.203125188010745,
+        "native_gate": true
+      }
+    },
+    "full4": {
+      "0": {
+        "matched": {
+          "binary": 8,
+          "ties": 0,
+          "complete_pairs": 4,
+          "free_top": 6,
+          "mean_margin": 10.261718747555278,
+          "mean_gold_nll": 0.7799820328364149
+        },
+        "swapped": {
+          "binary": 7,
+          "ties": 0,
+          "complete_pairs": 3,
+          "free_top": 0,
+          "mean_margin": 2.3164062201976776,
+          "mean_gold_nll": 4.091209530830383
+        },
+        "context_gain": 7.945312527357601,
+        "native_gate": true
+      },
+      "1": {
+        "matched": {
+          "binary": 8,
+          "ties": 0,
+          "complete_pairs": 4,
+          "free_top": 6,
+          "mean_margin": 9.292968698195182,
+          "mean_gold_nll": 1.1563426178181544
+        },
+        "swapped": {
+          "binary": 8,
+          "ties": 0,
+          "complete_pairs": 4,
+          "free_top": 3,
+          "mean_margin": 3.046875149011612,
+          "mean_gold_nll": 4.0562754124403
+        },
+        "context_gain": 6.24609354918357,
+        "native_gate": true
+      }
+    },
+    "per_loop4096": {
+      "0": {
+        "matched": {
+          "binary": 8,
+          "ties": 0,
+          "complete_pairs": 4,
+          "free_top": 7,
+          "mean_margin": 9.699218697845936,
+          "mean_gold_nll": 0.5803940817713737
+        }
+      },
+      "1": {
+        "swapped": {
+          "binary": 7,
+          "ties": 0,
+          "complete_pairs": 3,
+          "free_top": 3,
+          "mean_margin": 3.0546876192092896,
+          "mean_gold_nll": 4.045178398489952
+        }
+      }
+    },
+    "shared4096": {
+      "0": {
+        "matched": {
+          "binary": 8,
+          "ties": 0,
+          "complete_pairs": 4,
+          "free_top": 7,
+          "mean_margin": 9.763671814405825,
+          "mean_gold_nll": 0.44947105745086446
+        }
+      },
+      "1": {
+        "swapped": {
+          "binary": 8,
+          "ties": 0,
+          "complete_pairs": 4,
+          "free_top": 3,
+          "mean_margin": 3.082031264901161,
+          "mean_gold_nll": 3.9676664024591446
+        }
+      }
+    }
+  },
+  "checks": [
+    {
+      "kind": "check",
+      "arm": "full4",
+      "earlier_max_logp_change": 0.0,
+      "batch_max_sequential_kl": 0.004098160192370415
+    },
+    {
+      "kind": "check",
+      "arm": "shared4096",
+      "earlier_max_logp_change": 0.0,
+      "batch_max_sequential_kl": 0.0029972358606755733
+    },
+    {
+      "kind": "check",
+      "arm": "per_loop4096",
+      "common_prefix": 17,
+      "direct_vs_replayed_query_max_logp_change": 0.0
+    }
+  ],
+  "panels": [
+    {
+      "kind": "panel",
+      "phase": "native",
+      "context": 0,
+      "seconds": 28.41995366103947,
+      "setup_seconds": 11.858882463071495
+    },
+    {
+      "kind": "panel",
+      "phase": "native",
+      "context": 1,
+      "seconds": 16.230022988747805,
+      "setup_seconds": 11.718417761847377
+    },
+    {
+      "kind": "panel",
+      "phase": "sparse",
+      "context": 0,
+      "seconds": 94.4460704117082,
+      "setup_seconds": 14.722700621932745
+    }
+  ],
+  "recovery": [
+    {
+      "kind": "recovery",
+      "first_seconds_charged": 90,
+      "first_sparse_seconds_charged": 39,
+      "rejected_arm": "per_loop4096",
+      "earlier_max_logp_change": 0.0,
+      "batch_max_sequential_kl": 0.005797177087515593
+    }
+  ],
+  "resource_gates": [
+    {
+      "kind": "resource_gate",
+      "reason": "first sparse panel exceeded 85 seconds"
+    }
+  ]
+}
