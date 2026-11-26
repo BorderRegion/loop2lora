@@ -1,0 +1,83 @@
+{
+  "reason": "Full FP32 softmax on unmodified inputs selected different BF16 winners in more than four percent of one article",
+  "raw_sha256": "22a180824fb944ddc7ac5af71ebff82f2b1759266c902730946d7d6e645d80b0",
+  "setup": {
+    "kind": "setup",
+    "revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+    "wiki_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "reference_sha256": "d200775a4662ae7d47514bf21b58f765e7cb9a5c811bdc290be1922be7bfeb06",
+    "wiki_test_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+    "pg19_panel_sha256": "df092833f5f1497441d38f6a9866bb23d836607b30f396411db1d2c0d2664d56",
+    "device": "MTT S4000",
+    "torch": "2.11.0.post1",
+    "transformers": "4.57.3",
+    "window": 16,
+    "ridge": 0.05,
+    "protocol_sha256": "c508d1c3cf9c0d950c8bf3e7f0ca677e861830c26586918203732318a35e629e"
+  },
+  "documents": [
+    {
+      "document": 0,
+      "mean_kl_difference": 0.0006480149701625637,
+      "different_winners": []
+    },
+    {
+      "document": 1,
+      "mean_kl_difference": 0.0003844574081692115,
+      "different_winners": []
+    },
+    {
+      "document": 2,
+      "mean_kl_difference": -0.00028325066765927387,
+      "different_winners": [
+        {
+          "t": 94,
+          "native": 1220,
+          "other": 44
+        }
+      ]
+    },
+    {
+      "document": 3,
+      "mean_kl_difference": 0.0008925592064770171,
+      "different_winners": [
+        {
+          "t": 76,
+          "native": 4734,
+          "other": 25223
+        }
+      ]
+    },
+    {
+      "document": 4,
+      "mean_kl_difference": -0.00017705393323316776,
+      "different_winners": []
+    },
+    {
+      "document": 5,
+      "mean_kl_difference": 0.00025943145495450903,
+      "different_winners": [
+        {
+          "t": 4,
+          "native": 44,
+          "other": 286
+        },
+        {
+          "t": 43,
+          "native": 301,
+          "other": 428
+        },
+        {
+          "t": 50,
+          "native": 428,
+          "other": 475
+        },
+        {
+          "t": 95,
+          "native": 50,
+          "other": 48
+        }
+      ]
+    }
+  ]
+}
