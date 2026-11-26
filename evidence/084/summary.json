@@ -1,0 +1,202 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "seconds": 161.57513724686578,
+  "books": {
+    "test/30754.txt": {
+      "arms": {
+        "native": {
+          "kl": 0.0,
+          "nll_excess": 0.0,
+          "first_kl": 0.0,
+          "top_matches": 63,
+          "passes": true
+        },
+        "three": {
+          "kl": 0.01105159374703853,
+          "nll_excess": 0.010022958698437645,
+          "first_kl": 0.021654943004250526,
+          "top_matches": 58,
+          "passes": true
+        },
+        "two": {
+          "kl": 0.04342571987933572,
+          "nll_excess": -0.007155414220058389,
+          "first_kl": 0.3802363872528076,
+          "top_matches": 55,
+          "passes": false
+        },
+        "visible_global": {
+          "kl": 0.012088843062999316,
+          "nll_excess": 0.0049558432859605145,
+          "first_kl": 0.036139458417892456,
+          "top_matches": 58,
+          "passes": true,
+          "worst_interior_mass_ratio": 1.0,
+          "common_to_reference": [
+            128,
+            128,
+            128
+          ],
+          "common_to_next": [
+            128,
+            128
+          ]
+        },
+        "visible_bands": {
+          "kl": 0.01305064388031049,
+          "nll_excess": -0.0003356793990066748,
+          "first_kl": 0.03506701812148094,
+          "top_matches": 56,
+          "passes": true,
+          "worst_interior_mass_ratio": 0.9995583020137854,
+          "common_to_reference": [
+            118,
+            117,
+            118
+          ],
+          "common_to_next": [
+            109,
+            113
+          ],
+          "relative_kl_reduction_vs_global": -0.07956103096871092
+        },
+        "future_global": {
+          "kl": 0.012536911500586622,
+          "nll_excess": 0.005840249809100189,
+          "first_kl": 0.03917793929576874,
+          "top_matches": 57,
+          "passes": true,
+          "worst_interior_mass_ratio": 0.9997104626577523,
+          "common_to_reference": [
+            103,
+            103,
+            103
+          ],
+          "common_to_next": [
+            128,
+            128
+          ]
+        },
+        "future_bands": {
+          "kl": 0.012392817061351837,
+          "nll_excess": 0.011059722958995577,
+          "first_kl": 0.03315700963139534,
+          "top_matches": 56,
+          "passes": true,
+          "worst_interior_mass_ratio": 0.9992303643013187,
+          "common_to_reference": [
+            103,
+            104,
+            100
+          ],
+          "common_to_next": [
+            113,
+            117
+          ],
+          "relative_kl_reduction_vs_global": 0.011493615411422686
+        }
+      },
+      "seconds": 84.88464257167652,
+      "pairs_per_layer": 221184000
+    },
+    "test/42655.txt": {
+      "arms": {
+        "native": {
+          "kl": 0.0,
+          "nll_excess": 0.0,
+          "first_kl": 0.0,
+          "top_matches": 63,
+          "passes": true
+        },
+        "three": {
+          "kl": 0.003871467417227558,
+          "nll_excess": 0.0015633611383236712,
+          "first_kl": 7.62463923820178e-06,
+          "top_matches": 63,
+          "passes": true
+        },
+        "two": {
+          "kl": 0.025584684057155263,
+          "nll_excess": 0.01166184466776377,
+          "first_kl": 6.526467041112483e-05,
+          "top_matches": 60,
+          "passes": false
+        },
+        "visible_global": {
+          "kl": 0.007604588212252962,
+          "nll_excess": 0.008764793702019753,
+          "first_kl": 1.1260406608926132e-05,
+          "top_matches": 62,
+          "passes": true,
+          "worst_interior_mass_ratio": 1.0,
+          "common_to_reference": [
+            128,
+            128,
+            128
+          ],
+          "common_to_next": [
+            128,
+            128
+          ]
+        },
+        "visible_bands": {
+          "kl": 0.007746492885675007,
+          "nll_excess": 0.005849491516874835,
+          "first_kl": 1.1794076272053644e-05,
+          "top_matches": 62,
+          "passes": true,
+          "worst_interior_mass_ratio": 0.9995370889338799,
+          "common_to_reference": [
+            121,
+            119,
+            120
+          ],
+          "common_to_next": [
+            116,
+            116
+          ],
+          "relative_kl_reduction_vs_global": -0.018660402044307967
+        },
+        "future_global": {
+          "kl": 0.006582167218460827,
+          "nll_excess": 0.0051113283490185355,
+          "first_kl": 1.2915515981148928e-05,
+          "top_matches": 62,
+          "passes": true,
+          "worst_interior_mass_ratio": 0.9996759482581382,
+          "common_to_reference": [
+            114,
+            114,
+            114
+          ],
+          "common_to_next": [
+            128,
+            128
+          ]
+        },
+        "future_bands": {
+          "kl": 0.006268341537315611,
+          "nll_excess": 0.0030383885633700485,
+          "first_kl": 1.3793029211228713e-05,
+          "top_matches": 62,
+          "passes": true,
+          "worst_interior_mass_ratio": 0.9981565477239125,
+          "common_to_reference": [
+            108,
+            113,
+            115
+          ],
+          "common_to_next": [
+            115,
+            121
+          ],
+          "relative_kl_reduction_vs_global": 0.04767816901780286
+        }
+      },
+      "seconds": 74.37655773805454,
+      "pairs_per_layer": 223494144
+    }
+  },
+  "visible_qualifies": false,
+  "future_qualifies": false
+}

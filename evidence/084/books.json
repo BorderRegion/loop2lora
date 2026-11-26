@@ -1,0 +1,21 @@
+{
+  "source": "google-deepmind/pg19 public test",
+  "bucket": "deepmind-gutenberg",
+  "seed": 84001,
+  "books": [
+    {
+      "name": "test/30754.txt",
+      "generation": "1568646214202385",
+      "size": "916394",
+      "md5Hash": "L8Q7q1l7vH3JuskQ5gCtBA==",
+      "sha256": "f01af5df32ed5c8c4f5e99121f85d25667d45579da31856e9d572fd09810dd50"
+    },
+    {
+      "name": "test/42655.txt",
+      "generation": "1568646215322683",
+      "size": "882218",
+      "md5Hash": "ajKtvSwCvl2Lgf+V8ap84w==",
+      "sha256": "06b9d5036c9191b9ab7008931096f40ddcf467f98b1dd03accea1617aca495e6"
+    }
+  ]
+}

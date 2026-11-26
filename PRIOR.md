@@ -62,10 +62,10 @@
 | [DuoAttention](https://arxiv.org/abs/2410.10819) · [FlashLoop](https://arxiv.org/abs/2609.29812) · [WISE](https://arxiv.org/abs/2609.27373) | 按头区分完整读和流式窗口、按循环变化选活动词、复用稀疏键集合已有。E073/074 用上一轮或首轮的远区实测输出损失给后续查询选择全读或局部读，连续块未达继续线。 |
 | [EVA](https://arxiv.org/abs/2302.04542) · [Scatterbrain](https://papers.neurips.cc/paper/2021/hash/9185f3ec501c674c7c788464a36e7fb3-Abstract.html) · [LT2](https://arxiv.org/abs/2605.20670) | 基于控制变量的全局注意力近似、稀疏与低秩分解及循环模型线性混合已有。E075 只检验首轮真实远区分区和与条件内容是否能校正后轮廉价汇总。 |
 | [KQ-SVD](https://arxiv.org/abs/2512.05916) · [Looped Latent Attention](https://arxiv.org/abs/2607.15456) | 利用查询和键的乘积选择低秩方向、将已生成的多轮 K/V 编码为低维坐标已有先例。后续若检验两轮生成第三轮历史，关键增量须是避免形成昂贵的真实深状态，同时达到两轮实际请求上方有限预算内的输出质量。 |
-
 | [RidgeFill](https://arxiv.org/abs/2611.09709) · [SPEED](https://arxiv.org/abs/2605.06105) | 冻结模型后用离线岭回归从分界层预测各晚层输入、用原 K/V 投影填充，以及只对解码词保留全深度可见性，分别已有直接先例。预测第三轮历史应与单边界回归、普通截断、现有历史共用及独立检索比较。 |
 | [LowRAM](https://arxiv.org/abs/2611.07025) | 每头用 K 预测 V 并保存难预测位置的残差，另对跨层 K 做低秩压缩。头内拟合和低秩存储已有先例。此处待验的增量是用已算循环生成便宜且与后续读出相符的跨轮增量。 |
 | [DropKV](https://arxiv.org/abs/2610.22130) · [FlashLoop 附录 D](https://arxiv.org/html/2609.29812v2) | 按删除单项的注意力输出扰动评分，以及按上一轮归一化隐藏状态变化挑选实算词，都有直接先例。E079 用两个已算循环，把当前块替换成较浅 K/V 并重新归一化，检验这种变化能否预测哪些行值得真正深化。对照包括相同查询的块删除扰动、注意质量及 FlashLoop 的行评分。 |
 | [FlashInfer](https://arxiv.org/abs/2501.01005) · [FlexAttention](https://arxiv.org/abs/2412.05496) · [ContiguousKV](https://arxiv.org/abs/2601.13631) | 通用块稀疏/变长注意力内核规划，以及让连续块选择与 I/O 粒度匹配已有先例。E080/081 固定循环预填的实际刷新行，考察用现有稠密融合算子时，分散查询、矩形前缀和补齐的因果三角怎样影响同一模型的整请求。 |
+| [LoopDuet，§2–3](https://arxiv.org/html/2611.07211v1) · [FlashLoop，附录 D](https://arxiv.org/html/2609.29812v2) · [FastKV](https://aclanthology.org/2026.findings-acl.1610/) | LoopDuet 已实现浅预填、完整末提示词与解码，并给出按物理层继承最后计算 KV 的定义。FlashLoop 已对 Ouro 后两轮稀疏更新、让未更新词复用原 KV，仅为活动词存放新内容。FastKV 研究浅层所有词参与、入选词继续向深层传播。E084 单独检验在相同因果词对与行数约束下，更换每八层的刷新地址能保留多少额外的续词分布。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。目前尚无可主张的新颖性结论。
