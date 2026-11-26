@@ -1,0 +1,247 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "books": {
+    "test/55871.txt": {
+      "arms": {
+        "native": {
+          "first": {
+            "kl": 0.0,
+            "nll_excess": 0.0,
+            "top_matches": 1
+          },
+          "following": {
+            "kl": 0.0,
+            "nll_excess": 0.0,
+            "top_matches": 63
+          }
+        },
+        "three": {
+          "first": {
+            "kl": 0.017815716564655304,
+            "nll_excess": -0.10889792442321777,
+            "top_matches": 1
+          },
+          "following": {
+            "kl": 0.009344590109004269,
+            "nll_excess": -0.007449057832543206,
+            "top_matches": 62
+          }
+        },
+        "cut10": {
+          "first": {
+            "kl": 0.08707259595394135,
+            "nll_excess": -0.2188587188720703,
+            "top_matches": 1
+          },
+          "following": {
+            "kl": 0.023580769690866758,
+            "nll_excess": 0.0186010551024949,
+            "top_matches": 60
+          }
+        },
+        "cut6": {
+          "first": {
+            "kl": 0.1360175609588623,
+            "nll_excess": -0.03519392013549805,
+            "top_matches": 1
+          },
+          "following": {
+            "kl": 0.04104109442919758,
+            "nll_excess": 0.02267360192860314,
+            "top_matches": 57
+          }
+        },
+        "cal_only": {
+          "first": {
+            "kl": 0.10588637739419937,
+            "nll_excess": 0.019351720809936523,
+            "top_matches": 1
+          },
+          "following": {
+            "kl": 0.03943409871018438,
+            "nll_excess": 0.02883894185236256,
+            "top_matches": 57
+          }
+        },
+        "single": {
+          "first": {
+            "kl": 1.8576257228851318,
+            "nll_excess": -0.21233320236206055,
+            "top_matches": 0
+          },
+          "following": {
+            "kl": 0.987174585092044,
+            "nll_excess": 0.8747111222030417,
+            "top_matches": 32
+          }
+        },
+        "carry": {
+          "first": {
+            "kl": 0.06820940971374512,
+            "nll_excess": -0.45804262161254883,
+            "top_matches": 1
+          },
+          "following": {
+            "kl": 0.059990860364927186,
+            "nll_excess": -0.04963062453547507,
+            "top_matches": 58
+          }
+        },
+        "scalar": {
+          "first": {
+            "kl": 0.06838785111904144,
+            "nll_excess": -0.20296382904052734,
+            "top_matches": 1
+          },
+          "following": {
+            "kl": 0.03872093791176753,
+            "nll_excess": -0.010927923020928921,
+            "top_matches": 59
+          }
+        },
+        "rank": {
+          "first": {
+            "kl": 0.04833739250898361,
+            "nll_excess": -0.38477158546447754,
+            "top_matches": 1
+          },
+          "following": {
+            "kl": 0.039116522262038274,
+            "nll_excess": 0.00015410360772096152,
+            "top_matches": 58
+          }
+        },
+        "two": {
+          "first": {
+            "kl": 0.17229914665222168,
+            "nll_excess": 0.02161717414855957,
+            "top_matches": 1
+          },
+          "following": {
+            "kl": 0.0656060112211442,
+            "nll_excess": 0.07785452092630005,
+            "top_matches": 57
+          }
+        }
+      },
+      "first_native_kl": 0.0003914996050298214,
+      "strongest_control": "cut10",
+      "quality_eligible": [
+        "three"
+      ],
+      "novel_eligible": [],
+      "seconds": 72.87485518399626
+    },
+    "test/6412.txt": {
+      "arms": {
+        "native": {
+          "first": {
+            "kl": 0.0,
+            "nll_excess": 0.0,
+            "top_matches": 1
+          },
+          "following": {
+            "kl": 0.0,
+            "nll_excess": 0.0,
+            "top_matches": 63
+          }
+        },
+        "three": {
+          "first": {
+            "kl": 0.03773816302418709,
+            "nll_excess": 0.08603858947753906,
+            "top_matches": 1
+          },
+          "following": {
+            "kl": 0.009022447642131564,
+            "nll_excess": 0.0003265044662319789,
+            "top_matches": 58
+          }
+        },
+        "cut10": {
+          "first": {
+            "kl": 0.06581787019968033,
+            "nll_excess": -0.15706801414489746,
+            "top_matches": 0
+          },
+          "following": {
+            "kl": 0.021479417142386194,
+            "nll_excess": 0.00599399206701145,
+            "top_matches": 58
+          }
+        },
+        "cal_only": {
+          "first": {
+            "kl": 0.037200331687927246,
+            "nll_excess": 0.008831024169921875,
+            "top_matches": 1
+          },
+          "following": {
+            "kl": 0.025127690807118873,
+            "nll_excess": 0.014957505504074988,
+            "top_matches": 60
+          }
+        },
+        "single": {
+          "first": {
+            "kl": 2.3719546794891357,
+            "nll_excess": 0.2907247543334961,
+            "top_matches": 0
+          },
+          "following": {
+            "kl": 0.9303019312727783,
+            "nll_excess": 0.9788103363464452,
+            "top_matches": 30
+          }
+        },
+        "scalar": {
+          "first": {
+            "kl": 0.06056167185306549,
+            "nll_excess": -0.09304189682006836,
+            "top_matches": 0
+          },
+          "following": {
+            "kl": 0.021156833862401,
+            "nll_excess": 0.012941481948055009,
+            "top_matches": 57
+          }
+        },
+        "two": {
+          "first": {
+            "kl": 0.08855438977479935,
+            "nll_excess": 0.008830547332763672,
+            "top_matches": 1
+          },
+          "following": {
+            "kl": 0.03683221527006979,
+            "nll_excess": 0.050218991010975544,
+            "top_matches": 57
+          }
+        }
+      },
+      "first_native_kl": 0.00020471766765695065,
+      "strongest_control": "cut10",
+      "quality_eligible": [
+        "three"
+      ],
+      "novel_eligible": [],
+      "seconds": 48.274132959079
+    }
+  },
+  "decision": {
+    "kind": "decision",
+    "stop": false,
+    "chosen": "scalar",
+    "second": [
+      "native",
+      "three",
+      "cut10",
+      "cal_only",
+      "single",
+      "scalar",
+      "two"
+    ]
+  },
+  "eligible_on_both": [],
+  "seconds": 123.61079323804006
+}

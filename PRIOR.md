@@ -53,5 +53,6 @@
 | [Depth-Attention](https://arxiv.org/abs/2606.05014) · [Looped Latent Attention](https://arxiv.org/abs/2607.15456) | 在历史词写入时做深度方向的值混合、把跨轮 K/V 轨迹编码为低维表示均已有。E056 在新查询到达后比较每个历史词的两份表示，专门比较独立的路由/值混合与额外的同词联合变化。不能仅以沿深度混合本身主张创新。 |
 | [WaveFront](https://arxiv.org/abs/2609.23033) · [LoopSpec](https://arxiv.org/abs/2609.17184) · [LoopCache](https://arxiv.org/abs/2611.24301) | 跨词、跨循环合批草稿与验证，使用多个深度的预测，以及令同时更新的词分享循环 KV 工作集均有先例。E059 只测当前词的 h1 能否利用与上一词验证同拍的末轮读取显著超越普通两轮草稿。 |
 | [KV Prediction](https://arxiv.org/abs/2410.08391) · [Rethinking at Fixed Points](https://arxiv.org/abs/2610.06833) · [CacheBlend](https://arxiv.org/abs/2405.16444) · [ProphetKV](https://arxiv.org/abs/2602.02579) | 学生构建提示缓存、固定点循环模型的蒸馏预填、选择性重算已有 KV 以及基于查询选择恢复位置均有先例。E060/061 计算的是冻结 Ouro 强基线上的整请求物理预算；普通融合注意力和延迟分项本身不构成新算法。 |
+| [SwiftKV](https://aclanthology.org/2025.emnlp-main.1306/) | SingleInputKV 让多个晚层从一个浅层状态写提示 KV，结合模型蒸馏及 AcrossKV。E063 的对照使用单一冻结早层输入。待检验的增量是在循环模型中取上轮同一物理层的状态，并用同位置真实跨轮位移来校正；还须优于直接多算几层。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。当前尚无可主张的新颖性结论。
