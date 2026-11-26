@@ -17,6 +17,7 @@
 | [SkipBERT](https://aclanthology.org/2022.acl-long.503/) · [Huginn 原生热启动](https://huggingface.co/tomg-group-umd/huginn-0125) | 离线预计算局部词组浅层状态与在线以上一个词的末状态热启动已有。E005 检验不同前缀的词型对齐和真实 prelude 条件下的状态误差。 |
 | [CLaSp](https://aclanthology.org/2025.acl-long.1525/) | 已使用特定上下文完整验证阶段的隐藏状态动态优化跳层草拟路径。E006 需区分每请求路径选择、深前缀本身与用预填配对状态拟合跨轮变化的额外贡献。 |
 | [RIPE](https://arxiv.org/abs/2610.34436) · [KV error](https://arxiv.org/abs/2610.41825) · [Feedback Transformer](https://arxiv.org/abs/2002.09402) | 跨轮缓存面替代、分别评价 K/V 扰动、低层读取以往位置的深层表示均有先例。E007 比较冻结模型在相同短解码预算下的键和值深度配对，须优于既有深前缀同轮配对。 |
+| [KV Prediction](https://arxiv.org/abs/2410.08391) · [River-LLM](https://aclanthology.org/2026.acl-long.1746/) | 已有小模型预测大模型提示 KV、早退后生成缺失 KV。LLA 接受全部循环后压缩。E008 的候选只取同一冻结模型已执行的浅轮，词提交时由头内深度响应合成历史用缓存；不能以“预测 KV”本身主张创新。 |
 | [Hard to Remove, Cheap to Replace](https://openreview.net/forum?id=AMWKs1d4Je) | 已公开冻结通用 LLM、用紧凑代理替换敏感层的同期投稿。检索页和论坛编号已核对，原文受站点访问限制；仅凭低秩替代不能主张新颖性。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。当前尚无可主张的新颖性结论。
