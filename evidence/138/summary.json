@@ -1,0 +1,553 @@
+{
+  "source_sha256": "d200775a4662ae7d47514bf21b58f765e7cb9a5c811bdc290be1922be7bfeb06",
+  "reference_sha256": "0897d19dd22c0abcdf83c3a678eea74fee1d22c4876b3c725bcaf9018b23125a",
+  "model_revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+  "wiki_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "wiki_test_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+  "pg19_panel_sha256": "df092833f5f1497441d38f6a9866bb23d836607b30f396411db1d2c0d2664d56",
+  "numpy": "2.5.5",
+  "corpora": {
+    "wiki_test": {
+      "responses": {
+        "n": 1536,
+        "distinct": 472,
+        "repeated_positions": 1264,
+        "group_sizes": {
+          "1": 272,
+          "2": 66,
+          "3": 35,
+          "4": 24,
+          "5": 11,
+          "6": 10,
+          "7": 8,
+          "8": 10,
+          "9": 6,
+          "10": 2,
+          "11": 6,
+          "12": 3,
+          "15": 2,
+          "16": 1,
+          "18": 1,
+          "19": 3,
+          "22": 2,
+          "23": 2,
+          "24": 1,
+          "26": 2,
+          "31": 1,
+          "34": 2,
+          "40": 1,
+          "78": 1
+        },
+        "trained_elsewhere": "pg19",
+        "targets": {
+          "all_values": {
+            "oracle": {
+              "energy": 280.353515625,
+              "minimum_sse": 66.43039127201742,
+              "maximum_explained": 0.7630477680155989,
+              "unavoidable_pair_errors": 180,
+              "largest_group_minimax_radius": 0.84375,
+              "opposite_native_winners": null
+            },
+            "cross_corpus": {
+              "seen": 1342,
+              "coefficients": [
+                0.4224880379857855,
+                1.533024241650813,
+                1.0530041931989647
+              ],
+              "lookup_with_fallback": {
+                "explained": 0.37296887984377214,
+                "pair_agree": 1451
+              },
+              "linear_only": {
+                "explained": 0.49834476731333355,
+                "pair_agree": 1458
+              }
+            }
+          },
+          "native_eight": {
+            "oracle": {
+              "energy": 2115.587890625,
+              "minimum_sse": 892.8622981579517,
+              "maximum_explained": 0.5779601962581773,
+              "unavoidable_pair_errors": 222,
+              "largest_group_minimax_radius": 3.46875,
+              "opposite_native_winners": {
+                "observation": [
+                  0.0,
+                  0.0,
+                  0.0625
+                ],
+                "min_absolute_margin": 4.3125,
+                "examples": [
+                  {
+                    "i": 0,
+                    "position": 59,
+                    "token_sha256": "61f76e1d5762beb4b09c0d753be2a23b23a223afc0b8656f0cb2ccba08bff17d",
+                    "pair": [
+                      48,
+                      49
+                    ],
+                    "base": 6.0,
+                    "native_winner": 48,
+                    "change": 1.125,
+                    "final_margin": 7.125
+                  },
+                  {
+                    "i": 12,
+                    "position": 40,
+                    "token_sha256": "9f11e60521b95cdee5abf1f1b20d7525c727b7a0440ba419a754f9da28138c10",
+                    "pair": [
+                      303,
+                      284
+                    ],
+                    "base": -3.5625,
+                    "native_winner": 284,
+                    "change": -0.75,
+                    "final_margin": -4.3125
+                  }
+                ]
+              }
+            },
+            "cross_corpus": {
+              "seen": 1342,
+              "coefficients": [
+                0.8343321047149409,
+                1.2770394779713805,
+                2.0907286437770334
+              ],
+              "lookup_with_fallback": {
+                "explained": -0.060457527220054486,
+                "pair_agree": 1292
+              },
+              "linear_only": {
+                "explained": 0.09251858531874868,
+                "pair_agree": 1319
+              }
+            }
+          }
+        }
+      },
+      "responses_and_margins": {
+        "n": 1536,
+        "distinct": 1527,
+        "repeated_positions": 17,
+        "group_sizes": {
+          "1": 1519,
+          "2": 7,
+          "3": 1
+        },
+        "trained_elsewhere": "pg19",
+        "targets": {
+          "all_values": {
+            "oracle": {
+              "energy": 280.353515625,
+              "minimum_sse": 0.134765625,
+              "maximum_explained": 0.9995193011056075,
+              "unavoidable_pair_errors": 0,
+              "largest_group_minimax_radius": 0.15625,
+              "opposite_native_winners": null
+            },
+            "cross_corpus": {
+              "seen": 19,
+              "coefficients": [
+                0.4224880379857855,
+                1.533024241650813,
+                1.0530041931989647
+              ],
+              "lookup_with_fallback": {
+                "explained": 0.49587173510359484,
+                "pair_agree": 1456
+              },
+              "linear_only": {
+                "explained": 0.49834476731333355,
+                "pair_agree": 1458
+              }
+            }
+          },
+          "native_eight": {
+            "oracle": {
+              "energy": 2115.587890625,
+              "minimum_sse": 1.0924479166666667,
+              "maximum_explained": 0.9994836196966773,
+              "unavoidable_pair_errors": 2,
+              "largest_group_minimax_radius": 0.40625,
+              "opposite_native_winners": {
+                "observation": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  0.125,
+                  0.25,
+                  0
+                ],
+                "min_absolute_margin": 0.125,
+                "examples": [
+                  {
+                    "i": 3,
+                    "position": 53,
+                    "token_sha256": "5b8d26281a39af9b227678991c52124490996d8aff7aac84225dfeb1e3c3d1fd",
+                    "pair": [
+                      57,
+                      56
+                    ],
+                    "base": 0.25,
+                    "native_winner": 57,
+                    "change": -0.125,
+                    "final_margin": 0.125
+                  },
+                  {
+                    "i": 5,
+                    "position": 15,
+                    "token_sha256": "3e4d5c2e5d98489615ec353e80d26f89041497a1f4aa5f732c92c3d37eeaec7e",
+                    "pair": [
+                      2529,
+                      786
+                    ],
+                    "base": 0.25,
+                    "native_winner": 786,
+                    "change": -0.75,
+                    "final_margin": -0.5
+                  }
+                ]
+              }
+            },
+            "cross_corpus": {
+              "seen": 19,
+              "coefficients": [
+                0.8343321047149409,
+                1.2770394779713805,
+                2.0907286437770334
+              ],
+              "lookup_with_fallback": {
+                "explained": 0.09013023958814348,
+                "pair_agree": 1319
+              },
+              "linear_only": {
+                "explained": 0.09251858531874868,
+                "pair_agree": 1319
+              }
+            }
+          }
+        }
+      },
+      "responses_margins_and_tokens": {
+        "n": 1536,
+        "distinct": 1536,
+        "repeated_positions": 0,
+        "group_sizes": {
+          "1": 1536
+        },
+        "trained_elsewhere": "pg19",
+        "targets": {
+          "all_values": {
+            "oracle": {
+              "energy": 280.353515625,
+              "minimum_sse": 0.0,
+              "maximum_explained": 1.0,
+              "unavoidable_pair_errors": 0,
+              "largest_group_minimax_radius": 0.0,
+              "opposite_native_winners": null
+            },
+            "cross_corpus": {
+              "seen": 0,
+              "coefficients": [
+                0.4224880379857855,
+                1.533024241650813,
+                1.0530041931989647
+              ],
+              "lookup_with_fallback": {
+                "explained": 0.49834476731333355,
+                "pair_agree": 1458
+              },
+              "linear_only": {
+                "explained": 0.49834476731333355,
+                "pair_agree": 1458
+              }
+            }
+          },
+          "native_eight": {
+            "oracle": {
+              "energy": 2115.587890625,
+              "minimum_sse": 0.0,
+              "maximum_explained": 1.0,
+              "unavoidable_pair_errors": 0,
+              "largest_group_minimax_radius": 0.0,
+              "opposite_native_winners": null
+            },
+            "cross_corpus": {
+              "seen": 0,
+              "coefficients": [
+                0.8343321047149409,
+                1.2770394779713805,
+                2.0907286437770334
+              ],
+              "lookup_with_fallback": {
+                "explained": 0.09251858531874868,
+                "pair_agree": 1319
+              },
+              "linear_only": {
+                "explained": 0.09251858531874868,
+                "pair_agree": 1319
+              }
+            }
+          }
+        }
+      }
+    },
+    "pg19": {
+      "responses": {
+        "n": 2048,
+        "distinct": 636,
+        "repeated_positions": 1705,
+        "group_sizes": {
+          "1": 343,
+          "2": 107,
+          "3": 52,
+          "4": 32,
+          "5": 11,
+          "6": 22,
+          "7": 7,
+          "8": 5,
+          "9": 10,
+          "10": 5,
+          "11": 8,
+          "12": 3,
+          "13": 1,
+          "14": 4,
+          "15": 5,
+          "16": 1,
+          "17": 4,
+          "18": 3,
+          "19": 4,
+          "20": 2,
+          "24": 1,
+          "30": 1,
+          "31": 1,
+          "35": 1,
+          "39": 1,
+          "48": 1,
+          "62": 1
+        },
+        "trained_elsewhere": "wiki_test",
+        "targets": {
+          "all_values": {
+            "oracle": {
+              "energy": 694.2978515625,
+              "minimum_sse": 143.46197042088457,
+              "maximum_explained": 0.7933711445339677,
+              "unavoidable_pair_errors": 285,
+              "largest_group_minimax_radius": 1.125,
+              "opposite_native_winners": null
+            },
+            "cross_corpus": {
+              "seen": 1602,
+              "coefficients": [
+                0.5414193762152912,
+                1.3579328929685726,
+                0.7807612870660695
+              ],
+              "lookup_with_fallback": {
+                "explained": 0.4868759685273395,
+                "pair_agree": 1915
+              },
+              "linear_only": {
+                "explained": 0.5696844378841031,
+                "pair_agree": 1932
+              }
+            }
+          },
+          "native_eight": {
+            "oracle": {
+              "energy": 3815.013671875,
+              "minimum_sse": 1697.0645833846909,
+              "maximum_explained": 0.5551615985295751,
+              "unavoidable_pair_errors": 349,
+              "largest_group_minimax_radius": 4.125,
+              "opposite_native_winners": {
+                "observation": [
+                  -0.125,
+                  -0.0625,
+                  0.0625
+                ],
+                "min_absolute_margin": 5.125,
+                "examples": [
+                  {
+                    "i": 0,
+                    "position": 85,
+                    "token_sha256": "892a2dbdda12759f11762c318108052a52d0cdeedcf5a0c4673cca230e319256",
+                    "pair": [
+                      20800,
+                      373
+                    ],
+                    "base": 7.0625,
+                    "native_winner": 20800,
+                    "change": 1.5,
+                    "final_margin": 8.5625
+                  },
+                  {
+                    "i": 5,
+                    "position": 175,
+                    "token_sha256": "96bb64df35ceb57077df4643f5b164c22f14c8f6dc85e675ec38db1770474985",
+                    "pair": [
+                      377,
+                      12838
+                    ],
+                    "base": -2.9375,
+                    "native_winner": 12838,
+                    "change": -2.1875,
+                    "final_margin": -5.125
+                  }
+                ]
+              }
+            },
+            "cross_corpus": {
+              "seen": 1602,
+              "coefficients": [
+                1.0158434007587112,
+                1.7685332728738952,
+                0.609828548878465
+              ],
+              "lookup_with_fallback": {
+                "explained": -0.0824438439378039,
+                "pair_agree": 1665
+              },
+              "linear_only": {
+                "explained": 0.08799027969445539,
+                "pair_agree": 1707
+              }
+            }
+          }
+        }
+      },
+      "responses_and_margins": {
+        "n": 2048,
+        "distinct": 2041,
+        "repeated_positions": 14,
+        "group_sizes": {
+          "1": 2034,
+          "2": 7
+        },
+        "trained_elsewhere": "wiki_test",
+        "targets": {
+          "all_values": {
+            "oracle": {
+              "energy": 694.2978515625,
+              "minimum_sse": 0.794921875,
+              "maximum_explained": 0.9988550708126044,
+              "unavoidable_pair_errors": 1,
+              "largest_group_minimax_radius": 0.5625,
+              "opposite_native_winners": null
+            },
+            "cross_corpus": {
+              "seen": 18,
+              "coefficients": [
+                0.5414193762152912,
+                1.3579328929685726,
+                0.7807612870660695
+              ],
+              "lookup_with_fallback": {
+                "explained": 0.5683801186172208,
+                "pair_agree": 1932
+              },
+              "linear_only": {
+                "explained": 0.5696844378841031,
+                "pair_agree": 1932
+              }
+            }
+          },
+          "native_eight": {
+            "oracle": {
+              "energy": 3815.013671875,
+              "minimum_sse": 6.005859375,
+              "maximum_explained": 0.9984257305762031,
+              "unavoidable_pair_errors": 1,
+              "largest_group_minimax_radius": 1.46875,
+              "opposite_native_winners": null
+            },
+            "cross_corpus": {
+              "seen": 18,
+              "coefficients": [
+                1.0158434007587112,
+                1.7685332728738952,
+                0.609828548878465
+              ],
+              "lookup_with_fallback": {
+                "explained": 0.0877877841219622,
+                "pair_agree": 1706
+              },
+              "linear_only": {
+                "explained": 0.08799027969445539,
+                "pair_agree": 1707
+              }
+            }
+          }
+        }
+      },
+      "responses_margins_and_tokens": {
+        "n": 2048,
+        "distinct": 2048,
+        "repeated_positions": 0,
+        "group_sizes": {
+          "1": 2048
+        },
+        "trained_elsewhere": "wiki_test",
+        "targets": {
+          "all_values": {
+            "oracle": {
+              "energy": 694.2978515625,
+              "minimum_sse": 0.0,
+              "maximum_explained": 1.0,
+              "unavoidable_pair_errors": 0,
+              "largest_group_minimax_radius": 0.0,
+              "opposite_native_winners": null
+            },
+            "cross_corpus": {
+              "seen": 0,
+              "coefficients": [
+                0.5414193762152912,
+                1.3579328929685726,
+                0.7807612870660695
+              ],
+              "lookup_with_fallback": {
+                "explained": 0.5696844378841031,
+                "pair_agree": 1932
+              },
+              "linear_only": {
+                "explained": 0.5696844378841031,
+                "pair_agree": 1932
+              }
+            }
+          },
+          "native_eight": {
+            "oracle": {
+              "energy": 3815.013671875,
+              "minimum_sse": 0.0,
+              "maximum_explained": 1.0,
+              "unavoidable_pair_errors": 0,
+              "largest_group_minimax_radius": 0.0,
+              "opposite_native_winners": null
+            },
+            "cross_corpus": {
+              "seen": 0,
+              "coefficients": [
+                1.0158434007587112,
+                1.7685332728738952,
+                0.609828548878465
+              ],
+              "lookup_with_fallback": {
+                "explained": 0.08799027969445539,
+                "pair_agree": 1707
+              },
+              "linear_only": {
+                "explained": 0.08799027969445539,
+                "pair_agree": 1707
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}
