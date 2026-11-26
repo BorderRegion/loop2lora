@@ -4,6 +4,7 @@
 
 | 工作 | 已覆盖的机制及本实验的对照 |
 |---|---|
+| [FREE](https://aclanthology.org/2023.emnlp-main.362/) · [Loop Behind](https://huggingface.co/blog/XijieGong/loop-behind-rethinking-where-extra-loops-pay-off-i) · [FlashLoop](https://arxiv.org/abs/2609.29812) | 攒起浅退词后同步补算、跨词延后完成循环、稀疏更新都已有。E153 用同一触发地址和收费将普通同步与浅后缀读取已补齐历史分开，按已经发出的分布计分，以最近已补完前缀为状态，在全部触发预算求严格的给定文本 KL/矩阵成本界。 |
 | [Self-Pruned KV](https://arxiv.org/abs/2605.14037) · [FlashLoop](https://arxiv.org/abs/2609.29812) · [CALM](https://arxiv.org/abs/2207.07061) | 预计一份写入对未来有用、选择稀疏位置更新和自适应深度已有。E152 对冻结 Huginn 的每个源词单独实算两轮，在全部受影响后继上测得有符号因果收益，核对实际联合重算、缺失深度槽的生产损失及等质原生成本。真实在线选址没有取得足够收益。 |
 | [LoopFold](https://arxiv.org/html/2610.35556v1) · [Predictability Enables Parallelization](https://openreview.net/pdf/ce3962ea4a5fbcc9516e7750a99733855fb35d9d.pdf) | 非线性递归的并行预测、迭代校正均已有先例。E151 将上下扰动在同一半段 Core 内合批，对比将同一组读数在中点或轮末交付，并干预后继实际读取的 KV。可支付的预测没有胜过普通五轮。 |
 | [Gumbel-max 耦合](https://arxiv.org/abs/2111.06888) · [投机解码](https://proceedings.mlr.press/v202/leviathan23a.html) · [SpecTr](https://arxiv.org/abs/2310.15141) · [LoopSkim](https://arxiv.org/abs/2611.19896) | 固定随机数跨深度验证、离散分布最大重叠和多草稿最优传输均已有。E150 固定可改的 32 个词，对所有允许的分数求最优耦合接受率，再对比普通最大耦合。两语料确认词数比都低于预设线。多词确认需与已有协议及相应的缓存工作比较。 |
