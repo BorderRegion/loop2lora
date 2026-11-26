@@ -14,7 +14,9 @@
 
 [E024](experiments/024-internal-gates/review.md) 补齐可合并的全 Core 秩八 LoRA，开发 KL 为 0.26871，相同训练预算下再加一阶/二阶门校正为 0.26860/0.26894。内部二阶分支关闭。[E025](experiments/025-merged-frontier/review.md) 将常规 LoRA 真正合并，对独立 WikiText 的真实词 NLL 优于原生五轮 0.077，跨到 PG-19 却落后 0.037，未触发 ARC 与计时。
 
-[E026](experiments/026-value-hull/protocol.md) 在冻结旧值向量和原输出投影时，放宽所有路由为任意因果凸权重，用可行解及对偶界分别给出恢复未来真实注意力的两端。核对远端 evidence/026/hull.jsonl 和实际进程后接续。
+[E026](experiments/026-value-hull/review.md) 测出只保留第四轮 V、任意因果重路由能恢复的真实第八轮注意力变化。WikiText 的可行解/上限为 73.16%/79.23%，PG-19 为 80.28%/86.73%。[E027](experiments/027-conditional-read/review.md) 的一次读充分统计量与显式二次重读在实际数据上吻合，但每头只用本头查询及首读预测反馈，解释率仅 10.56%/4.99%。同八组看教师选择系数可以达到 53.26%/53.72%。停止该局部反馈的内核和调参。
+
+[E028](experiments/028-ouro-frontier/protocol.md) 切到第二个原生模型 Ouro-1.4B，使用其四轮配置、原词表重切相同文本，再审计两轮旧 V 和真实预测质量。模型固定 574fa66cb8bf5abdc979642d01cf2b79b16bfab1，文件指纹入库，大文件只在远端 assets/ouro。接续时检查 evidence/028/download.log、已校验的模型和实际作业。
 
 ## 已复盘的分支
 

@@ -1,0 +1,62 @@
+{
+  "wiki": {
+    "6": {
+      "four": {
+        "layer_queries": 512,
+        "teacher_routing_explained": 0.5092423064174368,
+        "feasible_explained": 0.7382504467884667,
+        "max_explained": 0.7990904579689501
+      },
+      "three_and_four": {
+        "layer_queries": 512,
+        "teacher_routing_explained": 0.5092423064174368,
+        "feasible_explained": 0.7632937004371967,
+        "max_explained": 0.8286903248351571
+      }
+    },
+    "8": {
+      "four": {
+        "layer_queries": 512,
+        "teacher_routing_explained": 0.4844859012491831,
+        "feasible_explained": 0.7316431698334954,
+        "max_explained": 0.7923172441999355
+      },
+      "three_and_four": {
+        "layer_queries": 512,
+        "teacher_routing_explained": 0.4844859012491831,
+        "feasible_explained": 0.7570629426482508,
+        "max_explained": 0.8223441802688598
+      }
+    }
+  },
+  "pg19": {
+    "6": {
+      "four": {
+        "layer_queries": 256,
+        "teacher_routing_explained": 0.548095730026982,
+        "feasible_explained": 0.8129719465230609,
+        "max_explained": 0.8783866623994581
+      },
+      "three_and_four": {
+        "layer_queries": 256,
+        "teacher_routing_explained": 0.548095730026982,
+        "feasible_explained": 0.8313801138413023,
+        "max_explained": 0.8996116996413429
+      }
+    },
+    "8": {
+      "four": {
+        "layer_queries": 256,
+        "teacher_routing_explained": 0.5144156961355748,
+        "feasible_explained": 0.8027829327636885,
+        "max_explained": 0.867334986281505
+      },
+      "three_and_four": {
+        "layer_queries": 256,
+        "teacher_routing_explained": 0.5144156961355748,
+        "feasible_explained": 0.8213913938539219,
+        "max_explained": 0.8889600294235972
+      }
+    }
+  }
+}

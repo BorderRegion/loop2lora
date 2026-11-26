@@ -1,0 +1,258 @@
+{"kind": "setup", "revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c", "train_sha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7", "groups": 8, "arms": ["static", "query", "feedback", "second_query"], "epochs": 4, "train_documents": 256, "queries_per_document": 16, "torch": "2.11.0.post1"}
+{"kind": "fit", "layer": 0, "arm": "static", "epoch": 1, "training_explained": 0.08344954252243042}
+{"kind": "fit", "layer": 0, "arm": "static", "epoch": 2, "training_explained": 0.13655805587768555}
+{"kind": "fit", "layer": 0, "arm": "static", "epoch": 3, "training_explained": 0.1552029252052307}
+{"kind": "fit", "layer": 0, "arm": "static", "epoch": 4, "training_explained": 0.16929376125335693}
+{"kind": "readout", "corpus": "wiki", "i": 32, "layer": 0, "arm": "static", "baseline": 274.333740234375, "squared_error": 241.98236083984375}
+{"kind": "readout", "corpus": "wiki", "i": 33, "layer": 0, "arm": "static", "baseline": 346.4540100097656, "squared_error": 286.37847900390625}
+{"kind": "readout", "corpus": "wiki", "i": 34, "layer": 0, "arm": "static", "baseline": 402.4410095214844, "squared_error": 353.74249267578125}
+{"kind": "readout", "corpus": "wiki", "i": 35, "layer": 0, "arm": "static", "baseline": 392.99822998046875, "squared_error": 363.07086181640625}
+{"kind": "readout", "corpus": "wiki", "i": 36, "layer": 0, "arm": "static", "baseline": 401.08502197265625, "squared_error": 331.12823486328125}
+{"kind": "readout", "corpus": "wiki", "i": 37, "layer": 0, "arm": "static", "baseline": 254.227294921875, "squared_error": 221.75601196289062}
+{"kind": "readout", "corpus": "wiki", "i": 38, "layer": 0, "arm": "static", "baseline": 422.2897644042969, "squared_error": 364.2745361328125}
+{"kind": "readout", "corpus": "wiki", "i": 39, "layer": 0, "arm": "static", "baseline": 314.74847412109375, "squared_error": 264.7548828125}
+{"kind": "readout", "corpus": "pg19", "i": 0, "layer": 0, "arm": "static", "baseline": 348.3477478027344, "squared_error": 302.99554443359375}
+{"kind": "readout", "corpus": "pg19", "i": 1, "layer": 0, "arm": "static", "baseline": 376.14404296875, "squared_error": 312.6727294921875}
+{"kind": "readout", "corpus": "pg19", "i": 2, "layer": 0, "arm": "static", "baseline": 372.0762939453125, "squared_error": 318.4398193359375}
+{"kind": "readout", "corpus": "pg19", "i": 3, "layer": 0, "arm": "static", "baseline": 496.9384460449219, "squared_error": 459.48968505859375}
+{"kind": "fit", "layer": 0, "arm": "query", "epoch": 1, "training_explained": 0.05680656433105469}
+{"kind": "fit", "layer": 0, "arm": "query", "epoch": 2, "training_explained": 0.16063058376312256}
+{"kind": "fit", "layer": 0, "arm": "query", "epoch": 3, "training_explained": 0.19920110702514648}
+{"kind": "fit", "layer": 0, "arm": "query", "epoch": 4, "training_explained": 0.22301018238067627}
+{"kind": "readout", "corpus": "wiki", "i": 32, "layer": 0, "arm": "query", "baseline": 274.333740234375, "squared_error": 234.03521728515625}
+{"kind": "readout", "corpus": "wiki", "i": 33, "layer": 0, "arm": "query", "baseline": 346.4540100097656, "squared_error": 287.95697021484375}
+{"kind": "readout", "corpus": "wiki", "i": 34, "layer": 0, "arm": "query", "baseline": 402.4410095214844, "squared_error": 344.61175537109375}
+{"kind": "readout", "corpus": "wiki", "i": 35, "layer": 0, "arm": "query", "baseline": 392.99822998046875, "squared_error": 354.7083435058594}
+{"kind": "readout", "corpus": "wiki", "i": 36, "layer": 0, "arm": "query", "baseline": 401.08502197265625, "squared_error": 329.1522521972656}
+{"kind": "readout", "corpus": "wiki", "i": 37, "layer": 0, "arm": "query", "baseline": 254.227294921875, "squared_error": 218.08885192871094}
+{"kind": "readout", "corpus": "wiki", "i": 38, "layer": 0, "arm": "query", "baseline": 422.2897644042969, "squared_error": 371.3853759765625}
+{"kind": "readout", "corpus": "wiki", "i": 39, "layer": 0, "arm": "query", "baseline": 314.74847412109375, "squared_error": 256.38043212890625}
+{"kind": "readout", "corpus": "pg19", "i": 0, "layer": 0, "arm": "query", "baseline": 348.3477478027344, "squared_error": 312.8067321777344}
+{"kind": "readout", "corpus": "pg19", "i": 1, "layer": 0, "arm": "query", "baseline": 376.14404296875, "squared_error": 329.869384765625}
+{"kind": "readout", "corpus": "pg19", "i": 2, "layer": 0, "arm": "query", "baseline": 372.0762939453125, "squared_error": 335.4060974121094}
+{"kind": "readout", "corpus": "pg19", "i": 3, "layer": 0, "arm": "query", "baseline": 496.9384460449219, "squared_error": 459.7955627441406}
+{"kind": "fit", "layer": 0, "arm": "feedback", "epoch": 1, "training_explained": 0.0710911750793457}
+{"kind": "fit", "layer": 0, "arm": "feedback", "epoch": 2, "training_explained": 0.18284118175506592}
+{"kind": "fit", "layer": 0, "arm": "feedback", "epoch": 3, "training_explained": 0.22346991300582886}
+{"kind": "fit", "layer": 0, "arm": "feedback", "epoch": 4, "training_explained": 0.24712419509887695}
+{"kind": "readout", "corpus": "wiki", "i": 32, "layer": 0, "arm": "feedback", "baseline": 274.333740234375, "squared_error": 228.90771484375, "fold_relative_rms": 1.5858003621360695e-07, "fold_max_absolute": 5.960464477539062e-07, "group_oracle_error": 126.57211303710938}
+{"kind": "readout", "corpus": "wiki", "i": 33, "layer": 0, "arm": "feedback", "baseline": 346.4540100097656, "squared_error": 277.526611328125, "fold_relative_rms": 1.540554706025432e-07, "fold_max_absolute": 5.960464477539062e-07, "group_oracle_error": 147.08444213867188}
+{"kind": "readout", "corpus": "wiki", "i": 34, "layer": 0, "arm": "feedback", "baseline": 402.4410095214844, "squared_error": 333.42041015625, "fold_relative_rms": 1.4761837974219816e-07, "fold_max_absolute": 5.960464477539062e-07, "group_oracle_error": 186.5986328125}
+{"kind": "readout", "corpus": "wiki", "i": 35, "layer": 0, "arm": "feedback", "baseline": 392.99822998046875, "squared_error": 332.36151123046875, "fold_relative_rms": 1.453755515967714e-07, "fold_max_absolute": 9.5367431640625e-07, "group_oracle_error": 183.86224365234375}
+{"kind": "readout", "corpus": "wiki", "i": 36, "layer": 0, "arm": "feedback", "baseline": 401.08502197265625, "squared_error": 322.74493408203125, "fold_relative_rms": 1.506809326201619e-07, "fold_max_absolute": 8.344650268554688e-07, "group_oracle_error": 197.6179962158203}
+{"kind": "readout", "corpus": "wiki", "i": 37, "layer": 0, "arm": "feedback", "baseline": 254.227294921875, "squared_error": 205.1750946044922, "fold_relative_rms": 1.5306473244436347e-07, "fold_max_absolute": 5.960464477539062e-07, "group_oracle_error": 97.89118957519531}
+{"kind": "readout", "corpus": "wiki", "i": 38, "layer": 0, "arm": "feedback", "baseline": 422.2897644042969, "squared_error": 352.4525146484375, "fold_relative_rms": 1.4685794269553298e-07, "fold_max_absolute": 7.152557373046875e-07, "group_oracle_error": 206.78604125976562}
+{"kind": "readout", "corpus": "wiki", "i": 39, "layer": 0, "arm": "feedback", "baseline": 314.74847412109375, "squared_error": 256.604736328125, "fold_relative_rms": 1.4996996355876036e-07, "fold_max_absolute": 5.960464477539062e-07, "group_oracle_error": 150.31378173828125}
+{"kind": "readout", "corpus": "pg19", "i": 0, "layer": 0, "arm": "feedback", "baseline": 348.3477478027344, "squared_error": 291.396240234375, "fold_relative_rms": 1.8348042374327633e-07, "fold_max_absolute": 6.556510925292969e-07, "group_oracle_error": 158.2169647216797}
+{"kind": "readout", "corpus": "pg19", "i": 1, "layer": 0, "arm": "feedback", "baseline": 376.14404296875, "squared_error": 317.1111145019531, "fold_relative_rms": 1.764176857932398e-07, "fold_max_absolute": 7.152557373046875e-07, "group_oracle_error": 160.62716674804688}
+{"kind": "readout", "corpus": "pg19", "i": 2, "layer": 0, "arm": "feedback", "baseline": 372.0762939453125, "squared_error": 322.0744934082031, "fold_relative_rms": 1.8036436699730984e-07, "fold_max_absolute": 5.811452865600586e-07, "group_oracle_error": 190.90911865234375}
+{"kind": "readout", "corpus": "pg19", "i": 3, "layer": 0, "arm": "feedback", "baseline": 496.9384460449219, "squared_error": 435.8441162109375, "fold_relative_rms": 1.6109353850879415e-07, "fold_max_absolute": 7.152557373046875e-07, "group_oracle_error": 276.54022216796875}
+{"kind": "fit", "layer": 0, "arm": "second_query", "epoch": 1, "training_explained": 0.095703125}
+{"kind": "fit", "layer": 0, "arm": "second_query", "epoch": 2, "training_explained": 0.20536261796951294}
+{"kind": "fit", "layer": 0, "arm": "second_query", "epoch": 3, "training_explained": 0.25045543909072876}
+{"kind": "fit", "layer": 0, "arm": "second_query", "epoch": 4, "training_explained": 0.2761083245277405}
+{"kind": "readout", "corpus": "wiki", "i": 32, "layer": 0, "arm": "second_query", "baseline": 274.333740234375, "squared_error": 223.50192260742188}
+{"kind": "readout", "corpus": "wiki", "i": 33, "layer": 0, "arm": "second_query", "baseline": 346.4540100097656, "squared_error": 254.96121215820312}
+{"kind": "readout", "corpus": "wiki", "i": 34, "layer": 0, "arm": "second_query", "baseline": 402.4410095214844, "squared_error": 319.24530029296875}
+{"kind": "readout", "corpus": "wiki", "i": 35, "layer": 0, "arm": "second_query", "baseline": 392.99822998046875, "squared_error": 335.4210205078125}
+{"kind": "readout", "corpus": "wiki", "i": 36, "layer": 0, "arm": "second_query", "baseline": 401.08502197265625, "squared_error": 327.14910888671875}
+{"kind": "readout", "corpus": "wiki", "i": 37, "layer": 0, "arm": "second_query", "baseline": 254.227294921875, "squared_error": 204.2673797607422}
+{"kind": "readout", "corpus": "wiki", "i": 38, "layer": 0, "arm": "second_query", "baseline": 422.2897644042969, "squared_error": 333.67034912109375}
+{"kind": "readout", "corpus": "wiki", "i": 39, "layer": 0, "arm": "second_query", "baseline": 314.74847412109375, "squared_error": 259.5718078613281}
+{"kind": "readout", "corpus": "pg19", "i": 0, "layer": 0, "arm": "second_query", "baseline": 348.3477478027344, "squared_error": 323.56182861328125}
+{"kind": "readout", "corpus": "pg19", "i": 1, "layer": 0, "arm": "second_query", "baseline": 376.14404296875, "squared_error": 349.79058837890625}
+{"kind": "readout", "corpus": "pg19", "i": 2, "layer": 0, "arm": "second_query", "baseline": 372.0762939453125, "squared_error": 323.644287109375}
+{"kind": "readout", "corpus": "pg19", "i": 3, "layer": 0, "arm": "second_query", "baseline": 496.9384460449219, "squared_error": 442.1856689453125}
+{"kind": "fit", "layer": 1, "arm": "static", "epoch": 1, "training_explained": 0.04323017597198486}
+{"kind": "fit", "layer": 1, "arm": "static", "epoch": 2, "training_explained": 0.07557374238967896}
+{"kind": "fit", "layer": 1, "arm": "static", "epoch": 3, "training_explained": 0.09201186895370483}
+{"kind": "fit", "layer": 1, "arm": "static", "epoch": 4, "training_explained": 0.10373681783676147}
+{"kind": "readout", "corpus": "wiki", "i": 32, "layer": 1, "arm": "static", "baseline": 1356.8857421875, "squared_error": 1256.43701171875}
+{"kind": "readout", "corpus": "wiki", "i": 33, "layer": 1, "arm": "static", "baseline": 1575.9835205078125, "squared_error": 1399.56591796875}
+{"kind": "readout", "corpus": "wiki", "i": 34, "layer": 1, "arm": "static", "baseline": 1842.8502197265625, "squared_error": 1679.39404296875}
+{"kind": "readout", "corpus": "wiki", "i": 35, "layer": 1, "arm": "static", "baseline": 1711.140380859375, "squared_error": 1580.61572265625}
+{"kind": "readout", "corpus": "wiki", "i": 36, "layer": 1, "arm": "static", "baseline": 1581.74658203125, "squared_error": 1481.321533203125}
+{"kind": "readout", "corpus": "wiki", "i": 37, "layer": 1, "arm": "static", "baseline": 1121.42724609375, "squared_error": 1077.2198486328125}
+{"kind": "readout", "corpus": "wiki", "i": 38, "layer": 1, "arm": "static", "baseline": 1587.864990234375, "squared_error": 1504.34765625}
+{"kind": "readout", "corpus": "wiki", "i": 39, "layer": 1, "arm": "static", "baseline": 1373.8193359375, "squared_error": 1296.61767578125}
+{"kind": "readout", "corpus": "pg19", "i": 0, "layer": 1, "arm": "static", "baseline": 2115.249267578125, "squared_error": 2024.3009033203125}
+{"kind": "readout", "corpus": "pg19", "i": 1, "layer": 1, "arm": "static", "baseline": 1973.24072265625, "squared_error": 1917.839599609375}
+{"kind": "readout", "corpus": "pg19", "i": 2, "layer": 1, "arm": "static", "baseline": 1984.3822021484375, "squared_error": 1860.4420166015625}
+{"kind": "readout", "corpus": "pg19", "i": 3, "layer": 1, "arm": "static", "baseline": 2934.56591796875, "squared_error": 2728.047119140625}
+{"kind": "fit", "layer": 1, "arm": "query", "epoch": 1, "training_explained": 0.0017899274826049805}
+{"kind": "fit", "layer": 1, "arm": "query", "epoch": 2, "training_explained": 0.09327524900436401}
+{"kind": "fit", "layer": 1, "arm": "query", "epoch": 3, "training_explained": 0.12878715991973877}
+{"kind": "fit", "layer": 1, "arm": "query", "epoch": 4, "training_explained": 0.15350651741027832}
+{"kind": "readout", "corpus": "wiki", "i": 32, "layer": 1, "arm": "query", "baseline": 1356.8857421875, "squared_error": 1276.189208984375}
+{"kind": "readout", "corpus": "wiki", "i": 33, "layer": 1, "arm": "query", "baseline": 1575.9835205078125, "squared_error": 1394.5706787109375}
+{"kind": "readout", "corpus": "wiki", "i": 34, "layer": 1, "arm": "query", "baseline": 1842.8502197265625, "squared_error": 1676.07080078125}
+{"kind": "readout", "corpus": "wiki", "i": 35, "layer": 1, "arm": "query", "baseline": 1711.140380859375, "squared_error": 1588.212158203125}
+{"kind": "readout", "corpus": "wiki", "i": 36, "layer": 1, "arm": "query", "baseline": 1581.74658203125, "squared_error": 1449.3935546875}
+{"kind": "readout", "corpus": "wiki", "i": 37, "layer": 1, "arm": "query", "baseline": 1121.42724609375, "squared_error": 1083.36865234375}
+{"kind": "readout", "corpus": "wiki", "i": 38, "layer": 1, "arm": "query", "baseline": 1587.864990234375, "squared_error": 1493.2978515625}
+{"kind": "readout", "corpus": "wiki", "i": 39, "layer": 1, "arm": "query", "baseline": 1373.8193359375, "squared_error": 1302.066650390625}
+{"kind": "readout", "corpus": "pg19", "i": 0, "layer": 1, "arm": "query", "baseline": 2115.249267578125, "squared_error": 2078.626953125}
+{"kind": "readout", "corpus": "pg19", "i": 1, "layer": 1, "arm": "query", "baseline": 1973.24072265625, "squared_error": 1935.528564453125}
+{"kind": "readout", "corpus": "pg19", "i": 2, "layer": 1, "arm": "query", "baseline": 1984.3822021484375, "squared_error": 1923.0445556640625}
+{"kind": "readout", "corpus": "pg19", "i": 3, "layer": 1, "arm": "query", "baseline": 2934.56591796875, "squared_error": 2781.168212890625}
+{"kind": "fit", "layer": 1, "arm": "feedback", "epoch": 1, "training_explained": 0.018595218658447266}
+{"kind": "fit", "layer": 1, "arm": "feedback", "epoch": 2, "training_explained": 0.12082505226135254}
+{"kind": "fit", "layer": 1, "arm": "feedback", "epoch": 3, "training_explained": 0.15871483087539673}
+{"kind": "fit", "layer": 1, "arm": "feedback", "epoch": 4, "training_explained": 0.18548548221588135}
+{"kind": "readout", "corpus": "wiki", "i": 32, "layer": 1, "arm": "feedback", "baseline": 1356.8857421875, "squared_error": 1219.8206787109375, "fold_relative_rms": 1.4599993392039323e-07, "fold_max_absolute": 1.1920928955078125e-06, "group_oracle_error": 651.003662109375}
+{"kind": "readout", "corpus": "wiki", "i": 33, "layer": 1, "arm": "feedback", "baseline": 1575.9835205078125, "squared_error": 1373.6104736328125, "fold_relative_rms": 1.4048417540379887e-07, "fold_max_absolute": 1.9073486328125e-06, "group_oracle_error": 747.5614624023438}
+{"kind": "readout", "corpus": "wiki", "i": 34, "layer": 1, "arm": "feedback", "baseline": 1842.8502197265625, "squared_error": 1634.5677490234375, "fold_relative_rms": 1.4881567267366336e-07, "fold_max_absolute": 1.6689300537109375e-06, "group_oracle_error": 964.7713012695312}
+{"kind": "readout", "corpus": "wiki", "i": 35, "layer": 1, "arm": "feedback", "baseline": 1711.140380859375, "squared_error": 1526.6121826171875, "fold_relative_rms": 1.429289824272928e-07, "fold_max_absolute": 9.5367431640625e-07, "group_oracle_error": 876.3336181640625}
+{"kind": "readout", "corpus": "wiki", "i": 36, "layer": 1, "arm": "feedback", "baseline": 1581.74658203125, "squared_error": 1359.4761962890625, "fold_relative_rms": 1.5154432730923872e-07, "fold_max_absolute": 1.430511474609375e-06, "group_oracle_error": 745.098388671875}
+{"kind": "readout", "corpus": "wiki", "i": 37, "layer": 1, "arm": "feedback", "baseline": 1121.42724609375, "squared_error": 1036.1361083984375, "fold_relative_rms": 1.4685733162878023e-07, "fold_max_absolute": 1.1920928955078125e-06, "group_oracle_error": 529.536865234375}
+{"kind": "readout", "corpus": "wiki", "i": 38, "layer": 1, "arm": "feedback", "baseline": 1587.864990234375, "squared_error": 1430.21923828125, "fold_relative_rms": 1.4322421293400112e-07, "fold_max_absolute": 1.430511474609375e-06, "group_oracle_error": 922.5914916992188}
+{"kind": "readout", "corpus": "wiki", "i": 39, "layer": 1, "arm": "feedback", "baseline": 1373.8193359375, "squared_error": 1294.2489013671875, "fold_relative_rms": 1.4734298758867226e-07, "fold_max_absolute": 1.1920928955078125e-06, "group_oracle_error": 701.3026123046875}
+{"kind": "readout", "corpus": "pg19", "i": 0, "layer": 1, "arm": "feedback", "baseline": 2115.249267578125, "squared_error": 1985.3358154296875, "fold_relative_rms": 1.6095219734779675e-07, "fold_max_absolute": 1.1920928955078125e-06, "group_oracle_error": 979.5950927734375}
+{"kind": "readout", "corpus": "pg19", "i": 1, "layer": 1, "arm": "feedback", "baseline": 1973.24072265625, "squared_error": 1849.030029296875, "fold_relative_rms": 1.6328115748365235e-07, "fold_max_absolute": 1.0728836059570312e-06, "group_oracle_error": 960.46142578125}
+{"kind": "readout", "corpus": "pg19", "i": 2, "layer": 1, "arm": "feedback", "baseline": 1984.3822021484375, "squared_error": 1884.70458984375, "fold_relative_rms": 1.6588222706559463e-07, "fold_max_absolute": 1.430511474609375e-06, "group_oracle_error": 979.971435546875}
+{"kind": "readout", "corpus": "pg19", "i": 3, "layer": 1, "arm": "feedback", "baseline": 2934.56591796875, "squared_error": 2659.580322265625, "fold_relative_rms": 1.583644291258679e-07, "fold_max_absolute": 1.430511474609375e-06, "group_oracle_error": 1424.3564453125}
+{"kind": "fit", "layer": 1, "arm": "second_query", "epoch": 1, "training_explained": -0.001504659652709961}
+{"kind": "fit", "layer": 1, "arm": "second_query", "epoch": 2, "training_explained": 0.13026511669158936}
+{"kind": "fit", "layer": 1, "arm": "second_query", "epoch": 3, "training_explained": 0.18049126863479614}
+{"kind": "fit", "layer": 1, "arm": "second_query", "epoch": 4, "training_explained": 0.20758074522018433}
+{"kind": "readout", "corpus": "wiki", "i": 32, "layer": 1, "arm": "second_query", "baseline": 1356.8857421875, "squared_error": 1315.373779296875}
+{"kind": "readout", "corpus": "wiki", "i": 33, "layer": 1, "arm": "second_query", "baseline": 1575.9835205078125, "squared_error": 1383.616943359375}
+{"kind": "readout", "corpus": "wiki", "i": 34, "layer": 1, "arm": "second_query", "baseline": 1842.8502197265625, "squared_error": 1673.3460693359375}
+{"kind": "readout", "corpus": "wiki", "i": 35, "layer": 1, "arm": "second_query", "baseline": 1711.140380859375, "squared_error": 1569.998779296875}
+{"kind": "readout", "corpus": "wiki", "i": 36, "layer": 1, "arm": "second_query", "baseline": 1581.74658203125, "squared_error": 1325.562255859375}
+{"kind": "readout", "corpus": "wiki", "i": 37, "layer": 1, "arm": "second_query", "baseline": 1121.42724609375, "squared_error": 1066.149658203125}
+{"kind": "readout", "corpus": "wiki", "i": 38, "layer": 1, "arm": "second_query", "baseline": 1587.864990234375, "squared_error": 1431.9189453125}
+{"kind": "readout", "corpus": "wiki", "i": 39, "layer": 1, "arm": "second_query", "baseline": 1373.8193359375, "squared_error": 1298.95703125}
+{"kind": "readout", "corpus": "pg19", "i": 0, "layer": 1, "arm": "second_query", "baseline": 2115.249267578125, "squared_error": 2113.70166015625}
+{"kind": "readout", "corpus": "pg19", "i": 1, "layer": 1, "arm": "second_query", "baseline": 1973.24072265625, "squared_error": 1913.37890625}
+{"kind": "readout", "corpus": "pg19", "i": 2, "layer": 1, "arm": "second_query", "baseline": 1984.3822021484375, "squared_error": 1958.317626953125}
+{"kind": "readout", "corpus": "pg19", "i": 3, "layer": 1, "arm": "second_query", "baseline": 2934.56591796875, "squared_error": 2846.5185546875}
+{"kind": "fit", "layer": 2, "arm": "static", "epoch": 1, "training_explained": 0.046414971351623535}
+{"kind": "fit", "layer": 2, "arm": "static", "epoch": 2, "training_explained": 0.08474332094192505}
+{"kind": "fit", "layer": 2, "arm": "static", "epoch": 3, "training_explained": 0.10820674896240234}
+{"kind": "fit", "layer": 2, "arm": "static", "epoch": 4, "training_explained": 0.12648272514343262}
+{"kind": "readout", "corpus": "wiki", "i": 32, "layer": 2, "arm": "static", "baseline": 604.6038208007812, "squared_error": 550.217529296875}
+{"kind": "readout", "corpus": "wiki", "i": 33, "layer": 2, "arm": "static", "baseline": 842.0074462890625, "squared_error": 778.72607421875}
+{"kind": "readout", "corpus": "wiki", "i": 34, "layer": 2, "arm": "static", "baseline": 629.1378784179688, "squared_error": 604.6131591796875}
+{"kind": "readout", "corpus": "wiki", "i": 35, "layer": 2, "arm": "static", "baseline": 851.3333740234375, "squared_error": 757.5856323242188}
+{"kind": "readout", "corpus": "wiki", "i": 36, "layer": 2, "arm": "static", "baseline": 679.6185913085938, "squared_error": 597.3324584960938}
+{"kind": "readout", "corpus": "wiki", "i": 37, "layer": 2, "arm": "static", "baseline": 424.1851806640625, "squared_error": 411.3445129394531}
+{"kind": "readout", "corpus": "wiki", "i": 38, "layer": 2, "arm": "static", "baseline": 909.2921752929688, "squared_error": 893.27978515625}
+{"kind": "readout", "corpus": "wiki", "i": 39, "layer": 2, "arm": "static", "baseline": 559.9271240234375, "squared_error": 524.6663818359375}
+{"kind": "readout", "corpus": "pg19", "i": 0, "layer": 2, "arm": "static", "baseline": 944.6784057617188, "squared_error": 886.44189453125}
+{"kind": "readout", "corpus": "pg19", "i": 1, "layer": 2, "arm": "static", "baseline": 814.1968994140625, "squared_error": 810.627197265625}
+{"kind": "readout", "corpus": "pg19", "i": 2, "layer": 2, "arm": "static", "baseline": 926.6502075195312, "squared_error": 793.7085571289062}
+{"kind": "readout", "corpus": "pg19", "i": 3, "layer": 2, "arm": "static", "baseline": 1238.62158203125, "squared_error": 1186.8558349609375}
+{"kind": "fit", "layer": 2, "arm": "query", "epoch": 1, "training_explained": -0.023678302764892578}
+{"kind": "fit", "layer": 2, "arm": "query", "epoch": 2, "training_explained": 0.10771971940994263}
+{"kind": "fit", "layer": 2, "arm": "query", "epoch": 3, "training_explained": 0.15268069505691528}
+{"kind": "fit", "layer": 2, "arm": "query", "epoch": 4, "training_explained": 0.18161100149154663}
+{"kind": "readout", "corpus": "wiki", "i": 32, "layer": 2, "arm": "query", "baseline": 604.6038208007812, "squared_error": 568.75634765625}
+{"kind": "readout", "corpus": "wiki", "i": 33, "layer": 2, "arm": "query", "baseline": 842.0074462890625, "squared_error": 750.5909423828125}
+{"kind": "readout", "corpus": "wiki", "i": 34, "layer": 2, "arm": "query", "baseline": 629.1378784179688, "squared_error": 612.4898681640625}
+{"kind": "readout", "corpus": "wiki", "i": 35, "layer": 2, "arm": "query", "baseline": 851.3333740234375, "squared_error": 782.2313842773438}
+{"kind": "readout", "corpus": "wiki", "i": 36, "layer": 2, "arm": "query", "baseline": 679.6185913085938, "squared_error": 617.3568115234375}
+{"kind": "readout", "corpus": "wiki", "i": 37, "layer": 2, "arm": "query", "baseline": 424.1851806640625, "squared_error": 414.462158203125}
+{"kind": "readout", "corpus": "wiki", "i": 38, "layer": 2, "arm": "query", "baseline": 909.2921752929688, "squared_error": 881.0128173828125}
+{"kind": "readout", "corpus": "wiki", "i": 39, "layer": 2, "arm": "query", "baseline": 559.9271240234375, "squared_error": 537.9772338867188}
+{"kind": "readout", "corpus": "pg19", "i": 0, "layer": 2, "arm": "query", "baseline": 944.6784057617188, "squared_error": 941.427490234375}
+{"kind": "readout", "corpus": "pg19", "i": 1, "layer": 2, "arm": "query", "baseline": 814.1968994140625, "squared_error": 830.1714477539062}
+{"kind": "readout", "corpus": "pg19", "i": 2, "layer": 2, "arm": "query", "baseline": 926.6502075195312, "squared_error": 870.3070068359375}
+{"kind": "readout", "corpus": "pg19", "i": 3, "layer": 2, "arm": "query", "baseline": 1238.62158203125, "squared_error": 1212.88525390625}
+{"kind": "fit", "layer": 2, "arm": "feedback", "epoch": 1, "training_explained": -0.007610440254211426}
+{"kind": "fit", "layer": 2, "arm": "feedback", "epoch": 2, "training_explained": 0.13369804620742798}
+{"kind": "fit", "layer": 2, "arm": "feedback", "epoch": 3, "training_explained": 0.18831110000610352}
+{"kind": "fit", "layer": 2, "arm": "feedback", "epoch": 4, "training_explained": 0.22000974416732788}
+{"kind": "readout", "corpus": "wiki", "i": 32, "layer": 2, "arm": "feedback", "baseline": 604.6038208007812, "squared_error": 547.094482421875, "fold_relative_rms": 1.6996800411561708e-07, "fold_max_absolute": 2.1457672119140625e-06, "group_oracle_error": 229.83657836914062}
+{"kind": "readout", "corpus": "wiki", "i": 33, "layer": 2, "arm": "feedback", "baseline": 842.0074462890625, "squared_error": 753.7236328125, "fold_relative_rms": 1.6293705584757845e-07, "fold_max_absolute": 1.430511474609375e-06, "group_oracle_error": 338.590576171875}
+{"kind": "readout", "corpus": "wiki", "i": 34, "layer": 2, "arm": "feedback", "baseline": 629.1378784179688, "squared_error": 585.6480102539062, "fold_relative_rms": 1.7563324661296065e-07, "fold_max_absolute": 1.1920928955078125e-06, "group_oracle_error": 303.01739501953125}
+{"kind": "readout", "corpus": "wiki", "i": 35, "layer": 2, "arm": "feedback", "baseline": 851.3333740234375, "squared_error": 723.8086547851562, "fold_relative_rms": 1.5409551679113065e-07, "fold_max_absolute": 1.1920928955078125e-06, "group_oracle_error": 357.0150146484375}
+{"kind": "readout", "corpus": "wiki", "i": 36, "layer": 2, "arm": "feedback", "baseline": 679.6185913085938, "squared_error": 588.7905883789062, "fold_relative_rms": 1.6539979696972296e-07, "fold_max_absolute": 1.3113021850585938e-06, "group_oracle_error": 264.6849365234375}
+{"kind": "readout", "corpus": "wiki", "i": 37, "layer": 2, "arm": "feedback", "baseline": 424.1851806640625, "squared_error": 391.71588134765625, "fold_relative_rms": 1.7072788693894836e-07, "fold_max_absolute": 9.5367431640625e-07, "group_oracle_error": 167.79603576660156}
+{"kind": "readout", "corpus": "wiki", "i": 38, "layer": 2, "arm": "feedback", "baseline": 909.2921752929688, "squared_error": 890.045166015625, "fold_relative_rms": 1.6018447013266268e-07, "fold_max_absolute": 1.9073486328125e-06, "group_oracle_error": 428.0624084472656}
+{"kind": "readout", "corpus": "wiki", "i": 39, "layer": 2, "arm": "feedback", "baseline": 559.9271240234375, "squared_error": 516.4808959960938, "fold_relative_rms": 1.6331769359112513e-07, "fold_max_absolute": 9.5367431640625e-07, "group_oracle_error": 238.76333618164062}
+{"kind": "readout", "corpus": "pg19", "i": 0, "layer": 2, "arm": "feedback", "baseline": 944.6784057617188, "squared_error": 895.587646484375, "fold_relative_rms": 1.9500174630593392e-07, "fold_max_absolute": 1.6689300537109375e-06, "group_oracle_error": 363.39141845703125}
+{"kind": "readout", "corpus": "pg19", "i": 1, "layer": 2, "arm": "feedback", "baseline": 814.1968994140625, "squared_error": 831.9403076171875, "fold_relative_rms": 1.9223693925596308e-07, "fold_max_absolute": 2.6226043701171875e-06, "group_oracle_error": 353.43359375}
+{"kind": "readout", "corpus": "pg19", "i": 2, "layer": 2, "arm": "feedback", "baseline": 926.6502075195312, "squared_error": 829.6968994140625, "fold_relative_rms": 1.8913119959051983e-07, "fold_max_absolute": 1.1920928955078125e-06, "group_oracle_error": 340.85107421875}
+{"kind": "readout", "corpus": "pg19", "i": 3, "layer": 2, "arm": "feedback", "baseline": 1238.62158203125, "squared_error": 1208.151611328125, "fold_relative_rms": 1.837657919168123e-07, "fold_max_absolute": 1.430511474609375e-06, "group_oracle_error": 603.7791137695312}
+{"kind": "fit", "layer": 2, "arm": "second_query", "epoch": 1, "training_explained": -0.04195821285247803}
+{"kind": "fit", "layer": 2, "arm": "second_query", "epoch": 2, "training_explained": 0.12404298782348633}
+{"kind": "fit", "layer": 2, "arm": "second_query", "epoch": 3, "training_explained": 0.1906539797782898}
+{"kind": "fit", "layer": 2, "arm": "second_query", "epoch": 4, "training_explained": 0.23097771406173706}
+{"kind": "readout", "corpus": "wiki", "i": 32, "layer": 2, "arm": "second_query", "baseline": 604.6038208007812, "squared_error": 547.560791015625}
+{"kind": "readout", "corpus": "wiki", "i": 33, "layer": 2, "arm": "second_query", "baseline": 842.0074462890625, "squared_error": 803.3040771484375}
+{"kind": "readout", "corpus": "wiki", "i": 34, "layer": 2, "arm": "second_query", "baseline": 629.1378784179688, "squared_error": 607.2601318359375}
+{"kind": "readout", "corpus": "wiki", "i": 35, "layer": 2, "arm": "second_query", "baseline": 851.3333740234375, "squared_error": 755.5999755859375}
+{"kind": "readout", "corpus": "wiki", "i": 36, "layer": 2, "arm": "second_query", "baseline": 679.6185913085938, "squared_error": 617.3753662109375}
+{"kind": "readout", "corpus": "wiki", "i": 37, "layer": 2, "arm": "second_query", "baseline": 424.1851806640625, "squared_error": 432.78375244140625}
+{"kind": "readout", "corpus": "wiki", "i": 38, "layer": 2, "arm": "second_query", "baseline": 909.2921752929688, "squared_error": 912.216552734375}
+{"kind": "readout", "corpus": "wiki", "i": 39, "layer": 2, "arm": "second_query", "baseline": 559.9271240234375, "squared_error": 538.2955932617188}
+{"kind": "readout", "corpus": "pg19", "i": 0, "layer": 2, "arm": "second_query", "baseline": 944.6784057617188, "squared_error": 1038.2369384765625}
+{"kind": "readout", "corpus": "pg19", "i": 1, "layer": 2, "arm": "second_query", "baseline": 814.1968994140625, "squared_error": 859.875}
+{"kind": "readout", "corpus": "pg19", "i": 2, "layer": 2, "arm": "second_query", "baseline": 926.6502075195312, "squared_error": 886.7486572265625}
+{"kind": "readout", "corpus": "pg19", "i": 3, "layer": 2, "arm": "second_query", "baseline": 1238.62158203125, "squared_error": 1225.9871826171875}
+{"kind": "fit", "layer": 3, "arm": "static", "epoch": 1, "training_explained": 0.051835060119628906}
+{"kind": "fit", "layer": 3, "arm": "static", "epoch": 2, "training_explained": 0.08644115924835205}
+{"kind": "fit", "layer": 3, "arm": "static", "epoch": 3, "training_explained": 0.10398554801940918}
+{"kind": "fit", "layer": 3, "arm": "static", "epoch": 4, "training_explained": 0.11759167909622192}
+{"kind": "readout", "corpus": "wiki", "i": 32, "layer": 3, "arm": "static", "baseline": 536.6837158203125, "squared_error": 533.4999389648438}
+{"kind": "readout", "corpus": "wiki", "i": 33, "layer": 3, "arm": "static", "baseline": 924.4275512695312, "squared_error": 862.5368041992188}
+{"kind": "readout", "corpus": "wiki", "i": 34, "layer": 3, "arm": "static", "baseline": 832.6725463867188, "squared_error": 811.5797119140625}
+{"kind": "readout", "corpus": "wiki", "i": 35, "layer": 3, "arm": "static", "baseline": 771.0858154296875, "squared_error": 689.7487182617188}
+{"kind": "readout", "corpus": "wiki", "i": 36, "layer": 3, "arm": "static", "baseline": 865.23876953125, "squared_error": 789.8662109375}
+{"kind": "readout", "corpus": "wiki", "i": 37, "layer": 3, "arm": "static", "baseline": 442.849609375, "squared_error": 425.90533447265625}
+{"kind": "readout", "corpus": "wiki", "i": 38, "layer": 3, "arm": "static", "baseline": 978.6512451171875, "squared_error": 914.2711791992188}
+{"kind": "readout", "corpus": "wiki", "i": 39, "layer": 3, "arm": "static", "baseline": 643.8262329101562, "squared_error": 554.106689453125}
+{"kind": "readout", "corpus": "pg19", "i": 0, "layer": 3, "arm": "static", "baseline": 899.5474853515625, "squared_error": 869.3092041015625}
+{"kind": "readout", "corpus": "pg19", "i": 1, "layer": 3, "arm": "static", "baseline": 829.4775390625, "squared_error": 883.2122802734375}
+{"kind": "readout", "corpus": "pg19", "i": 2, "layer": 3, "arm": "static", "baseline": 833.2426147460938, "squared_error": 859.8194580078125}
+{"kind": "readout", "corpus": "pg19", "i": 3, "layer": 3, "arm": "static", "baseline": 1142.666259765625, "squared_error": 1088.605224609375}
+{"kind": "fit", "layer": 3, "arm": "query", "epoch": 1, "training_explained": 0.0015857219696044922}
+{"kind": "fit", "layer": 3, "arm": "query", "epoch": 2, "training_explained": 0.10068219900131226}
+{"kind": "fit", "layer": 3, "arm": "query", "epoch": 3, "training_explained": 0.1369560956954956}
+{"kind": "fit", "layer": 3, "arm": "query", "epoch": 4, "training_explained": 0.16224074363708496}
+{"kind": "readout", "corpus": "wiki", "i": 32, "layer": 3, "arm": "query", "baseline": 536.6837158203125, "squared_error": 541.000244140625}
+{"kind": "readout", "corpus": "wiki", "i": 33, "layer": 3, "arm": "query", "baseline": 924.4275512695312, "squared_error": 875.8170166015625}
+{"kind": "readout", "corpus": "wiki", "i": 34, "layer": 3, "arm": "query", "baseline": 832.6725463867188, "squared_error": 832.1466064453125}
+{"kind": "readout", "corpus": "wiki", "i": 35, "layer": 3, "arm": "query", "baseline": 771.0858154296875, "squared_error": 699.72119140625}
+{"kind": "readout", "corpus": "wiki", "i": 36, "layer": 3, "arm": "query", "baseline": 865.23876953125, "squared_error": 785.6346435546875}
+{"kind": "readout", "corpus": "wiki", "i": 37, "layer": 3, "arm": "query", "baseline": 442.849609375, "squared_error": 442.8150634765625}
+{"kind": "readout", "corpus": "wiki", "i": 38, "layer": 3, "arm": "query", "baseline": 978.6512451171875, "squared_error": 949.6123657226562}
+{"kind": "readout", "corpus": "wiki", "i": 39, "layer": 3, "arm": "query", "baseline": 643.8262329101562, "squared_error": 576.2603149414062}
+{"kind": "readout", "corpus": "pg19", "i": 0, "layer": 3, "arm": "query", "baseline": 899.5474853515625, "squared_error": 966.215576171875}
+{"kind": "readout", "corpus": "pg19", "i": 1, "layer": 3, "arm": "query", "baseline": 829.4775390625, "squared_error": 893.4671630859375}
+{"kind": "readout", "corpus": "pg19", "i": 2, "layer": 3, "arm": "query", "baseline": 833.2426147460938, "squared_error": 890.7457275390625}
+{"kind": "readout", "corpus": "pg19", "i": 3, "layer": 3, "arm": "query", "baseline": 1142.666259765625, "squared_error": 1187.58251953125}
+{"kind": "fit", "layer": 3, "arm": "feedback", "epoch": 1, "training_explained": 0.01645958423614502}
+{"kind": "fit", "layer": 3, "arm": "feedback", "epoch": 2, "training_explained": 0.12240427732467651}
+{"kind": "fit", "layer": 3, "arm": "feedback", "epoch": 3, "training_explained": 0.16293424367904663}
+{"kind": "fit", "layer": 3, "arm": "feedback", "epoch": 4, "training_explained": 0.1860836148262024}
+{"kind": "readout", "corpus": "wiki", "i": 32, "layer": 3, "arm": "feedback", "baseline": 536.6837158203125, "squared_error": 510.40936279296875, "fold_relative_rms": 1.6941828562266892e-07, "fold_max_absolute": 1.430511474609375e-06, "group_oracle_error": 247.65689086914062}
+{"kind": "readout", "corpus": "wiki", "i": 33, "layer": 3, "arm": "feedback", "baseline": 924.4275512695312, "squared_error": 869.106201171875, "fold_relative_rms": 1.5486421034438536e-07, "fold_max_absolute": 1.0728836059570312e-06, "group_oracle_error": 375.092041015625}
+{"kind": "readout", "corpus": "wiki", "i": 34, "layer": 3, "arm": "feedback", "baseline": 832.6725463867188, "squared_error": 774.044677734375, "fold_relative_rms": 1.674906258131159e-07, "fold_max_absolute": 8.344650268554688e-07, "group_oracle_error": 370.81683349609375}
+{"kind": "readout", "corpus": "wiki", "i": 35, "layer": 3, "arm": "feedback", "baseline": 771.0858154296875, "squared_error": 698.9903564453125, "fold_relative_rms": 1.5490937244067027e-07, "fold_max_absolute": 7.152557373046875e-07, "group_oracle_error": 342.67242431640625}
+{"kind": "readout", "corpus": "wiki", "i": 36, "layer": 3, "arm": "feedback", "baseline": 865.23876953125, "squared_error": 763.322509765625, "fold_relative_rms": 1.5818524445876392e-07, "fold_max_absolute": 7.152557373046875e-07, "group_oracle_error": 359.39642333984375}
+{"kind": "readout", "corpus": "wiki", "i": 37, "layer": 3, "arm": "feedback", "baseline": 442.849609375, "squared_error": 421.62554931640625, "fold_relative_rms": 1.6044984363361436e-07, "fold_max_absolute": 7.152557373046875e-07, "group_oracle_error": 184.55723571777344}
+{"kind": "readout", "corpus": "wiki", "i": 38, "layer": 3, "arm": "feedback", "baseline": 978.6512451171875, "squared_error": 900.0108032226562, "fold_relative_rms": 1.5787456675298017e-07, "fold_max_absolute": 1.1920928955078125e-06, "group_oracle_error": 471.4114685058594}
+{"kind": "readout", "corpus": "wiki", "i": 39, "layer": 3, "arm": "feedback", "baseline": 643.8262329101562, "squared_error": 543.3328857421875, "fold_relative_rms": 1.5849269630052731e-07, "fold_max_absolute": 7.152557373046875e-07, "group_oracle_error": 250.5210418701172}
+{"kind": "readout", "corpus": "pg19", "i": 0, "layer": 3, "arm": "feedback", "baseline": 899.5474853515625, "squared_error": 929.8504028320312, "fold_relative_rms": 1.8942010626687988e-07, "fold_max_absolute": 1.430511474609375e-06, "group_oracle_error": 365.61614990234375}
+{"kind": "readout", "corpus": "pg19", "i": 1, "layer": 3, "arm": "feedback", "baseline": 829.4775390625, "squared_error": 905.4412841796875, "fold_relative_rms": 1.8974091631207557e-07, "fold_max_absolute": 1.6689300537109375e-06, "group_oracle_error": 392.5060729980469}
+{"kind": "readout", "corpus": "pg19", "i": 2, "layer": 3, "arm": "feedback", "baseline": 833.2426147460938, "squared_error": 872.8746337890625, "fold_relative_rms": 2.0045939663759782e-07, "fold_max_absolute": 1.3113021850585938e-06, "group_oracle_error": 348.8089294433594}
+{"kind": "readout", "corpus": "pg19", "i": 3, "layer": 3, "arm": "feedback", "baseline": 1142.666259765625, "squared_error": 1102.4246826171875, "fold_relative_rms": 1.8962319359161484e-07, "fold_max_absolute": 1.430511474609375e-06, "group_oracle_error": 537.4508056640625}
+{"kind": "fit", "layer": 3, "arm": "second_query", "epoch": 1, "training_explained": 0.003203749656677246}
+{"kind": "fit", "layer": 3, "arm": "second_query", "epoch": 2, "training_explained": 0.13162797689437866}
+{"kind": "fit", "layer": 3, "arm": "second_query", "epoch": 3, "training_explained": 0.1837395429611206}
+{"kind": "fit", "layer": 3, "arm": "second_query", "epoch": 4, "training_explained": 0.2134268879890442}
+{"kind": "readout", "corpus": "wiki", "i": 32, "layer": 3, "arm": "second_query", "baseline": 536.6837158203125, "squared_error": 539.6547241210938}
+{"kind": "readout", "corpus": "wiki", "i": 33, "layer": 3, "arm": "second_query", "baseline": 924.4275512695312, "squared_error": 872.7680053710938}
+{"kind": "readout", "corpus": "wiki", "i": 34, "layer": 3, "arm": "second_query", "baseline": 832.6725463867188, "squared_error": 788.225341796875}
+{"kind": "readout", "corpus": "wiki", "i": 35, "layer": 3, "arm": "second_query", "baseline": 771.0858154296875, "squared_error": 703.39501953125}
+{"kind": "readout", "corpus": "wiki", "i": 36, "layer": 3, "arm": "second_query", "baseline": 865.23876953125, "squared_error": 761.2075805664062}
+{"kind": "readout", "corpus": "wiki", "i": 37, "layer": 3, "arm": "second_query", "baseline": 442.849609375, "squared_error": 418.073974609375}
+{"kind": "readout", "corpus": "wiki", "i": 38, "layer": 3, "arm": "second_query", "baseline": 978.6512451171875, "squared_error": 874.595947265625}
+{"kind": "readout", "corpus": "wiki", "i": 39, "layer": 3, "arm": "second_query", "baseline": 643.8262329101562, "squared_error": 565.6702270507812}
+{"kind": "readout", "corpus": "pg19", "i": 0, "layer": 3, "arm": "second_query", "baseline": 899.5474853515625, "squared_error": 955.0596923828125}
+{"kind": "readout", "corpus": "pg19", "i": 1, "layer": 3, "arm": "second_query", "baseline": 829.4775390625, "squared_error": 917.3978881835938}
+{"kind": "readout", "corpus": "pg19", "i": 2, "layer": 3, "arm": "second_query", "baseline": 833.2426147460938, "squared_error": 904.5492553710938}
+{"kind": "readout", "corpus": "pg19", "i": 3, "layer": 3, "arm": "second_query", "baseline": 1142.666259765625, "squared_error": 1269.508544921875}
+{"kind": "complete", "seconds": 76.33526746369898}

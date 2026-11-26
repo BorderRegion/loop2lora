@@ -1,0 +1,42 @@
+{
+  "repo": "ByteDance/Ouro-1.4B",
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "files": {
+    "config.json": {
+      "size": 1472,
+      "digest": "3c30cf9918b3a881cc2d020f490deb01b75556a8"
+    },
+    "configuration_ouro.py": {
+      "size": 11550,
+      "digest": "ed783160ba1a64292bb0b060bb0e2e920afbe3b2"
+    },
+    "merges.txt": {
+      "size": 466391,
+      "digest": "69503b13f727ba3812b6803e97442a6de05ef5eb"
+    },
+    "model.safetensors": {
+      "size": 2869336434,
+      "digest": "58872a72616c736595b8b7662079c5b12c5a162ec16eae94f21c348dfa9885af"
+    },
+    "modeling_ouro.py": {
+      "size": 33350,
+      "digest": "daf1cc7b84d22cf67dd903528240590a407e2d84"
+    },
+    "special_tokens_map.json": {
+      "size": 825,
+      "digest": "b4ba320a61e7ea7943bd8d0a11666e53820af952"
+    },
+    "tokenizer.json": {
+      "size": 3522644,
+      "digest": "5046b313b3e16fa14cd3662ef70c105b08c92092"
+    },
+    "tokenizer_config.json": {
+      "size": 4211,
+      "digest": "b5a0c01a64da3076bcbb3ea0251f57cf0c7af7d4"
+    },
+    "vocab.json": {
+      "size": 800656,
+      "digest": "6a22c055228041f2f7b055686644c157cb5d21fc"
+    }
+  }
+}

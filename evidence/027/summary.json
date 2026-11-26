@@ -1,0 +1,36 @@
+{
+  "wiki": {
+    "static": {
+      "explained": 0.07763690399449896
+    },
+    "query": {
+      "explained": 0.07289366432259747
+    },
+    "feedback": {
+      "explained": 0.10560247871722905,
+      "oracle_feasible": 0.5326242503279094,
+      "fold_max_rms": 1.7563324661296065e-07,
+      "fold_max_absolute": 2.1457672119140625e-06
+    },
+    "second_query": {
+      "explained": 0.09053344441126698
+    }
+  },
+  "pg19": {
+    "static": {
+      "explained": 0.050862164731478865
+    },
+    "query": {
+      "explained": 0.015412890365813392
+    },
+    "feedback": {
+      "explained": 0.04986177548642745,
+      "oracle_feasible": 0.5372186962908958,
+      "fold_max_rms": 2.0045939663759782e-07,
+      "fold_max_absolute": 2.6226043701171875e-06
+    },
+    "second_query": {
+      "explained": -0.0053996986883051434
+    }
+  }
+}
