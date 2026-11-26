@@ -40,8 +40,8 @@ class CompactBank(SharedPromptBank):
         if depth!=1 or self.buffers[24+layer] is not None:
             raise ValueError("unexpected immutable shallow source")
         pair = []
-        for x in (key,value):
-            pool = x.new_empty((1,x.shape[1],self.tail_start(4),x.shape[-1]))
+        for component,x in enumerate((key,value)):
+            pool = self.allocate_source(x,depth,layer,component,self.tail_start(4))
             pool[:,:,:self.cut].copy_(x[:,:,:self.cut])
             pool[:,:,self.tail_start(1):].zero_()
             pool[:,:,self.tail_start(1)].copy_(x[:,:,self.cut])

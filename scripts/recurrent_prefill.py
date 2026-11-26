@@ -58,14 +58,17 @@ class SharedPromptBank:
         self.offsets=[0]*96
         self.pos=self.cut
 
+    def allocate_source(self,sample,depth,layer,component,length):
+        return sample.new_empty((1,sample.shape[1],length,sample.shape[-1]))
+
     def store(self,depth,layer,key,value):
         consumers=[i for i,source in enumerate(self.sources[layer]) if source==depth]
         if not consumers or self.buffers[24*depth+layer] is not None:
             raise ValueError("unneeded or duplicate prefix write")
         length=self.cut+self.tail*len(consumers)
         pair=[]
-        for x in (key,value):
-            storage=x.new_empty((1,x.shape[1],length,x.shape[-1]))
+        for component,x in enumerate((key,value)):
+            storage=self.allocate_source(x,depth,layer,component,length)
             storage[:,:,:self.prefix].copy_(x)
             storage[:,:,self.prefix:].zero_()
             pair.append(storage)
