@@ -1,9 +1,10 @@
 # 已查先例
 
-2026-11-27 补查目标导向误差估计、记忆降阶、锚定分解和已发表的循环模型决策分差分析。冻结主干、跨轮替代、上下文/KV 依赖及等成本原生推理仍是部署对照。
+2026-11-27 补查目标导向误差估计、记忆降阶、循环决策分差、历史反馈的快速权重和稀疏分数的信息投影。冻结主干、跨轮替代、上下文/KV 依赖及等成本原生推理仍是部署对照。
 
 | 工作 | 已覆盖的机制及本实验的对照 |
 |---|---|
+| [Continuous Cache](https://arxiv.org/abs/1612.04426) · [Dynamic Evaluation](https://proceedings.mlr.press/v80/krause18a.html) · [Meta-Learning Fast Weight Language Models](https://aclanthology.org/2022.emnlp-main.661/) · [I-divergence](https://web.mit.edu/course/6/6.291/www/handouts/csiszar_Idiv.pdf) | 基于前文预测结果更新、按上下文读取词缓存及用线性注意力表达梯度更新均已有。E139/141 检验其输出空间的历史纠正能否代替冻结深轮，可部署读者未追上真实第五轮。E140 对任意 K 个 logit 的词址和分数同时放开，给出了全词表条件最优区间，并将选词损失从估分损失中分出。该条件界和实际模型质量评估属于不同交付。 |
 | [Prediction Dynamics in Depth-Recurrent Language Models](https://arxiv.org/abs/2609.21383) · [函数可观测性](https://pmc.ncbi.nlm.nih.gov/articles/PMC8740740/) · [带记忆的最优预测](https://doi.org/10.1016/S0167-2789(02)00446-3) · [锚定函数分解](https://web.maths.unsw.edu.au/~fkuo/pubs/ksww09-decomp.pdf) | 已有工作直接分析 Huginn/Ouro 深度中候选分差、共同平移、后验保持和前缀预测。降阶模型中的记忆、从观测重构目标及分离输入交互均已有数学理论。E137/138 干预具体循环的本词与前词 V，将同轮区域近似可加与跨轮可预测性分别量化，并用相同的实测观测求任意标量修正器的有限样本上界。这两项是机制诊断。 |
 | [LoopDuet](https://arxiv.org/abs/2611.07211) · [Loop-Behind](https://huggingface.co/blog/XijieGong/loop-behind-rethinking-where-extra-loops-pay-off-i) · [CALM](https://arxiv.org/abs/2207.07061) | 浅预填、边界加深、跨词完成深计算和置信早退均已有先例。E134–136 把换选项区分成改对、改错及换错，扣除共同前缀及二次读出，再让八轮的边界和分支消费者读取可从四轮题干实际生产的值坐标。秩 32 写入在独立任务诊断中没有给基础深边界带来净增。 |
 | [Loop-Behind 作者报告](https://huggingface.co/blog/XijieGong/loop-behind-rethinking-where-extra-loops-pay-off-i) · [ResFormer](https://arxiv.org/abs/2410.17897) · [Looped Latent Attention](https://arxiv.org/abs/2607.15456) | 跨词异步完成深轮、浅读出读深缓存、跨层值残差及已算深值的压缩已有先例。E132 在相同的当前查询与键定义下分离自身、近八词、远词及因果错配的 V 更新，沿各自路径复算输出。后续的潜在差别是从已经执行的浅轮直接产生有用的深值观测，须与不给新信息的深度复用和真正的深缓存比较。 |

@@ -1,0 +1,36 @@
+{
+  "raw_sha256": "8b6b419ccd76c8184bbe5850e826693a7c664e563067298522d1f55711e1b850",
+  "score_capture_sha256": "65c304e89619ff057a5dca885e38651a3a193ca5f38b2ec6b237cb06b6ec3be6",
+  "methods": {
+    "current": {
+      "max_kl_error": 7.212107214549235e-06,
+      "max_nll_error": 6.644284820112034e-07,
+      "wrong_winner": 0,
+      "positions": 896
+    },
+    "uniform": {
+      "max_kl_error": 7.212153456226389e-06,
+      "max_nll_error": 6.652322692701773e-07,
+      "wrong_winner": 0,
+      "positions": 896
+    },
+    "reversed": {
+      "max_kl_error": 7.212565042102881e-06,
+      "max_nll_error": 6.640778433819605e-07,
+      "wrong_winner": 0,
+      "positions": 896
+    },
+    "routed": {
+      "max_kl_error": 7.21924709790045e-06,
+      "max_nll_error": 6.648419397237149e-07,
+      "wrong_winner": 0,
+      "positions": 896
+    },
+    "oracle": {
+      "max_kl_error": 4.495345230670633e-06,
+      "max_nll_error": 2.2541643945217515e-05,
+      "wrong_winner": 0,
+      "positions": 896
+    }
+  }
+}
