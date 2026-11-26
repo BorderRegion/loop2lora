@@ -1,0 +1,104 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "books": {
+    "test/6941.txt": {
+      "arms": {
+        "native": {
+          "kl": 0.0,
+          "nll_excess": 0.0,
+          "quality": true,
+          "top_matches": 63
+        },
+        "full_third": {
+          "kl": 0.014368879016945443,
+          "nll_excess": -0.04825513281326811,
+          "quality": true,
+          "top_matches": 60
+        },
+        "omitted_exact": {
+          "kl": 0.016028988553270687,
+          "nll_excess": -0.04799448038448602,
+          "quality": true,
+          "top_matches": 59
+        },
+        "selected_exact": {
+          "kl": 0.03206427486723456,
+          "nll_excess": -0.03986951397290261,
+          "quality": false,
+          "top_matches": 58
+        },
+        "selected_both_depths": {
+          "kl": 0.019601086780127504,
+          "nll_excess": 0.007971227570658176,
+          "quality": true,
+          "top_matches": 58
+        },
+        "paid": {
+          "kl": 0.03489854195028047,
+          "nll_excess": -0.04140207885488746,
+          "quality": false,
+          "top_matches": 58
+        }
+      },
+      "on_paid_fix_selected": 0.002834267083045912,
+      "on_paid_fix_omitted": 0.018869553397009783,
+      "on_exact_omitted_fix_selected": 0.0016601095363252445,
+      "on_exact_selected_fix_omitted": 0.017695395850289116,
+      "interaction": 0.0011741575467206673,
+      "fraction_of_gap_closed_fixing_omitted": 0.9191360549018249,
+      "extra_fourth_reduction": 0.012463188087107054
+    },
+    "test/28988.txt": {
+      "arms": {
+        "native": {
+          "kl": 0.0,
+          "nll_excess": 0.0,
+          "quality": true,
+          "top_matches": 63
+        },
+        "full_third": {
+          "kl": 0.005104636400495738,
+          "nll_excess": -0.011508041761293686,
+          "quality": true,
+          "top_matches": 61
+        },
+        "omitted_exact": {
+          "kl": 0.00578483434643449,
+          "nll_excess": -0.007542164021795124,
+          "quality": true,
+          "top_matches": 61
+        },
+        "selected_exact": {
+          "kl": 0.009067412522351931,
+          "nll_excess": -0.007276535562911906,
+          "quality": true,
+          "top_matches": 60
+        },
+        "selected_both_depths": {
+          "kl": 0.005360045835046781,
+          "nll_excess": 0.005434983554399271,
+          "quality": true,
+          "top_matches": 59
+        },
+        "paid": {
+          "kl": 0.009069505736270292,
+          "nll_excess": -0.0025137304209299563,
+          "quality": true,
+          "top_matches": 59
+        }
+      },
+      "on_paid_fix_selected": 2.0932139183603427e-06,
+      "on_paid_fix_omitted": 0.003284671389835802,
+      "on_exact_omitted_fix_selected": 0.0006801979459387514,
+      "on_exact_selected_fix_omitted": 0.003962776121856193,
+      "interaction": -0.000678104732020391,
+      "fraction_of_gap_closed_fixing_omitted": 0.8284437926361394,
+      "extra_fourth_reduction": 0.0037073666873051504
+    }
+  },
+  "complete": {
+    "kind": "complete",
+    "seconds": 154.99436708400026,
+    "reason": null
+  }
+}
