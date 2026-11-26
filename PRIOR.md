@@ -38,5 +38,7 @@
 | [Efficient Attention via Control Variates](https://arxiv.org/abs/2302.04542) | 已用控制变量解释和改进随机特征注意力。控制变量这一思想已有先例。E033/034 检验的是冻结循环模型同一物理层的两次实际访问，在同一批真实历史词上作配对估计，并利用已精确读过的上轮远端均值。其额外作用必须超过只更新远端质量的方案。 |
 | [LazyLLM](https://arxiv.org/abs/2407.14057) · [FlashLoop](https://arxiv.org/abs/2609.29812) · [WISE](https://arxiv.org/abs/2609.27373) | LazyLLM 随生成步选择哪些历史词要计算，FlashLoop 跨循环按状态变化稀疏更新，WISE 从早轮取得后续块支撑。E036 仅问给定一个具体稀疏图和末端输出时，反向追踪结构依赖能省掉多少必要算术，与常规执行同一张图比较。 |
 | [Quest](https://proceedings.mlr.press/v235/tang24l.html) · [TokenSelect](https://aclanthology.org/2025.emnlp-main.1079/) · [Transformers KV cache](https://huggingface.co/docs/transformers/v4.55.4/kv_cache) | 按当前查询选择缓存页、利用相邻查询相似性复用所选位置、以预留的固定形状执行均有先例。E037/038 量化简单基线在真实循环模型上不同寻址和布局的质量、时延差别。仅重复跨词选块或固定形状无法作为新贡献。 |
+| [DuoAttention](https://arxiv.org/abs/2410.10819) · [RazorAttention](https://arxiv.org/abs/2407.15891) · [WISE](https://arxiv.org/abs/2609.27373) | 用少数检索头保留全历史，以及用多轮发现工作集都已有。E041 在自然 Ouro 长前缀上把相同的 24 次晚轮全读给不同物理层或整个第二轮，同时以普通加宽选块为对照。静态分配本身不能用作独创性结论。 |
+| [Prism Attention](https://arxiv.org/abs/2610.22985) · [LatentIndex](https://arxiv.org/abs/2610.04635) · [Reuse Transformers](https://arxiv.org/abs/2110.06821) | 跨层复用并细化候选、共享连续索引表示再由每层选择、复用多个注意力头的已有得分均有先例。若做跨循环索引，必须指出循环结构提供了哪些可独立验证的新信息。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。当前尚无可主张的新颖性结论。

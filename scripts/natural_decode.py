@@ -4,6 +4,7 @@ import argparse
 from contextlib import nullcontext
 import json
 from pathlib import Path
+from tempfile import NamedTemporaryFile
 from time import perf_counter
 from unittest.mock import patch
 
@@ -54,9 +55,26 @@ class NaturalBank:
         return self.pos
 
 
-def prefill(model, source, ids, limit, device, loops=4):
+def prefill(model, source, ids, limit, device, loops=4, snapshot_dir=None):
     model.model.total_ut_steps = loops
     bank = NaturalBank(len(ids), limit)
+    snapshot = None
+    if snapshot_dir is not None:
+        snapshot_dir.mkdir(parents=True,exist_ok=True)
+        key = f"{REV}-{digest(ids)}-{limit}-{loops}-bf16"
+        snapshot = snapshot_dir/(key+".pt")
+        if snapshot.is_file():
+            saved = torch.load(snapshot,map_location="cpu",weights_only=True,mmap=True)
+            if saved["key"] != key:
+                raise ValueError("unexpected cached prompt")
+            bank.buffers = saved["buffers"]
+            shape = (1,model.config.num_key_value_heads,limit,
+                     model.config.hidden_size//model.config.num_attention_heads)
+            if any(len(pair)!=2 or any(t.shape!=shape or t.dtype!=torch.bfloat16 for t in pair)
+                   for pair in bank.buffers):
+                raise ValueError("unexpected cache tensors")
+            bank.upload(device,24*loops)
+            return bank
     dense = FirstLoop(len(ids), selected_layers=())
 
     def collect(module, q, k, v, mask, scaling, **kwargs):
@@ -72,17 +90,26 @@ def prefill(model, source, ids, limit, device, loops=4):
     del states
     if device == "musa":
         torch.musa.empty_cache()
+    if snapshot is not None:
+        with NamedTemporaryFile(dir=snapshot_dir,suffix=".partial",delete=False) as f:
+            temporary = Path(f.name)
+        try:
+            torch.save(dict(key=key,buffers=bank.buffers),temporary)
+            temporary.replace(snapshot)
+        finally:
+            temporary.unlink(missing_ok=True)
     bank.upload(device,24*loops)
     return bank
 
 
 class SparseDecode:
-    def __init__(self, native, mode, capacity, heads, device, padded=False):
+    def __init__(self, native, mode, capacity, heads, device, padded=False,remote_tokens=512):
         self.native = native
         self.mode = mode
         self.positions = torch.arange(capacity, device=device)
         self.heads = torch.arange(heads, device=device)[:, None]
         self.padded = padded
+        self.remote_tokens = remote_tokens
 
     def begin(self, pos):
         self.count = 0
@@ -90,6 +117,13 @@ class SparseDecode:
         self.local = (pos//16 - 1)*16
         self.end = pos+1
         self.near = torch.cat((self.positions[:16], self.positions[self.local:self.end]))
+
+    def remember(self,layer,prob):
+        mass = prob[0,:,0,16:self.local].reshape(prob.shape[1],-1,8).sum(-1)
+        blocks = min(self.remote_tokens//8,mass.shape[1])
+        block_ids = mass.topk(blocks,dim=-1).indices.sort(-1).values
+        far = (16 + block_ids[:,:,None]*8 + self.positions[:8]).flatten(1)
+        self.support[layer] = torch.cat((self.near.expand(prob.shape[1],-1),far),dim=1)
 
     def __call__(self, module, q, k, v, mask, scaling, dropout=0., **kwargs):
         layer = module.layer_idx
@@ -108,13 +142,10 @@ class SparseDecode:
             prob = scores.float().softmax(-1)
             if self.mode == "recent4":
                 return (prob.to(v.dtype) @ v).transpose(1,2).contiguous(), None
-            mass = prob[0,:,0,16:self.local].reshape(q.shape[1],-1,8).sum(-1)
-            block_ids = mass.topk(64,dim=-1).indices.sort(-1).values
-            far = (16 + block_ids[:,:,None]*8 + self.positions[:8]).flatten(1)
-            self.support[layer] = torch.cat((self.near.expand(q.shape[1],-1), far),dim=1)
+            self.remember(layer,prob)
             return (prob.to(v.dtype) @ v).transpose(1,2).contiguous(), None
         if self.mode == "recent4":
-            oldest = self.local - 512
+            oldest = max(16,self.local - self.remote_tokens)
             kk = torch.cat((k[:,:,:16],k[:,:,oldest:self.end]), dim=2)
             vv = torch.cat((v[:,:,:16],v[:,:,oldest:self.end]), dim=2)
         else:
