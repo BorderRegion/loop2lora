@@ -1,0 +1,72 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "seconds": 81.91485341219231,
+  "control_seconds": 79.70899546239525,
+  "common": [
+    "0-0-0",
+    "0-1-1"
+  ],
+  "end_reason": "fewer than three jointly reversible questions",
+  "original_matches": {
+    "dense": 4,
+    "native": 4
+  },
+  "arms": {
+    "dense": {
+      "reversals": 3,
+      "queries": {
+        "0-0-0": {
+          "reverses": true,
+          "mean_margin": 3.75,
+          "free_correct": 0
+        },
+        "0-0-1": {
+          "reverses": false,
+          "mean_margin": 0.8437496423721313,
+          "free_correct": 0
+        },
+        "0-1-0": {
+          "reverses": true,
+          "mean_margin": 9.328125,
+          "free_correct": 2
+        },
+        "0-1-1": {
+          "reverses": true,
+          "mean_margin": 6.65625,
+          "free_correct": 2
+        }
+      },
+      "mean_margin": 5.144531160593033,
+      "free_correct": 4,
+      "max_original_margin_diff": 0.03125028032809496
+    },
+    "native": {
+      "reversals": 2,
+      "queries": {
+        "0-0-0": {
+          "reverses": true,
+          "mean_margin": 6.15625,
+          "free_correct": 2
+        },
+        "0-0-1": {
+          "reverses": false,
+          "mean_margin": 1.28125,
+          "free_correct": 0
+        },
+        "0-1-0": {
+          "reverses": false,
+          "mean_margin": 5.5,
+          "free_correct": 1
+        },
+        "0-1-1": {
+          "reverses": true,
+          "mean_margin": 3.5625,
+          "free_correct": 2
+        }
+      },
+      "mean_margin": 4.125,
+      "free_correct": 5,
+      "max_original_margin_diff": 0.3437500330619514
+    }
+  }
+}

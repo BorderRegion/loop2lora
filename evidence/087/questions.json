@@ -1,0 +1,21 @@
+{
+  "questions_hash": "11beedb5b2bdfe1270fa39c1eb2c1836b54ee7ba1512d87a4e1778d8e56c252c",
+  "name": "test/45313.txt",
+  "source_token_sha256": "72d593de18f5be6f02c42f2d62c64f5f8b6924de667f31bc97ea80c8c84c3263",
+  "variants": [
+    "87cbae24767e2c725d3833dd639f4b68131d83e41e6fed8b1c0fcb3bba71317c",
+    "f0feba3b4ca9c21af14e137a3964649788a2096ccd068b8d469252c0b5c85a90"
+  ],
+  "positions": [
+    2315,
+    11407,
+    13920,
+    26643
+  ],
+  "queries": [
+    "0-0-0",
+    "0-0-1",
+    "0-1-0",
+    "0-1-1"
+  ]
+}

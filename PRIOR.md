@@ -67,5 +67,6 @@
 | [DropKV](https://arxiv.org/abs/2610.22130) · [FlashLoop 附录 D](https://arxiv.org/html/2609.29812v2) | 按删除单项的注意力输出扰动评分，以及按上一轮归一化隐藏状态变化挑选实算词，都有直接先例。E079 用两个已算循环，把当前块替换成较浅 K/V 并重新归一化，检验这种变化能否预测哪些行值得真正深化。对照包括相同查询的块删除扰动、注意质量及 FlashLoop 的行评分。 |
 | [FlashInfer](https://arxiv.org/abs/2501.01005) · [FlexAttention](https://arxiv.org/abs/2412.05496) · [ContiguousKV](https://arxiv.org/abs/2601.13631) | 通用块稀疏/变长注意力内核规划，以及让连续块选择与 I/O 粒度匹配已有先例。E080/081 固定循环预填的实际刷新行，考察用现有稠密融合算子时，分散查询、矩形前缀和补齐的因果三角怎样影响同一模型的整请求。 |
 | [LoopDuet，§2–3](https://arxiv.org/html/2611.07211v1) · [FlashLoop，附录 D](https://arxiv.org/html/2609.29812v2) · [FastKV](https://aclanthology.org/2026.findings-acl.1610/) | LoopDuet 已实现浅预填、完整末提示词与解码，并给出按物理层继承最后计算 KV 的定义。FlashLoop 已对 Ouro 后两轮稀疏更新、让未更新词复用原 KV，仅为活动词存放新内容。FastKV 研究浅层所有词参与、入选词继续向深层传播。E084 单独检验在相同因果词对与行数约束下，更换每八层的刷新地址能保留多少额外的续词分布。 |
+| [RULER](https://arxiv.org/abs/2404.06654) · [QUEST](https://proceedings.mlr.press/v235/tang24l.html) · [REST](https://aclanthology.org/2024.naacl-long.88/) | 长文检索与变量追踪任务、按当前查询选择值得访问的历史页、按上下文匹配查出候选续词均有先例。E085/087/088 交换材料中的真实答案，固定冻结模型与问题词状态来确定稀疏循环读出在哪一步失去回答能力。逐字引文的精确匹配和直接复制答案是现成基线。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。目前尚无可主张的新颖性结论。
