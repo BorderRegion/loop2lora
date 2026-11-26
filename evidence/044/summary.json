@@ -1,0 +1,370 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "seconds": 60.66147521790117,
+  "books": {
+    "test/45313.txt": {
+      "methods": {
+        "anchor": {
+          "relative_to_first_head": 1.0,
+          "error_fraction_of_output": 0.05473346418391482,
+          "retained_mass": 0.8307602920879921
+        },
+        "wide": {
+          "relative_to_first_head": 0.6464230969367086,
+          "error_fraction_of_output": 0.03538097542384064,
+          "retained_mass": 0.8564003283778826
+        },
+        "refine": {
+          "relative_to_first_head": 0.6893160327031367,
+          "error_fraction_of_output": 0.03772865438735539,
+          "retained_mass": 0.8496213052421808
+        },
+        "current": {
+          "relative_to_first_head": 0.5762953373188474,
+          "error_fraction_of_output": 0.03154264020449824,
+          "retained_mass": 0.8570867069065571
+        },
+        "full_fit": {
+          "relative_to_first_head": 0.8845641140326844,
+          "error_fraction_of_output": 0.04841525825378428,
+          "retained_mass": 0.8366410837819179
+        },
+        "probe_fit": {
+          "relative_to_first_head": 0.9990803927359024,
+          "error_fraction_of_output": 0.05468313089266207,
+          "retained_mass": 0.8299506033460299
+        },
+        "shift_fit": {
+          "relative_to_first_head": 2.9904338259488785,
+          "error_fraction_of_output": 0.16367680270694032,
+          "retained_mass": 0.7369113309929768
+        }
+      },
+      "r2": {
+        "univariate": 0.7098827300408023,
+        "full_fit": 0.7737719489449196,
+        "probe_fit": 0.7022137369744177,
+        "shift_fit": 0.21074241862082393
+      },
+      "by_depth": {
+        "2": {
+          "methods": {
+            "anchor": {
+              "relative_to_first_head": 1.0,
+              "error_fraction_of_output": 0.03963087080225256,
+              "retained_mass": 0.8586812149733305
+            },
+            "wide": {
+              "relative_to_first_head": 0.6125388244718344,
+              "error_fraction_of_output": 0.02427544701400693,
+              "retained_mass": 0.8834111038595438
+            },
+            "refine": {
+              "relative_to_first_head": 0.7469651304532566,
+              "error_fraction_of_output": 0.029602878578780745,
+              "retained_mass": 0.872387120500207
+            },
+            "current": {
+              "relative_to_first_head": 0.7117982910358391,
+              "error_fraction_of_output": 0.02820918610930551,
+              "retained_mass": 0.8749719802290201
+            },
+            "full_fit": {
+              "relative_to_first_head": 0.9106299650507007,
+              "error_fraction_of_output": 0.036089058493584084,
+              "retained_mass": 0.8628405816853046
+            },
+            "probe_fit": {
+              "relative_to_first_head": 0.9985990355184768,
+              "error_fraction_of_output": 0.039575349359886776,
+              "retained_mass": 0.8578085526823997
+            },
+            "shift_fit": {
+              "relative_to_first_head": 3.698599529301088,
+              "error_fraction_of_output": 0.14657872009500356,
+              "retained_mass": 0.764707064256072
+            }
+          },
+          "r2": {
+            "univariate": 0.7904710317081368,
+            "full_fit": 0.8347518810817149,
+            "probe_fit": 0.7854406812017014,
+            "shift_fit": 0.21379321389475442
+          }
+        },
+        "3": {
+          "methods": {
+            "anchor": {
+              "relative_to_first_head": 1.0,
+              "error_fraction_of_output": 0.058584266870541066,
+              "retained_mass": 0.8288956340402365
+            },
+            "wide": {
+              "relative_to_first_head": 0.6469665670219811,
+              "error_fraction_of_output": 0.03790206201873353,
+              "retained_mass": 0.8539833705872297
+            },
+            "refine": {
+              "relative_to_first_head": 0.6757696796936445,
+              "error_fraction_of_output": 0.03958947125819253,
+              "retained_mass": 0.8497286476194859
+            },
+            "current": {
+              "relative_to_first_head": 0.5508611274169414,
+              "error_fraction_of_output": 0.03227179529720122,
+              "retained_mass": 0.8589740004390478
+            },
+            "full_fit": {
+              "relative_to_first_head": 0.8623771484505786,
+              "error_fraction_of_output": 0.0505217330078849,
+              "retained_mass": 0.8359164111316204
+            },
+            "probe_fit": {
+              "relative_to_first_head": 1.000878744519269,
+              "error_fraction_of_output": 0.058635747473968956,
+              "retained_mass": 0.8282917533069849
+            },
+            "shift_fit": {
+              "relative_to_first_head": 2.9735466966711703,
+              "error_fraction_of_output": 0.17420305322979968,
+              "retained_mass": 0.7323156949132681
+            }
+          },
+          "r2": {
+            "univariate": 0.6821245854191098,
+            "full_fit": 0.7520779000522654,
+            "probe_fit": 0.6724818046313771,
+            "shift_fit": 0.20928014019748067
+          }
+        },
+        "4": {
+          "methods": {
+            "anchor": {
+              "relative_to_first_head": 1.0,
+              "error_fraction_of_output": 0.06552876110156812,
+              "retained_mass": 0.8047040272504091
+            },
+            "wide": {
+              "relative_to_first_head": 0.6655790928724699,
+              "error_fraction_of_output": 0.043614573371038495,
+              "retained_mass": 0.8318065106868744
+            },
+            "refine": {
+              "relative_to_first_head": 0.6674579858540121,
+              "error_fraction_of_output": 0.04373769490036138,
+              "retained_mass": 0.8267481476068497
+            },
+            "current": {
+              "relative_to_first_head": 0.5194708698566903,
+              "error_fraction_of_output": 0.03404028253006284,
+              "retained_mass": 0.8373141400516033
+            },
+            "full_fit": {
+              "relative_to_first_head": 0.8883396423695039,
+              "error_fraction_of_output": 0.05821179620188367,
+              "retained_mass": 0.8111662585288286
+            },
+            "probe_fit": {
+              "relative_to_first_head": 0.9978298324502235,
+              "error_fraction_of_output": 0.06538655271064843,
+              "retained_mass": 0.8037515040487051
+            },
+            "shift_fit": {
+              "relative_to_first_head": 2.594783865306482,
+              "error_fraction_of_output": 0.17003297201987197,
+              "retained_mass": 0.7137112338095903
+            }
+          },
+          "r2": {
+            "univariate": 0.6570525729951602,
+            "full_fit": 0.7344860657007786,
+            "probe_fit": 0.6487187250901747,
+            "shift_fit": 0.20915390177023677
+          }
+        }
+      }
+    },
+    "test/30312.txt": {
+      "methods": {
+        "anchor": {
+          "relative_to_first_head": 1.0,
+          "error_fraction_of_output": 0.05442967159842214,
+          "retained_mass": 0.8212568604697784
+        },
+        "wide": {
+          "relative_to_first_head": 0.5913374654430124,
+          "error_fraction_of_output": 0.03218630404790646,
+          "retained_mass": 0.8513018606851498
+        },
+        "refine": {
+          "relative_to_first_head": 0.6861262330075777,
+          "error_fraction_of_output": 0.03734562553766493,
+          "retained_mass": 0.8414095242818197
+        },
+        "current": {
+          "relative_to_first_head": 0.617562162461403,
+          "error_fraction_of_output": 0.03361370569438559,
+          "retained_mass": 0.8467789472391208
+        },
+        "full_fit": {
+          "relative_to_first_head": 0.8361075868058273,
+          "error_fraction_of_output": 0.04550906137079041,
+          "retained_mass": 0.8277440443634987
+        },
+        "probe_fit": {
+          "relative_to_first_head": 0.939902645690731,
+          "error_fraction_of_output": 0.05115859233943461,
+          "retained_mass": 0.8211905683080355
+        },
+        "shift_fit": {
+          "relative_to_first_head": 2.9157885848647878,
+          "error_fraction_of_output": 0.15870541512461842,
+          "retained_mass": 0.7287869667634368
+        }
+      },
+      "r2": {
+        "univariate": 0.7270777602149028,
+        "full_fit": 0.7835678740285283,
+        "probe_fit": 0.7184083526897419,
+        "shift_fit": 0.2708795408557239
+      },
+      "by_depth": {
+        "2": {
+          "methods": {
+            "anchor": {
+              "relative_to_first_head": 1.0,
+              "error_fraction_of_output": 0.04661930417902416,
+              "retained_mass": 0.8383724261075258
+            },
+            "wide": {
+              "relative_to_first_head": 0.586614884033728,
+              "error_fraction_of_output": 0.027347577714711344,
+              "retained_mass": 0.8673343770205975
+            },
+            "refine": {
+              "relative_to_first_head": 0.7201529692533817,
+              "error_fraction_of_output": 0.03357303032905083,
+              "retained_mass": 0.8547844234853983
+            },
+            "current": {
+              "relative_to_first_head": 0.6616455000244174,
+              "error_fraction_of_output": 0.03084545282432085,
+              "retained_mass": 0.8582444302737713
+            },
+            "full_fit": {
+              "relative_to_first_head": 0.8459200460282423,
+              "error_fraction_of_output": 0.03943620393692474,
+              "retained_mass": 0.8436916563659906
+            },
+            "probe_fit": {
+              "relative_to_first_head": 0.9426550336007308,
+              "error_fraction_of_output": 0.043945921747320704,
+              "retained_mass": 0.8385164681822062
+            },
+            "shift_fit": {
+              "relative_to_first_head": 3.313134850071321,
+              "error_fraction_of_output": 0.15445604136160052,
+              "retained_mass": 0.7490564621984959
+            }
+          },
+          "r2": {
+            "univariate": 0.7774260673846959,
+            "full_fit": 0.8226540404175532,
+            "probe_fit": 0.7684213373365506,
+            "shift_fit": 0.2698082547552936
+          }
+        },
+        "3": {
+          "methods": {
+            "anchor": {
+              "relative_to_first_head": 1.0,
+              "error_fraction_of_output": 0.05728737617665122,
+              "retained_mass": 0.8202112186700106
+            },
+            "wide": {
+              "relative_to_first_head": 0.5932293162391125,
+              "error_fraction_of_output": 0.03398455099840762,
+              "retained_mass": 0.8499649465084076
+            },
+            "refine": {
+              "relative_to_first_head": 0.6691419639976216,
+              "error_fraction_of_output": 0.038333387407114956,
+              "retained_mass": 0.8418015725910664
+            },
+            "current": {
+              "relative_to_first_head": 0.5944754325704023,
+              "error_fraction_of_output": 0.03405593773343809,
+              "retained_mass": 0.8481300547719002
+            },
+            "full_fit": {
+              "relative_to_first_head": 0.8355886028124758,
+              "error_fraction_of_output": 0.047868678618240706,
+              "retained_mass": 0.8268591146916151
+            },
+            "probe_fit": {
+              "relative_to_first_head": 0.9850284070635362,
+              "error_fraction_of_output": 0.05642969290013633,
+              "retained_mass": 0.8180414978414774
+            },
+            "shift_fit": {
+              "relative_to_first_head": 2.749403137862748,
+              "error_fraction_of_output": 0.1575060918200085,
+              "retained_mass": 0.7279241848737001
+            }
+          },
+          "r2": {
+            "univariate": 0.7053735293987825,
+            "full_fit": 0.7656864340737435,
+            "probe_fit": 0.694507193085369,
+            "shift_fit": 0.27058242890204554
+          }
+        },
+        "4": {
+          "methods": {
+            "anchor": {
+              "relative_to_first_head": 1.0,
+              "error_fraction_of_output": 0.05962626595047622,
+              "retained_mass": 0.8051869366317987
+            },
+            "wide": {
+              "relative_to_first_head": 0.5933765189477257,
+              "error_fraction_of_output": 0.03538082612754489,
+              "retained_mass": 0.8366062585264444
+            },
+            "refine": {
+              "relative_to_first_head": 0.6743181653451884,
+              "error_fraction_of_output": 0.040207074262109406,
+              "retained_mass": 0.8276425767689943
+            },
+            "current": {
+              "relative_to_first_head": 0.6031953085793628,
+              "error_fraction_of_output": 0.035966283889432654,
+              "retained_mass": 0.8339623566716909
+            },
+            "full_fit": {
+              "relative_to_first_head": 0.8289369688977883,
+              "error_fraction_of_output": 0.04942641616368117,
+              "retained_mass": 0.8126813620328903
+            },
+            "probe_fit": {
+              "relative_to_first_head": 0.8989615401504082,
+              "error_fraction_of_output": 0.053601719872257945,
+              "retained_mass": 0.807013738900423
+            },
+            "shift_fit": {
+              "relative_to_first_head": 2.750427563560064,
+              "error_fraction_of_output": 0.16399772538235272,
+              "retained_mass": 0.7093802532181144
+            }
+          },
+          "r2": {
+            "univariate": 0.6984336838612298,
+            "full_fit": 0.7623631475942884,
+            "probe_fit": 0.692296527647306,
+            "shift_fit": 0.2722479389098327
+          }
+        }
+      }
+    }
+  }
+}
