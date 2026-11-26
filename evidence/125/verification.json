@@ -1,0 +1,7 @@
+{
+  "feasible_points_against_full_vocabulary": 895,
+  "wide_integer_argmax": 189,
+  "infeasible_exact_certificates": 1148,
+  "proofs_sha256": "f92725bb330ed59fc0cb1150b9dae88b82bc7fb0653fa7cbb259e7a04065a7ce",
+  "seconds": 9.367571183014661
+}

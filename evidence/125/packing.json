@@ -1,0 +1,9 @@
+{
+  "capture_sha256": "616bf710e8ba353c4dcf20bf05620cf8b8a916466200d4ed5beb0313c764bf1e",
+  "observations_sha256": "f64199c5babd600e7b508b6b9f2110543087a6a9d1beae3686ef20c831a2cd84",
+  "envelopes_sha256": "aa316222f552ac47ea31197c75f31c9a08b38e13c410a845c2b76884f4653873",
+  "compact_rows": 148869,
+  "max_rows_per_position": 50,
+  "direct_checks": 7168,
+  "seconds": 72.46607388276607
+}

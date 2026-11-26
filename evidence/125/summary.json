@@ -1,0 +1,99 @@
+{
+  "corpora": {
+    "wiki_test": {
+      "counts": {
+        "positions": 1536,
+        "native4": 1073,
+        "native5": 1149,
+        "native6": 1247,
+        "one_direction": 1280,
+        "unreachable_repairs": 48,
+        "repairs": 142,
+        "current_added": 110,
+        "current_added_repairs": 32,
+        "past_added": 109,
+        "past_added_repairs": 33,
+        "reversed_added": 113,
+        "reversed_added_repairs": 28,
+        "current_sign_1": 73,
+        "past_sign_1": 58,
+        "reversed_sign_1": 65,
+        "paired_past_1": 8,
+        "paired_reversed_0": 9,
+        "current_sign_-1": 65,
+        "reversed_sign_-1": 73,
+        "paired_past_2": 7,
+        "paired_reversed_3": 21,
+        "past_sign_-1": 80,
+        "paired_reversed_2": 11,
+        "paired_past_3": 25,
+        "paired_reversed_1": 7,
+        "paired_past_0": 8,
+        "current_sign_0": 4,
+        "past_sign_0": 4,
+        "reversed_sign_0": 4
+      },
+      "oracle": {
+        "current": 1390,
+        "past": 1389,
+        "reversed": 1393
+      },
+      "passed": false
+    },
+    "pg19": {
+      "counts": {
+        "positions": 2048,
+        "native4": 1319,
+        "native5": 1460,
+        "native6": 1616,
+        "one_direction": 1623,
+        "unreachable_repairs": 97,
+        "repairs": 243,
+        "current_sign_1": 115,
+        "past_sign_1": 115,
+        "reversed_sign_-1": 116,
+        "current_sign_-1": 124,
+        "reversed_sign_1": 123,
+        "past_sign_-1": 124,
+        "current_added": 183,
+        "current_added_repairs": 54,
+        "past_added": 195,
+        "past_added_repairs": 60,
+        "reversed_added": 185,
+        "reversed_added_repairs": 58,
+        "paired_past_3": 37,
+        "paired_reversed_3": 39,
+        "paired_reversed_2": 15,
+        "paired_past_1": 23,
+        "paired_reversed_0": 24,
+        "paired_past_2": 17,
+        "paired_past_0": 20,
+        "paired_reversed_1": 19,
+        "current_sign_0": 4,
+        "past_sign_0": 4,
+        "reversed_sign_0": 4
+      },
+      "oracle": {
+        "current": 1806,
+        "past": 1818,
+        "reversed": 1808
+      },
+      "passed": false
+    }
+  },
+  "passed": false,
+  "inputs_sha256": {
+    "capture.jsonl": "616bf710e8ba353c4dcf20bf05620cf8b8a916466200d4ed5beb0313c764bf1e",
+    "envelopes.npz": "aa316222f552ac47ea31197c75f31c9a08b38e13c410a845c2b76884f4653873",
+    "packing.json": "2ee580010f5ba2e98515f128bf96471ee8d31fbd24794f982dc2b9bd42040cf6",
+    "observations.npz": "f64199c5babd600e7b508b6b9f2110543087a6a9d1beae3686ef20c831a2cd84",
+    "witnesses.jsonl": "e256591859241afdb01a1112eb985c56dc60a40fea3b494e5f5d7f23a4417273",
+    "margins.jsonl": "0897d19dd22c0abcdf83c3a678eea74fee1d22c4876b3c725bcaf9018b23125a"
+  },
+  "proofs_sha256": "f92725bb330ed59fc0cb1150b9dae88b82bc7fb0653fa7cbb259e7a04065a7ce",
+  "seconds": 1.7756033120676875,
+  "budget": {
+    "extra_bytes": 223703040,
+    "ratio_vs_six": 1.2083116161089684
+  }
+}
