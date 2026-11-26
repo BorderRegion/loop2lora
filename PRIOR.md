@@ -63,4 +63,7 @@
 | [EVA](https://arxiv.org/abs/2302.04542) · [Scatterbrain](https://papers.neurips.cc/paper/2021/hash/9185f3ec501c674c7c788464a36e7fb3-Abstract.html) · [LT2](https://arxiv.org/abs/2605.20670) | 基于控制变量的全局注意力近似、稀疏与低秩分解及循环模型线性混合已有。E075 只检验首轮真实远区分区和与条件内容是否能校正后轮廉价汇总。 |
 | [KQ-SVD](https://arxiv.org/abs/2512.05916) · [Looped Latent Attention](https://arxiv.org/abs/2607.15456) | 利用查询和键的乘积选择低秩方向、将已生成的多轮 K/V 编码为低维坐标已有先例。后续若检验两轮生成第三轮历史，关键增量须是避免形成昂贵的真实深状态，同时达到两轮实际请求上方有限预算内的输出质量。 |
 
-本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。当前尚无可主张的新颖性结论。
+| [RidgeFill](https://arxiv.org/abs/2611.09709) · [SPEED](https://arxiv.org/abs/2605.06105) | 冻结模型后用离线岭回归从分界层预测各晚层输入、用原 K/V 投影填充，以及只对解码词保留全深度可见性，分别已有直接先例。预测第三轮历史应与单边界回归、普通截断、现有历史共用及独立检索比较。 |
+| [LowRAM](https://arxiv.org/abs/2611.07025) | 每头用 K 预测 V 并保存难预测位置的残差，另对跨层 K 做低秩压缩。头内拟合和低秩存储已有先例。此处待验的增量是用已算循环生成便宜且与后续读出相符的跨轮增量。 |
+
+本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。目前尚无可主张的新颖性结论。
