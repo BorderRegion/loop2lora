@@ -35,8 +35,6 @@ def estimates(logits,values,anchor,mode):
         cov = (influence*old).sum((-2,-1))
         coefficient = (cov/anchor["variance"].clamp_min(1e-15)).clamp(0,1).unsqueeze(-1)
     mean = mean+coefficient*anchor["difference"]
-    if mode=="mass_only":
-        mean = anchor["old_mean"]
     log_mass = lw.logsumexp(-1,keepdim=True)-anchor["old_ratio"]
     return log_mass,mean,coefficient,1/w.square().sum(-1)
 
@@ -62,9 +60,11 @@ def algebra_check():
 
 
 class Reader:
-    def __init__(self,layout,mode,seed,check):
+    def __init__(self,layout,mode,seed,check,hot_blocks=None,full_depths=(1,3)):
         self.layout,self.mode,self.seed,self.check = layout,mode,seed,check
         self.visits = [0]*24
+        self.hot_blocks = (2 if mode=="top_two" else 1) if hot_blocks is None else hot_blocks
+        self.full_depths = full_depths
         self.memory = {}
         self.errors,self.diagnostics = [],[]
         blocks = torch.arange(layout.length//8,device=layout.block.device)//2
@@ -74,15 +74,13 @@ class Reader:
     def keep(self,prob,count):
         n = self.layout.length
         mass = prob.reshape(1,prob.shape[1],n,n//8,8).sum(-1)
-        peaks = mass.masked_fill(~self.far_blocks,-1).topk(count,dim=-1).indices
-        index = self.layout.key//8
-        remote = index==peaks[...,:1]
-        if count==2:
-            remote = remote | (index==peaks[...,1:2])
+        peaks = mass.masked_fill(~self.far_blocks,-1).topk(min(count,n//8),dim=-1).indices
+        selected = torch.zeros_like(mass,dtype=torch.bool).scatter_(-1,peaks,True)
+        remote = selected.repeat_interleave(8,dim=-1)
         return self.layout.near | (self.far & remote)
 
     def anchor(self,layer,depth,scores,v,prob):
-        keep = self.keep(prob,2 if self.mode=="top_two" else 1)
+        keep = self.keep(prob,self.hot_blocks)
         if self.mode=="top_two":
             self.memory[layer] = dict(keep=keep)
             return
@@ -109,18 +107,21 @@ class Reader:
             raise ValueError("sample outside known causal far set")
         log_g = (chosen_tickets.float()/total.float()).log()
         old_lw = log_p.gather(-1,indices)-log_g
+        # The full conditional mean is shared by the sparse visits following this anchor.
+        old_mean = (pa.to(v.dtype)@v).float()
+        pack = dict(keep=keep,active=active,indices=indices,log_g=log_g,
+                    old_ratio=old_lw.logsumexp(-1,keepdim=True))
+        if self.mode=="mass_only":
+            pack["old_mean"] = old_mean
+            self.memory[layer] = pack
+            return
         old_w = old_lw.softmax(-1)
         old_values = sampled_values(v,indices).float()
         old_sample = (old_w.unsqueeze(-1)*old_values).sum(-2)
-        # Keep the dense anchor conditional mean once per query, across the next visit only.
-        old_mean = (pa.to(v.dtype)@v).float()
-        pack = dict(keep=keep,active=active,indices=indices,log_g=log_g,
-                    old_ratio=old_lw.logsumexp(-1,keepdim=True),difference=old_mean-old_sample)
+        pack["difference"] = old_mean-old_sample
         if self.mode in ("paired_fit","uniform_fit"):
             influence = (old_w.unsqueeze(-1)*(old_values-old_sample.unsqueeze(-2))).to(v.dtype)
             pack.update(influence=influence,variance=influence.float().square().sum((-2,-1)))
-        if self.mode=="mass_only":
-            pack["old_mean"] = old_mean
         self.memory[layer] = pack
         if self.check:
             est,mu,_,_ = estimates(scores.float().gather(-1,indices),old_values,pack,"paired_unit")
@@ -131,18 +132,28 @@ class Reader:
         self.visits[layer] += 1
         depth = self.visits[layer]
         scores = (q@k.transpose(-1,-2))*scaling+mask[:,:,:,:k.shape[2]]
-        if depth in (1,3):
+        if depth in self.full_depths:
             prob = scores.float().softmax(-1)
             out = prob.to(v.dtype)@v
             self.anchor(layer,depth,scores,v,prob)
         else:
-            pack = self.memory.pop(layer)
+            pack = self.memory[layer]
+            if depth==4 or depth+1 in self.full_depths:
+                del self.memory[layer]
             kept = scores.float().masked_fill(~pack["keep"],-torch.inf)
             out = kept.softmax(-1).to(v.dtype)@v
             if self.mode!="top_two":
                 ix = pack["indices"]
-                val = sampled_values(v,ix).float()
-                log_z,far,coef,ess = estimates(scores.float().gather(-1,ix),val,pack,self.mode)
+                selected_scores = scores.float().gather(-1,ix)
+                if self.mode=="mass_only":
+                    lw = selected_scores-pack["log_g"]
+                    log_z = lw.logsumexp(-1,keepdim=True)-pack["old_ratio"]
+                    far = pack["old_mean"]
+                    coef = torch.zeros_like(log_z)
+                    ess = 1/lw.softmax(-1).square().sum(-1)
+                else:
+                    val = sampled_values(v,ix).float()
+                    log_z,far,coef,ess = estimates(selected_scores,val,pack,self.mode)
                 mix = (log_z-kept.logsumexp(-1,keepdim=True)).sigmoid()*pack["active"]
                 out = ((1-mix)*out.float()+mix*far).to(v.dtype)
                 self.diagnostics.append(torch.stack((ess[:,:,-128:].mean(),coef[:,:,-128:].mean(),
