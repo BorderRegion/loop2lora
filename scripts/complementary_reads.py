@@ -81,6 +81,15 @@ class SharedReader:
         ordered = blocks.sort(-1).values
         return (ordered[:,:,None]*8+self.positions[:8]).flatten(1)
 
+    def select_first(self,slot,q,k,v,scaling):
+        ck,_ = self.means.current(slot,k,v,self.pos,self.local,True,False)
+        rank = ((q @ ck.transpose(-1,-2))*scaling)[0,:,0,2:self.local//8]
+        blocks = rank.topk(self.width,dim=-1,sorted=True).indices+2
+        keep = self.word_ids(blocks[:,:64] if self.sampled else blocks)
+        self.selected[slot] = torch.cat((self.near.expand(q.shape[1],-1),keep),dim=-1)
+        if self.sampled:
+            self.proposals[slot] = blocks[:,64:]
+
     def __call__(self,module,q,k,v,mask,scaling,dropout=0.,**kwargs):
         slot = self.count
         self.count += 1
@@ -88,13 +97,7 @@ class SharedReader:
         if mask is not None or dropout or module.layer_idx!=layer:
             raise ValueError("invalid recurrent visit")
         if depth==0:
-            ck,_ = self.means.current(slot,k,v,self.pos,self.local,True,False)
-            rank = ((q @ ck.transpose(-1,-2))*scaling)[0,:,0,2:self.local//8]
-            blocks = rank.topk(self.width,dim=-1,sorted=True).indices+2
-            keep = self.word_ids(blocks[:,:64] if self.sampled else blocks)
-            self.selected[layer] = torch.cat((self.near.expand(q.shape[1],-1),keep),dim=-1)
-            if self.sampled:
-                self.proposals[layer] = blocks[:,64:]
+            self.select_first(slot,q,k,v,scaling)
         ids = self.selected[layer]
         if self.sampled:
             choices = self.offsets.tables[self.mode][depth,self.pos%4,layer]
