@@ -23,16 +23,16 @@ ARMS = ("full4","wide4096","first_full_exact512","all_exact512","all_mean512",
 
 
 class BlockMeans:
-    def __init__(self,bank):
+    def __init__(self,bank,keys_only=False):
         self.prefix = bank.prefix
         self.buffers = []
         for pair in bank.buffers:
             blocks = []
-            for value in pair:
+            for value in (pair[:1] if keys_only else pair):
                 dest = value.new_zeros(1,value.shape[1],value.shape[2]//8,value.shape[-1])
                 self.fill(dest,value,0,bank.prefix)
                 blocks.append(dest)
-            self.buffers.append(blocks)
+            self.buffers.append((blocks[0],None if keys_only else blocks[1]))
 
     @staticmethod
     def fill(dest,value,start,end):
@@ -50,7 +50,7 @@ class BlockMeans:
         return keys,values
 
     def bytes(self):
-        return sum(t.numel()*t.element_size() for pair in self.buffers for t in pair)
+        return sum(t.numel()*t.element_size() for pair in self.buffers for t in pair if t is not None)
 
 
 class CurrentReader:
