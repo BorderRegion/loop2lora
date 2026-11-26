@@ -13,14 +13,23 @@ def estimate(trace):
     rows = [json.loads(line) for line in trace.read_text().splitlines()]
     if rows[-1]["kind"] != "complete":
         raise ValueError("incomplete timing input")
-    result = dict(core_matrix_bytes=2*core, ffn_fraction=ffn/core, kv_bytes_per_layer_position=2*55*96*2,
+    kv_per_layer = 2 * 55 * 96 * 2
+    result = dict(core_matrix_bytes=2*core, ffn_fraction=ffn/core, kv_bytes_per_layer_position=kv_per_layer,
+                  recurrent_layers=layers, fixed_cache_layers=4,
+                  weight_kv_crossover_batch_times_tokens=2*core/(layers*kv_per_layer),
                   fraction_ffn_reads_candidate=9/16, lengths={})
     for length in sorted({r["length"] for r in rows if r["kind"] == "timing"}):
         means = {arm: statistics.mean(t for r in rows if r.get("length")==length and r.get("arm")==arm
                                        for t in r["decode_ms"]) for arm in ("full16", "native8")}
         fraction = 2*(1 - means["native8"]/means["full16"])
+        no_overhead = {n: 1/(1-fraction+fraction*n/16) for n in (12, 10, 8, 6, 4)}
         result["lengths"][length] = dict(full_ms=means["full16"], native8_ms=means["native8"],
             effective_recurrent_fraction=fraction, native8_speed=means["full16"]/means["native8"],
+            estimated_fixed_ms=means["full16"]*(1-fraction),
+            estimated_ms_per_round=means["full16"]*fraction/16,
+            core_kv_read_bytes_per_pass_at_batch_one=length*layers*kv_per_layer,
+            predicted_speed_zero_cost_fill=no_overhead,
+            fill_budget_ms_to_keep_speed_1_5=means["full16"]/1.5-means["native8"],
             partial_ffn_speed_if_time_scales_with_weight_bytes=1/(1-fraction*ffn/core*(1-9/16)))
     return result
 

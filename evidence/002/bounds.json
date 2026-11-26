@@ -2,6 +2,9 @@
   "core_matrix_bytes": 3274444800,
   "ffn_fraction": 0.6934984520123839,
   "kv_bytes_per_layer_position": 21120,
+  "recurrent_layers": 4,
+  "fixed_cache_layers": 4,
+  "weight_kv_crossover_batch_times_tokens": 38760.0,
   "fraction_ffn_reads_candidate": 0.5625,
   "lengths": {
     "128": {
@@ -9,6 +12,17 @@
       "native8_ms": 72.5833031271274,
       "effective_recurrent_fraction": 0.9225826875848047,
       "native8_speed": 1.8562909440509126,
+      "estimated_fixed_ms": 10.43087797006592,
+      "estimated_ms_per_round": 7.769053144632684,
+      "core_kv_read_bytes_per_pass_at_batch_one": 10813440,
+      "predicted_speed_zero_cost_fill": {
+        "12": 1.299791219040342,
+        "10": 1.5289783626534315,
+        "8": 1.8562909440509126,
+        "6": 2.3619118830835917,
+        "4": 3.246089439259535
+      },
+      "fill_budget_ms_to_keep_speed_1_5": 17.240515728998517,
       "partial_ffn_speed_if_time_scales_with_weight_bytes": 1.388728276177633
     },
     "512": {
@@ -16,6 +30,17 @@
       "native8_ms": 74.91270320800443,
       "effective_recurrent_fraction": 0.9265618838647345,
       "native8_speed": 1.8631721474551932,
+      "estimated_fixed_ms": 10.250144308277687,
+      "estimated_ms_per_round": 8.082819862465842,
+      "core_kv_read_bytes_per_pass_at_batch_one": 43253760,
+      "predicted_speed_zero_cost_fill": {
+        "12": 1.3014740654774763,
+        "10": 1.5324747641764287,
+        "8": 1.8631721474551934,
+        "6": 2.375867895898288,
+        "4": 3.277843946705658
+      },
+      "fill_budget_ms_to_keep_speed_1_5": 18.137471530483012,
       "partial_ffn_speed_if_time_scales_with_weight_bytes": 1.3910605644714897
     }
   }

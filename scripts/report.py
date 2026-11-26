@@ -14,13 +14,13 @@ def quantile(xs, frac):
     return xs[i] + (p - i) * (xs[min(i + 1, len(xs) - 1)] - xs[i])
 
 
-def report(path, reference):
+def report(path, reference, corpus=None):
     rows = [json.loads(s) for s in path.read_text().splitlines()]
     if rows[-1]["kind"] != "complete":
         raise ValueError("unfinished measurement")
     arms = {}
     for row in rows:
-        if row["kind"] == "article":
+        if row["kind"] == "article" and (corpus is None or row.get("corpus") == corpus):
             group = arms.setdefault(row["arm"], {})
             if row["i"] in group:
                 raise ValueError("duplicate article")
@@ -48,5 +48,6 @@ if __name__ == "__main__":
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("raw", type=Path)
     p.add_argument("--reference", default="skip")
+    p.add_argument("--corpus", help="select one held-out corpus for paired resampling")
     args = p.parse_args()
-    print(json.dumps(report(args.raw, args.reference), indent=2, allow_nan=False))
+    print(json.dumps(report(args.raw, args.reference, args.corpus), indent=2, allow_nan=False))
