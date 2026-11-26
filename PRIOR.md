@@ -4,6 +4,7 @@
 
 | 工作 | 已覆盖的机制及本实验的对照 |
 |---|---|
+| [Cabay 与 Jackson](https://doi.org/10.1137/0713060) · [LoopCD](https://arxiv.org/abs/2610.02185) · [区间最大覆盖](https://research.chalmers.se/en/publication/245969) | 数值分析长期使用早期向量外推仿射迭代，LoopCD 已将早晚轮分数或隐状态对比用于推理。E123 单独对比前两轮的一个原始分数方向，在完整词表求模仿八轮首选的精确上下界。E124 用现有区间覆盖动态规划给有限常数的理想选择计价，两种数学工具均有先例。 |
 | [Eventful Transformers](https://arxiv.org/abs/2308.13494) | 已按与缓存输入的变化量选择视觉 Transformer 的 token 更新。E120 比较同一词沿循环深度的不同神经元距其上次被实际求值的输入距离，量化并发刷新不同步造成的精度损失。 |
 | [DIP](https://arxiv.org/abs/2412.01380) · [SVD Contextual Sparsity Predictors](https://arxiv.org/abs/2603.14110) | 基于当前输入剪枝并考虑缓存、用低秩分解免训练预测激活都已有先例。E119 使用上一次真正观测的两个门投影，结合冻结行内积给激活变化打分，按同字节预算比较额外预读与直接多算完整神经元。 |
 | [Two-Scale Latent Dynamics](https://arxiv.org/abs/2509.23314) · [MoEfication](https://aclanthology.org/2022.findings-acl.71/) · [LLM in a Flash](https://aclanthology.org/2024.acl-long.678/) | 按循环步长的二阶变化早退、按神经元共激活重排分组、为稀疏读把上投影行与下投影列成束存放均有先例。E118 固定神经元预算比较对同词下游候选分差的贡献，运行时可获得的预测和等质量实付时间仍须检验。 |
