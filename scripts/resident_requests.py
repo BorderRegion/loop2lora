@@ -48,15 +48,16 @@ class SlabCompact(SlabAllocation,CompactBank):
 
 
 class LastState:
-    def __init__(self):
+    def __init__(self,steps=2):
         self.location=None
+        self.steps=steps
 
     def __call__(self,model,ids,positions):
         core=model.model
         h=core.embed_tokens(ids[None])
         pos=positions[None]
         rotary=core.rotary_emb(h,pos)
-        for depth in (0,1):
+        for depth in range(self.steps):
             for index,layer in enumerate(core.layers):
                 self.location=(depth,index)
                 h=layer(h,attention_mask=None,position_ids=pos,past_key_value=None,use_cache=False,

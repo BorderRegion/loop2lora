@@ -1,0 +1,58 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "timing": {},
+  "quality": {},
+  "residents": {
+    "packed": [
+      {
+        "kind": "resident",
+        "layout": "packed",
+        "count": 1,
+        "seconds": 12.510849004611373,
+        "cache_bytes": 14618394624,
+        "allocated": 17494049792,
+        "reserved": 20155727872,
+        "peak": 19020481024
+      },
+      {
+        "kind": "resident",
+        "layout": "packed",
+        "count": 2,
+        "seconds": 11.409162062220275,
+        "cache_bytes": 29236789248,
+        "allocated": 32116253696,
+        "reserved": 34758197248,
+        "peak": 33642422784
+      }
+    ],
+    "dense": []
+  },
+  "directories": {
+    "packed": [],
+    "dense": []
+  },
+  "allocation_failures": [
+    {
+      "kind": "allocation_failure",
+      "layout": "packed",
+      "location": [
+        2,
+        17
+      ],
+      "message": "MUSA out of memory. Tried to allocate 352.00 MiB. GPU 0 has a total capacity of 47.90 GiB of which 68.43 MiB is free. Of the allocated memory 44.21 GiB is allocated by PyTorch, and 1.07 GiB is reserved by PyTorch but unallocated. If reserved but unallocated memory is large try setting PYTORCH_MUSA_ALLOC_CONF=expandable_segments:True to avoid fragmentation.  See documentation for Memory Management  (https://pytorch.org/docs/stable/notes/cuda.html#environment-variables)",
+      "allocated": 46727987712,
+      "reserved": 48620371968,
+      "peak": 47764120064
+    }
+  ],
+  "packed3_over_dense2": null,
+  "packed3_over_prior_sparse3": null,
+  "gain_at_quality": false,
+  "prior_sparse3_tokens_s": 13.225958361949992,
+  "device_bytes": 51432370176,
+  "complete": {
+    "kind": "complete",
+    "seconds": 48.62855944922194,
+    "reason": "device allocation failed"
+  }
+}
