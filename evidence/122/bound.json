@@ -1,0 +1,398 @@
+{
+  "scipy": "1.15.3",
+  "numpy": "1.25.0",
+  "inputs_sha256": {
+    "117/summary.json": "b29a491337212dd0781704947b960a24d0f176734b10f6e20f1f106d9b1b7d1e",
+    "120/trajectory.jsonl": "ff2c4d91821dcbcb673708a33f52a428bd444498ee4e2956693d5c40f13cbf80",
+    "120/summary.json": "bd1c204301ceb3bdb41d7d85830c82f58d3df868dab9bf0906822203d899a71d",
+    "121/trajectories.jsonl": "b6696d2cb23140b194bea000ed5a80a3a99fac3b5398ec423251774590234427",
+    "121/summary.json": "8e51a367a92ae7e1021a3061a5faa0d99d1c8bd49f9050440a5f8ad58a8123c7"
+  },
+  "costs_bytes": {
+    "q11": 14055275520,
+    "q12": 14982574080,
+    "q14": 16837171200,
+    "q15": 17764469760,
+    "q16": 18691768320,
+    "level": 14299307520,
+    "tangent": 14299307520,
+    "age": 14299307520,
+    "distance": 14299307520,
+    "wide_distance": 14599534080,
+    "sketch_absolute": 14509841920,
+    "sketch_delta": 14594055680,
+    "true_delta": 14299307520
+  },
+  "targets": {
+    "kl_bf_slack": 0,
+    "kl_q_slack": 0,
+    "nll_slack": 0.03
+  },
+  "corpora": {
+    "wiki_test": {
+      "q14": {
+        "native_only": {
+          "mean_GB": 15.226251124785646,
+          "dual_lower_GB": 15.226251124785644,
+          "dual_gap_GB": 1.7763568394002505e-15,
+          "price_multipliers": [
+            0.0,
+            153.2609297018348,
+            0.0
+          ],
+          "quality_change": {
+            "token_kl_bf": -0.0012442436645873807,
+            "token_kl_q": 0.0,
+            "token_nll": 0.0025555637025265975
+          },
+          "shares": {
+            "q11": 0.5370230384207171,
+            "q12": 0.1621957115792829,
+            "q14": 0.15234375,
+            "q15": 0.0986328125,
+            "q16": 0.0498046875
+          },
+          "fractional_positions": 1
+        },
+        "with_observed": {
+          "mean_GB": 14.617083568758446,
+          "dual_lower_GB": 14.617083568758444,
+          "dual_gap_GB": 1.7763568394002505e-15,
+          "price_multipliers": [
+            0.0,
+            121.30737735975747,
+            0.0
+          ],
+          "quality_change": {
+            "token_kl_bf": -0.0006679975566101,
+            "token_kl_q": 0.0,
+            "token_nll": 0.005046010756280816
+          },
+          "shares": {
+            "q11": 0.294921875,
+            "q12": 0.018149199833522842,
+            "q14": 0.018960175166477158,
+            "q15": 0.0380859375,
+            "q16": 0.0234375,
+            "level": 0.0126953125,
+            "tangent": 0.0517578125,
+            "age": 0.1220703125,
+            "distance": 0.1025390625,
+            "wide_distance": 0.1982421875,
+            "sketch_absolute": 0.00390625,
+            "sketch_delta": 0.115234375
+          },
+          "fractional_positions": 1
+        },
+        "with_privileged": {
+          "mean_GB": 14.16596359876836,
+          "dual_lower_GB": 14.165963598768355,
+          "dual_gap_GB": 5.329070518200751e-15,
+          "price_multipliers": [
+            0.0,
+            16.497980250162396,
+            0.0
+          ],
+          "quality_change": {
+            "token_kl_bf": -0.0004727871403101911,
+            "token_kl_q": 0.0,
+            "token_nll": 0.0030336345353481117
+          },
+          "shares": {
+            "q11": 0.5464198188419677,
+            "q12": 0.0,
+            "q14": 0.0,
+            "q15": 0.0,
+            "q16": 0.0,
+            "level": 0.0009765625,
+            "tangent": 0.0009765625,
+            "age": 0.00390625,
+            "distance": 0.001953125,
+            "wide_distance": 0.0,
+            "sketch_absolute": 0.0,
+            "sketch_delta": 0.0,
+            "true_delta": 0.44576768115803234
+          },
+          "fractional_positions": 1
+        },
+        "fixed_to_native": 1.105798864212351,
+        "native_to_observed": 1.0416750409315025,
+        "fixed_to_observed": 1.1518830771404098,
+        "native_to_privileged": 1.0748475399237558
+      },
+      "q15": {
+        "native_only": {
+          "mean_GB": 16.462729168745337,
+          "dual_lower_GB": 16.462729168745337,
+          "dual_gap_GB": 0.0,
+          "price_multipliers": [
+            0.0,
+            446.88795836969166,
+            0.0
+          ],
+          "quality_change": {
+            "token_kl_bf": -0.001500381086320733,
+            "token_kl_q": 0.0,
+            "token_nll": 0.00013163857832344344
+          },
+          "shares": {
+            "q11": 0.2645239148367337,
+            "q12": 0.134765625,
+            "q14": 0.1689453125,
+            "q15": 0.20422608516326632,
+            "q16": 0.2275390625
+          },
+          "fractional_positions": 1
+        },
+        "with_observed": {
+          "mean_GB": 15.89280036096178,
+          "dual_lower_GB": 15.892800360961779,
+          "dual_gap_GB": 1.7763568394002505e-15,
+          "price_multipliers": [
+            0.0,
+            521.2546086740148,
+            0.0
+          ],
+          "quality_change": {
+            "token_kl_bf": -0.0012709647681772916,
+            "token_kl_q": 0.0,
+            "token_nll": -0.0009915238061732183
+          },
+          "shares": {
+            "q11": 0.10831483485163064,
+            "q12": 0.0283203125,
+            "q14": 0.04296875,
+            "q15": 0.11043516514836936,
+            "q16": 0.23046875,
+            "level": 0.0078125,
+            "tangent": 0.0361328125,
+            "age": 0.0556640625,
+            "distance": 0.0556640625,
+            "wide_distance": 0.220703125,
+            "sketch_absolute": 0.0029296875,
+            "sketch_delta": 0.1005859375
+          },
+          "fractional_positions": 1
+        },
+        "with_privileged": {
+          "mean_GB": 14.47620736056614,
+          "dual_lower_GB": 14.476207419760266,
+          "dual_gap_GB": -5.919412693344839e-08,
+          "price_multipliers": [
+            0.0,
+            302.49939958568575,
+            0.0
+          ],
+          "quality_change": {
+            "token_kl_bf": -0.0010898567155656416,
+            "token_kl_q": 1.956834694283316e-10,
+            "token_nll": 0.0009899146115866777
+          },
+          "shares": {
+            "q11": 0.0703125,
+            "q12": 0.0009765625,
+            "q14": 0.0009765625,
+            "q15": 0.0048828125,
+            "q16": 0.039149362030990564,
+            "level": 0.00390625,
+            "tangent": 0.00390625,
+            "age": 0.005859375,
+            "distance": 0.0029296875,
+            "wide_distance": 0.0029296875,
+            "sketch_absolute": 0.0,
+            "sketch_delta": 0.00390625,
+            "true_delta": 0.8602647004690094
+          },
+          "fractional_positions": 1
+        },
+        "fixed_to_native": 1.0790719799804538,
+        "native_to_observed": 1.035860817152369,
+        "fixed_to_observed": 1.1177683829487777,
+        "native_to_privileged": 1.1372266753784266
+      }
+    },
+    "pg19": {
+      "q14": {
+        "native_only": {
+          "mean_GB": 15.441022799471853,
+          "dual_lower_GB": 15.44102265022198,
+          "dual_gap_GB": 1.4924987290498848e-07,
+          "price_multipliers": [
+            0.0,
+            164.53628697414965,
+            0.0
+          ],
+          "quality_change": {
+            "token_kl_bf": -0.0001372908693735924,
+            "token_kl_q": -9.070939555044788e-10,
+            "token_nll": 0.0004258688913882343
+          },
+          "shares": {
+            "q11": 0.439453125,
+            "q12": 0.22265625,
+            "q14": 0.13744422888799557,
+            "q15": 0.14282920861200443,
+            "q16": 0.0576171875
+          },
+          "fractional_positions": 1
+        },
+        "with_observed": {
+          "mean_GB": 14.863306431515168,
+          "dual_lower_GB": 14.863306404276035,
+          "dual_gap_GB": 2.723913361535324e-08,
+          "price_multipliers": [
+            8.705726754204761,
+            147.15799748951974,
+            0.0
+          ],
+          "quality_change": {
+            "token_kl_bf": 4.510551931415606e-10,
+            "token_kl_q": -2.1178525599907516e-10,
+            "token_nll": 0.005122611894934559
+          },
+          "shares": {
+            "q11": 0.248046875,
+            "q12": 0.036243374375176635,
+            "q14": 0.0322265625,
+            "q15": 0.07149449041985478,
+            "q16": 0.03581682270496857,
+            "level": 0.00390625,
+            "tangent": 0.0595703125,
+            "age": 0.076171875,
+            "distance": 0.0576171875,
+            "wide_distance": 0.240234375,
+            "sketch_absolute": 0.0009765625,
+            "sketch_delta": 0.1376953125
+          },
+          "fractional_positions": 2
+        },
+        "with_privileged": {
+          "mean_GB": 14.17118675292041,
+          "dual_lower_GB": 14.171186739932626,
+          "dual_gap_GB": 1.2987783293283428e-08,
+          "price_multipliers": [
+            0.0,
+            14.318008041638038,
+            0.0
+          ],
+          "quality_change": {
+            "token_kl_bf": -0.0006021889556804176,
+            "token_kl_q": -9.070939555044788e-10,
+            "token_nll": -0.002188783233671109
+          },
+          "shares": {
+            "q11": 0.5250162563909442,
+            "q12": 0.0,
+            "q14": 0.0,
+            "q15": 0.0,
+            "q16": 0.0,
+            "level": 0.0,
+            "tangent": 0.001953125,
+            "age": 0.0009765625,
+            "distance": 0.0009765625,
+            "wide_distance": 0.0,
+            "sketch_absolute": 0.0,
+            "sketch_delta": 0.0,
+            "true_delta": 0.47107749360905576
+          },
+          "fractional_positions": 1
+        },
+        "fixed_to_native": 1.090418129592808,
+        "native_to_observed": 1.0388686306521766,
+        "fixed_to_observed": 1.132801189128388,
+        "native_to_privileged": 1.089606895222784
+      },
+      "q15": {
+        "native_only": {
+          "mean_GB": 16.596875489934686,
+          "dual_lower_GB": 16.596875841282177,
+          "dual_gap_GB": -3.5134749154508427e-07,
+          "price_multipliers": [
+            0.0,
+            408.88941202266506,
+            0.0
+          ],
+          "quality_change": {
+            "token_kl_bf": -0.0004140064897714316,
+            "token_kl_q": 8.592726530309847e-10,
+            "token_nll": 0.0006453138665857593
+          },
+          "shares": {
+            "q11": 0.2294921875,
+            "q12": 0.15446995036060102,
+            "q14": 0.14631129963939898,
+            "q15": 0.201171875,
+            "q16": 0.2685546875
+          },
+          "fractional_positions": 1
+        },
+        "with_observed": {
+          "mean_GB": 16.116178919433104,
+          "dual_lower_GB": 16.11617933521148,
+          "dual_gap_GB": -4.157783770608603e-07,
+          "price_multipliers": [
+            0.0,
+            483.8724634925993,
+            0.0
+          ],
+          "quality_change": {
+            "token_kl_bf": -0.00022606267660550293,
+            "token_kl_q": 8.592726530309847e-10,
+            "token_nll": 0.00405343801869681
+          },
+          "shares": {
+            "q11": 0.1083984375,
+            "q12": 0.04494045605868855,
+            "q14": 0.048828125,
+            "q15": 0.09275485644131146,
+            "q16": 0.291015625,
+            "level": 0.00390625,
+            "tangent": 0.0390625,
+            "age": 0.046875,
+            "distance": 0.025390625,
+            "wide_distance": 0.185546875,
+            "sketch_absolute": 0.0009765625,
+            "sketch_delta": 0.1123046875
+          },
+          "fractional_positions": 1
+        },
+        "with_privileged": {
+          "mean_GB": 14.488395753050774,
+          "dual_lower_GB": 14.488395525357731,
+          "dual_gap_GB": 2.2769304308667415e-07,
+          "price_multipliers": [
+            3.367520790887724,
+            426.926168997536,
+            0.0
+          ],
+          "quality_change": {
+            "token_kl_bf": -1.0049916451880352e-10,
+            "token_kl_q": -5.325384577758996e-10,
+            "token_nll": 0.0020864019397650443
+          },
+          "shares": {
+            "q11": 0.0478515625,
+            "q12": 0.0009765625,
+            "q14": 0.0009765625,
+            "q15": 0.0029296875,
+            "q16": 0.04210138840984602,
+            "level": 0.0,
+            "tangent": 0.005859375,
+            "age": 0.00390625,
+            "distance": 0.001953125,
+            "wide_distance": 0.0068359375,
+            "sketch_absolute": 0.0,
+            "sketch_delta": 0.001652393130952788,
+            "true_delta": 0.8849571559592012
+          },
+          "fractional_positions": 2
+        },
+        "fixed_to_native": 1.0703502457901437,
+        "native_to_observed": 1.0298269566815215,
+        "fixed_to_observed": 1.1022755362053822,
+        "native_to_privileged": 1.145528861360647
+      }
+    }
+  },
+  "below_five_percent_all": true
+}
