@@ -75,6 +75,8 @@ def candidates(old, current, local, scale):
 
 
 class Capture:
+    checks=("native","uniform_reconstructed","previous_top_reconstructed")
+
     def __init__(self,model,geom,write,book):
         self.model,self.geom,self.write,self.book=model,geom,write,book
         self.calls=0
@@ -133,8 +135,7 @@ class Capture:
             after=mod.input_layernorm_2.forward(mod.self_attn.o_proj(tensor.to(output.dtype))).float()
             energy=native.square().sum(-1)
             errors=(after-native[None]).square().sum(-1)
-            dense=max(float(errors[names.index(k)].sum()/energy.sum()) for k in (
-                "native","uniform_reconstructed","previous_top_reconstructed"))
+            dense=max(float(errors[names.index(k)].sum()/energy.sum()) for k in self.checks)
             if not torch.isfinite(errors).all() or dense>=.001:
                 raise ValueError(f"exact partition failed against true additive output: {dense}")
             self.write(kind="layer",i=self.book,depth=depth+1,layer=l,native_squared=energy.tolist(),
@@ -144,7 +145,7 @@ class Capture:
 
 
 @torch.inference_mode()
-def main(args):
+def main(args,capture_class=Capture,first_limit=65):
     start=perf_counter()
     torch.set_num_threads(8)
     ref=read(args.reference)
@@ -164,7 +165,7 @@ def main(args):
             if docs[name]["token_sha256"]!=digest(cpu) or docs[name]["char_offset"]!=offset:
                 raise ValueError("different long context")
             write(kind="document",i=i,name=name,token_sha256=digest(cpu),char_offset=offset)
-            capture=Capture(model,geom,write,i)
+            capture=capture_class(model,geom,write,i)
             handles=[layer.input_layernorm_2.register_forward_hook(capture.residual(l)) for l,layer in enumerate(model.model.layers)]
             try:
                 with patch.object(model.model,"total_ut_steps",3),patch.object(source,"eager_attention_forward",capture):
@@ -180,8 +181,8 @@ def main(args):
             print(i,round(elapsed,2),flush=True)
             del capture,states
             torch.musa.empty_cache()
-            if i==0 and elapsed>65:
-                write(kind="gate",reason="first book exceeded 65 seconds")
+            if i==0 and elapsed>first_limit:
+                write(kind="gate",reason=f"first book exceeded {first_limit} seconds")
                 break
         write(kind="complete",seconds=perf_counter()-start)
 

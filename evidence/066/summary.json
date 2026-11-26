@@ -1,0 +1,145 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "books": {
+    "test/55871.txt": {
+      "seconds": 25.422273800242692,
+      "depths": {
+        "2": {
+          "relative_sse": {
+            "native": 0.0,
+            "query_ditfast": 0.026592205818270303,
+            "query_mass": 0.006977755040610734,
+            "query_moments": 0.006119515506856244,
+            "query_reconstructed": 1.798211648038137e-05,
+            "query_rettention": 0.44728201099687637,
+            "query_sparse": 0.009294098057915178,
+            "tile_ditfast": 0.04471103293339561,
+            "tile_mass": 0.024934224839044734,
+            "tile_moments": 0.018690024696637823,
+            "tile_reconstructed": 1.798211648038137e-05,
+            "tile_rettention": 0.4848897138910187,
+            "tile_sparse": 0.02904175793655945
+          },
+          "comparisons": {
+            "tile": {
+              "best_control": "sparse",
+              "gain": 0.3564430659650346,
+              "vs_fresh_query_sparse": 2.010956262799567
+            },
+            "query": {
+              "best_control": "sparse",
+              "gain": 0.3415697285822532,
+              "vs_fresh_query_sparse": 0.6584302714177468
+            }
+          },
+          "max_dense_relative": 7.617830851813778e-05
+        },
+        "3": {
+          "relative_sse": {
+            "native": 0.0,
+            "query_ditfast": 0.04954495710250112,
+            "query_mass": 0.0074724771251925195,
+            "query_moments": 0.007642389520319868,
+            "query_reconstructed": 1.511283598159392e-05,
+            "query_rettention": 0.6264618966305981,
+            "query_sparse": 0.01041666707105674,
+            "tile_ditfast": 0.06796042415673353,
+            "tile_mass": 0.01950699988450697,
+            "tile_moments": 0.01716313478601366,
+            "tile_reconstructed": 1.511283598159392e-05,
+            "tile_rettention": 0.659221690144443,
+            "tile_sparse": 0.02351365569730337
+          },
+          "comparisons": {
+            "tile": {
+              "best_control": "sparse",
+              "gain": 0.2700779918291484,
+              "vs_fresh_query_sparse": 3.0367189932319048
+            },
+            "query": {
+              "best_control": "sparse",
+              "gain": 0.26633063453139905,
+              "vs_fresh_query_sparse": 1.352188262772601
+            }
+          },
+          "max_dense_relative": 7.510390423703939e-05
+        }
+      }
+    },
+    "test/6412.txt": {
+      "seconds": 16.116844282019883,
+      "depths": {
+        "2": {
+          "relative_sse": {
+            "native": 0.0,
+            "query_ditfast": 0.019810454715025898,
+            "query_mass": 0.005462350215223771,
+            "query_moments": 0.004671436029963573,
+            "query_reconstructed": 1.8809821828151775e-05,
+            "query_rettention": 0.4994829590942064,
+            "query_sparse": 0.008415445293961382,
+            "tile_ditfast": 0.03279539718817243,
+            "tile_mass": 0.01520341117010164,
+            "tile_moments": 0.011426018175151932,
+            "tile_reconstructed": 1.8809821828151775e-05,
+            "tile_rettention": 0.5256133918767172,
+            "tile_sparse": 0.018881141585195483
+          },
+          "comparisons": {
+            "tile": {
+              "best_control": "sparse",
+              "gain": 0.39484495025920674,
+              "vs_fresh_query_sparse": 1.3577437409462847
+            },
+            "query": {
+              "best_control": "sparse",
+              "gain": 0.4448973444916069,
+              "vs_fresh_query_sparse": 0.5551026555083931
+            }
+          },
+          "max_dense_relative": 8.323236397700384e-05
+        },
+        "3": {
+          "relative_sse": {
+            "native": 0.0,
+            "query_ditfast": 0.04494140376347924,
+            "query_mass": 0.005918252583007667,
+            "query_moments": 0.005904503978686916,
+            "query_reconstructed": 1.5409552465156235e-05,
+            "query_rettention": 0.6509208841700432,
+            "query_sparse": 0.009442827359330302,
+            "tile_ditfast": 0.054286026908924714,
+            "tile_mass": 0.012974599773106202,
+            "tile_moments": 0.013164618684205124,
+            "tile_reconstructed": 1.5409552465156235e-05,
+            "tile_rettention": 0.6778435467149034,
+            "tile_sparse": 0.01669960055458269
+          },
+          "comparisons": {
+            "tile": {
+              "best_control": "sparse",
+              "gain": 0.21168062426544088,
+              "vs_fresh_query_sparse": 2.3218063921516765
+            },
+            "query": {
+              "best_control": "sparse",
+              "gain": 0.3747101631745101,
+              "vs_fresh_query_sparse": 1.041360590006944
+            }
+          },
+          "max_dense_relative": 7.554406329290941e-05
+        }
+      }
+    }
+  },
+  "passes": {
+    "tile": false,
+    "query": true
+  },
+  "seconds": 47.454491880722344,
+  "storage": {
+    "tile_u16_bytes": 12484608,
+    "query_u16_bytes": 3183575040,
+    "one_bf16_vector_and_fp32_log_per_query_bytes": 3265167360
+  }
+}
