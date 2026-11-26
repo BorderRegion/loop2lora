@@ -1,0 +1,85 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "books": {
+    "test/45313.txt": {
+      "first_replay": {
+        "kind": "first_check",
+        "i": 0,
+        "kl": 1.5691754242652678e-06,
+        "top": 29659,
+        "fused_top": 29659
+      },
+      "arms": {
+        "native": {
+          "first": {
+            "kl": 0.0,
+            "nll_excess": 0.0,
+            "top_matches": 1
+          },
+          "following": {
+            "kl": 0.0,
+            "nll_excess": 0.0,
+            "top_matches": 63
+          },
+          "recovered_following": 1.0
+        },
+        "two": {
+          "first": {
+            "kl": 0.0005409377627074718,
+            "nll_excess": -0.0003856348339468241,
+            "top_matches": 1
+          },
+          "following": {
+            "kl": 0.04165376755892274,
+            "nll_excess": 0.014036185975696537,
+            "top_matches": 56
+          },
+          "recovered_following": 0.0
+        },
+        "true_keys": {
+          "first": {
+            "kl": 0.000274288555374369,
+            "nll_excess": -0.0002720714546740055,
+            "top_matches": 1
+          },
+          "following": {
+            "kl": 0.04696701432408551,
+            "nll_excess": 0.03469402005892277,
+            "top_matches": 56
+          },
+          "recovered_following": -0.127557411406945
+        },
+        "true_values": {
+          "first": {
+            "kl": 0.0029987881425768137,
+            "nll_excess": 0.0029610947240144014,
+            "top_matches": 1
+          },
+          "following": {
+            "kl": 0.2505495043345339,
+            "nll_excess": 0.2627743880931077,
+            "top_matches": 49
+          },
+          "recovered_following": -5.015050234774336
+        },
+        "three": {
+          "first": {
+            "kl": 0.00030260818311944604,
+            "nll_excess": 0.0005468938034027815,
+            "top_matches": 1
+          },
+          "following": {
+            "kl": 0.007956588136999522,
+            "nll_excess": 0.00046953578670841774,
+            "top_matches": 59
+          },
+          "recovered_following": 0.8089827498618399
+        }
+      },
+      "eligible": [],
+      "seconds": 110.35735884914175
+    }
+  },
+  "eligible_on_both": [],
+  "seconds": 117.96402106899768
+}
