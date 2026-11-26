@@ -1,0 +1,82 @@
+{
+  "setup": {
+    "kind": "setup",
+    "revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+    "data_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "panel_sha256": "05edfd3d45282ae4abe88877937d9efde3f1ede92dc26e39e4a7ea9682f064f4",
+    "torch": "2.11.0.post1",
+    "transformers": "4.57.3",
+    "device": "MTT S4000",
+    "anchors": [
+      1,
+      2,
+      5,
+      9,
+      13,
+      16
+    ],
+    "fraction": 0.25,
+    "groups": [
+      32,
+      1
+    ],
+    "seed": 261126
+  },
+  "documents": 4,
+  "positions": 384,
+  "metrics": {
+    "native11": {
+      "kl": 0.04398601641878486,
+      "nll": 3.6329057812690735,
+      "top1": 0.8802083432674408
+    },
+    "native14": {
+      "kl": 0.010334683815017343,
+      "nll": 3.6211084723472595,
+      "top1": 0.9270833432674408
+    },
+    "native15": {
+      "kl": 0.0035384559305384755,
+      "nll": 3.6280142068862915,
+      "top1": 0.9635416716337204
+    },
+    "native16": {
+      "kl": 0.0,
+      "nll": 3.626660168170929,
+      "top1": 1.0
+    },
+    "group32": {
+      "kl": 0.37423689663410187,
+      "nll": 4.018951237201691,
+      "top1": 0.6770833283662796
+    },
+    "group1": {
+      "kl": 0.0037301696720533073,
+      "nll": 3.6212387681007385,
+      "top1": 0.953125
+    }
+  },
+  "relative_to_native14_kl": {
+    "group1": 0.36093699031536824,
+    "group32": 36.21174129103957
+  },
+  "retained_weighted_energy": {
+    "1": 0.9076591399042931,
+    "32": 0.4512540296831394
+  },
+  "gated_group32": false,
+  "unstructured_diagnostic_meets_native14": true,
+  "first_gate": {
+    "kind": "gate",
+    "after": 4,
+    "passed": false,
+    "elapsed_s": 14.304207267705351,
+    "reason": "group32 fails native14"
+  },
+  "stop": {
+    "kind": "complete",
+    "documents": 4,
+    "seconds": 18.792003045324236,
+    "reason": "group32 fails native14"
+  }
+}

@@ -12,7 +12,7 @@
 | [TaylorSeer](https://arxiv.org/abs/2503.06923) | 扩散模型已利用有限差分预测未来特征，时间外推应作为对照。 |
 | [Rethinking at Fixed Points](https://arxiv.org/abs/2610.06833) | 终端 KV 分享、用蒸馏学生预填已有。 |
 | [TAPS](https://arxiv.org/abs/2609.36653) | 已在 Huginn/Ouro 按更新中的持续进展与波动调整步长，并测试固定步长。全 Core 上只改一个松弛系数已被覆盖。 |
-| [ICC](https://arxiv.org/abs/2505.05829) · [Chipmunk](https://arxiv.org/abs/2506.03275) | 扩散模型已有锚点输出加低价当前修正、通道感知权重 SVD，以及利用当前变化选取稀疏列更新。不能把锚点差分恒等式或部分神经元刷新作为新发明。 |
+| [ICC](https://arxiv.org/abs/2505.05829) · [Chipmunk](https://arxiv.org/abs/2506.03275) · [Deja Vu](https://proceedings.mlr.press/v202/liu23am.html) | 扩散模型已有锚点输出加低价当前修正、用变化选稀疏 FFN 列并缓存其余激活，自回归模型也已有按上下文预测神经元。E113 在冻权自回归循环模型上以相同 25% 宽度比较连续选组和逐神经元选择，两臂均能读取全量真实变化。新的贡献尚须在算前可见信息和实付稀疏读取上超过这些先例。 |
 | [FLAP](https://arxiv.org/abs/2312.11983) · [SparseGPT](https://arxiv.org/abs/2301.00774) | 结构化神经元删除、输出补偿、按校准数据重构删减后的权重已有先例。E004 设置同宽、同样本普通绝对激活回归对照。 |
 | [SkipBERT](https://aclanthology.org/2022.acl-long.503/) · [Huginn 原生热启动](https://huggingface.co/tomg-group-umd/huginn-0125) | 离线预计算局部词组浅层状态与在线以上一个词的末状态热启动已有。E005 检验不同前缀的词型对齐和真实 prelude 条件下的状态误差。 |
 | [CLaSp](https://aclanthology.org/2025.acl-long.1525/) | 已使用特定上下文完整验证阶段的隐藏状态动态优化跳层草拟路径。E006 需区分每请求路径选择、深前缀本身与用预填配对状态拟合跨轮变化的额外贡献。 |

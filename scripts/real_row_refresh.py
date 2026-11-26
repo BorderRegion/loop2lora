@@ -111,17 +111,23 @@ def kernel_check(device):
 
 
 class SparseBuild:
-    def __init__(self,backend,device):
+    def __init__(self,backend,device,fixed_blocks=None):
         self.backend,self.device=backend,device
+        self.fixed_blocks=fixed_blocks
         self.last={}
 
     def __call__(self,model,source,ids,capacity,arm):
         self.last={}
         if arm in ("native","three","two"):
             return native_build(model,source,ids,capacity,arm)
-        if arm not in ("all","recent","mass","change_rows","change_blocks"):
+        if arm not in ("all","recent","mass","change_rows","change_blocks","preset"):
             raise ValueError("unknown refresh selector")
         n=len(ids)
+        if arm=="preset":
+            blocks=self.fixed_blocks
+            if (not blocks or blocks!=sorted(set(blocks)) or n%BLOCK or
+                    blocks[0]!=0 or blocks[-1]!=n//BLOCK-1):
+                raise ValueError("fixed blocks must be ordered and include the prompt boundaries")
         bank=SharedPromptBank(n,capacity,prompt_sources("three"))
         score=torch.zeros(n//BLOCK,device=ids.device)
         positions=torch.linspace(n-2048,n-2,16,device=ids.device).round().long() if arm=="mass" else None
@@ -169,7 +175,7 @@ class SparseBuild:
             blocks=list(range(n//BLOCK))
         elif arm=="recent":
             blocks=[0,*range(n//BLOCK-(KEEP//BLOCK-1),n//BLOCK)]
-        else:
+        elif arm=="mass":
             choice=(score[1:-1].topk(KEEP//BLOCK-2).indices+1).sort().values.tolist()
             blocks=[0,*choice,n//BLOCK-1]
         if arm!="change_rows":

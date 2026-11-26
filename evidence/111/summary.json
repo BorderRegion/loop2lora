@@ -1,0 +1,110 @@
+{
+  "fp16_coordinates_bytes": {
+    "by_layer": 87883776,
+    "joint": 3661824
+  },
+  "fp16_dictionary_bytes": 12582912,
+  "input_books": {
+    "test/6941.txt": {
+      "arms": {
+        "copy": {
+          "diagnostic_install_s": 0.46558466274291277,
+          "kl": 0.04243712879779484,
+          "kl_reduction_vs_copy": 0.0,
+          "nll_excess": -0.0660351323900931,
+          "residual_error_ratio_kv": [
+            1.0,
+            1.0
+          ]
+        },
+        "global_oracle": {
+          "diagnostic_install_s": 0.9733962658792734,
+          "kl": 0.02653913453867149,
+          "kl_reduction_vs_copy": 0.3746246437847949,
+          "nll_excess": -0.05131113438833309,
+          "residual_error_ratio_kv": [
+            0.6417857049175,
+            0.8268391257606882
+          ]
+        },
+        "global_pair": {
+          "diagnostic_install_s": 0.9644870678894222,
+          "kl": 0.06116799247210442,
+          "kl_reduction_vs_copy": -0.4413791461613419,
+          "nll_excess": -0.02153042113521166,
+          "residual_error_ratio_kv": [
+            1.0400567664787252,
+            1.1084341967924145
+          ]
+        },
+        "global_single": {
+          "diagnostic_install_s": 0.9809997561387718,
+          "kl": 0.09789321808709665,
+          "kl_reduction_vs_copy": -1.3067823121008004,
+          "nll_excess": -0.02254252571698984,
+          "residual_error_ratio_kv": [
+            1.3191879218597842,
+            1.3434173802003477
+          ]
+        },
+        "layer_oracle": {
+          "diagnostic_install_s": 0.9656149740330875,
+          "kl": 0.024088955141725443,
+          "kl_reduction_vs_copy": 0.4323613348936751,
+          "nll_excess": -0.04860398408241703,
+          "residual_error_ratio_kv": [
+            0.5386169759887046,
+            0.7449505466599251
+          ]
+        },
+        "native": {
+          "kl": 0.0,
+          "kl_reduction_vs_copy": 1.0,
+          "nll_excess": 0.0
+        },
+        "three": {
+          "kl": 0.014368879016945443,
+          "kl_reduction_vs_copy": 0.6614078420476908,
+          "nll_excess": -0.04825513281326811
+        },
+        "true_missing": {
+          "diagnostic_install_s": 0.45727961603552103,
+          "kl": 0.01684206184573769,
+          "kl_reduction_vs_copy": 0.6031290918387284,
+          "nll_excess": -0.06504647530354782,
+          "residual_error_ratio_kv": [
+            0.0,
+            0.0
+          ]
+        }
+      },
+      "basis": {
+        "anchor_energy": 0.5034890628490971,
+        "fit_and_global_prediction_s": 0.2189978905953467,
+        "i": 0,
+        "kind": "basis",
+        "oracle_s": 0.6518790973350406
+      },
+      "document_s": 105.0179326008074,
+      "full_coverage_int4_kl": 0.014381879641448558,
+      "paid_pass": {
+        "global_pair": false,
+        "global_single": false
+      },
+      "paid_trace": {
+        "active": 4096,
+        "build_and_extract_s": 17.918950354214758,
+        "i": 0,
+        "kind": "paid_trace",
+        "sparse_stage_s": 1.5371633302420378
+      }
+    }
+  },
+  "omitted": 28608,
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "stop": {
+    "kind": "complete",
+    "reason": "no paid predictor passes",
+    "seconds": 107.93254885170609
+  }
+}
