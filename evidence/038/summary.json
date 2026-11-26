@@ -1,0 +1,83 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "name": "test/45313.txt",
+  "seconds": 125.68048759317026,
+  "results": {
+    "selected4": {
+      "padded": {
+        "median_ms": 124.17947221547365,
+        "q25_ms": 122.7497961372137,
+        "q75_ms": 124.44761116057634,
+        "mean_kl_teacher": 0.060209710902086044,
+        "max_kl_layout": 0.0,
+        "mean_kl_layout": 0.0,
+        "same_layout_top": 1,
+        "nll": 2.5033786359890655
+      },
+      "slice": {
+        "median_ms": 158.97646080702543,
+        "q25_ms": 155.92235466465354,
+        "q75_ms": 159.74193532019854,
+        "mean_kl_teacher": 0.060209710902086044,
+        "max_kl_layout": 0.0,
+        "mean_kl_layout": 0.0,
+        "same_layout_top": 1,
+        "nll": 2.5033786359890655
+      }
+    },
+    "full4": {
+      "slice": {
+        "median_ms": 329.11151787266135,
+        "q25_ms": 321.91209169104695,
+        "q75_ms": 331.45658764988184,
+        "mean_kl_teacher": 0.0,
+        "max_kl_layout": 0.0,
+        "mean_kl_layout": 0.0,
+        "same_layout_top": 1,
+        "nll": 2.52430563215421
+      },
+      "padded": {
+        "median_ms": 190.20402478054166,
+        "q25_ms": 189.99660294502974,
+        "q75_ms": 190.58543909341097,
+        "mean_kl_teacher": 0.0,
+        "max_kl_layout": 0.0,
+        "mean_kl_layout": 0.0,
+        "same_layout_top": 1,
+        "nll": 2.52430563215421
+      }
+    },
+    "full3": {
+      "padded": {
+        "median_ms": 142.99209509044886,
+        "q25_ms": 142.8729360923171,
+        "q75_ms": 143.1260141544044,
+        "mean_kl_teacher": 0.030575055129872908,
+        "max_kl_layout": 0.0,
+        "mean_kl_layout": 0.0,
+        "same_layout_top": 1,
+        "nll": 2.547707734790947
+      },
+      "slice": {
+        "median_ms": 247.1767021343112,
+        "q25_ms": 241.78534094244242,
+        "q75_ms": 249.0687109529972,
+        "mean_kl_teacher": 0.030575055129872908,
+        "max_kl_layout": 0.0,
+        "mean_kl_layout": 0.0,
+        "same_layout_top": 1,
+        "nll": 2.547707734790947
+      }
+    }
+  },
+  "fastest_dense_speed": {
+    "selected4": 1.5316865290786836,
+    "full4": 1.0,
+    "full3": 1.3301716060613642
+  },
+  "layout_speed": {
+    "selected4": 1.2802153042748705,
+    "full4": 1.73030785364501,
+    "full3": 1.7286039621837903
+  }
+}

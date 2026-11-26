@@ -35,9 +35,9 @@ class NaturalBank:
             pair.append(dest)
         self.buffers.append(pair)
 
-    def upload(self, device):
-        if len(self.buffers) != 96:
-            raise ValueError("incomplete four-depth prompt cache")
+    def upload(self, device, layers):
+        if len(self.buffers) != layers:
+            raise ValueError("incomplete prompt cache")
         for pair in self.buffers:
             for i, tensor in enumerate(pair):
                 pair[i] = tensor.to(device)
@@ -54,8 +54,8 @@ class NaturalBank:
         return self.pos
 
 
-def prefill(model, source, ids, limit, device):
-    model.model.total_ut_steps = 4
+def prefill(model, source, ids, limit, device, loops=4):
+    model.model.total_ut_steps = loops
     bank = NaturalBank(len(ids), limit)
     dense = FirstLoop(len(ids), selected_layers=())
 
@@ -72,7 +72,7 @@ def prefill(model, source, ids, limit, device):
     del states
     if device == "musa":
         torch.musa.empty_cache()
-    bank.upload(device)
+    bank.upload(device,24*loops)
     return bank
 
 
@@ -100,12 +100,14 @@ class SparseDecode:
         if not self.padded and k.shape[2] != self.end:
             raise ValueError("unexpected padding in valid-prefix path")
         if depth == 1:
-            if self.mode == "recent4":
+            if self.mode == "recent4" and not self.padded:
                 return self.native(module, q, k, v, mask, scaling)
             scores = (q @ k.transpose(-1,-2))*scaling
             if self.padded:
                 scores[...,self.end:].fill_(-torch.inf)
             prob = scores.float().softmax(-1)
+            if self.mode == "recent4":
+                return (prob.to(v.dtype) @ v).transpose(1,2).contiguous(), None
             mass = prob[0,:,0,16:self.local].reshape(q.shape[1],-1,8).sum(-1)
             block_ids = mass.topk(64,dim=-1).indices.sort(-1).values
             far = (16 + block_ids[:,:,None]*8 + self.positions[:8]).flatten(1)
@@ -113,12 +115,12 @@ class SparseDecode:
             return (prob.to(v.dtype) @ v).transpose(1,2).contiguous(), None
         if self.mode == "recent4":
             oldest = self.local - 512
-            kk = torch.cat((k[:,:,:16],k[:,:,oldest:]), dim=2)
-            vv = torch.cat((v[:,:,:16],v[:,:,oldest:]), dim=2)
+            kk = torch.cat((k[:,:,:16],k[:,:,oldest:self.end]), dim=2)
+            vv = torch.cat((v[:,:,:16],v[:,:,oldest:self.end]), dim=2)
         else:
             ids = self.support[layer]
             if self.mode == "masked":
-                keep = torch.zeros((q.shape[1],self.end),device=q.device,dtype=torch.bool)
+                keep = torch.zeros((q.shape[1],k.shape[2]),device=q.device,dtype=torch.bool)
                 keep.scatter_(-1,ids,True)
                 scores = ((q @ k.transpose(-1,-2))*scaling).masked_fill(~keep[None,:,None],-torch.inf)
                 return (scores.float().softmax(-1).to(v.dtype) @ v).transpose(1,2).contiguous(), None

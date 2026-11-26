@@ -1,0 +1,387 @@
+{"kind": "setup", "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1", "torch": "2.11.0.post1", "name": "test/45313.txt", "token_sha256": "72d593de18f5be6f02c42f2d62c64f5f8b6924de667f31bc97ea80c8c84c3263", "prefix": 32704, "capacity": 32768, "positions": 32, "warmup": 7, "arms": [["selected4", "padded"], ["full4", "slice"], ["full3", "padded"], ["full3", "slice"], ["full4", "padded"], ["selected4", "slice"]]}
+{"kind": "prefill", "seconds": 87.15494050597772}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 0, "ms": 622.3083082586527}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 1, "ms": 124.56101924180984}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 2, "ms": 124.59417199715972}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 3, "ms": 122.68204800784588}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 4, "ms": 124.46787301450968}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 5, "ms": 123.86365281417966}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 6, "ms": 124.46703435853124}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 7, "ms": 122.58999142795801}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 8, "ms": 124.25219407305121}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 9, "ms": 124.44761116057634}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 10, "ms": 124.16875176131725}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 11, "ms": 122.0958810299635}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 12, "ms": 124.44836599752307}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 13, "ms": 124.07516641542315}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 14, "ms": 124.17947221547365}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 15, "ms": 122.38753819838166}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 16, "ms": 124.45504404604435}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 17, "ms": 124.04308095574379}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 18, "ms": 124.06704155728221}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 19, "ms": 122.63286439701915}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 20, "ms": 124.56693407148123}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 21, "ms": 124.41599695011973}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 22, "ms": 124.84015990048647}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 23, "ms": 122.7497961372137}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 24, "ms": 124.39351622015238}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 25, "ms": 124.34321083128452}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 26, "ms": 124.47860557585955}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 27, "ms": 122.529580257833}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 28, "ms": 124.69688802957535}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 29, "ms": 124.097207095474}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 30, "ms": 124.37925906851888}
+{"kind": "token", "arm": "selected4", "layout": "padded", "j": 31, "ms": 122.4403721280396}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 0, "ms": 332.02518289908767}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 1, "ms": 328.4833780489862}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 2, "ms": 331.585006788373}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 3, "ms": 321.7538660392165}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 4, "ms": 332.0417948998511}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 5, "ms": 328.58147704973817}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 6, "ms": 331.3441779464483}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 7, "ms": 309.3256480060518}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 8, "ms": 331.7797570489347}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 9, "ms": 329.11151787266135}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 10, "ms": 332.2508707642555}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 11, "ms": 321.7445877380669}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 12, "ms": 331.39613922685385}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 13, "ms": 328.37204122915864}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 14, "ms": 331.11013611778617}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 15, "ms": 285.618644207716}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 16, "ms": 331.902879755944}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 17, "ms": 328.869104385376}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 18, "ms": 332.2603846900165}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 19, "ms": 321.91209169104695}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 20, "ms": 331.43827179446816}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 21, "ms": 328.35757778957486}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 22, "ms": 331.48088678717613}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 23, "ms": 309.72931114956737}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 24, "ms": 331.84548700228333}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 25, "ms": 328.7375816144049}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 26, "ms": 331.4193752594292}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 27, "ms": 321.1345039308071}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 28, "ms": 331.28745993599296}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 29, "ms": 327.95291393995285}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 30, "ms": 331.45658764988184}
+{"kind": "token", "arm": "full4", "layout": "slice", "j": 31, "ms": 268.6216477304697}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 0, "ms": 143.03661696612835}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 1, "ms": 144.17115692049265}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 2, "ms": 142.7398337982595}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 3, "ms": 142.39165000617504}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 4, "ms": 142.77754118666053}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 5, "ms": 143.68236577138305}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 6, "ms": 142.73494482040405}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 7, "ms": 142.8578537888825}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 8, "ms": 143.86683329939842}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 9, "ms": 142.99209509044886}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 10, "ms": 142.4163430929184}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 11, "ms": 142.83262472599745}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 12, "ms": 142.6404002122581}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 13, "ms": 143.1134999729693}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 14, "ms": 143.1977772153914}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 15, "ms": 142.883179243654}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 16, "ms": 143.13865872099996}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 17, "ms": 144.0443410538137}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 18, "ms": 142.83657912164927}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 19, "ms": 143.1260141544044}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 20, "ms": 142.91067840531468}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 21, "ms": 143.026658333838}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 22, "ms": 142.9385873489082}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 23, "ms": 142.7825028076768}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 24, "ms": 143.6999519355595}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 25, "ms": 142.93398335576057}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 26, "ms": 142.99640012905002}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 27, "ms": 142.8729360923171}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 28, "ms": 142.94205885380507}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 29, "ms": 143.0166601203382}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 30, "ms": 143.1614998728037}
+{"kind": "token", "arm": "full3", "layout": "padded", "j": 31, "ms": 143.05992983281612}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 0, "ms": 249.43182710558176}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 1, "ms": 246.8959242105484}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 2, "ms": 248.95010003820062}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 3, "ms": 241.49148864671588}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 4, "ms": 249.40478382632136}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 5, "ms": 246.53384508565068}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 6, "ms": 248.77364002168179}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 7, "ms": 232.71723883226514}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 8, "ms": 249.56507002934813}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 9, "ms": 246.9825902953744}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 10, "ms": 249.5068721473217}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 11, "ms": 241.78534094244242}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 12, "ms": 249.13600366562605}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 13, "ms": 246.33981008082628}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 14, "ms": 249.0687109529972}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 15, "ms": 214.55981815233827}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 16, "ms": 249.3424373678863}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 17, "ms": 247.1767021343112}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 18, "ms": 249.59102226421237}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 19, "ms": 241.70485511422157}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 20, "ms": 248.96223889663815}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 21, "ms": 246.7903969809413}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 22, "ms": 249.23855904489756}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 23, "ms": 232.3920549824834}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 24, "ms": 248.98159969598055}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 25, "ms": 246.63369124755263}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 26, "ms": 249.0090630017221}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 27, "ms": 241.52231588959694}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 28, "ms": 248.74596716836095}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 29, "ms": 246.43955193459988}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 30, "ms": 248.7536771222949}
+{"kind": "token", "arm": "full3", "layout": "slice", "j": 31, "ms": 201.49767585098743}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 0, "ms": 190.1656803674996}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 1, "ms": 190.18159061670303}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 2, "ms": 189.85602259635925}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 3, "ms": 189.42623119801283}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 4, "ms": 190.09039318189025}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 5, "ms": 190.75673492625356}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 6, "ms": 190.04329293966293}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 7, "ms": 191.03479199111462}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 8, "ms": 190.20402478054166}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 9, "ms": 190.82728633657098}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 10, "ms": 190.14427391812205}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 11, "ms": 189.94345190003514}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 12, "ms": 190.1436122134328}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 13, "ms": 189.99660294502974}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 14, "ms": 189.5438740029931}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 15, "ms": 189.19034767895937}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 16, "ms": 191.03685906156898}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 17, "ms": 190.94156613573432}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 18, "ms": 190.35141495987773}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 19, "ms": 190.35753095522523}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 20, "ms": 190.44189620763063}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 21, "ms": 189.85192384570837}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 22, "ms": 190.7748687081039}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 23, "ms": 189.49332274496555}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 24, "ms": 190.0433348491788}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 25, "ms": 189.60626097396016}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 26, "ms": 190.27025997638702}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 27, "ms": 190.58543909341097}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 28, "ms": 190.1056468486786}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 29, "ms": 190.89446030557156}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 30, "ms": 190.1415502652526}
+{"kind": "token", "arm": "full4", "layout": "padded", "j": 31, "ms": 190.29626669362187}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 0, "ms": 159.64522305876017}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 1, "ms": 158.90321414917707}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 2, "ms": 159.6291083842516}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 3, "ms": 155.5779157206416}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 4, "ms": 159.61451223120093}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 5, "ms": 158.3665106445551}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 6, "ms": 159.74771231412888}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 7, "ms": 152.2320550866425}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 8, "ms": 159.6322893165052}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 9, "ms": 158.97646080702543}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 10, "ms": 159.74453883245587}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 11, "ms": 155.31593514606357}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 12, "ms": 159.82905682176352}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 13, "ms": 158.68026996031404}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 14, "ms": 159.57985911518335}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 15, "ms": 146.58351801335812}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 16, "ms": 159.86856399104}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 17, "ms": 158.3934691734612}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 18, "ms": 159.74193532019854}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 19, "ms": 155.79413529485464}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 20, "ms": 159.5058823004365}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 21, "ms": 158.46447506919503}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 22, "ms": 159.4138857908547}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 23, "ms": 152.65559824183583}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 24, "ms": 160.26027500629425}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 25, "ms": 158.446429297328}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 26, "ms": 160.16512969508767}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 27, "ms": 155.92235466465354}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 28, "ms": 160.02298472449183}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 29, "ms": 158.80880085751414}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 30, "ms": 159.40711088478565}
+{"kind": "token", "arm": "selected4", "layout": "slice", "j": 31, "ms": 141.99869893491268}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 0, "kl_layout": 0.0, "kl_teacher": 2.4290038709295914e-05, "top": 12473, "same_top": 12473, "nll": 0.0003032224776688963, "label": 12473}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 1, "kl_layout": 0.0, "kl_teacher": 7.843394996598363e-05, "top": 216, "same_top": 216, "nll": 0.0003731746110133827, "label": 216}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 2, "kl_layout": 0.0, "kl_teacher": 7.784652552800253e-05, "top": 33, "same_top": 33, "nll": 0.0001672366342972964, "label": 33}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 3, "kl_layout": 0.0, "kl_teacher": 0.0022650696337223053, "top": 40, "same_top": 40, "nll": 0.0022590849548578262, "label": 40}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 4, "kl_layout": 0.0, "kl_teacher": 0.00011803966481238604, "top": 41, "same_top": 41, "nll": 0.0009145129006356001, "label": 41}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 5, "kl_layout": 0.0, "kl_teacher": 6.250957812881097e-05, "top": 42, "same_top": 42, "nll": 0.0006652050069533288, "label": 42}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 6, "kl_layout": 0.0, "kl_teacher": 0.29633498191833496, "top": 4787, "same_top": 4787, "nll": 4.491430282592773, "label": 476}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 7, "kl_layout": 0.0, "kl_teacher": 0.056473661214113235, "top": 504, "same_top": 504, "nll": 3.635746479034424, "label": 2122}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 8, "kl_layout": 0.0, "kl_teacher": 0.0210218895226717, "top": 314, "same_top": 314, "nll": 0.6531909108161926, "label": 314}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 9, "kl_layout": 0.0, "kl_teacher": 0.06667201220989227, "top": 787, "same_top": 787, "nll": 8.19465160369873, "label": 13722}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 10, "kl_layout": 0.0, "kl_teacher": 0.04113707318902016, "top": 787, "same_top": 787, "nll": 1.4667779207229614, "label": 787}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 11, "kl_layout": 0.0, "kl_teacher": 0.05223398655653, "top": 7028, "same_top": 7028, "nll": 7.069459438323975, "label": 253}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 12, "kl_layout": 0.0, "kl_teacher": 0.031788017600774765, "top": 305, "same_top": 305, "nll": 2.399327039718628, "label": 42078}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 13, "kl_layout": 0.0, "kl_teacher": 0.010263491421937943, "top": 2166, "same_top": 2166, "nll": 5.780763626098633, "label": 8746}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 14, "kl_layout": 0.0, "kl_teacher": 0.019386185333132744, "top": 338, "same_top": 338, "nll": 0.6649364233016968, "label": 338}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 15, "kl_layout": 0.0, "kl_teacher": 0.12535160779953003, "top": 260, "same_top": 260, "nll": 3.1894993782043457, "label": 253}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 16, "kl_layout": 0.0, "kl_teacher": 0.2567767798900604, "top": 201, "same_top": 201, "nll": 7.323093414306641, "label": 1670}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 17, "kl_layout": 0.0, "kl_teacher": 0.13720263540744781, "top": 201, "same_top": 201, "nll": 0.5347210764884949, "label": 201}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 18, "kl_layout": 0.0, "kl_teacher": 0.00018645676027517766, "top": 198, "same_top": 198, "nll": 0.0006786665180698037, "label": 198}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 19, "kl_layout": 0.0, "kl_teacher": 0.08152078092098236, "top": 17315, "same_top": 17315, "nll": 3.370616912841797, "label": 35506}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 20, "kl_layout": 0.0, "kl_teacher": 0.032460056245326996, "top": 868, "same_top": 868, "nll": 6.834500312805176, "label": 588}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 21, "kl_layout": 0.0, "kl_teacher": 0.17984598875045776, "top": 1869, "same_top": 1869, "nll": 4.427818775177002, "label": 3523}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 22, "kl_layout": 0.0, "kl_teacher": 0.01797385700047016, "top": 347, "same_top": 347, "nll": 0.7136809825897217, "label": 347}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 23, "kl_layout": 0.0, "kl_teacher": 0.11285267770290375, "top": 34495, "same_top": 34495, "nll": 1.2145472764968872, "label": 34495}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 24, "kl_layout": 0.0, "kl_teacher": 0.04426324740052223, "top": 868, "same_top": 868, "nll": 0.9356104135513306, "label": 868}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 25, "kl_layout": 0.0, "kl_teacher": 0.013624347746372223, "top": 325, "same_top": 325, "nll": 3.4032785892486572, "label": 2690}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 26, "kl_layout": 0.0, "kl_teacher": 0.021194353699684143, "top": 253, "same_top": 253, "nll": 5.18408203125, "label": 15300}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 27, "kl_layout": 0.0, "kl_teacher": 0.013437367975711823, "top": 282, "same_top": 282, "nll": 3.2377138137817383, "label": 335}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 28, "kl_layout": 0.0, "kl_teacher": 0.02996617555618286, "top": 260, "same_top": 260, "nll": 0.3022226095199585, "label": 260}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 29, "kl_layout": 0.0, "kl_teacher": 0.14169548451900482, "top": 2574, "same_top": 2574, "nll": 0.7318411469459534, "label": 2574}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 30, "kl_layout": 0.0, "kl_teacher": 0.03259045258164406, "top": 284, "same_top": 284, "nll": 1.5420668125152588, "label": 28}
+{"kind": "quality", "arm": "selected4", "layout": "padded", "j": 31, "kl_layout": 0.0, "kl_teacher": 0.08783099055290222, "top": 564, "same_top": 564, "nll": 2.801177978515625, "label": 281}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 0, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 12473, "same_top": 12473, "nll": 0.00023195437097456306, "label": 12473}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 1, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 216, "same_top": 216, "nll": 0.00018690268916543573, "label": 216}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 2, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 33, "same_top": 33, "nll": 4.446407547220588e-05, "label": 33}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 3, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 40, "same_top": 40, "nll": 0.004484358709305525, "label": 40}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 4, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 41, "same_top": 41, "nll": 0.0005044856225140393, "label": 41}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 5, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 42, "same_top": 42, "nll": 0.0005447572330012918, "label": 42}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 6, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 2483, "same_top": 2483, "nll": 4.57161808013916, "label": 476}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 7, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 504, "same_top": 504, "nll": 3.3165652751922607, "label": 2122}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 8, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 314, "same_top": 314, "nll": 0.5811952352523804, "label": 314}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 9, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 787, "same_top": 787, "nll": 8.728676795959473, "label": 13722}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 10, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 787, "same_top": 787, "nll": 1.228698968887329, "label": 787}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 11, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 7028, "same_top": 7028, "nll": 6.928552150726318, "label": 253}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 12, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 305, "same_top": 305, "nll": 1.9264271259307861, "label": 42078}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 13, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 2166, "same_top": 2166, "nll": 6.107218265533447, "label": 8746}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 14, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 338, "same_top": 338, "nll": 0.6454655528068542, "label": 338}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 15, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 260, "same_top": 260, "nll": 3.1801230907440186, "label": 253}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 16, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 201, "same_top": 201, "nll": 7.743551731109619, "label": 1670}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 17, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 201, "same_top": 201, "nll": 0.20471204817295074, "label": 201}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 18, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 198, "same_top": 198, "nll": 0.000248043768806383, "label": 198}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 19, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 2691, "same_top": 2691, "nll": 3.5735740661621094, "label": 35506}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 20, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 868, "same_top": 868, "nll": 6.544887542724609, "label": 588}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 21, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 33661, "same_top": 33661, "nll": 5.041785717010498, "label": 3523}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 22, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 347, "same_top": 347, "nll": 0.7934232354164124, "label": 347}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 23, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 34495, "same_top": 34495, "nll": 0.9833329319953918, "label": 34495}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 24, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 868, "same_top": 868, "nll": 0.658154308795929, "label": 868}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 25, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 325, "same_top": 325, "nll": 3.424623727798462, "label": 2690}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 26, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 253, "same_top": 253, "nll": 5.304959297180176, "label": 15300}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 27, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 282, "same_top": 282, "nll": 3.237215995788574, "label": 335}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 28, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 260, "same_top": 260, "nll": 0.3685778081417084, "label": 260}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 29, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 2574, "same_top": 2574, "nll": 1.3288339376449585, "label": 2574}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 30, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 284, "same_top": 284, "nll": 1.577683448791504, "label": 28}
+{"kind": "quality", "arm": "full4", "layout": "slice", "j": 31, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 564, "same_top": 564, "nll": 2.771678924560547, "label": 281}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 0, "kl_layout": 0.0, "kl_teacher": 3.174151061102748e-05, "top": 12473, "same_top": 12473, "nll": 0.00032491172896698117, "label": 12473}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 1, "kl_layout": 0.0, "kl_teacher": 2.15819563891273e-05, "top": 216, "same_top": 216, "nll": 0.00013577015488408506, "label": 216}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 2, "kl_layout": 0.0, "kl_teacher": 1.7144449884654023e-05, "top": 33, "same_top": 33, "nll": 8.05822346592322e-05, "label": 33}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 3, "kl_layout": 0.0, "kl_teacher": 0.000895748904440552, "top": 40, "same_top": 40, "nll": 0.00249301316216588, "label": 40}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 4, "kl_layout": 0.0, "kl_teacher": 3.856504918076098e-05, "top": 41, "same_top": 41, "nll": 0.000499243033118546, "label": 41}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 5, "kl_layout": 0.0, "kl_teacher": 0.0006906621856614947, "top": 42, "same_top": 42, "nll": 0.0017106197774410248, "label": 42}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 6, "kl_layout": 0.0, "kl_teacher": 0.06448311358690262, "top": 2483, "same_top": 2483, "nll": 4.391482353210449, "label": 476}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 7, "kl_layout": 0.0, "kl_teacher": 0.01618308573961258, "top": 504, "same_top": 504, "nll": 3.4456844329833984, "label": 2122}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 8, "kl_layout": 0.0, "kl_teacher": 0.006157315336167812, "top": 314, "same_top": 314, "nll": 0.585862398147583, "label": 314}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 9, "kl_layout": 0.0, "kl_teacher": 0.00994064286351204, "top": 787, "same_top": 787, "nll": 8.322649002075195, "label": 13722}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 10, "kl_layout": 0.0, "kl_teacher": 0.00948573648929596, "top": 787, "same_top": 787, "nll": 1.212992787361145, "label": 787}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 11, "kl_layout": 0.0, "kl_teacher": 0.02349293977022171, "top": 7028, "same_top": 7028, "nll": 6.988945484161377, "label": 253}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 12, "kl_layout": 0.0, "kl_teacher": 0.008508863858878613, "top": 305, "same_top": 305, "nll": 1.9332249164581299, "label": 42078}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 13, "kl_layout": 0.0, "kl_teacher": 0.04095035046339035, "top": 2166, "same_top": 2166, "nll": 5.06309700012207, "label": 8746}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 14, "kl_layout": 0.0, "kl_teacher": 0.021506696939468384, "top": 338, "same_top": 338, "nll": 0.5225586295127869, "label": 338}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 15, "kl_layout": 0.0, "kl_teacher": 0.011033285409212112, "top": 260, "same_top": 260, "nll": 3.307886838912964, "label": 253}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 16, "kl_layout": 0.0, "kl_teacher": 0.026170147582888603, "top": 201, "same_top": 201, "nll": 7.6830267906188965, "label": 1670}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 17, "kl_layout": 0.0, "kl_teacher": 0.02999340184032917, "top": 201, "same_top": 201, "nll": 0.13180875778198242, "label": 201}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 18, "kl_layout": 0.0, "kl_teacher": 0.00011256863945163786, "top": 198, "same_top": 198, "nll": 0.0005441615357995033, "label": 198}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 19, "kl_layout": 0.0, "kl_teacher": 0.22914715111255646, "top": 2691, "same_top": 2691, "nll": 4.686260223388672, "label": 35506}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 20, "kl_layout": 0.0, "kl_teacher": 0.050275109708309174, "top": 868, "same_top": 868, "nll": 8.103774070739746, "label": 588}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 21, "kl_layout": 0.0, "kl_teacher": 0.07129420340061188, "top": 33661, "same_top": 33661, "nll": 4.792122840881348, "label": 3523}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 22, "kl_layout": 0.0, "kl_teacher": 0.017892301082611084, "top": 347, "same_top": 347, "nll": 0.7379917502403259, "label": 347}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 23, "kl_layout": 0.0, "kl_teacher": 0.029103735461831093, "top": 34495, "same_top": 34495, "nll": 1.1483863592147827, "label": 34495}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 24, "kl_layout": 0.0, "kl_teacher": 0.02368636056780815, "top": 868, "same_top": 868, "nll": 0.6735683679580688, "label": 868}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 25, "kl_layout": 0.0, "kl_teacher": 0.07388881593942642, "top": 2151, "same_top": 2151, "nll": 2.7778306007385254, "label": 2690}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 26, "kl_layout": 0.0, "kl_teacher": 0.02351349964737892, "top": 253, "same_top": 253, "nll": 5.440942287445068, "label": 15300}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 27, "kl_layout": 0.0, "kl_teacher": 0.03379660099744797, "top": 282, "same_top": 282, "nll": 3.063321352005005, "label": 335}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 28, "kl_layout": 0.0, "kl_teacher": 0.023343723267316818, "top": 260, "same_top": 260, "nll": 0.4793185889720917, "label": 260}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 29, "kl_layout": 0.0, "kl_teacher": 0.019570987671613693, "top": 2574, "same_top": 2574, "nll": 1.4560550451278687, "label": 2574}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 30, "kl_layout": 0.0, "kl_teacher": 0.06980746984481812, "top": 284, "same_top": 284, "nll": 1.67438542842865, "label": 28}
+{"kind": "quality", "arm": "full3", "layout": "padded", "j": 31, "kl_layout": 0.0, "kl_teacher": 0.04336821287870407, "top": 564, "same_top": 564, "nll": 2.8976829051971436, "label": 281}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 0, "kl_layout": 0.0, "kl_teacher": 3.174151061102748e-05, "top": 12473, "same_top": 12473, "nll": 0.00032491172896698117, "label": 12473}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 1, "kl_layout": 0.0, "kl_teacher": 2.15819563891273e-05, "top": 216, "same_top": 216, "nll": 0.00013577015488408506, "label": 216}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 2, "kl_layout": 0.0, "kl_teacher": 1.7144449884654023e-05, "top": 33, "same_top": 33, "nll": 8.05822346592322e-05, "label": 33}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 3, "kl_layout": 0.0, "kl_teacher": 0.000895748904440552, "top": 40, "same_top": 40, "nll": 0.00249301316216588, "label": 40}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 4, "kl_layout": 0.0, "kl_teacher": 3.856504918076098e-05, "top": 41, "same_top": 41, "nll": 0.000499243033118546, "label": 41}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 5, "kl_layout": 0.0, "kl_teacher": 0.0006906621856614947, "top": 42, "same_top": 42, "nll": 0.0017106197774410248, "label": 42}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 6, "kl_layout": 0.0, "kl_teacher": 0.06448311358690262, "top": 2483, "same_top": 2483, "nll": 4.391482353210449, "label": 476}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 7, "kl_layout": 0.0, "kl_teacher": 0.01618308573961258, "top": 504, "same_top": 504, "nll": 3.4456844329833984, "label": 2122}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 8, "kl_layout": 0.0, "kl_teacher": 0.006157315336167812, "top": 314, "same_top": 314, "nll": 0.585862398147583, "label": 314}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 9, "kl_layout": 0.0, "kl_teacher": 0.00994064286351204, "top": 787, "same_top": 787, "nll": 8.322649002075195, "label": 13722}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 10, "kl_layout": 0.0, "kl_teacher": 0.00948573648929596, "top": 787, "same_top": 787, "nll": 1.212992787361145, "label": 787}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 11, "kl_layout": 0.0, "kl_teacher": 0.02349293977022171, "top": 7028, "same_top": 7028, "nll": 6.988945484161377, "label": 253}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 12, "kl_layout": 0.0, "kl_teacher": 0.008508863858878613, "top": 305, "same_top": 305, "nll": 1.9332249164581299, "label": 42078}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 13, "kl_layout": 0.0, "kl_teacher": 0.04095035046339035, "top": 2166, "same_top": 2166, "nll": 5.06309700012207, "label": 8746}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 14, "kl_layout": 0.0, "kl_teacher": 0.021506696939468384, "top": 338, "same_top": 338, "nll": 0.5225586295127869, "label": 338}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 15, "kl_layout": 0.0, "kl_teacher": 0.011033285409212112, "top": 260, "same_top": 260, "nll": 3.307886838912964, "label": 253}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 16, "kl_layout": 0.0, "kl_teacher": 0.026170147582888603, "top": 201, "same_top": 201, "nll": 7.6830267906188965, "label": 1670}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 17, "kl_layout": 0.0, "kl_teacher": 0.02999340184032917, "top": 201, "same_top": 201, "nll": 0.13180875778198242, "label": 201}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 18, "kl_layout": 0.0, "kl_teacher": 0.00011256863945163786, "top": 198, "same_top": 198, "nll": 0.0005441615357995033, "label": 198}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 19, "kl_layout": 0.0, "kl_teacher": 0.22914715111255646, "top": 2691, "same_top": 2691, "nll": 4.686260223388672, "label": 35506}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 20, "kl_layout": 0.0, "kl_teacher": 0.050275109708309174, "top": 868, "same_top": 868, "nll": 8.103774070739746, "label": 588}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 21, "kl_layout": 0.0, "kl_teacher": 0.07129420340061188, "top": 33661, "same_top": 33661, "nll": 4.792122840881348, "label": 3523}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 22, "kl_layout": 0.0, "kl_teacher": 0.017892301082611084, "top": 347, "same_top": 347, "nll": 0.7379917502403259, "label": 347}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 23, "kl_layout": 0.0, "kl_teacher": 0.029103735461831093, "top": 34495, "same_top": 34495, "nll": 1.1483863592147827, "label": 34495}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 24, "kl_layout": 0.0, "kl_teacher": 0.02368636056780815, "top": 868, "same_top": 868, "nll": 0.6735683679580688, "label": 868}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 25, "kl_layout": 0.0, "kl_teacher": 0.07388881593942642, "top": 2151, "same_top": 2151, "nll": 2.7778306007385254, "label": 2690}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 26, "kl_layout": 0.0, "kl_teacher": 0.02351349964737892, "top": 253, "same_top": 253, "nll": 5.440942287445068, "label": 15300}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 27, "kl_layout": 0.0, "kl_teacher": 0.03379660099744797, "top": 282, "same_top": 282, "nll": 3.063321352005005, "label": 335}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 28, "kl_layout": 0.0, "kl_teacher": 0.023343723267316818, "top": 260, "same_top": 260, "nll": 0.4793185889720917, "label": 260}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 29, "kl_layout": 0.0, "kl_teacher": 0.019570987671613693, "top": 2574, "same_top": 2574, "nll": 1.4560550451278687, "label": 2574}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 30, "kl_layout": 0.0, "kl_teacher": 0.06980746984481812, "top": 284, "same_top": 284, "nll": 1.67438542842865, "label": 28}
+{"kind": "quality", "arm": "full3", "layout": "slice", "j": 31, "kl_layout": 0.0, "kl_teacher": 0.04336821287870407, "top": 564, "same_top": 564, "nll": 2.8976829051971436, "label": 281}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 0, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 12473, "same_top": 12473, "nll": 0.00023195437097456306, "label": 12473}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 1, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 216, "same_top": 216, "nll": 0.00018690268916543573, "label": 216}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 2, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 33, "same_top": 33, "nll": 4.446407547220588e-05, "label": 33}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 3, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 40, "same_top": 40, "nll": 0.004484358709305525, "label": 40}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 4, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 41, "same_top": 41, "nll": 0.0005044856225140393, "label": 41}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 5, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 42, "same_top": 42, "nll": 0.0005447572330012918, "label": 42}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 6, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 2483, "same_top": 2483, "nll": 4.57161808013916, "label": 476}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 7, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 504, "same_top": 504, "nll": 3.3165652751922607, "label": 2122}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 8, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 314, "same_top": 314, "nll": 0.5811952352523804, "label": 314}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 9, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 787, "same_top": 787, "nll": 8.728676795959473, "label": 13722}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 10, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 787, "same_top": 787, "nll": 1.228698968887329, "label": 787}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 11, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 7028, "same_top": 7028, "nll": 6.928552150726318, "label": 253}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 12, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 305, "same_top": 305, "nll": 1.9264271259307861, "label": 42078}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 13, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 2166, "same_top": 2166, "nll": 6.107218265533447, "label": 8746}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 14, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 338, "same_top": 338, "nll": 0.6454655528068542, "label": 338}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 15, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 260, "same_top": 260, "nll": 3.1801230907440186, "label": 253}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 16, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 201, "same_top": 201, "nll": 7.743551731109619, "label": 1670}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 17, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 201, "same_top": 201, "nll": 0.20471204817295074, "label": 201}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 18, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 198, "same_top": 198, "nll": 0.000248043768806383, "label": 198}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 19, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 2691, "same_top": 2691, "nll": 3.5735740661621094, "label": 35506}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 20, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 868, "same_top": 868, "nll": 6.544887542724609, "label": 588}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 21, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 33661, "same_top": 33661, "nll": 5.041785717010498, "label": 3523}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 22, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 347, "same_top": 347, "nll": 0.7934232354164124, "label": 347}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 23, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 34495, "same_top": 34495, "nll": 0.9833329319953918, "label": 34495}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 24, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 868, "same_top": 868, "nll": 0.658154308795929, "label": 868}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 25, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 325, "same_top": 325, "nll": 3.424623727798462, "label": 2690}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 26, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 253, "same_top": 253, "nll": 5.304959297180176, "label": 15300}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 27, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 282, "same_top": 282, "nll": 3.237215995788574, "label": 335}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 28, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 260, "same_top": 260, "nll": 0.3685778081417084, "label": 260}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 29, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 2574, "same_top": 2574, "nll": 1.3288339376449585, "label": 2574}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 30, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 284, "same_top": 284, "nll": 1.577683448791504, "label": 28}
+{"kind": "quality", "arm": "full4", "layout": "padded", "j": 31, "kl_layout": 0.0, "kl_teacher": 0.0, "top": 564, "same_top": 564, "nll": 2.771678924560547, "label": 281}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 0, "kl_layout": 0.0, "kl_teacher": 2.4290038709295914e-05, "top": 12473, "same_top": 12473, "nll": 0.0003032224776688963, "label": 12473}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 1, "kl_layout": 0.0, "kl_teacher": 7.843394996598363e-05, "top": 216, "same_top": 216, "nll": 0.0003731746110133827, "label": 216}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 2, "kl_layout": 0.0, "kl_teacher": 7.784652552800253e-05, "top": 33, "same_top": 33, "nll": 0.0001672366342972964, "label": 33}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 3, "kl_layout": 0.0, "kl_teacher": 0.0022650696337223053, "top": 40, "same_top": 40, "nll": 0.0022590849548578262, "label": 40}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 4, "kl_layout": 0.0, "kl_teacher": 0.00011803966481238604, "top": 41, "same_top": 41, "nll": 0.0009145129006356001, "label": 41}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 5, "kl_layout": 0.0, "kl_teacher": 6.250957812881097e-05, "top": 42, "same_top": 42, "nll": 0.0006652050069533288, "label": 42}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 6, "kl_layout": 0.0, "kl_teacher": 0.29633498191833496, "top": 4787, "same_top": 4787, "nll": 4.491430282592773, "label": 476}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 7, "kl_layout": 0.0, "kl_teacher": 0.056473661214113235, "top": 504, "same_top": 504, "nll": 3.635746479034424, "label": 2122}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 8, "kl_layout": 0.0, "kl_teacher": 0.0210218895226717, "top": 314, "same_top": 314, "nll": 0.6531909108161926, "label": 314}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 9, "kl_layout": 0.0, "kl_teacher": 0.06667201220989227, "top": 787, "same_top": 787, "nll": 8.19465160369873, "label": 13722}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 10, "kl_layout": 0.0, "kl_teacher": 0.04113707318902016, "top": 787, "same_top": 787, "nll": 1.4667779207229614, "label": 787}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 11, "kl_layout": 0.0, "kl_teacher": 0.05223398655653, "top": 7028, "same_top": 7028, "nll": 7.069459438323975, "label": 253}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 12, "kl_layout": 0.0, "kl_teacher": 0.031788017600774765, "top": 305, "same_top": 305, "nll": 2.399327039718628, "label": 42078}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 13, "kl_layout": 0.0, "kl_teacher": 0.010263491421937943, "top": 2166, "same_top": 2166, "nll": 5.780763626098633, "label": 8746}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 14, "kl_layout": 0.0, "kl_teacher": 0.019386185333132744, "top": 338, "same_top": 338, "nll": 0.6649364233016968, "label": 338}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 15, "kl_layout": 0.0, "kl_teacher": 0.12535160779953003, "top": 260, "same_top": 260, "nll": 3.1894993782043457, "label": 253}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 16, "kl_layout": 0.0, "kl_teacher": 0.2567767798900604, "top": 201, "same_top": 201, "nll": 7.323093414306641, "label": 1670}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 17, "kl_layout": 0.0, "kl_teacher": 0.13720263540744781, "top": 201, "same_top": 201, "nll": 0.5347210764884949, "label": 201}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 18, "kl_layout": 0.0, "kl_teacher": 0.00018645676027517766, "top": 198, "same_top": 198, "nll": 0.0006786665180698037, "label": 198}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 19, "kl_layout": 0.0, "kl_teacher": 0.08152078092098236, "top": 17315, "same_top": 17315, "nll": 3.370616912841797, "label": 35506}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 20, "kl_layout": 0.0, "kl_teacher": 0.032460056245326996, "top": 868, "same_top": 868, "nll": 6.834500312805176, "label": 588}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 21, "kl_layout": 0.0, "kl_teacher": 0.17984598875045776, "top": 1869, "same_top": 1869, "nll": 4.427818775177002, "label": 3523}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 22, "kl_layout": 0.0, "kl_teacher": 0.01797385700047016, "top": 347, "same_top": 347, "nll": 0.7136809825897217, "label": 347}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 23, "kl_layout": 0.0, "kl_teacher": 0.11285267770290375, "top": 34495, "same_top": 34495, "nll": 1.2145472764968872, "label": 34495}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 24, "kl_layout": 0.0, "kl_teacher": 0.04426324740052223, "top": 868, "same_top": 868, "nll": 0.9356104135513306, "label": 868}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 25, "kl_layout": 0.0, "kl_teacher": 0.013624347746372223, "top": 325, "same_top": 325, "nll": 3.4032785892486572, "label": 2690}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 26, "kl_layout": 0.0, "kl_teacher": 0.021194353699684143, "top": 253, "same_top": 253, "nll": 5.18408203125, "label": 15300}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 27, "kl_layout": 0.0, "kl_teacher": 0.013437367975711823, "top": 282, "same_top": 282, "nll": 3.2377138137817383, "label": 335}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 28, "kl_layout": 0.0, "kl_teacher": 0.02996617555618286, "top": 260, "same_top": 260, "nll": 0.3022226095199585, "label": 260}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 29, "kl_layout": 0.0, "kl_teacher": 0.14169548451900482, "top": 2574, "same_top": 2574, "nll": 0.7318411469459534, "label": 2574}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 30, "kl_layout": 0.0, "kl_teacher": 0.03259045258164406, "top": 284, "same_top": 284, "nll": 1.5420668125152588, "label": 28}
+{"kind": "quality", "arm": "selected4", "layout": "slice", "j": 31, "kl_layout": 0.0, "kl_teacher": 0.08783099055290222, "top": 564, "same_top": 564, "nll": 2.801177978515625, "label": 281}
+{"kind": "complete", "seconds": 125.68048759317026}
