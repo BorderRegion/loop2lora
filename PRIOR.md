@@ -1,9 +1,11 @@
 # 已查先例
 
-2026-11-27 补查目标导向误差估计、记忆降阶、循环决策分差、历史反馈的快速权重和稀疏分数的信息投影。冻结主干、跨轮替代、上下文/KV 依赖及等成本原生推理仍是部署对照。
+2026-11-27 补查目标导向误差估计、观测重建、非线性读出及不同深度采样的最大耦合。冻结主干、跨轮替代、上下文/KV 依赖及等成本原生推理仍是部署对照。
 
 | 工作 | 已覆盖的机制及本实验的对照 |
 |---|---|
+| [Gumbel-max 耦合](https://arxiv.org/abs/2111.06888) · [投机解码](https://proceedings.mlr.press/v202/leviathan23a.html) · [SpecTr](https://arxiv.org/abs/2310.15141) · [LoopSkim](https://arxiv.org/abs/2611.19896) | 固定随机数跨深度验证、离散分布最大重叠和多草稿最优传输均已有。E150 固定可改的 32 个词，对所有允许的分数求最优耦合接受率，再对比普通最大耦合。两语料确认词数比都低于预设线。多词确认需与已有协议及相应的缓存工作比较。 |
+| [Gappy POD](https://opg.optica.org/josaa/abstract.cfm?uri=josaa-12-8-1657) · [Tuned Lens](https://arxiv.org/abs/2303.08112) · [DoLa](https://arxiv.org/abs/2309.03883) | 从局部读数重建快照、从中间状态读取分布、对比不同深度分数都是已有方法。E148 用实际浅轮信号与准确深轮概率区分缺测和重建误差，E149 在同一份真实 Coda 历史上测量当前词对内部扰动的非线性响应，并给出最佳可达 KL。 |
 | [ASVD](https://arxiv.org/abs/2312.05821) · [DeltaCNN](https://openaccess.thecvf.com/content/CVPR2022/html/Parger_DeltaCNN_End-to-End_CNN_Inference_of_Sparse_Frame_Differences_in_Videos_CVPR_2022_paper.html) | 激活感知的低秩校准、在缓存预激活上做非线性差分均已有。E143 利用补完前一词得到的同词配对，比较冻结 SwiGLU 在真实并行猜测点上的全宽动态增量、四位允许满秩的稠密响应及两侧投影损失。两种实付信息都未达到原生六轮的事前质量线。 |
 | [LoopFold](https://arxiv.org/html/2610.35556v1) · [Loop-Behind](https://huggingface.co/blog/XijieGong/loop-behind-rethinking-where-extra-loops-pay-off-i) · [多割线方法](https://doi.org/10.1002/nla.617) | 多深度合批后的隐状态线性校正、延后补算前词及用多组输入响应差估计线性化都有先例。E142 保留原生逐轮缓存，测量严格过去同一词在两个实际输入下的响应差，区分准确历史、当前输入及真实当前 FFN 的收益。有限文本的因果干预已落地，实付新算法仍待证明。 |
 | [Continuous Cache](https://arxiv.org/abs/1612.04426) · [Dynamic Evaluation](https://proceedings.mlr.press/v80/krause18a.html) · [Meta-Learning Fast Weight Language Models](https://aclanthology.org/2022.emnlp-main.661/) · [I-divergence](https://web.mit.edu/course/6/6.291/www/handouts/csiszar_Idiv.pdf) | 基于前文预测结果更新、按上下文读取词缓存及用线性注意力表达梯度更新均已有。E139/141 检验其输出空间的历史纠正能否代替冻结深轮，可部署读者未追上真实第五轮。E140 对任意 K 个 logit 的词址和分数同时放开，给出了全词表条件最优区间，并将选词损失从估分损失中分出。该条件界和实际模型质量评估属于不同交付。 |

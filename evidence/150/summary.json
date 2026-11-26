@@ -1,0 +1,81 @@
+{
+  "revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+  "positions_sha256": "f1051df64f428b14b77615508c7886d1a86698d64f4ba08a36abdf3b28417e86",
+  "seconds": 10.498176591005176,
+  "corpora": {
+    "wiki_test": {
+      "positions": 384,
+      "documents": 16,
+      "greedy_matches": 267,
+      "agreement": {
+        "shared_gumbel": 0.6636995719442713,
+        "maximal": 0.7150001296597694,
+        "exact_top32": 0.9144986799133481,
+        "perfect": 1.0
+      },
+      "comparisons": {
+        "maximal_over_shared_gumbel": {
+          "expected_tokens_ratio": 1.030835229256894,
+          "mean_agreement_gain": 0.05130055771549814,
+          "doc_interval": [
+            0.04738667951941324,
+            0.055043980922453
+          ]
+        },
+        "exact_top32_over_maximal": {
+          "expected_tokens_ratio": 1.116325676484442,
+          "mean_agreement_gain": 0.19949855025357863,
+          "doc_interval": [
+            0.18212749108787918,
+            0.22029164076568547
+          ]
+        },
+        "perfect_over_maximal": {
+          "expected_tokens_ratio": 1.166180669850311,
+          "mean_agreement_gain": 0.2849998703402305,
+          "doc_interval": [
+            0.26643455411951195,
+            0.3052061272995004
+          ]
+        }
+      }
+    },
+    "pg19": {
+      "positions": 512,
+      "documents": 8,
+      "greedy_matches": 324,
+      "agreement": {
+        "shared_gumbel": 0.6326451452530087,
+        "maximal": 0.6875433770888425,
+        "exact_top32": 0.9059999098065834,
+        "perfect": 1.0
+      },
+      "comparisons": {
+        "maximal_over_shared_gumbel": {
+          "expected_tokens_ratio": 1.0336253300329548,
+          "mean_agreement_gain": 0.05489823183583373,
+          "doc_interval": [
+            0.05172599541718702,
+            0.057814923260356296
+          ]
+        },
+        "exact_top32_over_maximal": {
+          "expected_tokens_ratio": 1.1294523955257358,
+          "mean_agreement_gain": 0.21845653271774096,
+          "doc_interval": [
+            0.206710316724477,
+            0.2313985731436693
+          ]
+        },
+        "perfect_over_maximal": {
+          "expected_tokens_ratio": 1.185154720852374,
+          "mean_agreement_gain": 0.31245662291115756,
+          "doc_interval": [
+            0.29571455854579604,
+            0.32977083417272185
+          ]
+        }
+      }
+    }
+  }
+}

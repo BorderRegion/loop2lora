@@ -1,0 +1,142 @@
+{
+  "capture_sha256": "5a92b2a161309faf3c129b1dc22e5fda25e4c7c65efc88cae630872344498448",
+  "bounds_sha256": "6e7c3a5508c7631ebd0f3fd46a80b533e9851bbe534d1a994e4884ef469370ed",
+  "reference_sha256": "97ff86c935fb0e85cd7e45531f21fb5715188874c323612052639e6436052a94",
+  "revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+  "wiki_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "coefficient_box": [
+    -8.0,
+    8.0
+  ],
+  "capture_seconds": 22.151750179938972,
+  "solve_seconds": 8.653170311823487,
+  "scratch_bytes": 411044864,
+  "corpora": {
+    "wiki_test": {
+      "positions": 192,
+      "documents": 16,
+      "native_kl": {
+        "native4": 0.36269774679021793,
+        "native5": 0.20821675935864428,
+        "native6": 0.11197729486510373,
+        "native8": 0.0
+      },
+      "arms": {
+        "endpoint": {
+          "lower": 0.2886878521956995,
+          "upper": 0.2886878562933199,
+          "max_gap": 7.26907129489085e-08,
+          "saturated_positions": 14
+        },
+        "attention": {
+          "lower": 0.28933531029327664,
+          "upper": 0.28933531422730707,
+          "max_gap": 5.704950045704038e-08,
+          "saturated_positions": 10
+        },
+        "scrambled": {
+          "lower": 0.3019513309821904,
+          "upper": 0.3019513341625066,
+          "max_gap": 4.212741555598143e-08,
+          "saturated_positions": 23
+        },
+        "joint": {
+          "lower": 0.24591376091439227,
+          "upper": 0.24591377673698794,
+          "max_gap": 3.1365116504034063e-07,
+          "saturated_positions": 25
+        },
+        "joint_scrambled": {
+          "lower": 0.25899854130934863,
+          "upper": 0.25899855481443745,
+          "max_gap": 1.7244250716252907e-07,
+          "saturated_positions": 46
+        }
+      },
+      "paired_kl": {
+        "joint_minus_native5": {
+          "mean": 0.03769701737834364,
+          "doc_interval": [
+            0.0025202484468903764,
+            0.0723400291893083
+          ]
+        },
+        "joint_minus_joint_scrambled": {
+          "mean": -0.013084778077449524,
+          "doc_interval": [
+            -0.027096314951901145,
+            -0.0024505054767799948
+          ]
+        }
+      },
+      "mean_zero_kl": 0.00010063206235054005,
+      "max_zero_kl": 0.0005958909168839455,
+      "zero_matches": 189,
+      "max_explicit_attention_error": 1.2064589327565045e-07,
+      "max_telescope_error": 1.1920928955078125e-07
+    },
+    "pg19": {
+      "positions": 256,
+      "documents": 8,
+      "native_kl": {
+        "native4": 0.45946520892834997,
+        "native5": 0.2635745623611001,
+        "native6": 0.13501840612718752,
+        "native8": 0.0
+      },
+      "arms": {
+        "endpoint": {
+          "lower": 0.36867608011881,
+          "upper": 0.3686760836641337,
+          "max_gap": 4.7025263252842286e-08,
+          "saturated_positions": 12
+        },
+        "attention": {
+          "lower": 0.38458051466848175,
+          "upper": 0.3845805176464115,
+          "max_gap": 3.5194094555324185e-08,
+          "saturated_positions": 8
+        },
+        "scrambled": {
+          "lower": 0.3823430261398071,
+          "upper": 0.3823430290699147,
+          "max_gap": 4.403185022150424e-08,
+          "saturated_positions": 21
+        },
+        "joint": {
+          "lower": 0.3204839064887295,
+          "upper": 0.32048391890938205,
+          "max_gap": 1.6062153221363396e-07,
+          "saturated_positions": 43
+        },
+        "joint_scrambled": {
+          "lower": 0.32600148074210406,
+          "upper": 0.3260014947696967,
+          "max_gap": 3.253446951290151e-07,
+          "saturated_positions": 52
+        }
+      },
+      "paired_kl": {
+        "joint_minus_native5": {
+          "mean": 0.05690935654828192,
+          "doc_interval": [
+            0.028919553317801234,
+            0.0836507537458161
+          ]
+        },
+        "joint_minus_joint_scrambled": {
+          "mean": -0.005517575860314653,
+          "doc_interval": [
+            -0.01432174612019616,
+            0.002554558721008146
+          ]
+        }
+      },
+      "mean_zero_kl": 0.000113685092464344,
+      "max_zero_kl": 0.0017549274489283562,
+      "zero_matches": 254,
+      "max_explicit_attention_error": 1.0352296442306397e-07,
+      "max_telescope_error": 1.1920928955078125e-07
+    }
+  }
+}
