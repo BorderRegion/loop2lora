@@ -1,0 +1,63 @@
+{
+  "source": "google-deepmind/pg19 public test",
+  "bucket": "deepmind-gutenberg",
+  "seed": 120031,
+  "books": [
+    {
+      "name": "test/36256.txt",
+      "generation": "1568646214645098",
+      "size": "100759",
+      "md5Hash": "anzxwzxGFsDS08drAsx/iw==",
+      "sha256": "84ec4641bc67f1c91c19be710e42f6009dec808e5f174fede2ef65d00e5d2a92"
+    },
+    {
+      "name": "test/43536.txt",
+      "generation": "1568646215466178",
+      "size": "55719",
+      "md5Hash": "vyvZUy6veHnp4PUletyeBg==",
+      "sha256": "2d3b016b1ad7e5d81a96d1094800996fb1c97e32ad34e2f344bdca760cea3b65"
+    },
+    {
+      "name": "test/8559.txt",
+      "generation": "1568646215495154",
+      "size": "236569",
+      "md5Hash": "kMFzM93e9VbCoOZbnj2HCA==",
+      "sha256": "eed15b11e09b418eee4e8b38bd324b805934abbb22c340c7561514a89be4b981"
+    },
+    {
+      "name": "test/26183.txt",
+      "generation": "1568646215051617",
+      "size": "475456",
+      "md5Hash": "d02k0KLByZZuY/8qTSBN0w==",
+      "sha256": "b73ddfcfe10430b96635b021312cbe21eaa6227bf1614b39846d4234d9e12a66"
+    },
+    {
+      "name": "test/49596.txt",
+      "generation": "1568646215335271",
+      "size": "97986",
+      "md5Hash": "srr2n1Qzn6Mu3OkT1371XA==",
+      "sha256": "514b46b3b4b6b98886ad099f8876c518fd9210de49c1ac7e7cf6914b2c8170bc"
+    },
+    {
+      "name": "test/28444.txt",
+      "generation": "1568646215053698",
+      "size": "335975",
+      "md5Hash": "zVORmqVG5NpODzj8MoYy0A==",
+      "sha256": "f7bd54971caf53bc3ca651cacbaaefae402812b56918f6c4b5dcaeb6a279864f"
+    },
+    {
+      "name": "test/25830.txt",
+      "generation": "1568646214728220",
+      "size": "123962",
+      "md5Hash": "heoW3CPMbw7TYhlFh+tlQg==",
+      "sha256": "63a0e5ee09349c28a33fea6a19c88d741307731b2f1a68da9b3982aeda91694f"
+    },
+    {
+      "name": "test/53345.txt",
+      "generation": "1568646215121737",
+      "size": "347642",
+      "md5Hash": "cuR+ItVEfoGN+u+L9N/zsg==",
+      "sha256": "bfb2a98da02fbb42f1f8394ee09119cdffe75ab98fbfcd383a4b1fe86efc3382"
+    }
+  ]
+}
