@@ -28,7 +28,11 @@ class QueryGroups:
             count=sum(b-a for a,b in rs)
             index=None
             if count!=hi-lo:
-                index=torch.cat([torch.arange(a-lo,b-lo,device=device) for a,b in rs])
+                if len(rs)>64:
+                    offsets=[i-lo for a,b in rs for i in range(a,b)]
+                    index=torch.tensor(offsets,device=device)
+                else:
+                    index=torch.cat([torch.arange(a-lo,b-lo,device=device) for a,b in rs])
             self.groups.append((packed,packed+count,lo,hi,index))
             packed+=count
         self.count=packed
@@ -70,9 +74,11 @@ def check_groups(device):
 
 
 class Execution:
-    def __init__(self,device,prices):
+    def __init__(self,device,prices,selector="mass",fixed_planner=None):
         self.sparse=SparseBuild("split",device)
         self.prices=prices
+        self.selector=selector
+        self.fixed_planner=fixed_planner
         self.last={}
 
     def __call__(self,model,source,ids,capacity,arm):
@@ -89,12 +95,14 @@ class Execution:
         def grouped(q,k,v,runs,scale,backend):
             nonlocal plan
             if plan is None:
-                groups=(fixed(runs,512) if arm=="fixed" else greedy(
-                    runs,self.prices["pair_cost_s"],self.prices["overhead_per_run_s"]))
+                if arm=="fixed":
+                    groups=self.fixed_planner(runs) if self.fixed_planner else fixed(runs,512)
+                else:
+                    groups=greedy(runs,self.prices["pair_cost_s"],self.prices["overhead_per_run_s"])
                 plan=QueryGroups(groups,q.device)
             return plan(q,k,v,scale)
         with patch.object(real_row_refresh,"active_attention",grouped):
-            result=self.sparse(model,source,ids,capacity,"mass")
+            result=self.sparse(model,source,ids,capacity,self.selector)
         self.last=dict(**self.sparse.last,groups=len(plan.groups),spans=[[r[2],r[3]] for r in plan.groups])
         return result
 

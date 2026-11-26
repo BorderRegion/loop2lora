@@ -38,6 +38,28 @@ def segments(block_ids, block):
     return runs
 
 
+def select_changes(older, newer, tokenwise, block=BLOCK, keep=KEEP):
+    """Rank normalized loop-end changes while bounding FP32 workspace."""
+    n = newer.shape[1]
+    if older.shape != newer.shape or newer.shape[0] != 1 or n % block or keep % block:
+        raise ValueError("incompatible loop states or row budget")
+    if not 2 * block <= keep <= n:
+        raise ValueError("cannot retain both boundaries")
+    activity = []
+    for start in range(0, n, 1024):
+        recent = newer[0, start:start+1024].float()
+        delta = recent - older[0, start:start+1024].float()
+        activity.append(delta.norm(dim=-1) / (recent.norm(dim=-1) + 1e-8))
+    scores = torch.cat(activity)
+    if not tokenwise:
+        scores = scores.reshape(-1, block).mean(-1)
+    edge = block if tokenwise else 1
+    budget = keep if tokenwise else keep // block
+    interior = scores[edge:-edge].topk(budget-2*edge).indices + edge
+    return torch.cat((torch.arange(edge, device=scores.device), interior.sort().values,
+                      torch.arange(len(scores)-edge, len(scores), device=scores.device)))
+
+
 def flash(q, k, v, causal, scale):
     result = torch.ops.aten._scaled_dot_product_attention_flash_musa(q,k,v,None,0.,causal,False,scale=scale)
     return result[0], result[1]
@@ -97,7 +119,7 @@ class SparseBuild:
         self.last={}
         if arm in ("native","three","two"):
             return native_build(model,source,ids,capacity,arm)
-        if arm not in ("all","recent","mass"):
+        if arm not in ("all","recent","mass","change_rows","change_blocks"):
             raise ValueError("unknown refresh selector")
         n=len(ids)
         bank=SharedPromptBank(n,capacity,prompt_sources("three"))
@@ -131,15 +153,28 @@ class SparseBuild:
             states=two_prompt_states(model,ids,columns)
         if calls!=48:
             raise ValueError("incomplete dense prefix")
-        if arm=="all":
+        if arm in ("change_blocks","change_rows"):
+            start,end=(torch.musa.Event(enable_timing=True) for _ in range(2))
+            start.record()
+            selected=select_changes(states[-2],states[-1],arm=="change_rows")
+            end.record()
+            events.append((start,end))
+            if arm=="change_rows":
+                rows=selected
+                row_ids=rows.tolist()
+                runs=segments(row_ids,1)
+            else:
+                blocks=selected.tolist()
+        elif arm=="all":
             blocks=list(range(n//BLOCK))
         elif arm=="recent":
             blocks=[0,*range(n//BLOCK-(KEEP//BLOCK-1),n//BLOCK)]
         else:
             choice=(score[1:-1].topk(KEEP//BLOCK-2).indices+1).sort().values.tolist()
             blocks=[0,*choice,n//BLOCK-1]
-        runs=segments(blocks,BLOCK)
-        rows=torch.cat([columns[lo:hi] for lo,hi in runs])
+        if arm!="change_rows":
+            runs=segments(blocks,BLOCK)
+            rows=torch.cat([columns[lo:hi] for lo,hi in runs])
         h=states[-1].index_select(1,rows)
         del states
         rot=model.model.rotary_emb(h,rows[None])
@@ -159,8 +194,12 @@ class SparseBuild:
                     h=layer(h,attention_mask=None,position_ids=rows[None],cache_position=rows,
                             position_embeddings=rot,current_ut=2)
         sync(self.device)
-        self.last=dict(block_ids=blocks,runs=len(runs),active=len(rows),sparse_stage_s=perf_counter()-tick,
+        self.last=dict(runs=len(runs),active=len(rows),sparse_stage_s=perf_counter()-tick,
                        ranking_device_s=sum(a.elapsed_time(b) for a,b in events)/1000)
+        if arm=="change_rows":
+            self.last["row_ids"]=row_ids
+        else:
+            self.last["block_ids"]=blocks
         return bank,None
 
 
