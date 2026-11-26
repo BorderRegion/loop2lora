@@ -19,5 +19,8 @@
 | [RIPE](https://arxiv.org/abs/2610.34436) · [KV error](https://arxiv.org/abs/2610.41825) · [Feedback Transformer](https://arxiv.org/abs/2002.09402) | 跨轮缓存面替代、分别评价 K/V 扰动、低层读取以往位置的深层表示均有先例。E007 比较冻结模型在相同短解码预算下的键和值深度配对，须优于既有深前缀同轮配对。 |
 | [KV Prediction](https://arxiv.org/abs/2410.08391) · [River-LLM](https://aclanthology.org/2026.acl-long.1746/) | 已有小模型预测大模型提示 KV、早退后生成缺失 KV。LLA 接受全部循环后压缩。E008 的候选只取同一冻结模型已执行的浅轮，词提交时由头内深度响应合成历史用缓存；不能以“预测 KV”本身主张创新。 |
 | [Hard to Remove, Cheap to Replace](https://openreview.net/forum?id=AMWKs1d4Je) | 已公开冻结通用 LLM、用紧凑代理替换敏感层的同期投稿。检索页和论坛编号已核对，原文受站点访问限制；仅凭低秩替代不能主张新颖性。 |
+| [Loop Behind 作者发布](https://huggingface.co/blog/XijieGong/loop-behind-rethinking-where-extra-loops-pay-off-i) · [WaveFront](https://arxiv.org/abs/2609.23033) · [LoopCache](https://arxiv.org/abs/2611.24301) | 浅读出后延迟完成历史词循环、跨位置批处理与按循环验证已有。不能把深前缀有效或时间轴重排本身作为贡献。 |
+| [Trajectory GPTQ](https://arxiv.org/abs/2609.30820) · [LoopQuant](https://arxiv.org/abs/2610.16368) | 冻结循环模型的低比特权重、跨轮校准、注入算子敏感性及按轮分配激活精度已有。 |
+| [Ditto](https://arxiv.org/abs/2501.11211) · [ICC](https://openaccess.thecvf.com/content/CVPR2025/papers/Chen_Accelerating_Diffusion_Transformer_via_Increment-Calibrated_Caching_with_Channel-Aware_Singular_Value_Decomposition_CVPR_2025_paper.pdf) · [CacheQuant](https://openaccess.thecvf.com/content/CVPR2025/papers/Liu_CacheQuant_Comprehensively_Accelerated_Diffusion_Models_CVPR_2025_paper.pdf) | 利用步间增量、用低价算子计算输入差分和联合缓存量化已有。下一步要单独验证当前词收集的权重残差乘积能否在多个输入方向上复用，并与单锚点加差分和相同位宽对照。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。当前尚无可主张的新颖性结论。
