@@ -1,0 +1,473 @@
+{
+  "revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+  "files_sha256": {
+    "raw": "afbd9de7382c3cb5dab4eb54963eca2a4a9ad3c31073b730964648894fcc4dbc",
+    "fit": "2c3eb70b6032c4a8e4dd16548120f4029141f227bcf61e2f51020359888e7b3e",
+    "cal": "67ac25a0faef50bec42859262fdb41a0a16aeb6360ddfc83395ad14b455564e2",
+    "old": "d200775a4662ae7d47514bf21b58f765e7cb9a5c811bdc290be1922be7bfeb06",
+    "matched": "c3f419b0fc425b3cde066db50771cad69c8203ec8e726faa3e29019de77327c7",
+    "cost": "d5624772968a0aa126f30037e79937f78413918be4f61d0d5dcc5dc88f3d1217"
+  },
+  "collection_seconds": 24.45601326599717,
+  "fit_seconds": 15.56947436928749,
+  "evaluation_seconds": 35.073970288038254,
+  "calibration_positions": 4608,
+  "corpora": {
+    "wiki_test": {
+      "positions": 1536,
+      "documents": 16,
+      "scores": {
+        "ideal_current": {
+          "kl": 0.09624034776113059,
+          "nll": 3.5898147993310325,
+          "teacher_matches": 1272
+        },
+        "ideal_past": {
+          "kl": 0.14807429590679888,
+          "nll": 3.6119763666926588,
+          "teacher_matches": 1229
+        },
+        "late": {
+          "kl": 0.22400559483523352,
+          "nll": 3.691278294894024,
+          "teacher_matches": 1152
+        },
+        "motion": {
+          "kl": 0.22395818426652644,
+          "nll": 3.6857631665219324,
+          "teacher_matches": 1142
+        },
+        "motion_current": {
+          "kl": 0.22367930577255754,
+          "nll": 3.706435301162813,
+          "teacher_matches": 1142
+        },
+        "motion_past": {
+          "kl": 0.22357313981739205,
+          "nll": 3.6858492040439046,
+          "teacher_matches": 1142
+        },
+        "native4": {
+          "kl": 0.3832041515613203,
+          "nll": 3.8691650504231156,
+          "teacher_matches": 1073
+        },
+        "native5": {
+          "kl": 0.22285366466648307,
+          "nll": 3.7028270109652417,
+          "teacher_matches": 1149
+        },
+        "native6": {
+          "kl": 0.11875357958243644,
+          "nll": 3.6004275133070585,
+          "teacher_matches": 1247
+        },
+        "native7": {
+          "kl": 0.03930917094451836,
+          "nll": 3.5167999715674036,
+          "teacher_matches": 1362
+        },
+        "native8": {
+          "kl": 0.0,
+          "nll": 3.4674178125221906,
+          "teacher_matches": 1536
+        },
+        "packed_center": {
+          "kl": 0.22285366466648307,
+          "nll": 3.7028270109652417,
+          "teacher_matches": 1149
+        },
+        "plain": {
+          "kl": 0.22559859529827975,
+          "nll": 3.6895817301092015,
+          "teacher_matches": 1140
+        },
+        "projected_mid": {
+          "kl": 0.1975302539565528,
+          "nll": 3.662299091310274,
+          "teacher_matches": 1169
+        },
+        "scrambled": {
+          "kl": 0.2249175866964729,
+          "nll": 3.687214804885722,
+          "teacher_matches": 1138
+        }
+      },
+      "paired_kl": {
+        "motion_minus_plain": {
+          "mean": -0.0016404110317533131,
+          "doc_interval": [
+            -0.0034400372771301625,
+            -0.00012174707935249524
+          ]
+        },
+        "motion_minus_scrambled": {
+          "mean": -0.0009594024299464828,
+          "doc_interval": [
+            -0.002835976619531751,
+            0.0008166448189020469
+          ]
+        },
+        "motion_minus_late": {
+          "mean": -4.7410568707084363e-05,
+          "doc_interval": [
+            -0.004875199797169209,
+            0.004488109472617909
+          ]
+        },
+        "motion_minus_native5": {
+          "mean": 0.001104519600043357,
+          "doc_interval": [
+            -0.006886515410272407,
+            0.007479494921028614
+          ]
+        },
+        "motion_minus_native6": {
+          "mean": 0.10520460468408999,
+          "doc_interval": [
+            0.09132728309761262,
+            0.11939712135168179
+          ]
+        },
+        "projected_mid_minus_native6": {
+          "mean": 0.07877667437411635,
+          "doc_interval": [
+            0.07012989252933721,
+            0.08794668386819163
+          ]
+        },
+        "motion_past_minus_native5": {
+          "mean": 0.0007194751509089752,
+          "doc_interval": [
+            -0.0038792311611857214,
+            0.004603015558098868
+          ]
+        },
+        "motion_current_minus_native5": {
+          "mean": 0.0008256411060744524,
+          "doc_interval": [
+            -0.003609514478327469,
+            0.005604182797862716
+          ]
+        },
+        "ideal_past_minus_native5": {
+          "mean": -0.0747793687596842,
+          "doc_interval": [
+            -0.08872152215694011,
+            -0.06084592243831584
+          ]
+        },
+        "ideal_current_minus_native5": {
+          "mean": -0.1266133169053525,
+          "doc_interval": [
+            -0.14302826863991314,
+            -0.11014664301620533
+          ]
+        }
+      },
+      "reconstruction": {
+        "plain": {
+          "diagonal": 0.8947973150087037,
+          "learned": 0.8784047709362759,
+          "projected": 0.805330187821423
+        },
+        "motion": {
+          "diagonal": 0.8948174032724375,
+          "learned": 0.8741524936211267,
+          "projected": 0.8056367585460762
+        },
+        "scrambled": {
+          "diagonal": 0.8946592538506788,
+          "learned": 0.8743136094362969,
+          "projected": 0.8058194204136053
+        },
+        "late": {
+          "diagonal": 0.9280819937088862,
+          "learned": 0.909641284188644,
+          "projected": 0.8516250360455895
+        }
+      },
+      "gain_split": {
+        "motion": {
+          "joint_gain": -0.0011045196000433743,
+          "current_gain": -0.0008256411060744706,
+          "past_gain": -0.000719475150908977,
+          "interaction": 0.0004405966569400732
+        },
+        "ideal": {
+          "joint_gain": 0.1835444937219647,
+          "current_gain": 0.1266133169053525,
+          "past_gain": 0.07477936875968419,
+          "interaction": -0.017848191943071967
+        }
+      },
+      "explicit_checks": 32,
+      "max_attention_delta": 1.3626401108716654e-07,
+      "max_attention_output": 0.0033831034917585403,
+      "max_midpoint_relative": 0.0,
+      "max_first_logit": 0.0
+    },
+    "pg19": {
+      "positions": 2048,
+      "documents": 8,
+      "scores": {
+        "ideal_current": {
+          "kl": 0.12491496154040638,
+          "nll": 3.418435578275094,
+          "teacher_matches": 1627
+        },
+        "ideal_past": {
+          "kl": 0.14668254199990116,
+          "nll": 3.4110780397211222,
+          "teacher_matches": 1596
+        },
+        "late": {
+          "kl": 0.2483632582018025,
+          "nll": 3.512974721769009,
+          "teacher_matches": 1448
+        },
+        "motion": {
+          "kl": 0.2543447049417864,
+          "nll": 3.5138480280666418,
+          "teacher_matches": 1451
+        },
+        "motion_current": {
+          "kl": 0.24806399462724293,
+          "nll": 3.5143955191696588,
+          "teacher_matches": 1465
+        },
+        "motion_past": {
+          "kl": 0.2516542589890882,
+          "nll": 3.5147618950735,
+          "teacher_matches": 1452
+        },
+        "native4": {
+          "kl": 0.41567593540135306,
+          "nll": 3.670448396127995,
+          "teacher_matches": 1319
+        },
+        "native5": {
+          "kl": 0.24344769281506373,
+          "nll": 3.5126460028791247,
+          "teacher_matches": 1460
+        },
+        "native6": {
+          "kl": 0.12963179973234773,
+          "nll": 3.409430455803406,
+          "teacher_matches": 1616
+        },
+        "native7": {
+          "kl": 0.04435835328412807,
+          "nll": 3.336379839658669,
+          "teacher_matches": 1775
+        },
+        "native8": {
+          "kl": 0.0,
+          "nll": 3.2779340754182655,
+          "teacher_matches": 2048
+        },
+        "packed_center": {
+          "kl": 0.24344769281506373,
+          "nll": 3.5126460028791247,
+          "teacher_matches": 1460
+        },
+        "plain": {
+          "kl": 0.25386185847158416,
+          "nll": 3.5127919924996256,
+          "teacher_matches": 1459
+        },
+        "projected_mid": {
+          "kl": 0.23192993038147947,
+          "nll": 3.497656058166779,
+          "teacher_matches": 1478
+        },
+        "scrambled": {
+          "kl": 0.25416528430878316,
+          "nll": 3.5134226859648834,
+          "teacher_matches": 1453
+        }
+      },
+      "paired_kl": {
+        "motion_minus_plain": {
+          "mean": 0.00048284647020224725,
+          "doc_interval": [
+            -0.0004271493463541276,
+            0.001520097535088638
+          ]
+        },
+        "motion_minus_scrambled": {
+          "mean": 0.00017942063300324662,
+          "doc_interval": [
+            -0.0016251140187506508,
+            0.0018049408279807722
+          ]
+        },
+        "motion_minus_late": {
+          "mean": 0.005981446739983909,
+          "doc_interval": [
+            0.0017165608501059637,
+            0.010325118143274636
+          ]
+        },
+        "motion_minus_native5": {
+          "mean": 0.010897012126722672,
+          "doc_interval": [
+            0.0046009873124504,
+            0.016723703032297976
+          ]
+        },
+        "motion_minus_native6": {
+          "mean": 0.12471290520943867,
+          "doc_interval": [
+            0.111107014304892,
+            0.13816245704548535
+          ]
+        },
+        "projected_mid_minus_native6": {
+          "mean": 0.10229813064913174,
+          "doc_interval": [
+            0.09229414870144836,
+            0.11243082615541056
+          ]
+        },
+        "motion_past_minus_native5": {
+          "mean": 0.008206566174024488,
+          "doc_interval": [
+            0.004901753102132034,
+            0.011806656302695728
+          ]
+        },
+        "motion_current_minus_native5": {
+          "mean": 0.004616301812179202,
+          "doc_interval": [
+            0.00207706190963286,
+            0.00709585619360098
+          ]
+        },
+        "ideal_past_minus_native5": {
+          "mean": -0.09676515081516257,
+          "doc_interval": [
+            -0.10549710931785228,
+            -0.08886756100909565
+          ]
+        },
+        "ideal_current_minus_native5": {
+          "mean": -0.11853273127465735,
+          "doc_interval": [
+            -0.1353243804262121,
+            -0.10314877853027538
+          ]
+        }
+      },
+      "reconstruction": {
+        "plain": {
+          "diagonal": 0.8936723066400165,
+          "learned": 0.9001895353971312,
+          "projected": 0.8312655294979697
+        },
+        "motion": {
+          "diagonal": 0.8940811487900048,
+          "learned": 0.8992269342354634,
+          "projected": 0.8317977131640865
+        },
+        "scrambled": {
+          "diagonal": 0.8945145150799378,
+          "learned": 0.8974148837054472,
+          "projected": 0.8322682178810435
+        },
+        "late": {
+          "diagonal": 0.9291031114015071,
+          "learned": 0.9345457591828792,
+          "projected": 0.8776141876670502
+        }
+      },
+      "gain_split": {
+        "motion": {
+          "joint_gain": -0.010897012126722672,
+          "current_gain": -0.004616301812179202,
+          "past_gain": -0.008206566174024488,
+          "interaction": 0.0019258558594810182
+        },
+        "ideal": {
+          "joint_gain": 0.19908933953093566,
+          "current_gain": 0.11853273127465735,
+          "past_gain": 0.09676515081516257,
+          "interaction": -0.016208542558884265
+        }
+      },
+      "explicit_checks": 32,
+      "max_attention_delta": 1.8850021486864087e-07,
+      "max_attention_output": 0.0028211538788776016,
+      "max_midpoint_relative": 0.0,
+      "max_first_logit": 0.0
+    }
+  },
+  "matched": {
+    "ordinary": {
+      "mean_GB": 20.772868599163086,
+      "fractions_of_a_billion": {
+        "native4": 0,
+        "native5": 833360076,
+        "native6": 166639923,
+        "native7": 0,
+        "native8": 1
+      },
+      "exact_upper_GB": "101430022456851/4882812500000",
+      "exact_lower_GB": "30135428623914670358607647770787167/1450710983537555009647411200000000",
+      "dual_multipliers": [
+        "0",
+        "1125096185648467/35184372088832",
+        "0",
+        "0",
+        "0",
+        "0"
+      ],
+      "gap_GB": 8.598267394876534e-09,
+      "excess_losses": [
+        -0.018451749985596,
+        -1.9709850092129007e-10,
+        -0.015189266172526042,
+        -0.02986328402965039,
+        -0.01840185623932965,
+        -0.017087806921875
+      ],
+      "ratio_to_matrix_cost": 1.0265474489077033
+    },
+    "with_merged": {
+      "mean_GB": 19.04998135310561,
+      "fractions_of_a_billion": {
+        "native4": 0,
+        "native5": 0,
+        "native6": 320239141,
+        "native7": 0,
+        "native8": 1,
+        "merged4": 679760858
+      },
+      "exact_upper_GB": "93017487075711/4882812500000",
+      "exact_lower_GB": "18424011449535085978103702919196653/967140655691703339764940800000000",
+      "dual_multipliers": [
+        "0",
+        "0",
+        "0",
+        "313980184250867/8796093022208",
+        "0",
+        "0"
+      ],
+      "gap_GB": 7.4675781142737e-09,
+      "excess_losses": [
+        -0.003176568123025197,
+        -0.06814411130365414,
+        -0.01613816344075522,
+        -1.5536803954627841e-10,
+        -0.009159663722260684,
+        -0.009536707431640624
+      ],
+      "ratio_to_matrix_cost": 0.9414063188440791
+    }
+  },
+  "motion_matrix_bytes": 20235663360,
+  "native5_bytes": 20227215360,
+  "native6_bytes": 23501660160,
+  "native7_bytes": 26776104960,
+  "extra_logical_kv_per_prefix_token": 84480
+}

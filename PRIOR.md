@@ -4,6 +4,7 @@
 
 | 工作 | 已覆盖的机制及本实验的对照 |
 |---|---|
+| [LoopFold](https://arxiv.org/html/2610.35556v1) · [Predictability Enables Parallelization](https://openreview.net/pdf/ce3962ea4a5fbcc9516e7750a99733855fb35d9d.pdf) | 非线性递归的并行预测、迭代校正均已有先例。E151 将上下扰动在同一半段 Core 内合批，对比将同一组读数在中点或轮末交付，并干预后继实际读取的 KV。可支付的预测没有胜过普通五轮。 |
 | [Gumbel-max 耦合](https://arxiv.org/abs/2111.06888) · [投机解码](https://proceedings.mlr.press/v202/leviathan23a.html) · [SpecTr](https://arxiv.org/abs/2310.15141) · [LoopSkim](https://arxiv.org/abs/2611.19896) | 固定随机数跨深度验证、离散分布最大重叠和多草稿最优传输均已有。E150 固定可改的 32 个词，对所有允许的分数求最优耦合接受率，再对比普通最大耦合。两语料确认词数比都低于预设线。多词确认需与已有协议及相应的缓存工作比较。 |
 | [Gappy POD](https://opg.optica.org/josaa/abstract.cfm?uri=josaa-12-8-1657) · [Tuned Lens](https://arxiv.org/abs/2303.08112) · [DoLa](https://arxiv.org/abs/2309.03883) | 从局部读数重建快照、从中间状态读取分布、对比不同深度分数都是已有方法。E148 用实际浅轮信号与准确深轮概率区分缺测和重建误差，E149 在同一份真实 Coda 历史上测量当前词对内部扰动的非线性响应，并给出最佳可达 KL。 |
 | [ASVD](https://arxiv.org/abs/2312.05821) · [DeltaCNN](https://openaccess.thecvf.com/content/CVPR2022/html/Parger_DeltaCNN_End-to-End_CNN_Inference_of_Sparse_Frame_Differences_in_Videos_CVPR_2022_paper.html) | 激活感知的低秩校准、在缓存预激活上做非线性差分均已有。E143 利用补完前一词得到的同词配对，比较冻结 SwiGLU 在真实并行猜测点上的全宽动态增量、四位允许满秩的稠密响应及两侧投影损失。两种实付信息都未达到原生六轮的事前质量线。 |

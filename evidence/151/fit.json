@@ -1,0 +1,125 @@
+{
+  "revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+  "calibration_sha256": "67ac25a0faef50bec42859262fdb41a0a16aeb6360ddfc83395ad14b455564e2",
+  "weights_sha256": "c27f962383b1a68ae38a0407623897759b3802c1f2a6faa8343b2a0c07542141",
+  "shapes": {
+    "mid_basis": [
+      5280,
+      64
+    ],
+    "end_basis": [
+      5280,
+      64
+    ],
+    "plain_weights": [
+      3,
+      5280,
+      64
+    ],
+    "plain_gain": [
+      3,
+      5280
+    ],
+    "plain_mean": [
+      3,
+      5280
+    ],
+    "plain_scale": [
+      3,
+      5280
+    ],
+    "plain_bias": [
+      5280
+    ],
+    "motion_weights": [
+      5,
+      5280,
+      64
+    ],
+    "motion_gain": [
+      5,
+      5280
+    ],
+    "motion_mean": [
+      5,
+      5280
+    ],
+    "motion_scale": [
+      5,
+      5280
+    ],
+    "motion_bias": [
+      5280
+    ],
+    "scrambled_weights": [
+      5,
+      5280,
+      64
+    ],
+    "scrambled_gain": [
+      5,
+      5280
+    ],
+    "scrambled_mean": [
+      5,
+      5280
+    ],
+    "scrambled_scale": [
+      5,
+      5280
+    ],
+    "scrambled_bias": [
+      5280
+    ],
+    "late_weights": [
+      5,
+      5280,
+      64
+    ],
+    "late_gain": [
+      5,
+      5280
+    ],
+    "late_mean": [
+      5,
+      5280
+    ],
+    "late_scale": [
+      5,
+      5280
+    ],
+    "late_bias": [
+      5280
+    ]
+  },
+  "numpy": "1.25.0",
+  "rank": 64,
+  "ridge": 0.1,
+  "training": {
+    "plain": {
+      "normal_relative": 1.6322059082085616e-06,
+      "corrected_relative_sq": 0.7573698194757184,
+      "diagonal_relative_sq": 0.9040668957049326,
+      "inference_parameter_bytes": 5617920
+    },
+    "motion": {
+      "normal_relative": 1.2328453067311784e-06,
+      "corrected_relative_sq": 0.7562522247241342,
+      "diagonal_relative_sq": 0.9032855925865193,
+      "inference_parameter_bytes": 8448000
+    },
+    "scrambled": {
+      "normal_relative": 1.237929041053576e-06,
+      "corrected_relative_sq": 0.7559730593406417,
+      "diagonal_relative_sq": 0.902539285128644,
+      "inference_parameter_bytes": 8448000
+    },
+    "late": {
+      "normal_relative": 1.2156367574789329e-06,
+      "corrected_relative_sq": 0.8002025696665315,
+      "diagonal_relative_sq": 0.933969607934978,
+      "inference_parameter_bytes": 8448000
+    }
+  },
+  "seconds": 15.56947436928749
+}

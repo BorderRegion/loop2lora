@@ -1,0 +1,295 @@
+{
+  "revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+  "wiki_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "train_sha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+  "manifest_sha256": "eab214c7d8e231ae7d76cac6cccb9146c6af68bedd33346d18e288ee7ef6662a",
+  "reference_sha256": "d200775a4662ae7d47514bf21b58f765e7cb9a5c811bdc290be1922be7bfeb06",
+  "protocol_sha256": "e6b88b556838d2b16bb7ba214907acef1f37c73d7def8ade783c4f2c8c164e4b",
+  "documents": [
+    {
+      "article": "Odaenathus",
+      "offset": 2518,
+      "sha256": "aea0ef6d445d6c50dd36acec4e9fbf0c05dff5296fa9c3196ed435f9ad4f0b0a"
+    },
+    {
+      "article": "Harold Innis",
+      "offset": 1697,
+      "sha256": "e5df3e49d5d0c7b8cfc2822f4f309336f8f575e1312552294d44443644e1239b"
+    },
+    {
+      "article": "Johnson \u2013 Corey \u2013 Chaykovsky reaction",
+      "offset": 918,
+      "sha256": "ce964c02171944bb9856391c7c0f736afc1740127445d4d597b315ce7faca1f2"
+    },
+    {
+      "article": "Texas A & M Singing Cadets",
+      "offset": 140,
+      "sha256": "225a9440c9fc3d1c7aa3d05bf01dcac3e0f1a515d94994e6280d28bf581fd0bc"
+    },
+    {
+      "article": "Condom",
+      "offset": 8827,
+      "sha256": "a657b26f97f7d2e9fd302081adfea718488ac7e7156857e5284662987bde9cce"
+    },
+    {
+      "article": "No result , Pts",
+      "offset": 217,
+      "sha256": "f240322e1ab92388bef8ba2e162de90710c5b5a8eeb892a87012dc0ada1f14db"
+    },
+    {
+      "article": "M @-@ 81 ( Michigan highway )",
+      "offset": 1063,
+      "sha256": "fbe0d75d4bf6d1373a504f17b35bda84b3dd23c7388e0ff158aa779e792cb9a0"
+    },
+    {
+      "article": "December 1964 South Vietnamese coup",
+      "offset": 7771,
+      "sha256": "0fa72203489d3384cc6bd869873b764729f5acd0c435cd1af7707b84717f4c42"
+    },
+    {
+      "article": "Blackwyche",
+      "offset": 1258,
+      "sha256": "a35d8f0f13d11b5d3d07fe784bbfd837c331eafa8e89d1a770be86a65198a3c0"
+    },
+    {
+      "article": "Gold dollar",
+      "offset": 852,
+      "sha256": "90a0c1c51773fc20fa93af1ee0e0c9a80856655ba2aca3e78a79e8761eaaa8f0"
+    },
+    {
+      "article": "New York State Route 368",
+      "offset": 213,
+      "sha256": "78e0e250f7296a2c6122d2659eddddf8dda7a685dbf70248c2bb8f2da52eb8f7"
+    },
+    {
+      "article": "Hope Highway",
+      "offset": 389,
+      "sha256": "045460e668dfd94664d1147e58499e6a5609d21a12b89627a2f2d254ce87dfca"
+    },
+    {
+      "article": "Protein",
+      "offset": 59,
+      "sha256": "5dbb8e65d2e61da0a8a951ed0dd5b4ad8489a8b243b4e2e7edcedf80b9fed20c"
+    },
+    {
+      "article": "Trials and Tribble @-@ ations",
+      "offset": 3820,
+      "sha256": "b49cc9ff627c663a3d67e0e625907c7de74aa7a8ed0ea11ea47f5771084f3a6d"
+    },
+    {
+      "article": "2008 Bahrain Grand Prix",
+      "offset": 2479,
+      "sha256": "f5acd4483c6f97afe5e2774feb704fc88188c20533ff5e3f55d58bf315930279"
+    },
+    {
+      "article": "Gertrude Barrows Bennett",
+      "offset": 1538,
+      "sha256": "25bd8483f742e950e7d136093fd122e14d4c06bc23c46a0eb3a57c61d69408c9"
+    },
+    {
+      "article": "Mark Stockwell",
+      "offset": 328,
+      "sha256": "825774813c68a2b2495f42d938b493abfa9fcf79d6283b6fb46c5d4b5637799d"
+    },
+    {
+      "article": "West Hendford Cricket Ground , Yeovil",
+      "offset": 872,
+      "sha256": "223fdfabd0cfa36ec7159c31519db5d9b1f1b86f77a028e8a9cacc98adf126c3"
+    },
+    {
+      "article": "No result , Pts",
+      "offset": 313,
+      "sha256": "ed81d508deb98977d16ae74e4d9b66ebb52ebd36d805fb2864f9b0e786e7c882"
+    },
+    {
+      "article": "New York State Route 38",
+      "offset": 733,
+      "sha256": "50220a451bc349b940cc79a5d267edea2ce8423781287652906fe284d1ed367f"
+    },
+    {
+      "article": "Old Pine Church",
+      "offset": 1808,
+      "sha256": "7c44e599ae22fac1808ba533a776a9543ea92a11446360bb7ced2df4afd3a544"
+    },
+    {
+      "article": "Inocybe praetervisa",
+      "offset": 877,
+      "sha256": "b0c07db8e0a275cc01548de607fc8359e6e8f5e15f4025a0919086601131fe83"
+    },
+    {
+      "article": "No. 79 Wing RAAF",
+      "offset": 159,
+      "sha256": "6bd0c23bdbbc71aaf3237d49621650d53a2e9cd56c4513ff8fd88f9cacc75127"
+    },
+    {
+      "article": "Rhode Island Route 4",
+      "offset": 2217,
+      "sha256": "bfb0d3c6fd202c660963b5ca1cc660c2a75eac5750956d7cf92c11d085c993bd"
+    },
+    {
+      "article": "History of Braathens SAFE ( 1946 \u2013 93 )",
+      "offset": 3687,
+      "sha256": "30427a97e285cb1d3bd14221138f5574a4840ee2bdae27a72c8f45eab262ca63"
+    },
+    {
+      "article": "Jeremi Wi\u015bniowiecki",
+      "offset": 4253,
+      "sha256": "ba7c729626ee0d27101db8bcd1789b289004d4f78248ef27bdbb6e4cf42a6043"
+    },
+    {
+      "article": "Super Science Stories",
+      "offset": 94,
+      "sha256": "43f24a112cb2aa21f0848d54412cd3bb4c5cf4b0698aa0e6ad541e92d30f6711"
+    },
+    {
+      "article": "Ace Attorney",
+      "offset": 4459,
+      "sha256": "e62e07f83c126c8d8d2062131bb05e876b9b3ebe5a85f23d33aa5b45fb08f168"
+    },
+    {
+      "article": "Fear of Flying ( The Simpsons )",
+      "offset": 1623,
+      "sha256": "0cd6a7d4febc5003623e34ee1a5582cac6257f23e8f95abcad018d029d8edafa"
+    },
+    {
+      "article": "Jifna",
+      "offset": 2730,
+      "sha256": "5df77ffddfdf39318ad8938ce336485d1747f54080205268192358a703698d26"
+    },
+    {
+      "article": "St Nazaire Raid",
+      "offset": 6812,
+      "sha256": "7e09214d0ed11d2c2e8ec571e05079c43da18a589b4664aec90a86f6807c2388"
+    },
+    {
+      "article": "Cole Hamels",
+      "offset": 236,
+      "sha256": "3680013bc53320636c5a3493cfa6c5c86e9dddb0c9aeb60875cf8dbd2cc046ab"
+    },
+    {
+      "article": "Rebbie Jackson",
+      "offset": 574,
+      "sha256": "e0fc91dfc937d940669354f8c8408e26cc93384cf6012f4214727f55df066ab0"
+    },
+    {
+      "article": "John Cullen",
+      "offset": 2167,
+      "sha256": "bec60b0c7d22979d274dd1dc298a32f3333b4baeb92321794b81ea76f8a64140"
+    },
+    {
+      "article": "NoitulovE",
+      "offset": 1442,
+      "sha256": "be213ce0042ca1032afe428088763b5efafd6d84a4e43064d0675a3c05289911"
+    },
+    {
+      "article": "Sweet Love ( Chris Brown song )",
+      "offset": 1379,
+      "sha256": "68f53d3b25a3a115b4aebf9d16ee91f4851603d4d39b8957ec5e39271b8a540e"
+    },
+    {
+      "article": "Mole cricket",
+      "offset": 950,
+      "sha256": "397160338ac655bd2faa8a67e0cb2febc4acafabcdd8c46111635bad48183631"
+    },
+    {
+      "article": "Italian cruiser Aretusa",
+      "offset": 208,
+      "sha256": "db94d89c404bf23e9c84d521b7d03ec45abfe0aee6451e03cdbb8c23fd9ced55"
+    },
+    {
+      "article": "Georgian scripts",
+      "offset": 1154,
+      "sha256": "afe45478c8125c4b9461e25bf1ae67d4f0eac46c9cb9ba9fe08615528c573dcc"
+    },
+    {
+      "article": "Tessa No\u00ebl",
+      "offset": 4522,
+      "sha256": "7b669a28a06b575cdc75f6f3c7b7a35edbc642f886ebe1f7b8f062b369f420af"
+    },
+    {
+      "article": "Karamokho Alfa",
+      "offset": 837,
+      "sha256": "01d1b5e1e8aa7aed7f64a83f22c5177496720aa47eb8fe2f8f58f18700f6a67b"
+    },
+    {
+      "article": "Skye",
+      "offset": 5784,
+      "sha256": "37c82f5a69d99127ccb0cb84604145fd8bdc47b2c7ca30e778a348bb99dc26d5"
+    },
+    {
+      "article": "California State Route 243",
+      "offset": 934,
+      "sha256": "9b37e90e739683e0915c9cbd9f55efb33a2b09cacc7639ed0961d0bc71d06768"
+    },
+    {
+      "article": "Tales of Destiny 2",
+      "offset": 4322,
+      "sha256": "c83be067e050f398dd0d8166b8c13277a33a2aa646e402d99ef84052bc08041c"
+    },
+    {
+      "article": "Monty Can 't Buy Me Love",
+      "offset": 1785,
+      "sha256": "b634b85d4cca4e8e89f487814f29af44507e8a234d5e766348784df24745e80c"
+    },
+    {
+      "article": "Greens Ledge Light",
+      "offset": 1055,
+      "sha256": "81516fe421521a91540be81f7b5cd197fed4b831402f7e538332ef60e2a1a932"
+    },
+    {
+      "article": "June 1941 uprising in eastern Herzegovina",
+      "offset": 1245,
+      "sha256": "4791d44762637aa856a33d10c7a857a1bf549dadbe1add7ca0d7aabb91f1c47e"
+    },
+    {
+      "article": "Geopyxis carbonaria",
+      "offset": 1683,
+      "sha256": "70104d7bdd683c2bdc1cf86378f260a37bcccd232c3218bc05f6de35e42b8ad3"
+    }
+  ],
+  "positions": 4608,
+  "torch": "2.11.0.post1",
+  "transformers": "4.57.3",
+  "device": "MTT S4000",
+  "sign_seed": 151039,
+  "max_center_relative": 0.0,
+  "files": {
+    "fresh.npy": {
+      "sha256": "5387cfb918847c7009fdf227f470a272e57d5b27718b71223abb284cc8bc7a33",
+      "bytes": 48660608
+    },
+    "now.npy": {
+      "sha256": "c6485dc2798ada1fd4823ec3d4281b900fd0867e5216f3df3aafec9e85c1fcbd",
+      "bytes": 48660608
+    },
+    "old.npy": {
+      "sha256": "8a9dc56cc7942c735f45df8eaa55c6f7a033ae0f7247510e5df9647da9829c1d",
+      "bytes": 48660608
+    },
+    "physical_even.npy": {
+      "sha256": "52a62d11eee31456d5e75c7398fa00febcbc3c529427752f69726a6749923ab9",
+      "bytes": 48660608
+    },
+    "physical_odd.npy": {
+      "sha256": "571e02b60ce056972db2cabde02ed33ed660a43bc078d14d108dfc86de2fd8cd",
+      "bytes": 48660608
+    },
+    "signed_even.npy": {
+      "sha256": "5f65d456876e1ff8b0388a616eec96ae4dbb7c3ea35ba4fef643a9c1a0c02864",
+      "bytes": 48660608
+    },
+    "signed_odd.npy": {
+      "sha256": "2cebff891f92b381510899f156659eed7b062fb62b72a23d32964029678dff2e",
+      "bytes": 48660608
+    },
+    "target_end.npy": {
+      "sha256": "8d6a1115819d6fe7e061ff47bdbc479e3ec320f44151b5b61ffd8e2af459882f",
+      "bytes": 48660608
+    },
+    "target_mid.npy": {
+      "sha256": "508a49c73609304926a665f62253d7825fb5a2e4fe22310cd5594b2ad164746e",
+      "bytes": 48660608
+    }
+  },
+  "seconds": 24.45601326599717
+}
