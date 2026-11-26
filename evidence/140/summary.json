@@ -1,0 +1,546 @@
+{
+  "model_revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+  "wiki_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "capture_seconds": 20.82130309008062,
+  "solve_seconds": 100.80506211984903,
+  "disk_bytes": 352327824,
+  "inputs_sha256": {
+    "evidence/140/positions.jsonl": "97ff86c935fb0e85cd7e45531f21fb5715188874c323612052639e6436052a94",
+    "evidence/140/capture.jsonl": "65c304e89619ff057a5dca885e38651a3a193ca5f38b2ec6b237cb06b6ec3be6",
+    "evidence/132/sources.jsonl": "d200775a4662ae7d47514bf21b58f765e7cb9a5c811bdc290be1922be7bfeb06"
+  },
+  "corpora": {
+    "wiki_test": {
+      "positions": 384,
+      "documents": 16,
+      "native": {
+        "4": {
+          "kl": 0.36690654885971224,
+          "nll": 3.743302205773716,
+          "teacher_matches": 267
+        },
+        "5": {
+          "kl": 0.2101094248476064,
+          "nll": 3.5815643604363836,
+          "teacher_matches": 290
+        },
+        "6": {
+          "kl": 0.11200121516297183,
+          "nll": 3.492238428965379,
+          "teacher_matches": 323
+        },
+        "8": {
+          "kl": 0.0,
+          "nll": 3.373334723951814,
+          "teacher_matches": 384
+        }
+      },
+      "sizes": {
+        "8": {
+          "methods": {
+            "current": {
+              "kl": 0.18154818354707958,
+              "nll": 3.562385369849019,
+              "teacher_matches": 366,
+              "overlap_with_feasible_best": 0.4700520833333333,
+              "extrapolated": {
+                "kl": 0.4663392829556964,
+                "nll": 3.8265193519761898,
+                "teacher_matches": 236
+              },
+              "score_estimation_excess": 0.2847910994086168,
+              "support_excess_over_feasible_best": 0.061283471185001326
+            },
+            "drift": {
+              "kl": 0.22480040793879474,
+              "nll": 3.6015500183945313,
+              "teacher_matches": 330,
+              "overlap_with_feasible_best": 0.341796875,
+              "extrapolated": {
+                "kl": 0.5073780079167804,
+                "nll": 3.8467906446897047,
+                "teacher_matches": 229
+              },
+              "score_estimation_excess": 0.2825775999779857,
+              "support_excess_over_feasible_best": 0.10453569557671649
+            },
+            "history": {
+              "kl": 0.2997744950202233,
+              "nll": 3.7023927469306686,
+              "teacher_matches": 305,
+              "overlap_with_feasible_best": 0.20963541666666666,
+              "extrapolated": {
+                "kl": 0.4151346180144189,
+                "nll": 3.794175287830167,
+                "teacher_matches": 251
+              },
+              "score_estimation_excess": 0.11536012299419562,
+              "support_excess_over_feasible_best": 0.17950978265814505
+            },
+            "teacher_at_one": {
+              "kl": 0.12719966521564513,
+              "nll": 3.472242618051872,
+              "teacher_matches": 367,
+              "overlap_with_feasible_best": 0.7529296875,
+              "support_excess_over_feasible_best": 0.006934952853566878
+            },
+            "best": {
+              "kl": 0.12026471236207825,
+              "nll": 3.473492880422263,
+              "teacher_matches": 368,
+              "overlap_with_feasible_best": 1.0,
+              "support_excess_over_feasible_best": 0.0
+            }
+          },
+          "mean_lower": 0.12014357779316338,
+          "max_gap": 0.000199898752289583,
+          "mean_gap": 0.00012113456891486408,
+          "max_visits": 25,
+          "median_visits": 12.0,
+          "optimum_word_ranks": {
+            "median": 9.0,
+            "above_k": 1628,
+            "above_128": 243,
+            "total": 3072
+          },
+          "paired_kl": {
+            "current_minus_native5": {
+              "mean": -0.028561241300526816,
+              "interval": [
+                -0.04985274720215288,
+                -0.007737411267812458
+              ]
+            },
+            "current_minus_native6": {
+              "mean": 0.06954696838410775,
+              "interval": [
+                0.04675360626042254,
+                0.09229419313614314
+              ]
+            },
+            "drift_minus_native5": {
+              "mean": 0.014690983091188372,
+              "interval": [
+                -0.0051534045952851305,
+                0.03471225025311336
+              ]
+            },
+            "drift_minus_native6": {
+              "mean": 0.11279919277582293,
+              "interval": [
+                0.08910781761996626,
+                0.13711119185816345
+              ]
+            },
+            "best_minus_native5": {
+              "mean": -0.08984471248552814,
+              "interval": [
+                -0.1099377824080243,
+                -0.07109848370905279
+              ]
+            },
+            "best_minus_native6": {
+              "mean": 0.00826349719910642,
+              "interval": [
+                -0.008021515234491825,
+                0.025094540838566295
+              ]
+            },
+            "drift_minus_current": {
+              "mean": 0.04325222439171519,
+              "interval": [
+                0.03120797411807948,
+                0.05776158727459504
+              ]
+            }
+          }
+        },
+        "32": {
+          "methods": {
+            "current": {
+              "kl": 0.11864775266632958,
+              "nll": 3.4945600037879747,
+              "teacher_matches": 379,
+              "overlap_with_feasible_best": 0.5281575520833334,
+              "extrapolated": {
+                "kl": 0.5140615866817431,
+                "nll": 3.8413609572085115,
+                "teacher_matches": 230
+              },
+              "score_estimation_excess": 0.39541383401541347,
+              "support_excess_over_feasible_best": 0.046702313204213
+            },
+            "drift": {
+              "kl": 0.15688694043208568,
+              "nll": 3.557902006471348,
+              "teacher_matches": 360,
+              "overlap_with_feasible_best": 0.3873697916666667,
+              "extrapolated": {
+                "kl": 0.5353589300625311,
+                "nll": 3.8723387295684026,
+                "teacher_matches": 229
+              },
+              "score_estimation_excess": 0.3784719896304454,
+              "support_excess_over_feasible_best": 0.0849415009699691
+            },
+            "history": {
+              "kl": 0.25731280511651017,
+              "nll": 3.632154690730101,
+              "teacher_matches": 332,
+              "overlap_with_feasible_best": 0.21451822916666666,
+              "extrapolated": {
+                "kl": 0.44094612986067483,
+                "nll": 3.8054836669643244,
+                "teacher_matches": 248
+              },
+              "score_estimation_excess": 0.18363332474416466,
+              "support_excess_over_feasible_best": 0.1853673656543936
+            },
+            "teacher_at_one": {
+              "kl": 0.07714006252003278,
+              "nll": 3.4458311981655543,
+              "teacher_matches": 378,
+              "overlap_with_feasible_best": 0.74755859375,
+              "support_excess_over_feasible_best": 0.005194623057916195
+            },
+            "best": {
+              "kl": 0.07194543946211658,
+              "nll": 3.4324956751091364,
+              "teacher_matches": 379,
+              "overlap_with_feasible_best": 1.0,
+              "support_excess_over_feasible_best": 0.0
+            }
+          },
+          "mean_lower": 0.07181779021212716,
+          "max_gap": 0.00019964196289048997,
+          "mean_gap": 0.00012764924998943703,
+          "max_visits": 28,
+          "median_visits": 13.0,
+          "optimum_word_ranks": {
+            "median": 30.0,
+            "above_k": 5798,
+            "above_128": 2389,
+            "total": 12288
+          },
+          "paired_kl": {
+            "current_minus_native5": {
+              "mean": -0.09146167218127679,
+              "interval": [
+                -0.11274162011139725,
+                -0.07053670662967543
+              ]
+            },
+            "current_minus_native6": {
+              "mean": 0.0066465375033577575,
+              "interval": [
+                -0.011130113312120235,
+                0.026312122511224195
+              ]
+            },
+            "drift_minus_native5": {
+              "mean": -0.0532224844155207,
+              "interval": [
+                -0.07589799214260858,
+                -0.031574480585836444
+              ]
+            },
+            "drift_minus_native6": {
+              "mean": 0.04488572526911386,
+              "interval": [
+                0.022781474973139617,
+                0.06765944114486497
+              ]
+            },
+            "best_minus_native5": {
+              "mean": -0.1381639853854898,
+              "interval": [
+                -0.15939876744228687,
+                -0.1173837934547215
+              ]
+            },
+            "best_minus_native6": {
+              "mean": -0.04005577570085524,
+              "interval": [
+                -0.05623469081616685,
+                -0.02496118215698715
+              ]
+            },
+            "drift_minus_current": {
+              "mean": 0.0382391877657561,
+              "interval": [
+                0.02860514552772988,
+                0.050534674233003396
+              ]
+            }
+          }
+        }
+      }
+    },
+    "pg19": {
+      "positions": 512,
+      "documents": 8,
+      "native": {
+        "4": {
+          "kl": 0.42084111992801354,
+          "nll": 3.6149004902913475,
+          "teacher_matches": 324
+        },
+        "5": {
+          "kl": 0.2512991034182761,
+          "nll": 3.428892298560072,
+          "teacher_matches": 356
+        },
+        "6": {
+          "kl": 0.13210485327894617,
+          "nll": 3.3322823666427155,
+          "teacher_matches": 410
+        },
+        "8": {
+          "kl": 0.0,
+          "nll": 3.1854667976869564,
+          "teacher_matches": 512
+        }
+      },
+      "sizes": {
+        "8": {
+          "methods": {
+            "current": {
+              "kl": 0.2352660840860021,
+              "nll": 3.413591648033512,
+              "teacher_matches": 478,
+              "overlap_with_feasible_best": 0.46044921875,
+              "extrapolated": {
+                "kl": 0.5784927100998961,
+                "nll": 3.805528559838187,
+                "teacher_matches": 285
+              },
+              "score_estimation_excess": 0.343226626013894,
+              "support_excess_over_feasible_best": 0.0908951418841488
+            },
+            "drift": {
+              "kl": 0.2702427319347392,
+              "nll": 3.4584575649665847,
+              "teacher_matches": 423,
+              "overlap_with_feasible_best": 0.335205078125,
+              "extrapolated": {
+                "kl": 0.623289183944355,
+                "nll": 3.8503076805478242,
+                "teacher_matches": 280
+              },
+              "score_estimation_excess": 0.35304645200961576,
+              "support_excess_over_feasible_best": 0.12587178973288587
+            },
+            "history": {
+              "kl": 0.3140610594492173,
+              "nll": 3.4592804904809205,
+              "teacher_matches": 394,
+              "overlap_with_feasible_best": 0.24072265625,
+              "extrapolated": {
+                "kl": 0.51050009247827,
+                "nll": 3.7033556431992354,
+                "teacher_matches": 289
+              },
+              "score_estimation_excess": 0.1964390330290527,
+              "support_excess_over_feasible_best": 0.169690117247364
+            },
+            "teacher_at_one": {
+              "kl": 0.1523075304533202,
+              "nll": 3.302207231471661,
+              "teacher_matches": 487,
+              "overlap_with_feasible_best": 0.751220703125,
+              "support_excess_over_feasible_best": 0.007936588251466897
+            },
+            "best": {
+              "kl": 0.14437094220185331,
+              "nll": 3.311577748975384,
+              "teacher_matches": 484,
+              "overlap_with_feasible_best": 1.0,
+              "support_excess_over_feasible_best": 0.0
+            }
+          },
+          "mean_lower": 0.14424823330733594,
+          "max_gap": 0.00019999895079353402,
+          "mean_gap": 0.00012270889451735777,
+          "max_visits": 23,
+          "median_visits": 12.0,
+          "optimum_word_ranks": {
+            "median": 10.0,
+            "above_k": 2210,
+            "above_128": 307,
+            "total": 4096
+          },
+          "paired_kl": {
+            "current_minus_native5": {
+              "mean": -0.016033019332273992,
+              "interval": [
+                -0.03929173848333205,
+                0.008435169914098962
+              ]
+            },
+            "current_minus_native6": {
+              "mean": 0.10316123080705594,
+              "interval": [
+                0.07786927687562915,
+                0.1305291353925528
+              ]
+            },
+            "drift_minus_native5": {
+              "mean": 0.018943628516463074,
+              "interval": [
+                -0.0005189165018522821,
+                0.037223049260472436
+              ]
+            },
+            "drift_minus_native6": {
+              "mean": 0.13813787865579302,
+              "interval": [
+                0.11647698138504747,
+                0.15916176523913644
+              ]
+            },
+            "best_minus_native5": {
+              "mean": -0.10692816121642279,
+              "interval": [
+                -0.11976848822468489,
+                -0.09416368008935591
+              ]
+            },
+            "best_minus_native6": {
+              "mean": 0.012266088922907143,
+              "interval": [
+                -0.0010263051967509338,
+                0.026666625372568673
+              ]
+            },
+            "drift_minus_current": {
+              "mean": 0.034976647848737066,
+              "interval": [
+                0.025531183654784646,
+                0.04316974412371008
+              ]
+            }
+          }
+        },
+        "32": {
+          "methods": {
+            "current": {
+              "kl": 0.14969916044462012,
+              "nll": 3.318897637150984,
+              "teacher_matches": 507,
+              "overlap_with_feasible_best": 0.51739501953125,
+              "extrapolated": {
+                "kl": 0.6362293506721229,
+                "nll": 3.876301319435863,
+                "teacher_matches": 282
+              },
+              "score_estimation_excess": 0.4865301902275028,
+              "support_excess_over_feasible_best": 0.06545953026250995
+            },
+            "drift": {
+              "kl": 0.19628540120987337,
+              "nll": 3.3558569968896172,
+              "teacher_matches": 460,
+              "overlap_with_feasible_best": 0.38079833984375,
+              "extrapolated": {
+                "kl": 0.6615683151409477,
+                "nll": 3.9320338742863554,
+                "teacher_matches": 281
+              },
+              "score_estimation_excess": 0.46528291393107435,
+              "support_excess_over_feasible_best": 0.1120457710277632
+            },
+            "history": {
+              "kl": 0.279934898922445,
+              "nll": 3.423783028997884,
+              "teacher_matches": 409,
+              "overlap_with_feasible_best": 0.2197265625,
+              "extrapolated": {
+                "kl": 0.5349741298402052,
+                "nll": 3.7331718642011267,
+                "teacher_matches": 286
+              },
+              "score_estimation_excess": 0.2550392309177602,
+              "support_excess_over_feasible_best": 0.19569526874033483
+            },
+            "teacher_at_one": {
+              "kl": 0.0907380487364017,
+              "nll": 3.241082413414709,
+              "teacher_matches": 507,
+              "overlap_with_feasible_best": 0.730712890625,
+              "support_excess_over_feasible_best": 0.006498418554291535
+            },
+            "best": {
+              "kl": 0.08423963018211017,
+              "nll": 3.225954908090424,
+              "teacher_matches": 506,
+              "overlap_with_feasible_best": 1.0,
+              "support_excess_over_feasible_best": 0.0
+            }
+          },
+          "mean_lower": 0.08411422739514245,
+          "max_gap": 0.00019986119520144785,
+          "mean_gap": 0.00012540278696772603,
+          "max_visits": 24,
+          "median_visits": 14.0,
+          "optimum_word_ranks": {
+            "median": 30.0,
+            "above_k": 7907,
+            "above_128": 3272,
+            "total": 16384
+          },
+          "paired_kl": {
+            "current_minus_native5": {
+              "mean": -0.10159994297365597,
+              "interval": [
+                -0.11988420413869214,
+                -0.08234102507802989
+              ]
+            },
+            "current_minus_native6": {
+              "mean": 0.017594307165673964,
+              "interval": [
+                -0.0012999441764775215,
+                0.03714189791415611
+              ]
+            },
+            "drift_minus_native5": {
+              "mean": -0.05501370220840273,
+              "interval": [
+                -0.07561442641722024,
+                -0.03532710437778836
+              ]
+            },
+            "drift_minus_native6": {
+              "mean": 0.06418054793092721,
+              "interval": [
+                0.04280159863372666,
+                0.08631462286291731
+              ]
+            },
+            "best_minus_native5": {
+              "mean": -0.16705947323616593,
+              "interval": [
+                -0.18149933156687217,
+                -0.15332787425367236
+              ]
+            },
+            "best_minus_native6": {
+              "mean": -0.047865223096835996,
+              "interval": [
+                -0.0618530690801311,
+                -0.03601973065352247
+              ]
+            },
+            "drift_minus_current": {
+              "mean": 0.04658624076525325,
+              "interval": [
+                0.03961356563687897,
+                0.05412508467121721
+              ]
+            }
+          }
+        }
+      }
+    }
+  }
+}
