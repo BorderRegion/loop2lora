@@ -140,12 +140,7 @@ class SparseBuild:
         sync(self.device)
         tick=perf_counter()
         def write(l,k,v):
-            # Allocate the third source once, preserving separate tails for its two consumers.
-            bank.store(2,l,*(t[:,:,:n] for t in bank.buffers[24+l]))
-            mixed=bank.buffers[48+l]
-            for dst,values in zip(mixed,(k,v),strict=True):
-                dst.index_copy_(2,rows,values)
-            return tuple(t[:,:,:n] for t in mixed)
+            return bank.store_refresh(l,rows,k,v)
         def update(module,q,k,v,mask,scaling,**kwargs):
             mk,mv=write(module.layer_idx,k,v)
             out=active_attention(q,mk,mv,runs,scaling,self.backend)

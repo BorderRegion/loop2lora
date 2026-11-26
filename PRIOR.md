@@ -74,5 +74,6 @@
 | [表示控制](https://nlp.stanford.edu/~wuzhengx/steer/index.html) · [Jump to Conclusions](https://aclanthology.org/2024.lrec-main.840/) · [kNN-LM](https://arxiv.org/abs/1911.00172) | 低秩干预表示、校准跨层跳跃和按隐藏状态查询近邻已有。E094 用已经执行的 32K 提示选出已知跨轮位移的秩 32 子空间，比较原生 14、134 和知道教师输出时实际能找到的坐标，同时检查候选自己追加的历史、反事实答案和底层数值。找到正确的坐标还需要另行验证。 |
 | [Late Entry](https://arxiv.org/abs/2611.24576) · [SPEED](https://arxiv.org/abs/2605.06105) · [因果交换干预](https://arxiv.org/abs/2303.02536) | 深上下文和当前词计算量解耦、限制提示词的深层可见性、交换内部状态作因果诊断均已有。E095 在同形状四轮查询中把先前问题行末轮历史、决策行的第三轮分界和决策行末轮远读分别更换，和普通全读两轮及三轮的实付执行比较。 |
 | [Continuous Depth Batching](https://arxiv.org/abs/2608.09444) · [Adaptive Depth](https://arxiv.org/abs/2607.20519) | 原生门、预循环门和浅轮轨迹预测退出均有先例。E096 给整块独立问题在双向答案和分布约束下计算乐观空间，E097 取首轮已寻址的提示缓存，直接计算跨轮读出差、与相同宽度的异址和无寻址信号作实付比较。两书的迁移未达标。 |
+| [SuffixDecoding](https://arxiv.org/abs/2411.04975) · [PagedAttention](https://arxiv.org/abs/2309.06180) · [FlashLoop](https://arxiv.org/abs/2609.29812) · [LoopKV](https://arxiv.org/abs/2611.04137) | 按最长重复片段草拟、物理页共享、按循环做稀疏更新和按层轮选择量化/共享缓存分别已有。E098 给精确匹配触发的单词更新定覆盖上限，E099 将部分第三轮的真实更新值直接写入 BF16 紧凑地址，未更新行指向第二份历史，在同一近似器上检验实付容量、请求时间和逐元素精确性。分页或缓存共享本身不主张新颖性。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。目前尚无可主张的新颖性结论。

@@ -90,6 +90,13 @@ class SharedPromptBank:
             return tuple(t[:,:,:self.capacity] for t in pair)
         return pair
 
+    def store_refresh(self,layer,rows,key,value):
+        self.store(2,layer,*(t[:,:,:self.prefix] for t in self.buffers[24+layer]))
+        mixed=self.buffers[48+layer]
+        for dest,current in zip(mixed,(key,value),strict=True):
+            dest.index_copy_(2,rows,current)
+        return tuple(t[:,:,:self.prefix] for t in mixed)
+
     def get_seq_length(self,layer_idx=0):
         return self.pos
 

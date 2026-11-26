@@ -1,0 +1,109 @@
+{
+  "books": {
+    "test/6941.txt": {
+      "arms": {
+        "dense": {
+          "cache_bytes": 19340132352,
+          "peak_bytes": 22780847104,
+          "build_s": 8.49915828090161,
+          "directory_s": 0.020856581162661314,
+          "first_s": 0.22996912291273475,
+          "decode_s": 7.786146839149296,
+          "total_s": 16.536130824126303,
+          "median_decode_ms": 123.62815486267209
+        },
+        "compact": {
+          "cache_bytes": 14521663488,
+          "peak_bytes": 19185904128,
+          "build_s": 8.513817431870848,
+          "directory_s": 0.02085361583158374,
+          "first_s": 0.24558393331244588,
+          "decode_s": 7.8254912360571325,
+          "total_s": 16.60574621707201,
+          "median_decode_ms": 124.25224110484123
+        }
+      },
+      "cache_reduction": 0.24914353099045428,
+      "peak_reduction": 0.1578055003656461,
+      "request_overhead": 0.004209896116940337,
+      "comparison_max_logp": 0.0,
+      "comparison_max_kl": 0.0,
+      "identical_top": 64,
+      "prior_full_mean_kl": 0.03489854195028047,
+      "prior_full_nll_excess": -0.04140207885488746,
+      "gate": true
+    },
+    "test/28988.txt": {
+      "arms": {
+        "compact": {
+          "cache_bytes": 14521663488,
+          "peak_bytes": 19185904128,
+          "build_s": 8.567459949757904,
+          "directory_s": 0.02072312729433179,
+          "first_s": 0.2456091959029436,
+          "decode_s": 7.837350093759596,
+          "total_s": 16.671142366714776,
+          "median_decode_ms": 124.2446037940681
+        },
+        "dense": {
+          "cache_bytes": 19340132352,
+          "peak_bytes": 22780847104,
+          "build_s": 8.563471382018179,
+          "directory_s": 0.02081741066649556,
+          "first_s": 0.22965586790814996,
+          "decode_s": 7.793613906018436,
+          "total_s": 16.60755856661126,
+          "median_decode_ms": 123.76374425366521
+        }
+      },
+      "cache_reduction": 0.24914353099045428,
+      "peak_reduction": 0.1578055003656461,
+      "request_overhead": 0.0038286061041716835,
+      "comparison_max_logp": 0.0,
+      "comparison_max_kl": 0.0,
+      "identical_top": 64,
+      "prior_full_mean_kl": 0.009069505736270292,
+      "prior_full_nll_excess": -0.0025137304209299563,
+      "gate": true
+    },
+    "test/55339.txt": {
+      "arms": {
+        "dense": {
+          "cache_bytes": 19340132352,
+          "peak_bytes": 22780847104,
+          "build_s": 8.450697847176343,
+          "directory_s": 0.020751690957695246,
+          "first_s": 0.22957538487389684,
+          "decode_s": 7.789947954937816,
+          "total_s": 16.49097287794575,
+          "median_decode_ms": 123.74710710719228
+        },
+        "compact": {
+          "cache_bytes": 14521663488,
+          "peak_bytes": 19185904128,
+          "build_s": 8.459422213025391,
+          "directory_s": 0.020734696183353662,
+          "first_s": 0.24572555255144835,
+          "decode_s": 7.849288378842175,
+          "total_s": 16.575170840602368,
+          "median_decode_ms": 124.11244725808501
+        }
+      },
+      "cache_reduction": 0.24914353099045428,
+      "peak_reduction": 0.1578055003656461,
+      "request_overhead": 0.0051057001475771635,
+      "comparison_max_logp": 0.0,
+      "comparison_max_kl": 0.0,
+      "identical_top": 64,
+      "prior_full_mean_kl": 0.014846302453348934,
+      "prior_full_nll_excess": 0.005475998717999559,
+      "gate": true
+    }
+  },
+  "advance": true,
+  "complete": {
+    "kind": "complete",
+    "seconds": 146.27611979702488,
+    "reason": null
+  }
+}
