@@ -44,5 +44,7 @@
 | [Sparse Transformer](https://arxiv.org/abs/1904.10509) · [BigBird](https://arxiv.org/abs/2007.14062) · [MagicPIG](https://arxiv.org/abs/2410.16179) | 结构化稀疏连接、随机连接与经概率修正的注意力抽样已有。E043 保持初次排名、首轮样本、每轮抽样边际和读取数，单独检验冻结模型四次访问之间的互补性；对固定场的未归一化求和恒等式不等于保留真实整模型轨迹。 |
 | [RULER](https://github.com/NVIDIA/RULER) | 长上下文检索、追踪变量和聚合已有公开任务。E045 用同一道自然引文分别匹配和错配原书，以确认答案是否依赖上下文；这 16 题不能替代标准多跳评估。 |
 | [What Matters in Transformers?](https://arxiv.org/abs/2406.15786) · [Attention Is All You Need But You Don’t Need All Of It For Inference](https://arxiv.org/abs/2407.15516) | 在冻结模型中分别跳过注意力和 FFN 子层已有。E047 带真实四轮预填、以同宽低成本三轮解码为对照，检验两次中间 FFN 的置零或原输出复用是否值得在 32K 循环解码上进一步投入。 |
+| [Late Entry](https://arxiv.org/html/2611.24576v1) · [LoopFold](https://arxiv.org/abs/2610.35556) · [KV Replay](https://arxiv.org/abs/2611.19446) | 深历史令较少的当前词迭代仍有效，以及预测后并行运行原循环，均有先例。E049 对同一起始状态实际执行不同历史深度的响应并对可达词表分布设凸界；简单读末轮缓存不作为新颖性依据。 |
+| [Jump to Conclusions](https://arxiv.org/abs/2303.09435) · [ShortGPT](https://aclanthology.org/2025.findings-acl.1035/) | 跨层仿射短接和按状态相似度删层已有。E050/051 用请求自己的已付前缀训练配对边界，由实际末轮消费；要把拟合的作用与晚历史本身、仅改变三个真实循环的深度地址分开。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。当前尚无可主张的新颖性结论。
