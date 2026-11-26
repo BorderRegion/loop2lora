@@ -23,6 +23,7 @@ class NaturalBank:
         self.capacity = capacity
         self.pos = prefix
         self.buffers = []
+        self.fixed_width = False
 
     def capture(self, key, value):
         pair = []
@@ -30,6 +31,7 @@ class NaturalBank:
             shape = (1, source.shape[1], self.capacity, source.shape[-1])
             dest = torch.empty(shape, dtype=source.dtype, device="cpu")
             dest[:, :, :self.prefix].copy_(source)
+            dest[:, :, self.prefix:].zero_()
             pair.append(dest)
         self.buffers.append(pair)
 
@@ -44,6 +46,8 @@ class NaturalBank:
         k, v = self.buffers[layer_idx]
         k[:, :, self.pos:self.pos+1].copy_(key)
         v[:, :, self.pos:self.pos+1].copy_(value)
+        if self.fixed_width:
+            return k, v
         return k[:, :, :self.pos+1], v[:, :, :self.pos+1]
 
     def get_seq_length(self, layer_idx=0):
@@ -73,11 +77,12 @@ def prefill(model, source, ids, limit, device):
 
 
 class SparseDecode:
-    def __init__(self, native, mode, capacity, heads, device):
+    def __init__(self, native, mode, capacity, heads, device, padded=False):
         self.native = native
         self.mode = mode
         self.positions = torch.arange(capacity, device=device)
         self.heads = torch.arange(heads, device=device)[:, None]
+        self.padded = padded
 
     def begin(self, pos):
         self.count = 0
@@ -90,12 +95,16 @@ class SparseDecode:
         layer = module.layer_idx
         depth = self.count//24 + 1
         self.count += 1
-        if mask is not None or dropout or k.shape[2] != self.end or layer != (self.count-1)%24:
+        if mask is not None or dropout or k.shape[2] < self.end or layer != (self.count-1)%24:
             raise ValueError("unexpected decode ordering or shape")
+        if not self.padded and k.shape[2] != self.end:
+            raise ValueError("unexpected padding in valid-prefix path")
         if depth == 1:
             if self.mode == "recent4":
                 return self.native(module, q, k, v, mask, scaling)
             scores = (q @ k.transpose(-1,-2))*scaling
+            if self.padded:
+                scores[...,self.end:].fill_(-torch.inf)
             prob = scores.float().softmax(-1)
             mass = prob[0,:,0,16:self.local].reshape(q.shape[1],-1,8).sum(-1)
             block_ids = mass.topk(64,dim=-1).indices.sort(-1).values
@@ -118,10 +127,12 @@ class SparseDecode:
         return self.native(module, q, kk, vv, mask, scaling)
 
 
-def run_arm(model, source, bank, ids, prefix, name, device):
+def run_arm(model, source, bank, ids, prefix, name, device, reader_override=None):
     depth = 3 if name == "full3" else 4
     reader = None if name in ("full4","full3") else SparseDecode(
         source.eager_attention_forward, name, len(ids), model.config.num_attention_heads, device)
+    if reader_override is not None:
+        reader = reader_override
     logprobs, times = [], []
     positions = torch.arange(len(ids),device=device)
     with patch.object(source,"eager_attention_forward",reader) if reader else nullcontext():
@@ -134,7 +145,7 @@ def run_arm(model, source, bank, ids, prefix, name, device):
             logits = decode(model,bank,ids[pos:pos+1][None],positions[pos:pos+1],depth)
             sync(device)
             times.append(1000*(perf_counter()-start))
-            if reader and reader.count != 96:
+            if reader and reader.count != 24*depth:
                 raise ValueError("incomplete sparse decoder")
             logprobs.append(logits.float().log_softmax(-1).cpu())
     return torch.stack(logprobs),times

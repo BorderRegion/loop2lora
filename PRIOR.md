@@ -36,6 +36,7 @@
 | [On Identifiability in Transformers](https://arxiv.org/abs/1908.04211) · [StreamingLLM](https://arxiv.org/abs/2309.17453) | 不同注意力系数能给出相同输出、保留初始位置可稳定流式注意力，这两点已有研究。E030 对同一冻结循环模型保持真实目标、每个查询的可用词数和位置一致，更换来源文档，以分开具体历史值与共享几何自由度对跨轮重构的贡献。 |
 | [WISE](https://arxiv.org/abs/2609.27373) · [ResKV](https://arxiv.org/abs/2607.29591) · [MagicPIG](https://arxiv.org/abs/2410.16179) | 已有早轮找块、晚轮真实重算块内路由，重建被省略的 softmax 分子/分母，以及重要性采样注意力。E032 实验的额外信息仅为当前查询在同一物理层上次全读的遗漏质量和值。E033 直接以成对历史样本观测两轮的 K/V 变化，须对比普通重要性采样、没有动态修正的锚点补偿和块级保留。 |
 | [Efficient Attention via Control Variates](https://arxiv.org/abs/2302.04542) | 已用控制变量解释和改进随机特征注意力。控制变量这一思想已有先例。E033/034 检验的是冻结循环模型同一物理层的两次实际访问，在同一批真实历史词上作配对估计，并利用已精确读过的上轮远端均值。其额外作用必须超过只更新远端质量的方案。 |
-| [LazyLLM](https://arxiv.org/abs/2407.14057) · [FlashLoop](https://arxiv.org/abs/2609.29812) · [WISE](https://arxiv.org/abs/2609.27373) | LazyLLM 随生成步选择哪些历史词要计算，FlashLoop 跨循环按状态变化稀疏更新，WISE 从早轮取得后续块支撑。E036 仅问给定一个具体稀疏图和末端输出时，反向追踪结构依赖能省掉多少必要算术；与常规执行同一张图比较。 |
+| [LazyLLM](https://arxiv.org/abs/2407.14057) · [FlashLoop](https://arxiv.org/abs/2609.29812) · [WISE](https://arxiv.org/abs/2609.27373) | LazyLLM 随生成步选择哪些历史词要计算，FlashLoop 跨循环按状态变化稀疏更新，WISE 从早轮取得后续块支撑。E036 仅问给定一个具体稀疏图和末端输出时，反向追踪结构依赖能省掉多少必要算术，与常规执行同一张图比较。 |
+| [Quest](https://proceedings.mlr.press/v235/tang24l.html) · [TokenSelect](https://aclanthology.org/2025.emnlp-main.1079/) · [Transformers KV cache](https://huggingface.co/docs/transformers/v4.55.4/kv_cache) | 按当前查询选择缓存页、利用相邻查询相似性复用所选位置、以预留的固定形状执行均有先例。E037/038 量化简单基线在真实循环模型上不同寻址和布局的质量、时延差别。仅重复跨词选块或固定形状无法作为新贡献。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。当前尚无可主张的新颖性结论。
