@@ -8,7 +8,7 @@ import time
 import torch
 import transformers
 
-from huginn import article_panel, initial, load_model, step
+from huginn_runtime import article_panel, initial, load_model, step
 
 
 @torch.inference_mode()

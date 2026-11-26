@@ -1,0 +1,51 @@
+{"kind": "setup", "split": "validation", "length": 96, "seed": 261126, "calibration": 32, "evaluation": 16, "torch": "2.11.0.post1", "transformers": "4.57.3", "device": "musa", "dtype": "torch.bfloat16"}
+{"kind": "native_check", "max_logit_difference": 0.0}
+{"kind": "article", "i": 0, "partition": "calibration", "article": "Battle of Sullivan 's Island", "offset": 2067, "sha256": "fd1999be158cc108eb7cca99bd04e528108fc96ed5f0ac6d764219e101f09339"}
+{"kind": "article", "i": 1, "partition": "calibration", "article": "Home Made Mince Pie", "offset": 641, "sha256": "02d2a6828c68953fb6b4d8db1dbb1a2349a0f6b6843224c68622b7ed7edc6ea6"}
+{"kind": "article", "i": 2, "partition": "calibration", "article": "Papa Stour", "offset": 3452, "sha256": "87e44530b676cc64b6caec1c88361779b5ab5196f4fa6c40c20a8530da952692"}
+{"kind": "article", "i": 3, "partition": "calibration", "article": "Scientology in Germany", "offset": 2265, "sha256": "41ae4d1624c7c8ed4491283dfa22083fc1e57b908f6cf230dedfcefccc214277"}
+{"kind": "article", "i": 4, "partition": "calibration", "article": "Rakie Ayola", "offset": 2936, "sha256": "94d87bdbfa82c177706779f81419d99d2b1f861ad4f5f655b4e319f9e45620f4"}
+{"kind": "article", "i": 5, "partition": "calibration", "article": "Trout Creek Mountains", "offset": 3086, "sha256": "bd60476a49ad1da85903545ffaa737a02b1caaae05d6d273ad35d8e487e7c99a"}
+{"kind": "article", "i": 6, "partition": "calibration", "article": "Hurricane Beatriz ( 2011 )", "offset": 147, "sha256": "820a58000ac5b913b652ee85380729ea669370073951916e355f133236bf3887"}
+{"kind": "article", "i": 7, "partition": "calibration", "article": "\u00c9va Gauthier", "offset": 1224, "sha256": "c7c49827cf4ce7fe82a3df1b0632b85af2bafa507d8ca06ba989d18a003bbef1"}
+{"kind": "article", "i": 8, "partition": "calibration", "article": "2011 \u2013 12 Michigan Wolverines men 's basketball team", "offset": 1237, "sha256": "6159e977c2b6b8edfb1b7fd91a8e0ba76266570e667224fc5867a64ac772dbd6"}
+{"kind": "article", "i": 9, "partition": "calibration", "article": "Sailor Mouth", "offset": 24, "sha256": "64a11024e9eafee4e9ce717e77705a3ef6af2a4a15f17aecfb5cb9bbfbecb820"}
+{"kind": "article", "i": 10, "partition": "calibration", "article": "New Jersey Route 29", "offset": 1040, "sha256": "ff9a1b174fd3f39cea613ec12ef9e2b05cd15c6514cabb671f974ee5ef4c1041"}
+{"kind": "article", "i": 11, "partition": "calibration", "article": "Homarus gammarus", "offset": 1088, "sha256": "70aeb7d99685b651a0636b0af17b28e99b9c3fed60a591b4894b21a08a0ea7d1"}
+{"kind": "article", "i": 12, "partition": "calibration", "article": "Sorry ( Madonna song )", "offset": 1598, "sha256": "dbb7cc315af9d4f7033bc507451471a06a9173b3ec10d1f6ac5a08a30af5e02c"}
+{"kind": "article", "i": 13, "partition": "calibration", "article": "Randy Blythe manslaughter case", "offset": 5624, "sha256": "0e8b0b3ad673da6ee2c4d72060a8e245dd26f99b33fddc1d2039daa707b9feba"}
+{"kind": "article", "i": 14, "partition": "calibration", "article": "Slammiversary ( 2008 )", "offset": 1167, "sha256": "ec2c7f680fa221e8d2519863fb61e1bfaec000604a5785320e76d87963c7e854"}
+{"kind": "article", "i": 15, "partition": "calibration", "article": "Air Rhodesia Flight 825", "offset": 2697, "sha256": "7714f9d49635d71dae3ccc3d53034257beef55b5a46a654ee9c44beba3728b03"}
+{"kind": "article", "i": 16, "partition": "calibration", "article": "B of the Bang", "offset": 1032, "sha256": "4f98029a233681064c8512339ed758f43419bb5fb6d540d398f8546d66fe463a"}
+{"kind": "article", "i": 17, "partition": "calibration", "article": "Mycena inclinata", "offset": 1693, "sha256": "77526c50a6bb73ded2fd813698ce13fe98bad7a1fd7efca308a583f098faeccc"}
+{"kind": "article", "i": 18, "partition": "calibration", "article": "The Same Old Story", "offset": 405, "sha256": "4abb9e5a7a5d872f262ef8fcdb77249919346d7827f0552cfa75cfbc31692ea1"}
+{"kind": "article", "i": 19, "partition": "calibration", "article": "Exit Through the Kwik @-@ E @-@ Mart", "offset": 2018, "sha256": "d22a007d5cadfab6e96cfa65df5c096c259f3eac5438ef7ceba3cae8c529e5fc"}
+{"kind": "article", "i": 20, "partition": "calibration", "article": "Meridian , Mississippi", "offset": 3022, "sha256": "b536ecd97cd1943d4832e81dbb6e45142305d61d31b089ee9ac7a56f4d719f4b"}
+{"kind": "article", "i": 21, "partition": "calibration", "article": "Butterfly World Tour", "offset": 219, "sha256": "3aea20ce26f9de5ba6246146e299fb2c8610e1917995b8773269f231f873f68c"}
+{"kind": "article", "i": 22, "partition": "calibration", "article": "Tim Richmond", "offset": 1056, "sha256": "89635c661ebdf02edc5803d4e49acd441b593ad85557f58f01264b09eb9338c5"}
+{"kind": "article", "i": 23, "partition": "calibration", "article": "Angel of Death ( Slayer song )", "offset": 399, "sha256": "08aafe916b6369586bd336e37aa4581e1dba9585b34c25b756d8111092cfd371"}
+{"kind": "article", "i": 24, "partition": "calibration", "article": "Shikamaru Nara", "offset": 1415, "sha256": "64854173b5fc1328951f322895181e68492f2f58813716cbde247e0b2c23f8a0"}
+{"kind": "article", "i": 25, "partition": "calibration", "article": "1985 Rajneeshee assassination plot", "offset": 379, "sha256": "bd030dbac6848fa5b4e5946313790c64346dacea3156ab801b17922979253a12"}
+{"kind": "article", "i": 26, "partition": "calibration", "article": "High Five Interchange", "offset": 1545, "sha256": "a1175c34bc216f22766112e22a90cb4449a650b23cf943eea305d6cd4831fd47"}
+{"kind": "article", "i": 27, "partition": "calibration", "article": "Daniel Radcliffe", "offset": 700, "sha256": "060c4350818040d96b2ab441db64e1294aa23fbf282e18a4945c3de15e6daf75"}
+{"kind": "article", "i": 28, "partition": "calibration", "article": "The Bourgeois Blues", "offset": 1511, "sha256": "aabeeb73db153733915ae8185df486f564e4437c31ed8a81d5b15c2fe687afb3"}
+{"kind": "article", "i": 29, "partition": "calibration", "article": "Fort Scott National Historic Site", "offset": 763, "sha256": "e8302e90088f7187d92a3ee7d07b72f22e3e4bee963d10d22af006d7ed15c3de"}
+{"kind": "article", "i": 30, "partition": "calibration", "article": "Back Off Boogaloo", "offset": 2493, "sha256": "41f15a4d45aa5dd60fc83ed95f4d44fa5be9243790816ef06892b277dbebb172"}
+{"kind": "article", "i": 31, "partition": "calibration", "article": "Hu Zhengyan", "offset": 279, "sha256": "9496e9a17a14d35b5374cb100ec28d3f7b426e5ef2dbc7f375cf5641aa7ce259"}
+{"kind": "article", "i": 32, "partition": "evaluation", "article": "The Boat Race 2008", "offset": 57, "sha256": "973cf492cdd8d7353b239f30b42d12ddc428d59bb921c74bf931dc33c7baf9e0"}
+{"kind": "article", "i": 33, "partition": "evaluation", "article": "... Thirteen Years Later", "offset": 1197, "sha256": "6e81813cf29d080f73f8b2e9102beb0ff7f68253a7bb7b4e5648bb404a1d2f8b"}
+{"kind": "article", "i": 34, "partition": "evaluation", "article": "Frank Headlam", "offset": 1275, "sha256": "2ecaf3ad6151e8e6282d1d31a1be043d6c8aa1a7cfb4f0f78b16d1c124325dcc"}
+{"kind": "article", "i": 35, "partition": "evaluation", "article": "U.S. Route 2 in Michigan", "offset": 6580, "sha256": "e83f2aa9c87332bf667d6a3070c935ec032c600bd937c8aa12f0b075af77ee9e"}
+{"kind": "article", "i": 36, "partition": "evaluation", "article": "First Mongol invasion of Burma", "offset": 2428, "sha256": "f1f4b4d5e303dbc3d0edb4e5f75fc9649911b830bdf7b67da86f9844d6847962"}
+{"kind": "article", "i": 37, "partition": "evaluation", "article": "Military history of Australia", "offset": 10999, "sha256": "f00299fb3fa54b83477300bbfb09025f66f90e6762ead23861e5521d1afcdfc4"}
+{"kind": "article", "i": 38, "partition": "evaluation", "article": "Tikal", "offset": 7223, "sha256": "9103e780a1536467845a9baf3196a5db776970199aaf6eee7ce4f45f83451289"}
+{"kind": "article", "i": 39, "partition": "evaluation", "article": "Nazarov cyclization reaction", "offset": 1355, "sha256": "dd6d0d3968a587ee5aaf59460620b0a7b84f90f6f09d9aeda44a36c1eb65bda2"}
+{"kind": "article", "i": 40, "partition": "evaluation", "article": "Die Another Day", "offset": 334, "sha256": "5206cd01c4746f93454332e0a9cf56fabe5b4a856651203d2e909e58ac3a9082"}
+{"kind": "article", "i": 41, "partition": "evaluation", "article": "Training Day ( The Office )", "offset": 1080, "sha256": "3a437237346e6ad2e3f6b93d68e4351128306450fa13d136c7b12a34a46c73bd"}
+{"kind": "article", "i": 42, "partition": "evaluation", "article": "1888 \u2013 89 New Zealand Native football team", "offset": 2045, "sha256": "fc2c3f0c7806b28e6eef71624cf9584004202061cfcbd4e4c4b023c07ba22454"}
+{"kind": "article", "i": 43, "partition": "evaluation", "article": "M @-@ 82 ( Michigan highway )", "offset": 285, "sha256": "48b5ee656c380a67e1f4b4b08f63fa78bc1a3ddb5d5a36b52c5f0bd976176b26"}
+{"kind": "article", "i": 44, "partition": "evaluation", "article": "New Jersey Route 50", "offset": 1492, "sha256": "e7f40f63803b24665a05c13d8aaad4a7df68662a4abdb392767ba618a197877f"}
+{"kind": "article", "i": 45, "partition": "evaluation", "article": "Japanese battleship Asahi", "offset": 2078, "sha256": "d1d2b625cc649b296a1e2373d2bca5538b8c8f5b5c88605b39b9f974d8e4f3ce"}
+{"kind": "article", "i": 46, "partition": "evaluation", "article": "J. C. W. Beckham", "offset": 1991, "sha256": "e72407e9ef6e52047d45179298d0e7fb25d42ed9570ac3932db878a3584a5b4d"}
+{"kind": "article", "i": 47, "partition": "evaluation", "article": "Raid on Manila ( 1798 )", "offset": 434, "sha256": "ae44a14eec6aab9e89a7baa5f958e3915a5153207765bd8d75e49b03027bb529"}
+{"kind": "complete", "seconds": 22.042289486154914}
