@@ -93,14 +93,14 @@ def check_ports():
         raise ValueError("request histories not isolated")
 
 
-def make_lane(model,source,ids,compact,device,slabs):
+def make_lane(model,source,ids,compact,device,slabs,defer):
     engine=Execution(device,None)
     n=len(ids)-64
     dense_bank,compact_bank=(SlabDense,SlabCompact) if slabs else (SharedPromptBank,CompactBank)
     with patch.object(real_row_refresh,"SharedPromptBank",compact_bank if compact else dense_bank):
         bank,_=engine(model,source,ids[:n],len(ids),"fixed")
     first=last_prompt(model,source,bank,ids)
-    reader=(CompactReader if compact else SharedPromptReader)(bank,model,device)
+    reader=None if defer else (CompactReader if compact else SharedPromptReader)(bank,model,device)
     return SimpleNamespace(bank=bank,reader=reader,ids=ids,first=first)
 
 
@@ -143,20 +143,27 @@ def memory():
                 peak=torch.musa.max_memory_allocated())
 
 
-def group(model, source, texts, compact, baseline, emit, device, slabs):
+def group(model, source, texts, compact, baseline, emit, device, slabs, defer):
     name="compact" if compact else "dense"
     torch.musa.empty_cache()
     torch.musa.reset_peak_memory_stats()
     lanes=[]
     for i,ids in enumerate(texts if compact else texts[:2]):
         tick=perf_counter()
-        lanes.append(make_lane(model,source,ids,compact,device,slabs))
+        lanes.append(make_lane(model,source,ids,compact,device,slabs,defer))
         sync(device)
         if int(lanes[-1].first.argmax())!=baseline[i]["top"][0]:
             raise ValueError("wrong last-prompt output")
         emit(kind="resident",layout=name,count=len(lanes),cache_bytes=sum(l.bank.bytes() for l in lanes),
-             seconds=perf_counter()-tick,**memory())
+             directories=0 if defer else len(lanes),seconds=perf_counter()-tick,**memory())
         print(name,"resident",len(lanes),round(memory()["peak"]/2**30,2),flush=True)
+    if defer:
+        for i,lane in enumerate(lanes):
+            tick=perf_counter()
+            lane.reader=(CompactReader if compact else SharedPromptReader)(lane.bank,model,device)
+            sync(device)
+            emit(kind="directory",layout=name,ready=i+1,bytes=lane.reader.means.bytes(),
+                 seconds=perf_counter()-tick,**memory())
     widths=(2,3) if compact else (2,)
     for w in widths:
         replay(model,source,lanes[:w],2,device)
@@ -213,13 +220,15 @@ def main(args):
         emit(kind="setup",revision=REV,torch=str(torch.__version__),transformers=transformers.__version__,
              device=torch.musa.get_device_name(),total_device_bytes=torch.musa.get_device_properties(0).total_memory,
              steps=STEPS,books=docs,slabs=not args.individual_allocations,prior_seconds=args.prior_seconds,
+             deferred=args.defer_directory,
              raw_dense_cache_each=next(r["cache_bytes"] for r in rows if r.get("arm")=="dense"))
         reason=None
         outputs=[]
         for compact in (False,True):
             start=perf_counter()
             try:
-                outputs.append(group(model,source,inputs,compact,base,emit,args.device,not args.individual_allocations))
+                outputs.append(group(model,source,inputs,compact,base,emit,args.device,
+                                     not args.individual_allocations,args.defer_directory))
             except RuntimeError as exc:
                 if "out of memory" not in str(exc).lower():
                     raise
@@ -228,7 +237,7 @@ def main(args):
                 break
             wall=perf_counter()-start
             emit(kind="group_complete",compact=compact,seconds=wall)
-            if not compact and wall+args.prior_seconds>70:
+            if not compact and wall+args.prior_seconds>(51 if args.defer_directory else 70):
                 reason="dense group time"
                 break
         if len(outputs)==2:
@@ -250,4 +259,5 @@ if __name__=="__main__":
     p.add_argument("--check",action="store_true")
     p.add_argument("--prior-seconds",type=float,default=0.)
     p.add_argument("--individual-allocations",action="store_true")
+    p.add_argument("--defer-directory",action="store_true")
     main(p.parse_args())

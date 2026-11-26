@@ -38,9 +38,13 @@ def report(path):
                throughput=ratio is not None and ratio>=1.15,
                quality=full and all(v["max_kl"]<=.01 and v["mean_nll_delta"]<=.05 and v["agreement"]/steps>=.95
                                     for v in quality.values()))
-    return dict(residents=residents,timing=times,quality=quality,equal_width=equal,throughput_ratio=ratio,
+    directories=[r for r in rows if r["kind"]=="directory"]
+    result=dict(residents=residents,timing=times,quality=quality,equal_width=equal,throughput_ratio=ratio,
                 three_dense_bytes=3*setup["raw_dense_cache_each"],device_bytes=setup["total_device_bytes"],
                 gates=gates,certified_warm_gain=all(gates.values()),complete=rows[-1])
+    if directories:
+        result["directories"]=directories
+    return result
 
 
 if __name__=="__main__":

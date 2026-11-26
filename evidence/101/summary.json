@@ -1,0 +1,90 @@
+{
+  "residents": {
+    "dense": [
+      {
+        "count": 1,
+        "cache_bytes": 19340132352,
+        "allocated": 22210225152,
+        "reserved": 23154655232,
+        "peak": 22778342912,
+        "seconds": 18.739606122020632
+      },
+      {
+        "count": 2,
+        "cache_bytes": 38680264704,
+        "allocated": 41550357504,
+        "reserved": 42448453632,
+        "peak": 42094283264,
+        "seconds": 8.848746370058507
+      }
+    ],
+    "compact": [
+      {
+        "count": 1,
+        "cache_bytes": 14521663488,
+        "allocated": 17391756288,
+        "reserved": 19562233856,
+        "peak": 19186690560,
+        "seconds": 9.426320733036846
+      },
+      {
+        "count": 2,
+        "cache_bytes": 29043326976,
+        "allocated": 31913419776,
+        "reserved": 34567356416,
+        "peak": 33708354048,
+        "seconds": 8.848264465108514
+      }
+    ]
+  },
+  "timing": {
+    "dense2": {
+      "seconds": [
+        4.349443995859474,
+        4.350661250762641
+      ],
+      "tokens": 96,
+      "tokens_s": 11.034349272645036,
+      "ms_per_step": 181.25219263796075
+    }
+  },
+  "quality": {},
+  "equal_width": null,
+  "throughput_ratio": null,
+  "three_dense_bytes": 58020397056,
+  "device_bytes": 51432370176,
+  "gates": {
+    "residency": false,
+    "equal_width": false,
+    "throughput": false,
+    "quality": false
+  },
+  "certified_warm_gain": false,
+  "complete": {
+    "kind": "complete",
+    "seconds": 62.31088270479813,
+    "reason": "device allocation"
+  },
+  "directories": [
+    {
+      "kind": "directory",
+      "layout": "dense",
+      "ready": 1,
+      "bytes": 402653184,
+      "seconds": 0.5495852259919047,
+      "allocated": 41953273344,
+      "reserved": 42448453632,
+      "peak": 42120717312
+    },
+    {
+      "kind": "directory",
+      "layout": "dense",
+      "ready": 2,
+      "bytes": 402653184,
+      "seconds": 0.020689947064965963,
+      "allocated": 42356189184,
+      "reserved": 42851106816,
+      "peak": 42523633152
+    }
+  ]
+}
