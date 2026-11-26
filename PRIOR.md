@@ -11,6 +11,7 @@
 | [WISE](https://arxiv.org/abs/2609.27373) · [LLA](https://arxiv.org/abs/2607.15456) | 稀疏支撑复用及跨轮 KV 低秩压缩。两者仍计算后续注意力。 |
 | [TaylorSeer](https://arxiv.org/abs/2503.06923) | 扩散模型已利用有限差分预测未来特征，时间外推应作为对照。 |
 | [Rethinking at Fixed Points](https://arxiv.org/abs/2610.06833) | 终端 KV 分享、用蒸馏学生预填已有。 |
+| [TAPS](https://arxiv.org/abs/2609.36653) | 已在 Huginn/Ouro 按更新中的持续进展与波动调整步长，并测试固定步长。全 Core 上只改一个松弛系数已被覆盖。 |
 | [Hard to Remove, Cheap to Replace](https://openreview.net/forum?id=AMWKs1d4Je) | 已公开冻结通用 LLM、用紧凑代理替换敏感层的同期投稿。检索页和论坛编号已核对，原文受站点访问限制；仅凭低秩替代不能主张新颖性。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。当前尚无可主张的新颖性结论。

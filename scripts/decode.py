@@ -34,7 +34,8 @@ class ContiguousKV:
         k, v = self.tensors[idx]
         k[:, :, self.start:self.length].copy_(key)
         v[:, :, self.start:self.length].copy_(value)
-        return k[:, :, :self.length], v[:, :, :self.length]
+        # MUSA 5.2 SDPA requires dense head strides for a partially filled cache.
+        return k[:, :, :self.length].contiguous(), v[:, :, :self.length].contiguous()
 
     def bytes(self):
         return sum(x.numel() * x.element_size() for kv in self.tensors.values() for x in kv)
