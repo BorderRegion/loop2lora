@@ -1,0 +1,60 @@
+{
+  "revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+  "raw_sha256": "4e6cf91f3701c791e088c93fa2dbd25ab64858ad35dca09fa4e4058ec24d1097",
+  "weights_sha256": "7fc61ad6ef6f58772be73df7617c3ede68bfdba4cb0655e1bbf057719691e70f",
+  "audit_protocol_sha256": "6eca9950d3916ae17c8d2c35f82a6c2d1ce5e7881ef7ecb9de62dc4ecd11aad2",
+  "sample_columns": [
+    0,
+    317,
+    981,
+    1535
+  ],
+  "input_channels": [
+    0,
+    527,
+    1055,
+    1583,
+    2111,
+    2639,
+    3167,
+    3695,
+    4223,
+    4751,
+    5279
+  ],
+  "target_axes": [
+    0,
+    2,
+    6,
+    11,
+    17,
+    20,
+    26,
+    31
+  ],
+  "rows": 1536,
+  "results": {
+    "0": {
+      "gram_column_relative": 1.1699940929146797e-07,
+      "half_weight_primal_relative": [
+        8.768343347372274e-05,
+        4.3723207239621014e-05
+      ]
+    },
+    "1": {
+      "gram_column_relative": 8.938700480446838e-08,
+      "half_weight_primal_relative": [
+        5.363718557520031e-05,
+        6.931337531591454e-05
+      ]
+    },
+    "2": {
+      "gram_column_relative": 9.295511367158609e-08,
+      "half_weight_primal_relative": [
+        5.24534362586025e-05,
+        5.393632711462379e-05
+      ]
+    }
+  },
+  "seconds": 18.99895566003397
+}
