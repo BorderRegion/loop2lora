@@ -21,6 +21,7 @@ ARITHMETIC = [
     "A cyclist travels 18 kilometers in the first hour and half that distance in the second. She then rides another 7 kilometers. What is the total distance? Explain briefly.\nAnswer:",
 ]
 ARMS = ["raw", "serial", "early", "early_dynamic", "late", "lead", "latest"]
+LATE_PROPOSAL = {"late", "lead", "latest", "late_latest"}
 
 
 @dataclass
@@ -49,7 +50,7 @@ class Histories:
                     self.private[i] = shallow.tensors[i]
                 elif mode != "serial":
                     self.private[i] = tuple(torch.empty_like(x) for x in buffers)
-            elif i >= self.npre + (depth - stride) * self.layers and mode in ("late", "lead", "latest"):
+            elif i >= self.npre + (depth - stride) * self.layers and mode in LATE_PROPOSAL:
                 self.private[i] = tuple(torch.empty_like(x) for x in buffers)
         self.private_ends = {i: prefix - 1 for i in self.private}
 
@@ -65,7 +66,7 @@ class Histories:
             return [(*self.private[slot], 0, pos + 1)]
         boundary = min(self.ends[slot] + 1, pos)
         spans = [(*self.native[slot], 0, boundary)]
-        if slot < 0 or self.mode != "latest":
+        if slot < 0 or self.mode not in ("latest", "late_latest"):
             return spans + [(*self.private[slot], boundary, pos + 1)]
         # An earlier layer at the same phase is usable only up to its actually computed position.
         source = slot - self.layers * self.stride
@@ -175,10 +176,10 @@ class Decoder:
             native = list(queue)
             if len(words) + len(queue) < count and (not queue or next_word != eos):
                 new = self.token(self.prefix + len(words) + len(queue), next_word)
-                if mode != "late":
+                if mode not in ("late", "late_latest"):
                     native.append(new)
                 queue.append(new)
-            private = new is not None and mode in ("late", "lead", "latest")
+            private = new is not None and mode in LATE_PROPOSAL
             if private:
                 hint = new.state
             for j in range(1, k + 1):
@@ -250,13 +251,13 @@ def panels(args, tokenizer):
 
 
 @torch.inference_mode()
-def main(args):
+def main(args, panel_provider=panels, decoder_class=Decoder, arms=ARMS, seed_base=145100):
     if args.depth % args.stride or args.depth <= args.stride:
         raise ValueError("depth must be a multiple of stride and exceed stride")
     model, tokenizer = load_model(args.assets / "huginn", args.device)
     if getattr(model.config, "test_time_noise", False):
         raise ValueError("depth-specific runtime noise is unsupported")
-    panel = panels(args, tokenizer)
+    panel = panel_provider(args, tokenizer)
     with args.output.open("x", buffering=1) as out:
         def emit(**row):
             out.write(json.dumps(row, allow_nan=False) + "\n")
@@ -270,7 +271,7 @@ def main(args):
              depth=args.depth, stride=args.stride, count=args.tokens, eos=tokenizer.eos_token_id)
         for i in args.docs:
             meta, prompt = panel[i]
-            p, seed = len(prompt), 145100 + i
+            p, seed = len(prompt), seed_base + i
             ids = torch.tensor([prompt], device=args.device)
             pos = torch.arange(p, device=args.device)
             states = starts(model, p, args.tokens, seed)
@@ -291,13 +292,14 @@ def main(args):
             sync(args.device)
             extra = time.perf_counter() - start
             emit(kind="prompt", i=i, seed=seed, ids=prompt, first=first, prefill_s=prefill, shallow_coda_s=extra, **meta)
-            order = ARMS[i * 2:] + ARMS[:i * 2]
+            rotation = i * 2 % len(arms)
+            order = arms[rotation:] + arms[:rotation]
             # Warm both matrix shapes and the attention router on the same prefix, then rewind the cache frontiers.
             warm = Decoder(model, cache, shallow, states, p, args.depth, args.stride, "lead")
             warm.generate(first, 1, tokenizer.eos_token_id)
             del warm
             for arm in order:
-                decoder = None if arm == "raw" else Decoder(model, cache, shallow, states, p, args.depth, args.stride, arm)
+                decoder = None if arm == "raw" else decoder_class(model, cache, shallow, states, p, args.depth, args.stride, arm)
                 sync(args.device)
                 start = time.perf_counter()
                 if first == tokenizer.eos_token_id:
