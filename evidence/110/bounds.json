@@ -1,0 +1,41 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "book": "test/6941.txt",
+  "cold": {
+    "measured_64_s": 19.465224633924663,
+    "zero_extra_64_s": 15.32169820740819,
+    "max_64": 1.2704351939599645,
+    "max_64_vs_ordinary_three": 1.2063263610732105,
+    "saved_builder_s": 4.143526426516473,
+    "budget_s": {
+      "1.1": 2.3739605507051387,
+      "1.2": 0.899322320862364,
+      "1.3": -0.34844848900460335
+    },
+    "budget_vs_ordinary_three_s": {
+      "1.1": 1.4810003780505845,
+      "1.2": 0.08077549592902322,
+      "1.3": -1.1040301735584563
+    }
+  },
+  "extrapolated_max": {
+    "16": 1.4512602002660455,
+    "64": 1.2705045423395624,
+    "128": 1.1763305238144943,
+    "256": 1.1039510504841807,
+    "512": 1.0570860924085106
+  },
+  "capacity": {
+    "card_bytes": 51432370176,
+    "two_planes_per_request": 12910460928,
+    "four_two_planes": 51641843712,
+    "max_if_only_two_planes": 3,
+    "three_packed_payload": 43855183872,
+    "other_fixed_bytes": 2882423296,
+    "bytes_per_directory": 402653184,
+    "optimistic_bytes_per_request_at_four": 11734833536,
+    "required_drop_per_request": 2883561088,
+    "required_drop_fraction": 0.19725566056794386,
+    "required_drop_if_third_free": 1175627392
+  }
+}
