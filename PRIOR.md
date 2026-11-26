@@ -40,5 +40,6 @@
 | [Quest](https://proceedings.mlr.press/v235/tang24l.html) · [TokenSelect](https://aclanthology.org/2025.emnlp-main.1079/) · [Transformers KV cache](https://huggingface.co/docs/transformers/v4.55.4/kv_cache) | 按当前查询选择缓存页、利用相邻查询相似性复用所选位置、以预留的固定形状执行均有先例。E037/038 量化简单基线在真实循环模型上不同寻址和布局的质量、时延差别。仅重复跨词选块或固定形状无法作为新贡献。 |
 | [DuoAttention](https://arxiv.org/abs/2410.10819) · [RazorAttention](https://arxiv.org/abs/2407.15891) · [WISE](https://arxiv.org/abs/2609.27373) | 用少数检索头保留全历史，以及用多轮发现工作集都已有。E041 在自然 Ouro 长前缀上把相同的 24 次晚轮全读给不同物理层或整个第二轮，同时以普通加宽选块为对照。静态分配本身不能用作独创性结论。 |
 | [Prism Attention](https://arxiv.org/abs/2610.22985) · [LatentIndex](https://arxiv.org/abs/2610.04635) · [Reuse Transformers](https://arxiv.org/abs/2110.06821) | 跨层复用并细化候选、共享连续索引表示再由每层选择、复用多个注意力头的已有得分均有先例。若做跨循环索引，必须指出循环结构提供了哪些可独立验证的新信息。 |
+| [COBS](https://arxiv.org/abs/2607.09052) · [Lost in a Few Heads](https://arxiv.org/abs/2611.21917) · [Multipole Attention](https://arxiv.org/abs/2506.13059) · [SparQ](https://arxiv.org/abs/2312.04985) | 当前真实块质量、其累积量近似、按校准输出梯度找盲头，以及少量精读配合其余聚类或平均贡献均有先例。E042 在权重共享、逐词真实解码的 96 个层轮位置比较与这些机制相关的基本对照；不把普通块索引或均值补偿作为创新。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。当前尚无可主张的新颖性结论。
