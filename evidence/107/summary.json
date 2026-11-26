@@ -1,0 +1,45 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "micro": {
+    "exact": true,
+    "ms": {
+      "bf16": 0.16287999600172043,
+      "eager": 5.711416959762573,
+      "fused": 0.24991999566555023
+    },
+    "speed": 22.85298118925125,
+    "extra_ms_vs_bf16": 0.0870399996638298
+  },
+  "complete": {
+    "kind": "complete",
+    "seconds": 82.69872817909345,
+    "reason": null
+  },
+  "arms": {
+    "eager": {
+      "build_s": 17.539175871293992,
+      "first_s": 3.1912104999646544,
+      "directory_s": 0.5692273308522999,
+      "decode_s": 24.98166307900101,
+      "total_s": 46.281276781111956,
+      "cache_bytes": 14618394624,
+      "peak_bytes": 19417724416,
+      "median_last_56_ms": 390.349417924881
+    },
+    "fused": {
+      "build_s": 11.100689586251974,
+      "first_s": 0.28688635490834713,
+      "directory_s": 0.020683034788817167,
+      "decode_s": 8.056965657975525,
+      "total_s": 19.465224633924663,
+      "cache_bytes": 14618394624,
+      "peak_bytes": 19417724416,
+      "median_last_56_ms": 127.82599497586489
+    }
+  },
+  "whole_request_speed": 2.3776389767653314,
+  "max_logp": 0.0,
+  "max_kl": 0.0,
+  "top_matches": 64,
+  "gate": true
+}
