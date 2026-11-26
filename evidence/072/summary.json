@@ -1,0 +1,198 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "books": {
+    "test/55871.txt": {
+      "arms": {
+        "native": {
+          "kl": 0.0,
+          "nll_excess": 0.0,
+          "first_kl": 0.0,
+          "top_matches": 63,
+          "control_max_nll_abs": 0.0
+        },
+        "three": {
+          "kl": 0.009344590496102539,
+          "nll_excess": -0.007449057832543206,
+          "first_kl": 0.017815714702010155,
+          "top_matches": 62,
+          "control_max_nll_abs": 0.0
+        },
+        "early_drop": {
+          "kl": 0.0760228576102077,
+          "nll_excess": 0.0844373865573231,
+          "first_kl": 0.22047530114650726,
+          "top_matches": 55
+        },
+        "donor": {
+          "kl": 0.08767166514527551,
+          "nll_excess": 0.056753302487777546,
+          "first_kl": 0.3441498875617981,
+          "top_matches": 54
+        },
+        "early_map": {
+          "kl": 0.059752369154769745,
+          "nll_excess": 0.04378779178960175,
+          "first_kl": 0.22382783889770508,
+          "top_matches": 56
+        },
+        "early_residual": {
+          "kl": 0.05526457609910664,
+          "nll_excess": 0.036611949034970226,
+          "first_kl": 0.173518106341362,
+          "top_matches": 56
+        },
+        "early_h1": {
+          "kl": 0.06905755614019336,
+          "nll_excess": 0.004366737506065946,
+          "first_kl": 0.09523072838783264,
+          "top_matches": 55
+        },
+        "end_map": {
+          "kl": 0.0700885409030831,
+          "nll_excess": -0.011729718553454851,
+          "first_kl": 0.08771899342536926,
+          "top_matches": 55
+        }
+      },
+      "best_matched": "early_map",
+      "residual_gain": 0.07510652914931093,
+      "residual_mean_beta": 0.15244674682617188,
+      "same_token_fraction": 0.6424844264984131,
+      "diagnostic_fit_and_writes_s": {
+        "early_map": 1.2579397349618375,
+        "early_h1": 1.292652155738324,
+        "early_residual": 3.2333426140248775,
+        "end_map": 1.4020923976786435,
+        "donor": 2.2135038739070296
+      },
+      "book_s": 96.32413927232847,
+      "budget": {
+        "deadline_s": 16.82464496020905,
+        "phase_source": "test/45313.txt",
+        "scenarios": {
+          "end": {
+            "dense_s": 3.4655183528327895,
+            "decode_and_directory_s": 7.81369915464893,
+            "free_other_s": 11.27921750748172,
+            "free_vs_three": 1.6408150161085056,
+            "free_vs_four": 2.0169645939595098,
+            "compact_rate_estimate_s": 1.559259553589547,
+            "estimated_request_before_extra_s": 12.838477061071266,
+            "extra_budget_if_compact_at_dense_rates_s": 3.9861678991377825
+          },
+          "early": {
+            "dense_s": 4.333001100828026,
+            "decode_and_directory_s": 7.81369915464893,
+            "free_other_s": 12.146700255476956,
+            "free_vs_three": 1.5236326794089683,
+            "free_vs_four": 1.8729187253880712,
+            "compact_rate_estimate_s": 1.3644888121408765,
+            "estimated_request_before_extra_s": 13.511189067617833,
+            "extra_budget_if_compact_at_dense_rates_s": 3.3134558925912168
+          }
+        }
+      }
+    },
+    "test/6412.txt": {
+      "arms": {
+        "native": {
+          "kl": 0.0,
+          "nll_excess": 0.0,
+          "first_kl": 0.0,
+          "top_matches": 63,
+          "control_max_nll_abs": 0.0
+        },
+        "three": {
+          "kl": 0.009022447055810647,
+          "nll_excess": 0.0003265044662319789,
+          "first_kl": 0.037738170474767685,
+          "top_matches": 58,
+          "control_max_nll_abs": 0.0
+        },
+        "early_drop": {
+          "kl": 0.02349243447149511,
+          "nll_excess": -0.012572968310176668,
+          "first_kl": 0.08503250777721405,
+          "top_matches": 57
+        },
+        "early_map": {
+          "kl": 0.021179692519263695,
+          "nll_excess": -0.02293056987135002,
+          "first_kl": 0.07501102983951569,
+          "top_matches": 58
+        },
+        "early_residual": {
+          "kl": 0.021702767362310423,
+          "nll_excess": -0.024710067456042106,
+          "first_kl": 0.07322969287633896,
+          "top_matches": 59
+        },
+        "early_h1": {
+          "kl": 0.02340371462606339,
+          "nll_excess": -0.012911826903291512,
+          "first_kl": 0.11543409526348114,
+          "top_matches": 58
+        },
+        "end_map": {
+          "kl": 0.0237926717588654,
+          "nll_excess": -0.007122580607034569,
+          "first_kl": 0.11228018254041672,
+          "top_matches": 58
+        }
+      },
+      "best_matched": "early_map",
+      "residual_gain": -0.02469699890926047,
+      "residual_mean_beta": 0.14898192882537842,
+      "same_token_fraction": 0.6227285861968994,
+      "diagnostic_fit_and_writes_s": {
+        "early_map": 1.2665428267791867,
+        "early_h1": 1.2996541280299425,
+        "early_residual": 2.3459044406190515,
+        "end_map": 1.408836618065834
+      },
+      "book_s": 75.16423959704116,
+      "budget": {
+        "deadline_s": 16.721539173919993,
+        "phase_source": "test/30312.txt",
+        "scenarios": {
+          "end": {
+            "dense_s": 3.4860093627240234,
+            "decode_and_directory_s": 7.787551292218268,
+            "free_other_s": 11.27356065494229,
+            "free_vs_three": 1.6422108488701277,
+            "free_vs_four": 1.9282284977609205,
+            "compact_rate_estimate_s": 1.5674620767990735,
+            "estimated_request_before_extra_s": 12.841022731741363,
+            "extra_budget_if_compact_at_dense_rates_s": 3.880516442178629
+          },
+          "early": {
+            "dense_s": 4.357684360800107,
+            "decode_and_directory_s": 7.787551292218268,
+            "free_other_s": 12.145235653018375,
+            "free_vs_three": 1.5243478300349487,
+            "free_vs_four": 1.7898377229669966,
+            "compact_rate_estimate_s": 1.3715726753025175,
+            "estimated_request_before_extra_s": 13.516808328320892,
+            "extra_budget_if_compact_at_dense_rates_s": 3.2047308455991006
+          }
+        }
+      }
+    }
+  },
+  "passed_ordinary": [],
+  "passed_residual": false,
+  "decision": {
+    "kind": "decision",
+    "second": [
+      "native",
+      "three",
+      "early_drop",
+      "early_map",
+      "early_residual",
+      "early_h1",
+      "end_map"
+    ],
+    "stop": false
+  },
+  "seconds": 173.84470183541998
+}
