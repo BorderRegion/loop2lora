@@ -22,10 +22,6 @@ def sampled_values(values,indices):
     return values[0][head,indices[0]].unsqueeze(0)
 
 
-def combine(mean,difference,coefficient):
-    return mean+coefficient*difference
-
-
 def estimates(logits,values,anchor,mode):
     lw = logits-anchor["log_g"]
     w = lw.softmax(-1)
@@ -38,13 +34,15 @@ def estimates(logits,values,anchor,mode):
         old = anchor["influence"].float()
         cov = (influence*old).sum((-2,-1))
         coefficient = (cov/anchor["variance"].clamp_min(1e-15)).clamp(0,1).unsqueeze(-1)
-    mean = combine(mean,anchor["difference"],coefficient)
+    mean = mean+coefficient*anchor["difference"]
+    if mode=="mass_only":
+        mean = anchor["old_mean"]
     log_mass = lw.logsumexp(-1,keepdim=True)-anchor["old_ratio"]
     return log_mass,mean,coefficient,1/w.square().sum(-1)
 
 
 def algebra_check():
-    # Enumerating a finite proposal, with one draw at each of four uniform strata.
+    # Constant score shift and value translation are exact for any particular sample.
     s = torch.tensor([[.4,-1.,1.2,.1]],dtype=torch.float64)
     v = torch.tensor([[[1.,2.],[-.5,1.],[3.,-2.],[1.5,.4]]],dtype=s.dtype)
     p = s.softmax(-1)
@@ -97,25 +95,32 @@ class Reader:
         pa = log_p.exp()
         uniform = allowed.float()/allowed.sum(-1,keepdim=True)
         g = uniform if self.mode=="uniform_fit" else .5*(pa+uniform)
-        cdf = g.cumsum(-1)
-        cdf = cdf/cdf[...,-1:]
+        # Exact integer prefix sums keep zero-probability runs perfectly flat.
+        tickets = (g*(1<<30)).round().long()
+        cdf = tickets.cumsum(-1)
+        total = cdf[...,-1:]
         gen = torch.Generator().manual_seed(self.seed+layer+24*depth)
         noise = torch.rand((*scores.shape[:-1],SAMPLES),generator=gen).to(scores.device)
         draws = ((torch.arange(SAMPLES,device=scores.device)+noise)/SAMPLES).clamp_max(1.-2**-24)
-        indices = torch.searchsorted(cdf.contiguous(),draws.contiguous(),right=True)
-        if self.check and not allowed.gather(-1,indices).all():
+        target = (draws.double()*total.double()).long().minimum(total-1)
+        indices = torch.searchsorted(cdf.contiguous(),target.contiguous(),right=True)
+        chosen_tickets = tickets.gather(-1,indices)
+        if not chosen_tickets.gt(0).all() or (self.check and not allowed.gather(-1,indices).all()):
             raise ValueError("sample outside known causal far set")
-        log_g = g.gather(-1,indices).log()
+        log_g = (chosen_tickets.float()/total.float()).log()
         old_lw = log_p.gather(-1,indices)-log_g
         old_w = old_lw.softmax(-1)
         old_values = sampled_values(v,indices).float()
         old_sample = (old_w.unsqueeze(-1)*old_values).sum(-2)
         # Keep the dense anchor conditional mean once per query, across the next visit only.
         old_mean = (pa.to(v.dtype)@v).float()
-        influence = (old_w.unsqueeze(-1)*(old_values-old_sample.unsqueeze(-2))).to(v.dtype)
         pack = dict(keep=keep,active=active,indices=indices,log_g=log_g,
-                    old_ratio=old_lw.logsumexp(-1,keepdim=True),difference=old_mean-old_sample,
-                    influence=influence,variance=influence.float().square().sum((-2,-1)))
+                    old_ratio=old_lw.logsumexp(-1,keepdim=True),difference=old_mean-old_sample)
+        if self.mode in ("paired_fit","uniform_fit"):
+            influence = (old_w.unsqueeze(-1)*(old_values-old_sample.unsqueeze(-2))).to(v.dtype)
+            pack.update(influence=influence,variance=influence.float().square().sum((-2,-1)))
+        if self.mode=="mass_only":
+            pack["old_mean"] = old_mean
         self.memory[layer] = pack
         if self.check:
             est,mu,_,_ = estimates(scores.float().gather(-1,indices),old_values,pack,"paired_unit")

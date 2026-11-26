@@ -35,5 +35,6 @@
 | [LoopKV](https://arxiv.org/abs/2611.04137) · [LoopVQ](https://arxiv.org/abs/2611.05304) · [Looped CED](https://arxiv.org/abs/2611.13378) | Ouro 上按层及轮次分配精度或共享 KV、沿循环轴联合矢量量化，已有真实长文服务测量。训练非对称编码器/解码器并隔离产生全局 KV 的循环也已有。E028 的短文凸包测量只回答冻结旧 V 的表示上限；任何长文方案都需要对比已压缩的执行路径。 |
 | [On Identifiability in Transformers](https://arxiv.org/abs/1908.04211) · [StreamingLLM](https://arxiv.org/abs/2309.17453) | 不同注意力系数能给出相同输出、保留初始位置可稳定流式注意力，这两点已有研究。E030 对同一冻结循环模型保持真实目标、每个查询的可用词数和位置一致，更换来源文档，以分开具体历史值与共享几何自由度对跨轮重构的贡献。 |
 | [WISE](https://arxiv.org/abs/2609.27373) · [ResKV](https://arxiv.org/abs/2607.29591) · [MagicPIG](https://arxiv.org/abs/2410.16179) | 已有早轮找块、晚轮真实重算块内路由，重建被省略的 softmax 分子/分母，以及重要性采样注意力。E032 实验的额外信息仅为当前查询在同一物理层上次全读的遗漏质量和值。E033 直接以成对历史样本观测两轮的 K/V 变化，须对比普通重要性采样、没有动态修正的锚点补偿和块级保留。 |
+| [Efficient Attention via Control Variates](https://arxiv.org/abs/2302.04542) | 已用控制变量解释和改进随机特征注意力。控制变量这一思想已有先例。E033/034 检验的是冻结循环模型同一物理层的两次实际访问，在同一批真实历史词上作配对估计，并利用已精确读过的上轮远端均值。其额外作用必须超过只更新远端质量的方案。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。当前尚无可主张的新颖性结论。

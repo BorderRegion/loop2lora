@@ -22,7 +22,7 @@ def load_model(path, device):
     return model, tokenizer
 
 
-def article_panel(path, tokenizer, length, count, seed):
+def article_panel(path, tokenizer, length, count, seed,exclude_titles=()):
     articles = []
     for line in pq.read_table(path, columns=["text"])["text"].to_pylist():
         title = line.strip()
@@ -34,6 +34,8 @@ def article_panel(path, tokenizer, length, count, seed):
     rng.shuffle(articles)
     panel = []
     for title, lines in articles:
+        if title.strip("= ") in exclude_titles:
+            continue
         ids = tokenizer.backend_tokenizer.encode("\n".join(lines), add_special_tokens=False).ids
         if len(ids) <= length:
             continue
