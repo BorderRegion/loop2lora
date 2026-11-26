@@ -59,13 +59,14 @@ def summarize(raw, ref):
                     raise ValueError("wrong physical extent of sensitivity data")
                 selected = sum(layer[0] for d in data for layer in d)
                 total = sum(layer[1] for d in data for layer in d)
-                score["local_abs_fraction"] = selected / total
+                score[rows[0].get("coverage_metric", "local_abs_fraction")] = selected / total
             scores[name] = score
         for name, score in scores.items():
             score["near_fraction"] = score["near_net"] / scores["q5"]["near_net"]
             score["kl_fraction"] = (scores["q4"]["kl"]-score["kl"]) / (scores["q4"]["kl"]-scores["q5"]["kl"])
-        if any(scores["pair_group"]["local_abs_fraction"] + 1e-6 < scores[n]["local_abs_fraction"]
-               for n in modes if n != "pair_neuron"):
+        if "pair_group" in modes and any(
+                scores["pair_group"]["local_abs_fraction"] + 1e-6 < scores[n]["local_abs_fraction"]
+                for n in modes if n != "pair_neuron"):
             raise ValueError("group optimum below a matched mask")
         corpora[corpus] = {"n": len(shallow), "near": sum(near), "scores": scores}
     passed = [n for n in modes if all(c["scores"][n]["near_fraction"] >= .8 and

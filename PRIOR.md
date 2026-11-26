@@ -4,6 +4,7 @@
 
 | 工作 | 已覆盖的机制及本实验的对照 |
 |---|---|
+| [DIP](https://arxiv.org/abs/2412.01380) · [SVD Contextual Sparsity Predictors](https://arxiv.org/abs/2603.14110) | 基于当前输入剪枝并考虑缓存、用低秩分解免训练预测激活都已有先例。E119 使用上一次真正观测的两个门投影，结合冻结行内积给激活变化打分，按同字节预算比较额外预读与直接多算完整神经元。 |
 | [Two-Scale Latent Dynamics](https://arxiv.org/abs/2509.23314) · [MoEfication](https://aclanthology.org/2022.findings-acl.71/) · [LLM in a Flash](https://aclanthology.org/2024.acl-long.678/) | 按循环步长的二阶变化早退、按神经元共激活重排分组、为稀疏读把上投影行与下投影列成束存放均有先例。E118 固定神经元预算比较对同词下游候选分差的贡献，运行时可获得的预测和等质量实付时间仍须检验。 |
 | [目标导向误差估计](https://doi.org/10.1017/S0962492901000010) · [词表空间中的 FFN 更新](https://aclanthology.org/2022.emnlp-main.3/) | 对具体输出按其敏感度衡量局部残差，以及把 FFN 神经元投到词表，均已有先例。E117 将末端两词分差写成正因子乘以各项的有符号和，核对了部分和区间。较早 Core 的敏感度与数值余项还需实测。 |
 | [DEIM](https://doi.org/10.1137/090766498) · [BanditMIPS](https://proceedings.mlr.press/v235/tiwari24a.html) | 只计算若干选定的非线性分量来插值、抽样内积坐标来淘汰候选分别已有算法。E117 记录了用于跨轮 FFN 增量时必须计入的观测成本、候选覆盖和第二次读输出尾部的代价。 |
