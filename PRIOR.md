@@ -4,6 +4,7 @@
 
 | 工作 | 已覆盖的机制及本实验的对照 |
 |---|---|
+| [Loop-Behind 作者报告](https://huggingface.co/blog/XijieGong/loop-behind-rethinking-where-extra-loops-pay-off-i) · [ResFormer](https://arxiv.org/abs/2410.17897) · [Looped Latent Attention](https://arxiv.org/abs/2607.15456) | 跨词异步完成深轮、浅读出读深缓存、跨层值残差及已算深值的压缩已有先例。E132 在相同的当前查询与键定义下分离自身、近八词、远词及因果错配的 V 更新，沿各自路径复算输出。后续的潜在差别是从已经执行的浅轮直接产生有用的深值观测，须与不给新信息的深度复用和真正的深缓存比较。 |
 | [函数可观测性](https://arxiv.org/abs/2201.07256) · [目标导向误差估计](https://doi.org/10.1017/S0962492901000010) · [DEIM](https://doi.org/10.1137/090766498) | 控制理论可用少数观测辨识指定输出，数值分析可按下游输出敏感度和少数实测分量选取计算。对循环语言模型，可检验实付的早期观测是否能区分容易换位的词。E128–131 的层、头与历史值观测产生了一些分差信息，但在强对照下，新整篇路径的最大额外字节收益很小。证明冻结模型有可复用、实际便宜的候选分差信号仍是开放问题。 |
 | [Self-Pruned KV](https://arxiv.org/abs/2605.14037) · [FlashLoop](https://arxiv.org/abs/2609.29812) | 按预期后继效用决定是否写入、循环稀疏更新与压缩已有先例。E130 在同一冻结 Huginn 比较写当轮 K、V 和两者，按等价缩窄 FFN 付费，比较同一词选中的头以及等头数错配写入，并用实际后续注意概率核查覆盖。 |
 | [Loopback Transformer](https://arxiv.org/abs/2611.07226) · [Learning-to-Cache](https://arxiv.org/abs/2406.01733) · [Chipmunk](https://arxiv.org/abs/2506.03275) | 在循环中记忆原始层更新、按层复用扩散 Transformer 计算、跨步按变化计算稀疏增量均有先例。E128 对冻结模型相同上轮 K/V 枚举四个物理层的全部干预，用同位置的旧变化和重新计算 Coda 的混选路径分解实际候选分差。 |

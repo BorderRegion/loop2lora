@@ -162,12 +162,15 @@ def physical_check(block, freq, kv, t, ax, fx, state, heads, ao, fresh_h, neuron
                 head_values=relative(result,fresh_h[0,t,hids]), activations=relative(actual,fresh_a[0,t,ids]))
 
 
-def advance(blocks, adapter, embeds, h, freq, kv, states, stats, mode, audit=False, history_reader=None, ffn_count=None):
+def advance(blocks, adapter, embeds, h, freq, kv, states, stats, mode, audit=False, history_reader=None, ffn_count=None,
+            head_counts=None, attention_response=None):
     x = adapter(torch.cat((h, embeds), dim=-1))
     updated, checks, retained = [], [], []
     for i, (b, state, stat) in enumerate(zip(blocks, states, stats, strict=True)):
         moments, down, head_weight = stat
         nh, nf = allocation(mode, i, b.attn.n_head, b.mlp.proj.weight.shape[1])
+        if head_counts is not None:
+            nh = head_counts[i]
         if ffn_count is not None:
             nf = ffn_count
         ax = b.norm_1(x)
@@ -177,12 +180,16 @@ def advance(blocks, adapter, embeds, h, freq, kv, states, stats, mode, audit=Fal
         if nh:
             q = rotated_query(b.attn, ax, freq)
             history = kv[i]
-            if history_reader is not None:
+            if history_reader is not None or attention_response is not None:
                 if mode == "privileged":
                     raise ValueError("write decisions require an observable head selection")
                 planned = select(state.head_rate*hd*head_weight, nh, mode, i)
+            if history_reader is not None:
                 history = history_reader(i, b.attn, ax, freq, history, q, planned)
-            y = F.scaled_dot_product_attention(q, *history, is_causal=True, dropout_p=0.)
+            if attention_response is None:
+                y = F.scaled_dot_product_attention(q, *history, is_causal=True, dropout_p=0.)
+            else:
+                y = attention_response(i, b.attn, ax, freq, history, q, planned)
             ay = y.transpose(1,2).contiguous()
         head_delta = (ay.float()-state.heads.float()).square().sum(-1)
         hp = head_delta if mode == "privileged" else state.head_rate*hd
