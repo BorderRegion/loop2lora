@@ -1,0 +1,601 @@
+{
+  "books": {
+    "0": {
+      "robust": [
+        "0-0-0",
+        "0-1-0",
+        "0-1-1",
+        "0-2-0",
+        "0-2-1",
+        "0-3-0",
+        "0-3-1"
+      ],
+      "first_ms": 106.91104689612985,
+      "costs_ms": {
+        "14dense": 212.09187153726816,
+        "134dense": 317.21602473407984,
+        "full4": 422.68539359793067
+      },
+      "fees_ms": {
+        "exit": 0.14353706501424313,
+        "entropy": 1.5380093827843666,
+        "mass": 5.048381630331278,
+        "matched": 7.180840242654085,
+        "shifted": 7.215885212644935
+      },
+      "constant": {
+        "14dense": {
+          "ms": 212.09187153726816,
+          "mean_kl": 1.0493318711451138,
+          "lost": [
+            "0-0-0",
+            "0-1-0"
+          ],
+          "retained": 5,
+          "speed": 1.9929353752892771,
+          "speed_no_fee": 1.9929353752892771,
+          "counts": {
+            "14dense": 16,
+            "134dense": 0,
+            "full4": 0
+          },
+          "quality": false
+        },
+        "134dense": {
+          "ms": 317.21602473407984,
+          "mean_kl": 0.8559526488588745,
+          "lost": [
+            "0-0-0",
+            "0-1-0"
+          ],
+          "retained": 5,
+          "speed": 1.332484365984553,
+          "speed_no_fee": 1.332484365984553,
+          "counts": {
+            "14dense": 0,
+            "134dense": 16,
+            "full4": 0
+          },
+          "quality": false
+        },
+        "full4": {
+          "ms": 422.68539359793067,
+          "mean_kl": 0.0,
+          "lost": [],
+          "retained": 7,
+          "speed": 1.0,
+          "speed_no_fee": 1.0,
+          "counts": {
+            "14dense": 0,
+            "134dense": 0,
+            "full4": 16
+          },
+          "quality": true
+        }
+      },
+      "median_swap_signal_change": {
+        "exit": 3.881645227465924e-08,
+        "entropy": 0.025320053100585938,
+        "mass": 0.0002820156514644623,
+        "matched": 0.043773531913757324,
+        "shifted": 0.0036878883838653564
+      },
+      "same_book": {
+        "exit": {
+          "thresholds": [
+            -6.48860066121415e-07,
+            -6.48860066121415e-07
+          ],
+          "result": {
+            "ms": 357.0184550189879,
+            "mean_kl": 0.013953813169791829,
+            "lost": [],
+            "retained": 7,
+            "speed": 1.1839314961335832,
+            "speed_no_fee": 1.1844076799267935,
+            "counts": {
+              "14dense": 5,
+              "134dense": 0,
+              "full4": 11
+            },
+            "quality": true
+          }
+        },
+        "entropy": {
+          "thresholds": [
+            9.638515949249268,
+            9.638515949249268
+          ],
+          "result": {
+            "ms": 358.412927336758,
+            "mean_kl": 0.013953813169791829,
+            "lost": [],
+            "retained": 7,
+            "speed": 1.1793251899108637,
+            "speed_no_fee": 1.1844076799267935,
+            "counts": {
+              "14dense": 5,
+              "134dense": 0,
+              "full4": 11
+            },
+            "quality": true
+          }
+        },
+        "mass": {
+          "thresholds": [
+            -0.1076403446495533,
+            -0.1076403446495533
+          ],
+          "result": {
+            "ms": 361.9232995843049,
+            "mean_kl": 0.013953813169791829,
+            "lost": [],
+            "retained": 7,
+            "speed": 1.1678866601940672,
+            "speed_no_fee": 1.1844076799267935,
+            "counts": {
+              "14dense": 5,
+              "134dense": 0,
+              "full4": 11
+            },
+            "quality": true
+          }
+        },
+        "matched": {
+          "thresholds": [
+            3.181689977645874,
+            3.181689977645874
+          ],
+          "result": {
+            "ms": 416.70413871179335,
+            "mean_kl": 0.008399506099522114,
+            "lost": [],
+            "retained": 7,
+            "speed": 1.014353720854868,
+            "speed_no_fee": 1.0321400398414287,
+            "counts": {
+              "14dense": 1,
+              "134dense": 0,
+              "full4": 15
+            },
+            "quality": true
+          }
+        },
+        "shifted": {
+          "thresholds": [
+            0.7173447608947754,
+            0.7282780408859253
+          ],
+          "result": {
+            "ms": 383.8231578702107,
+            "mean_kl": 0.06810826109722257,
+            "lost": [],
+            "retained": 7,
+            "speed": 1.1012503673393808,
+            "speed_no_fee": 1.1223505871652721,
+            "counts": {
+              "14dense": 3,
+              "134dense": 1,
+              "full4": 12
+            },
+            "quality": true
+          }
+        }
+      },
+      "other_book": {
+        "exit": {
+          "thresholds": [
+            -6.675154224922153e-07,
+            1e+30
+          ],
+          "result": {
+            "ms": 284.50826392509043,
+            "mean_kl": 0.8634273892312194,
+            "lost": [
+              "0-0-0",
+              "0-1-0"
+            ],
+            "retained": 5,
+            "speed": 1.4856700039799953,
+            "speed_no_fee": 1.486419916651323,
+            "counts": {
+              "14dense": 5,
+              "134dense": 11,
+              "full4": 0
+            },
+            "quality": false
+          }
+        },
+        "entropy": {
+          "thresholds": [
+            10.234504699707031,
+            10.234504699707031
+          ],
+          "result": {
+            "ms": 292.60245169280097,
+            "mean_kl": 0.8570107843770529,
+            "lost": [
+              "0-0-0",
+              "0-1-0"
+            ],
+            "retained": 5,
+            "speed": 1.444572289646096,
+            "speed_no_fee": 1.452205533054164,
+            "counts": {
+              "14dense": 10,
+              "134dense": 0,
+              "full4": 6
+            },
+            "quality": false
+          }
+        },
+        "mass": {
+          "thresholds": [
+            -0.11161379888653755,
+            -0.11161379888653755
+          ],
+          "result": {
+            "ms": 401.40958497067913,
+            "mean_kl": 0.00029589869518531486,
+            "lost": [],
+            "retained": 7,
+            "speed": 1.0530027418971712,
+            "speed_no_fee": 1.066414649152679,
+            "counts": {
+              "14dense": 2,
+              "134dense": 0,
+              "full4": 14
+            },
+            "quality": true
+          }
+        },
+        "matched": {
+          "thresholds": [
+            4.326888799667358,
+            4.529090881347656
+          ],
+          "result": {
+            "ms": 219.27271177992225,
+            "mean_kl": 1.0493318711451138,
+            "lost": [
+              "0-0-0",
+              "0-1-0"
+            ],
+            "retained": 5,
+            "speed": 1.9276698416635076,
+            "speed_no_fee": 1.9929353752892771,
+            "counts": {
+              "14dense": 16,
+              "134dense": 0,
+              "full4": 0
+            },
+            "quality": false
+          }
+        },
+        "shifted": {
+          "thresholds": [
+            0.706467866897583,
+            0.7112002670764923
+          ],
+          "result": {
+            "ms": 416.7391836817842,
+            "mean_kl": 0.003953008446842432,
+            "lost": [],
+            "retained": 7,
+            "speed": 1.0142684205109134,
+            "speed_no_fee": 1.0321400398414287,
+            "counts": {
+              "14dense": 1,
+              "134dense": 0,
+              "full4": 15
+            },
+            "quality": true
+          }
+        }
+      },
+      "fastest_quality_baseline_ms": 401.40958497067913,
+      "gates": {
+        "quality": false,
+        "speed": true,
+        "ordinary": true,
+        "addresses": true
+      },
+      "max_state_error": 0.0,
+      "max_endpoint_error": 0.0
+    },
+    "1": {
+      "robust": [
+        "1-0-0",
+        "1-0-1",
+        "1-1-0",
+        "1-2-0",
+        "1-2-1",
+        "1-3-0",
+        "1-3-1"
+      ],
+      "first_ms": 106.65019298903644,
+      "costs_ms": {
+        "14dense": 212.21882104873657,
+        "134dense": 317.27062398567796,
+        "full4": 422.75766702368855
+      },
+      "fees_ms": {
+        "exit": 0.10500778444111347,
+        "entropy": 1.533860107883811,
+        "mass": 5.034297704696655,
+        "matched": 7.248245645314455,
+        "shifted": 7.201477885246277
+      },
+      "constant": {
+        "14dense": {
+          "ms": 212.21882104873657,
+          "mean_kl": 0.20317644624446984,
+          "lost": [],
+          "retained": 7,
+          "speed": 1.9920837602174843,
+          "speed_no_fee": 1.9920837602174843,
+          "counts": {
+            "14dense": 16,
+            "134dense": 0,
+            "full4": 0
+          },
+          "quality": false
+        },
+        "134dense": {
+          "ms": 317.27062398567796,
+          "mean_kl": 0.09216608836140949,
+          "lost": [],
+          "retained": 7,
+          "speed": 1.3324828555283215,
+          "speed_no_fee": 1.3324828555283215,
+          "counts": {
+            "14dense": 0,
+            "134dense": 16,
+            "full4": 0
+          },
+          "quality": true
+        },
+        "full4": {
+          "ms": 422.75766702368855,
+          "mean_kl": 0.0,
+          "lost": [],
+          "retained": 7,
+          "speed": 1.0,
+          "speed_no_fee": 1.0,
+          "counts": {
+            "14dense": 0,
+            "134dense": 0,
+            "full4": 16
+          },
+          "quality": true
+        }
+      },
+      "median_swap_signal_change": {
+        "exit": 1.515431762300068e-07,
+        "entropy": 0.13100779056549072,
+        "mass": 7.564947009086609e-05,
+        "matched": 0.021869897842407227,
+        "shifted": 0.0025081634521484375
+      },
+      "same_book": {
+        "exit": {
+          "thresholds": [
+            -6.675154224922153e-07,
+            1e+30
+          ],
+          "result": {
+            "ms": 277.98120566876605,
+            "mean_kl": 0.0959033749968512,
+            "lost": [],
+            "retained": 7,
+            "speed": 1.5208138478521231,
+            "speed_no_fee": 1.521388554480205,
+            "counts": {
+              "14dense": 6,
+              "134dense": 10,
+              "full4": 0
+            },
+            "quality": true
+          }
+        },
+        "entropy": {
+          "thresholds": [
+            10.234504699707031,
+            10.234504699707031
+          ],
+          "result": {
+            "ms": 266.3873926503584,
+            "mean_kl": 0.07186445033585187,
+            "lost": [],
+            "retained": 7,
+            "speed": 1.587003284267927,
+            "speed_no_fee": 1.5961941793466201,
+            "counts": {
+              "14dense": 12,
+              "134dense": 0,
+              "full4": 4
+            },
+            "quality": true
+          }
+        },
+        "mass": {
+          "thresholds": [
+            -0.11161379888653755,
+            -0.11161379888653755
+          ],
+          "result": {
+            "ms": 309.3638638674747,
+            "mean_kl": 0.08922669336607214,
+            "lost": [],
+            "retained": 7,
+            "speed": 1.3665386181134247,
+            "speed_no_fee": 1.389144250274935,
+            "counts": {
+              "14dense": 9,
+              "134dense": 0,
+              "full4": 7
+            },
+            "quality": true
+          }
+        },
+        "matched": {
+          "thresholds": [
+            4.326888799667358,
+            4.529090881347656
+          ],
+          "result": {
+            "ms": 265.50883799791336,
+            "mean_kl": 0.09863011840207037,
+            "lost": [],
+            "retained": 7,
+            "speed": 1.592254593901733,
+            "speed_no_fee": 1.636942218604163,
+            "counts": {
+              "14dense": 12,
+              "134dense": 1,
+              "full4": 3
+            },
+            "quality": true
+          }
+        },
+        "shifted": {
+          "thresholds": [
+            0.706467866897583,
+            0.7112002670764923
+          ],
+          "result": {
+            "ms": 291.7794259847142,
+            "mean_kl": 0.08507013179769274,
+            "lost": [],
+            "retained": 7,
+            "speed": 1.44889471078004,
+            "speed_no_fee": 1.4855601772626563,
+            "counts": {
+              "14dense": 10,
+              "134dense": 1,
+              "full4": 5
+            },
+            "quality": true
+          }
+        }
+      },
+      "other_book": {
+        "exit": {
+          "thresholds": [
+            -6.48860066121415e-07,
+            -6.48860066121415e-07
+          ],
+          "result": {
+            "ms": 343.9106075675227,
+            "mean_kl": 0.014615831649280153,
+            "lost": [],
+            "retained": 7,
+            "speed": 1.2292661456820149,
+            "speed_no_fee": 1.2296415977238895,
+            "counts": {
+              "14dense": 6,
+              "134dense": 0,
+              "full4": 10
+            },
+            "quality": true
+          }
+        },
+        "entropy": {
+          "thresholds": [
+            9.638515949249268,
+            9.638515949249268
+          ],
+          "result": {
+            "ms": 345.3394598909654,
+            "mean_kl": 0.014615831649280153,
+            "lost": [],
+            "retained": 7,
+            "speed": 1.2241800203115119,
+            "speed_no_fee": 1.2296415977238895,
+            "counts": {
+              "14dense": 6,
+              "134dense": 0,
+              "full4": 10
+            },
+            "quality": true
+          }
+        },
+        "mass": {
+          "thresholds": [
+            -0.1076403446495533,
+            -0.1076403446495533
+          ],
+          "result": {
+            "ms": 269.8878302471712,
+            "mean_kl": 0.17233145514910575,
+            "lost": [],
+            "retained": 7,
+            "speed": 1.5664198961343112,
+            "speed_no_fee": 1.5961941793466201,
+            "counts": {
+              "14dense": 12,
+              "134dense": 0,
+              "full4": 4
+            },
+            "quality": false
+          }
+        },
+        "matched": {
+          "thresholds": [
+            3.181689977645874,
+            3.181689977645874
+          ],
+          "result": {
+            "ms": 430.005912669003,
+            "mean_kl": 0.0,
+            "lost": [],
+            "retained": 7,
+            "speed": 0.9831438465570733,
+            "speed_no_fee": 1.0,
+            "counts": {
+              "14dense": 0,
+              "134dense": 0,
+              "full4": 16
+            },
+            "quality": true
+          }
+        },
+        "shifted": {
+          "thresholds": [
+            0.7173447608947754,
+            0.7282780408859253
+          ],
+          "result": {
+            "ms": 258.8691300479695,
+            "mean_kl": 0.18527612525213044,
+            "lost": [],
+            "retained": 7,
+            "speed": 1.6330941698044483,
+            "speed_no_fee": 1.6798252115068883,
+            "counts": {
+              "14dense": 12,
+              "134dense": 2,
+              "full4": 2
+            },
+            "quality": false
+          }
+        }
+      },
+      "fastest_quality_baseline_ms": 317.27062398567796,
+      "gates": {
+        "quality": true,
+        "speed": false,
+        "ordinary": false,
+        "addresses": true
+      },
+      "max_state_error": 0.0,
+      "max_endpoint_error": 0.0
+    }
+  },
+  "advance": false,
+  "complete": {
+    "kind": "complete",
+    "seconds": 99.0806998508051,
+    "reason": null
+  }
+}

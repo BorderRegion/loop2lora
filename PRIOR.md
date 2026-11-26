@@ -73,5 +73,6 @@
 | [WaveFront](https://arxiv.org/abs/2609.23033) · [LoopSpec](https://arxiv.org/abs/2609.17184) · [LoopCache](https://arxiv.org/abs/2611.24301) · [Thinking Machines Lab 的批量不变算子](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) | E093 把普通两阶段投机调度在相同的冻结 Ouro 四轮稀疏解码器上跑出真实时延，分别核查单行和双行矩阵造成的贪心输出差异。跨词合批和批量数值一致性均用作既有对照。 |
 | [表示控制](https://nlp.stanford.edu/~wuzhengx/steer/index.html) · [Jump to Conclusions](https://aclanthology.org/2024.lrec-main.840/) · [kNN-LM](https://arxiv.org/abs/1911.00172) | 低秩干预表示、校准跨层跳跃和按隐藏状态查询近邻已有。E094 用已经执行的 32K 提示选出已知跨轮位移的秩 32 子空间，比较原生 14、134 和知道教师输出时实际能找到的坐标，同时检查候选自己追加的历史、反事实答案和底层数值。找到正确的坐标还需要另行验证。 |
 | [Late Entry](https://arxiv.org/abs/2611.24576) · [SPEED](https://arxiv.org/abs/2605.06105) · [因果交换干预](https://arxiv.org/abs/2303.02536) | 深上下文和当前词计算量解耦、限制提示词的深层可见性、交换内部状态作因果诊断均已有。E095 在同形状四轮查询中把先前问题行末轮历史、决策行的第三轮分界和决策行末轮远读分别更换，和普通全读两轮及三轮的实付执行比较。 |
+| [Continuous Depth Batching](https://arxiv.org/abs/2608.09444) · [Adaptive Depth](https://arxiv.org/abs/2607.20519) | 原生门、预循环门和浅轮轨迹预测退出均有先例。E096 给整块独立问题在双向答案和分布约束下计算乐观空间，E097 取首轮已寻址的提示缓存，直接计算跨轮读出差、与相同宽度的异址和无寻址信号作实付比较。两书的迁移未达标。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。目前尚无可主张的新颖性结论。
