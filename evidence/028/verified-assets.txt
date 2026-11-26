@@ -1,0 +1,10 @@
+config.json verified
+configuration_ouro.py verified
+modeling_ouro.py verified
+special_tokens_map.json verified
+tokenizer_config.json verified
+merges.txt verified
+vocab.json verified
+tokenizer.json verified
+model.safetensors verified
+verified complete

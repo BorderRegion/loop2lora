@@ -1,0 +1,290 @@
+{"kind": "setup", "revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c", "train_sha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7", "inputs": ["h3", "heads", "h4", "h8_privileged"], "width": 64, "train_queries": 8192, "epochs": 3, "groups": 8, "lr": 0.001, "torch": "2.11.0.post1"}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 32, "layer": 0, "baseline": 274.333740234375, "squared_error": 228.90771484375}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 33, "layer": 0, "baseline": 346.4540100097656, "squared_error": 277.5265808105469}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 34, "layer": 0, "baseline": 402.4410095214844, "squared_error": 333.42041015625}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 35, "layer": 0, "baseline": 392.99822998046875, "squared_error": 332.36151123046875}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 36, "layer": 0, "baseline": 401.08502197265625, "squared_error": 322.74493408203125}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 37, "layer": 0, "baseline": 254.227294921875, "squared_error": 205.17510986328125}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 38, "layer": 0, "baseline": 422.2897644042969, "squared_error": 352.4525146484375}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 39, "layer": 0, "baseline": 314.74847412109375, "squared_error": 256.604736328125}
+{"kind": "readout", "arm": "local", "corpus": "pg19", "i": 0, "layer": 0, "baseline": 348.3477478027344, "squared_error": 291.396240234375}
+{"kind": "readout", "arm": "local", "corpus": "pg19", "i": 1, "layer": 0, "baseline": 376.14404296875, "squared_error": 317.1111145019531}
+{"kind": "readout", "arm": "local", "corpus": "pg19", "i": 2, "layer": 0, "baseline": 372.0762939453125, "squared_error": 322.074462890625}
+{"kind": "readout", "arm": "local", "corpus": "pg19", "i": 3, "layer": 0, "baseline": 496.9384460449219, "squared_error": 435.8441162109375}
+{"kind": "fit", "arm": "h3", "layer": 0, "epoch": 1, "explained": 0.2038881778717041}
+{"kind": "fit", "arm": "h3", "layer": 0, "epoch": 2, "explained": 0.24015843868255615}
+{"kind": "fit", "arm": "h3", "layer": 0, "epoch": 3, "explained": 0.2700638175010681}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 32, "layer": 0, "baseline": 274.333740234375, "squared_error": 234.16412353515625}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 33, "layer": 0, "baseline": 346.4540100097656, "squared_error": 274.62396240234375}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 34, "layer": 0, "baseline": 402.4410095214844, "squared_error": 334.94818115234375}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 35, "layer": 0, "baseline": 392.99822998046875, "squared_error": 331.04071044921875}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 36, "layer": 0, "baseline": 401.08502197265625, "squared_error": 325.39935302734375}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 37, "layer": 0, "baseline": 254.227294921875, "squared_error": 210.223388671875}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 38, "layer": 0, "baseline": 422.2897644042969, "squared_error": 350.06475830078125}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 39, "layer": 0, "baseline": 314.74847412109375, "squared_error": 250.78155517578125}
+{"kind": "readout", "arm": "h3", "corpus": "pg19", "i": 0, "layer": 0, "baseline": 348.3477478027344, "squared_error": 295.93255615234375}
+{"kind": "readout", "arm": "h3", "corpus": "pg19", "i": 1, "layer": 0, "baseline": 376.14404296875, "squared_error": 323.092041015625}
+{"kind": "readout", "arm": "h3", "corpus": "pg19", "i": 2, "layer": 0, "baseline": 372.0762939453125, "squared_error": 324.6082458496094}
+{"kind": "readout", "arm": "h3", "corpus": "pg19", "i": 3, "layer": 0, "baseline": 496.9384460449219, "squared_error": 444.59710693359375}
+{"kind": "fit", "arm": "heads", "layer": 0, "epoch": 1, "explained": 0.20456570386886597}
+{"kind": "fit", "arm": "heads", "layer": 0, "epoch": 2, "explained": 0.23565566539764404}
+{"kind": "fit", "arm": "heads", "layer": 0, "epoch": 3, "explained": 0.2618541717529297}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 32, "layer": 0, "baseline": 274.333740234375, "squared_error": 229.30767822265625}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 33, "layer": 0, "baseline": 346.4540100097656, "squared_error": 282.0367736816406}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 34, "layer": 0, "baseline": 402.4410095214844, "squared_error": 325.572021484375}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 35, "layer": 0, "baseline": 392.99822998046875, "squared_error": 327.2320556640625}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 36, "layer": 0, "baseline": 401.08502197265625, "squared_error": 330.0256652832031}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 37, "layer": 0, "baseline": 254.227294921875, "squared_error": 214.76913452148438}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 38, "layer": 0, "baseline": 422.2897644042969, "squared_error": 342.0804443359375}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 39, "layer": 0, "baseline": 314.74847412109375, "squared_error": 260.3176574707031}
+{"kind": "readout", "arm": "heads", "corpus": "pg19", "i": 0, "layer": 0, "baseline": 348.3477478027344, "squared_error": 286.9654541015625}
+{"kind": "readout", "arm": "heads", "corpus": "pg19", "i": 1, "layer": 0, "baseline": 376.14404296875, "squared_error": 319.40081787109375}
+{"kind": "readout", "arm": "heads", "corpus": "pg19", "i": 2, "layer": 0, "baseline": 372.0762939453125, "squared_error": 319.44598388671875}
+{"kind": "readout", "arm": "heads", "corpus": "pg19", "i": 3, "layer": 0, "baseline": 496.9384460449219, "squared_error": 443.96624755859375}
+{"kind": "fit", "arm": "h4", "layer": 0, "epoch": 1, "explained": 0.20666706562042236}
+{"kind": "fit", "arm": "h4", "layer": 0, "epoch": 2, "explained": 0.24694520235061646}
+{"kind": "fit", "arm": "h4", "layer": 0, "epoch": 3, "explained": 0.27719688415527344}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 32, "layer": 0, "baseline": 274.333740234375, "squared_error": 234.67300415039062}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 33, "layer": 0, "baseline": 346.4540100097656, "squared_error": 273.8375244140625}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 34, "layer": 0, "baseline": 402.4410095214844, "squared_error": 319.5820617675781}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 35, "layer": 0, "baseline": 392.99822998046875, "squared_error": 338.2315673828125}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 36, "layer": 0, "baseline": 401.08502197265625, "squared_error": 323.3996887207031}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 37, "layer": 0, "baseline": 254.227294921875, "squared_error": 208.56591796875}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 38, "layer": 0, "baseline": 422.2897644042969, "squared_error": 344.2012939453125}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 39, "layer": 0, "baseline": 314.74847412109375, "squared_error": 249.9498291015625}
+{"kind": "readout", "arm": "h4", "corpus": "pg19", "i": 0, "layer": 0, "baseline": 348.3477478027344, "squared_error": 293.01177978515625}
+{"kind": "readout", "arm": "h4", "corpus": "pg19", "i": 1, "layer": 0, "baseline": 376.14404296875, "squared_error": 320.4287109375}
+{"kind": "readout", "arm": "h4", "corpus": "pg19", "i": 2, "layer": 0, "baseline": 372.0762939453125, "squared_error": 323.482666015625}
+{"kind": "readout", "arm": "h4", "corpus": "pg19", "i": 3, "layer": 0, "baseline": 496.9384460449219, "squared_error": 445.8331298828125}
+{"kind": "fit", "arm": "h8_privileged", "layer": 0, "epoch": 1, "explained": 0.2108527421951294}
+{"kind": "fit", "arm": "h8_privileged", "layer": 0, "epoch": 2, "explained": 0.2534003257751465}
+{"kind": "fit", "arm": "h8_privileged", "layer": 0, "epoch": 3, "explained": 0.2828739285469055}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 32, "layer": 0, "baseline": 274.333740234375, "squared_error": 227.42123413085938}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 33, "layer": 0, "baseline": 346.4540100097656, "squared_error": 270.67864990234375}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 34, "layer": 0, "baseline": 402.4410095214844, "squared_error": 313.963623046875}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 35, "layer": 0, "baseline": 392.99822998046875, "squared_error": 330.39599609375}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 36, "layer": 0, "baseline": 401.08502197265625, "squared_error": 317.58782958984375}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 37, "layer": 0, "baseline": 254.227294921875, "squared_error": 199.97933959960938}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 38, "layer": 0, "baseline": 422.2897644042969, "squared_error": 344.6618347167969}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 39, "layer": 0, "baseline": 314.74847412109375, "squared_error": 250.84323120117188}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "pg19", "i": 0, "layer": 0, "baseline": 348.3477478027344, "squared_error": 291.150146484375}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "pg19", "i": 1, "layer": 0, "baseline": 376.14404296875, "squared_error": 322.651611328125}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "pg19", "i": 2, "layer": 0, "baseline": 372.0762939453125, "squared_error": 320.42010498046875}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "pg19", "i": 3, "layer": 0, "baseline": 496.9384460449219, "squared_error": 436.42431640625}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 32, "layer": 1, "baseline": 1356.8857421875, "squared_error": 1219.820556640625}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 33, "layer": 1, "baseline": 1575.9835205078125, "squared_error": 1373.6103515625}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 34, "layer": 1, "baseline": 1842.8502197265625, "squared_error": 1634.567626953125}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 35, "layer": 1, "baseline": 1711.140380859375, "squared_error": 1526.6123046875}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 36, "layer": 1, "baseline": 1581.74658203125, "squared_error": 1359.47607421875}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 37, "layer": 1, "baseline": 1121.42724609375, "squared_error": 1036.1361083984375}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 38, "layer": 1, "baseline": 1587.864990234375, "squared_error": 1430.21923828125}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 39, "layer": 1, "baseline": 1373.8193359375, "squared_error": 1294.2489013671875}
+{"kind": "readout", "arm": "local", "corpus": "pg19", "i": 0, "layer": 1, "baseline": 2115.249267578125, "squared_error": 1985.3358154296875}
+{"kind": "readout", "arm": "local", "corpus": "pg19", "i": 1, "layer": 1, "baseline": 1973.24072265625, "squared_error": 1849.030029296875}
+{"kind": "readout", "arm": "local", "corpus": "pg19", "i": 2, "layer": 1, "baseline": 1984.3822021484375, "squared_error": 1884.70458984375}
+{"kind": "readout", "arm": "local", "corpus": "pg19", "i": 3, "layer": 1, "baseline": 2934.56591796875, "squared_error": 2659.580078125}
+{"kind": "fit", "arm": "h3", "layer": 1, "epoch": 1, "explained": 0.12943583726882935}
+{"kind": "fit", "arm": "h3", "layer": 1, "epoch": 2, "explained": 0.16268354654312134}
+{"kind": "fit", "arm": "h3", "layer": 1, "epoch": 3, "explained": 0.19547635316848755}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 32, "layer": 1, "baseline": 1356.8857421875, "squared_error": 1239.553466796875}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 33, "layer": 1, "baseline": 1575.9835205078125, "squared_error": 1327.237060546875}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 34, "layer": 1, "baseline": 1842.8502197265625, "squared_error": 1650.4591064453125}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 35, "layer": 1, "baseline": 1711.140380859375, "squared_error": 1579.895751953125}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 36, "layer": 1, "baseline": 1581.74658203125, "squared_error": 1361.0743408203125}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 37, "layer": 1, "baseline": 1121.42724609375, "squared_error": 1078.6048583984375}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 38, "layer": 1, "baseline": 1587.864990234375, "squared_error": 1429.3155517578125}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 39, "layer": 1, "baseline": 1373.8193359375, "squared_error": 1311.564208984375}
+{"kind": "readout", "arm": "h3", "corpus": "pg19", "i": 0, "layer": 1, "baseline": 2115.249267578125, "squared_error": 2022.931884765625}
+{"kind": "readout", "arm": "h3", "corpus": "pg19", "i": 1, "layer": 1, "baseline": 1973.24072265625, "squared_error": 1909.868896484375}
+{"kind": "readout", "arm": "h3", "corpus": "pg19", "i": 2, "layer": 1, "baseline": 1984.3822021484375, "squared_error": 1925.832763671875}
+{"kind": "readout", "arm": "h3", "corpus": "pg19", "i": 3, "layer": 1, "baseline": 2934.56591796875, "squared_error": 2676.090576171875}
+{"kind": "fit", "arm": "heads", "layer": 1, "epoch": 1, "explained": 0.12900054454803467}
+{"kind": "fit", "arm": "heads", "layer": 1, "epoch": 2, "explained": 0.15663200616836548}
+{"kind": "fit", "arm": "heads", "layer": 1, "epoch": 3, "explained": 0.1831112504005432}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 32, "layer": 1, "baseline": 1356.8857421875, "squared_error": 1253.773681640625}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 33, "layer": 1, "baseline": 1575.9835205078125, "squared_error": 1356.296630859375}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 34, "layer": 1, "baseline": 1842.8502197265625, "squared_error": 1643.610595703125}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 35, "layer": 1, "baseline": 1711.140380859375, "squared_error": 1589.6324462890625}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 36, "layer": 1, "baseline": 1581.74658203125, "squared_error": 1352.861083984375}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 37, "layer": 1, "baseline": 1121.42724609375, "squared_error": 1055.677490234375}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 38, "layer": 1, "baseline": 1587.864990234375, "squared_error": 1428.8487548828125}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 39, "layer": 1, "baseline": 1373.8193359375, "squared_error": 1321.036865234375}
+{"kind": "readout", "arm": "heads", "corpus": "pg19", "i": 0, "layer": 1, "baseline": 2115.249267578125, "squared_error": 2066.088623046875}
+{"kind": "readout", "arm": "heads", "corpus": "pg19", "i": 1, "layer": 1, "baseline": 1973.24072265625, "squared_error": 1957.79150390625}
+{"kind": "readout", "arm": "heads", "corpus": "pg19", "i": 2, "layer": 1, "baseline": 1984.3822021484375, "squared_error": 1908.69873046875}
+{"kind": "readout", "arm": "heads", "corpus": "pg19", "i": 3, "layer": 1, "baseline": 2934.56591796875, "squared_error": 2718.58447265625}
+{"kind": "fit", "arm": "h4", "layer": 1, "epoch": 1, "explained": 0.1314348578453064}
+{"kind": "fit", "arm": "h4", "layer": 1, "epoch": 2, "explained": 0.16895270347595215}
+{"kind": "fit", "arm": "h4", "layer": 1, "epoch": 3, "explained": 0.20172643661499023}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 32, "layer": 1, "baseline": 1356.8857421875, "squared_error": 1203.8961181640625}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 33, "layer": 1, "baseline": 1575.9835205078125, "squared_error": 1323.3447265625}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 34, "layer": 1, "baseline": 1842.8502197265625, "squared_error": 1662.321533203125}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 35, "layer": 1, "baseline": 1711.140380859375, "squared_error": 1531.993408203125}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 36, "layer": 1, "baseline": 1581.74658203125, "squared_error": 1357.843994140625}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 37, "layer": 1, "baseline": 1121.42724609375, "squared_error": 1049.183837890625}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 38, "layer": 1, "baseline": 1587.864990234375, "squared_error": 1421.85302734375}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 39, "layer": 1, "baseline": 1373.8193359375, "squared_error": 1306.1517333984375}
+{"kind": "readout", "arm": "h4", "corpus": "pg19", "i": 0, "layer": 1, "baseline": 2115.249267578125, "squared_error": 2043.958740234375}
+{"kind": "readout", "arm": "h4", "corpus": "pg19", "i": 1, "layer": 1, "baseline": 1973.24072265625, "squared_error": 1911.8157958984375}
+{"kind": "readout", "arm": "h4", "corpus": "pg19", "i": 2, "layer": 1, "baseline": 1984.3822021484375, "squared_error": 1906.2552490234375}
+{"kind": "readout", "arm": "h4", "corpus": "pg19", "i": 3, "layer": 1, "baseline": 2934.56591796875, "squared_error": 2719.26708984375}
+{"kind": "fit", "arm": "h8_privileged", "layer": 1, "epoch": 1, "explained": 0.13417017459869385}
+{"kind": "fit", "arm": "h8_privileged", "layer": 1, "epoch": 2, "explained": 0.17458486557006836}
+{"kind": "fit", "arm": "h8_privileged", "layer": 1, "epoch": 3, "explained": 0.20729845762252808}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 32, "layer": 1, "baseline": 1356.8857421875, "squared_error": 1216.5032958984375}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 33, "layer": 1, "baseline": 1575.9835205078125, "squared_error": 1340.5311279296875}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 34, "layer": 1, "baseline": 1842.8502197265625, "squared_error": 1617.259521484375}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 35, "layer": 1, "baseline": 1711.140380859375, "squared_error": 1569.340087890625}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 36, "layer": 1, "baseline": 1581.74658203125, "squared_error": 1363.3582763671875}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 37, "layer": 1, "baseline": 1121.42724609375, "squared_error": 1083.481689453125}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 38, "layer": 1, "baseline": 1587.864990234375, "squared_error": 1409.616943359375}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 39, "layer": 1, "baseline": 1373.8193359375, "squared_error": 1279.12353515625}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "pg19", "i": 0, "layer": 1, "baseline": 2115.249267578125, "squared_error": 2036.271728515625}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "pg19", "i": 1, "layer": 1, "baseline": 1973.24072265625, "squared_error": 1810.3663330078125}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "pg19", "i": 2, "layer": 1, "baseline": 1984.3822021484375, "squared_error": 1869.722900390625}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "pg19", "i": 3, "layer": 1, "baseline": 2934.56591796875, "squared_error": 2650.46728515625}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 32, "layer": 2, "baseline": 604.6038208007812, "squared_error": 547.0945434570312}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 33, "layer": 2, "baseline": 842.0074462890625, "squared_error": 753.7235717773438}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 34, "layer": 2, "baseline": 629.1378784179688, "squared_error": 585.6480712890625}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 35, "layer": 2, "baseline": 851.3333740234375, "squared_error": 723.80859375}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 36, "layer": 2, "baseline": 679.6185913085938, "squared_error": 588.7906494140625}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 37, "layer": 2, "baseline": 424.1851806640625, "squared_error": 391.71588134765625}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 38, "layer": 2, "baseline": 909.2921752929688, "squared_error": 890.045166015625}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 39, "layer": 2, "baseline": 559.9271240234375, "squared_error": 516.4808959960938}
+{"kind": "readout", "arm": "local", "corpus": "pg19", "i": 0, "layer": 2, "baseline": 944.6784057617188, "squared_error": 895.587646484375}
+{"kind": "readout", "arm": "local", "corpus": "pg19", "i": 1, "layer": 2, "baseline": 814.1968994140625, "squared_error": 831.9403076171875}
+{"kind": "readout", "arm": "local", "corpus": "pg19", "i": 2, "layer": 2, "baseline": 926.6502075195312, "squared_error": 829.6968994140625}
+{"kind": "readout", "arm": "local", "corpus": "pg19", "i": 3, "layer": 2, "baseline": 1238.62158203125, "squared_error": 1208.151611328125}
+{"kind": "fit", "arm": "h3", "layer": 2, "epoch": 1, "explained": 0.1441245675086975}
+{"kind": "fit", "arm": "h3", "layer": 2, "epoch": 2, "explained": 0.1944960355758667}
+{"kind": "fit", "arm": "h3", "layer": 2, "epoch": 3, "explained": 0.2383682131767273}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 32, "layer": 2, "baseline": 604.6038208007812, "squared_error": 548.349853515625}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 33, "layer": 2, "baseline": 842.0074462890625, "squared_error": 757.4330444335938}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 34, "layer": 2, "baseline": 629.1378784179688, "squared_error": 632.498291015625}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 35, "layer": 2, "baseline": 851.3333740234375, "squared_error": 762.2573852539062}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 36, "layer": 2, "baseline": 679.6185913085938, "squared_error": 586.5965576171875}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 37, "layer": 2, "baseline": 424.1851806640625, "squared_error": 393.1229248046875}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 38, "layer": 2, "baseline": 909.2921752929688, "squared_error": 937.1094970703125}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 39, "layer": 2, "baseline": 559.9271240234375, "squared_error": 565.3116455078125}
+{"kind": "readout", "arm": "h3", "corpus": "pg19", "i": 0, "layer": 2, "baseline": 944.6784057617188, "squared_error": 925.3853759765625}
+{"kind": "readout", "arm": "h3", "corpus": "pg19", "i": 1, "layer": 2, "baseline": 814.1968994140625, "squared_error": 841.3934936523438}
+{"kind": "readout", "arm": "h3", "corpus": "pg19", "i": 2, "layer": 2, "baseline": 926.6502075195312, "squared_error": 802.5177001953125}
+{"kind": "readout", "arm": "h3", "corpus": "pg19", "i": 3, "layer": 2, "baseline": 1238.62158203125, "squared_error": 1216.643310546875}
+{"kind": "fit", "arm": "heads", "layer": 2, "epoch": 1, "explained": 0.14354872703552246}
+{"kind": "fit", "arm": "heads", "layer": 2, "epoch": 2, "explained": 0.18506532907485962}
+{"kind": "fit", "arm": "heads", "layer": 2, "epoch": 3, "explained": 0.22025549411773682}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 32, "layer": 2, "baseline": 604.6038208007812, "squared_error": 561.0323486328125}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 33, "layer": 2, "baseline": 842.0074462890625, "squared_error": 738.859130859375}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 34, "layer": 2, "baseline": 629.1378784179688, "squared_error": 594.6610717773438}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 35, "layer": 2, "baseline": 851.3333740234375, "squared_error": 757.9320068359375}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 36, "layer": 2, "baseline": 679.6185913085938, "squared_error": 595.81201171875}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 37, "layer": 2, "baseline": 424.1851806640625, "squared_error": 390.06610107421875}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 38, "layer": 2, "baseline": 909.2921752929688, "squared_error": 914.3610229492188}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 39, "layer": 2, "baseline": 559.9271240234375, "squared_error": 537.2590942382812}
+{"kind": "readout", "arm": "heads", "corpus": "pg19", "i": 0, "layer": 2, "baseline": 944.6784057617188, "squared_error": 924.4343872070312}
+{"kind": "readout", "arm": "heads", "corpus": "pg19", "i": 1, "layer": 2, "baseline": 814.1968994140625, "squared_error": 834.1046142578125}
+{"kind": "readout", "arm": "heads", "corpus": "pg19", "i": 2, "layer": 2, "baseline": 926.6502075195312, "squared_error": 809.8362426757812}
+{"kind": "readout", "arm": "heads", "corpus": "pg19", "i": 3, "layer": 2, "baseline": 1238.62158203125, "squared_error": 1202.648193359375}
+{"kind": "fit", "arm": "h4", "layer": 2, "epoch": 1, "explained": 0.1461418867111206}
+{"kind": "fit", "arm": "h4", "layer": 2, "epoch": 2, "explained": 0.20167022943496704}
+{"kind": "fit", "arm": "h4", "layer": 2, "epoch": 3, "explained": 0.24677443504333496}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 32, "layer": 2, "baseline": 604.6038208007812, "squared_error": 552.02978515625}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 33, "layer": 2, "baseline": 842.0074462890625, "squared_error": 741.544189453125}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 34, "layer": 2, "baseline": 629.1378784179688, "squared_error": 614.3692626953125}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 35, "layer": 2, "baseline": 851.3333740234375, "squared_error": 753.9010009765625}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 36, "layer": 2, "baseline": 679.6185913085938, "squared_error": 584.4640502929688}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 37, "layer": 2, "baseline": 424.1851806640625, "squared_error": 404.4696350097656}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 38, "layer": 2, "baseline": 909.2921752929688, "squared_error": 888.4417724609375}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 39, "layer": 2, "baseline": 559.9271240234375, "squared_error": 555.8785400390625}
+{"kind": "readout", "arm": "h4", "corpus": "pg19", "i": 0, "layer": 2, "baseline": 944.6784057617188, "squared_error": 885.40625}
+{"kind": "readout", "arm": "h4", "corpus": "pg19", "i": 1, "layer": 2, "baseline": 814.1968994140625, "squared_error": 834.9261474609375}
+{"kind": "readout", "arm": "h4", "corpus": "pg19", "i": 2, "layer": 2, "baseline": 926.6502075195312, "squared_error": 819.6356201171875}
+{"kind": "readout", "arm": "h4", "corpus": "pg19", "i": 3, "layer": 2, "baseline": 1238.62158203125, "squared_error": 1196.1793212890625}
+{"kind": "fit", "arm": "h8_privileged", "layer": 2, "epoch": 1, "explained": 0.15377211570739746}
+{"kind": "fit", "arm": "h8_privileged", "layer": 2, "epoch": 2, "explained": 0.21544641256332397}
+{"kind": "fit", "arm": "h8_privileged", "layer": 2, "epoch": 3, "explained": 0.25911766290664673}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 32, "layer": 2, "baseline": 604.6038208007812, "squared_error": 534.6209106445312}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 33, "layer": 2, "baseline": 842.0074462890625, "squared_error": 739.53759765625}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 34, "layer": 2, "baseline": 629.1378784179688, "squared_error": 576.3822021484375}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 35, "layer": 2, "baseline": 851.3333740234375, "squared_error": 709.6200561523438}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 36, "layer": 2, "baseline": 679.6185913085938, "squared_error": 586.9960327148438}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 37, "layer": 2, "baseline": 424.1851806640625, "squared_error": 390.82843017578125}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 38, "layer": 2, "baseline": 909.2921752929688, "squared_error": 861.98583984375}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 39, "layer": 2, "baseline": 559.9271240234375, "squared_error": 523.427978515625}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "pg19", "i": 0, "layer": 2, "baseline": 944.6784057617188, "squared_error": 884.2808227539062}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "pg19", "i": 1, "layer": 2, "baseline": 814.1968994140625, "squared_error": 847.6173095703125}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "pg19", "i": 2, "layer": 2, "baseline": 926.6502075195312, "squared_error": 803.35693359375}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "pg19", "i": 3, "layer": 2, "baseline": 1238.62158203125, "squared_error": 1183.2000732421875}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 32, "layer": 3, "baseline": 536.6837158203125, "squared_error": 510.40936279296875}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 33, "layer": 3, "baseline": 924.4275512695312, "squared_error": 869.1063232421875}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 34, "layer": 3, "baseline": 832.6725463867188, "squared_error": 774.044677734375}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 35, "layer": 3, "baseline": 771.0858154296875, "squared_error": 698.9903564453125}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 36, "layer": 3, "baseline": 865.23876953125, "squared_error": 763.322509765625}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 37, "layer": 3, "baseline": 442.849609375, "squared_error": 421.62554931640625}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 38, "layer": 3, "baseline": 978.6512451171875, "squared_error": 900.0108032226562}
+{"kind": "readout", "arm": "local", "corpus": "wiki", "i": 39, "layer": 3, "baseline": 643.8262329101562, "squared_error": 543.3328857421875}
+{"kind": "readout", "arm": "local", "corpus": "pg19", "i": 0, "layer": 3, "baseline": 899.5474853515625, "squared_error": 929.850341796875}
+{"kind": "readout", "arm": "local", "corpus": "pg19", "i": 1, "layer": 3, "baseline": 829.4775390625, "squared_error": 905.4412841796875}
+{"kind": "readout", "arm": "local", "corpus": "pg19", "i": 2, "layer": 3, "baseline": 833.2426147460938, "squared_error": 872.8746337890625}
+{"kind": "readout", "arm": "local", "corpus": "pg19", "i": 3, "layer": 3, "baseline": 1142.666259765625, "squared_error": 1102.4246826171875}
+{"kind": "fit", "arm": "h3", "layer": 3, "epoch": 1, "explained": 0.13964170217514038}
+{"kind": "fit", "arm": "h3", "layer": 3, "epoch": 2, "explained": 0.18011552095413208}
+{"kind": "fit", "arm": "h3", "layer": 3, "epoch": 3, "explained": 0.21854418516159058}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 32, "layer": 3, "baseline": 536.6837158203125, "squared_error": 522.45263671875}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 33, "layer": 3, "baseline": 924.4275512695312, "squared_error": 856.1513671875}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 34, "layer": 3, "baseline": 832.6725463867188, "squared_error": 795.6246337890625}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 35, "layer": 3, "baseline": 771.0858154296875, "squared_error": 723.0439453125}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 36, "layer": 3, "baseline": 865.23876953125, "squared_error": 799.5464477539062}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 37, "layer": 3, "baseline": 442.849609375, "squared_error": 450.5421142578125}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 38, "layer": 3, "baseline": 978.6512451171875, "squared_error": 934.2288818359375}
+{"kind": "readout", "arm": "h3", "corpus": "wiki", "i": 39, "layer": 3, "baseline": 643.8262329101562, "squared_error": 566.1915283203125}
+{"kind": "readout", "arm": "h3", "corpus": "pg19", "i": 0, "layer": 3, "baseline": 899.5474853515625, "squared_error": 1007.003173828125}
+{"kind": "readout", "arm": "h3", "corpus": "pg19", "i": 1, "layer": 3, "baseline": 829.4775390625, "squared_error": 937.6377563476562}
+{"kind": "readout", "arm": "h3", "corpus": "pg19", "i": 2, "layer": 3, "baseline": 833.2426147460938, "squared_error": 875.2891235351562}
+{"kind": "readout", "arm": "h3", "corpus": "pg19", "i": 3, "layer": 3, "baseline": 1142.666259765625, "squared_error": 1090.094970703125}
+{"kind": "fit", "arm": "heads", "layer": 3, "epoch": 1, "explained": 0.14135122299194336}
+{"kind": "fit", "arm": "heads", "layer": 3, "epoch": 2, "explained": 0.1754072904586792}
+{"kind": "fit", "arm": "heads", "layer": 3, "epoch": 3, "explained": 0.20590907335281372}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 32, "layer": 3, "baseline": 536.6837158203125, "squared_error": 525.109130859375}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 33, "layer": 3, "baseline": 924.4275512695312, "squared_error": 845.0660400390625}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 34, "layer": 3, "baseline": 832.6725463867188, "squared_error": 787.4667358398438}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 35, "layer": 3, "baseline": 771.0858154296875, "squared_error": 703.8831176757812}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 36, "layer": 3, "baseline": 865.23876953125, "squared_error": 779.758544921875}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 37, "layer": 3, "baseline": 442.849609375, "squared_error": 436.78717041015625}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 38, "layer": 3, "baseline": 978.6512451171875, "squared_error": 921.5040283203125}
+{"kind": "readout", "arm": "heads", "corpus": "wiki", "i": 39, "layer": 3, "baseline": 643.8262329101562, "squared_error": 588.6781005859375}
+{"kind": "readout", "arm": "heads", "corpus": "pg19", "i": 0, "layer": 3, "baseline": 899.5474853515625, "squared_error": 945.1390380859375}
+{"kind": "readout", "arm": "heads", "corpus": "pg19", "i": 1, "layer": 3, "baseline": 829.4775390625, "squared_error": 916.8116455078125}
+{"kind": "readout", "arm": "heads", "corpus": "pg19", "i": 2, "layer": 3, "baseline": 833.2426147460938, "squared_error": 876.8433227539062}
+{"kind": "readout", "arm": "heads", "corpus": "pg19", "i": 3, "layer": 3, "baseline": 1142.666259765625, "squared_error": 1092.9385986328125}
+{"kind": "fit", "arm": "h4", "layer": 3, "epoch": 1, "explained": 0.1414455771446228}
+{"kind": "fit", "arm": "h4", "layer": 3, "epoch": 2, "explained": 0.18649333715438843}
+{"kind": "fit", "arm": "h4", "layer": 3, "epoch": 3, "explained": 0.22566819190979004}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 32, "layer": 3, "baseline": 536.6837158203125, "squared_error": 520.431640625}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 33, "layer": 3, "baseline": 924.4275512695312, "squared_error": 852.5103759765625}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 34, "layer": 3, "baseline": 832.6725463867188, "squared_error": 797.7935791015625}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 35, "layer": 3, "baseline": 771.0858154296875, "squared_error": 715.725341796875}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 36, "layer": 3, "baseline": 865.23876953125, "squared_error": 792.872802734375}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 37, "layer": 3, "baseline": 442.849609375, "squared_error": 438.0893249511719}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 38, "layer": 3, "baseline": 978.6512451171875, "squared_error": 923.6218872070312}
+{"kind": "readout", "arm": "h4", "corpus": "wiki", "i": 39, "layer": 3, "baseline": 643.8262329101562, "squared_error": 559.568115234375}
+{"kind": "readout", "arm": "h4", "corpus": "pg19", "i": 0, "layer": 3, "baseline": 899.5474853515625, "squared_error": 939.4000244140625}
+{"kind": "readout", "arm": "h4", "corpus": "pg19", "i": 1, "layer": 3, "baseline": 829.4775390625, "squared_error": 902.427001953125}
+{"kind": "readout", "arm": "h4", "corpus": "pg19", "i": 2, "layer": 3, "baseline": 833.2426147460938, "squared_error": 881.47998046875}
+{"kind": "readout", "arm": "h4", "corpus": "pg19", "i": 3, "layer": 3, "baseline": 1142.666259765625, "squared_error": 1093.195068359375}
+{"kind": "fit", "arm": "h8_privileged", "layer": 3, "epoch": 1, "explained": 0.15065330266952515}
+{"kind": "fit", "arm": "h8_privileged", "layer": 3, "epoch": 2, "explained": 0.20389419794082642}
+{"kind": "fit", "arm": "h8_privileged", "layer": 3, "epoch": 3, "explained": 0.24097734689712524}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 32, "layer": 3, "baseline": 536.6837158203125, "squared_error": 517.3800048828125}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 33, "layer": 3, "baseline": 924.4275512695312, "squared_error": 838.1490478515625}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 34, "layer": 3, "baseline": 832.6725463867188, "squared_error": 735.3470458984375}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 35, "layer": 3, "baseline": 771.0858154296875, "squared_error": 713.7281494140625}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 36, "layer": 3, "baseline": 865.23876953125, "squared_error": 749.870849609375}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 37, "layer": 3, "baseline": 442.849609375, "squared_error": 428.99176025390625}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 38, "layer": 3, "baseline": 978.6512451171875, "squared_error": 899.5469360351562}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "wiki", "i": 39, "layer": 3, "baseline": 643.8262329101562, "squared_error": 537.2420654296875}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "pg19", "i": 0, "layer": 3, "baseline": 899.5474853515625, "squared_error": 942.7161865234375}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "pg19", "i": 1, "layer": 3, "baseline": 829.4775390625, "squared_error": 903.143798828125}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "pg19", "i": 2, "layer": 3, "baseline": 833.2426147460938, "squared_error": 866.5733642578125}
+{"kind": "readout", "arm": "h8_privileged", "corpus": "pg19", "i": 3, "layer": 3, "baseline": 1142.666259765625, "squared_error": 1064.138671875}
+{"kind": "complete", "seconds": 67.81124930316582}

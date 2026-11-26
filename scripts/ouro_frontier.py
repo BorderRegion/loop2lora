@@ -12,6 +12,7 @@ from unittest.mock import patch
 
 import torch
 from torch.nn import functional as F
+import transformers
 from transformers import AutoTokenizer
 
 from evaluate import metrics,read_row
@@ -27,7 +28,7 @@ def load_ouro(path,device):
     path = path.resolve()
     sys.path.insert(0,str(path.parent))
     source = import_module(path.name+".modeling_ouro")
-    model = source.OuroForCausalLM.from_pretrained(path,dtype=torch.bfloat16,attn_implementation="eager",
+    model = source.OuroForCausalLM.from_pretrained(path,torch_dtype=torch.bfloat16,attn_implementation="eager",
                                                    local_files_only=True).to(device).eval()
     return model,AutoTokenizer.from_pretrained(path,local_files_only=True),source
 
@@ -97,6 +98,7 @@ def main(args):
         def write(**r):
             out.write(json.dumps(r,allow_nan=False)+"\n")
         write(kind="setup",revision=manifest["revision"],line_segment_error=line_error,layers=LAYERS,
+              target_loops=[4],banks=["two","one_and_two"],transformers=transformers.__version__,
               dtype="bfloat16",implementation="official eager; fixed exit_at_step",core_matrix_bytes=core_bytes,
               head_bytes=model.lm_head.weight.numel()*model.lm_head.weight.element_size(),
               kv_bytes_per_loop_per_position=kv_bytes,block_size=model.config.max_position_embeddings,
