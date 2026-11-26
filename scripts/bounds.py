@@ -23,15 +23,20 @@ def estimate(trace):
                                        for t in r["decode_ms"]) for arm in ("full16", "native8")}
         fraction = 2*(1 - means["native8"]/means["full16"])
         no_overhead = {n: 1/(1-fraction+fraction*n/16) for n in (12, 10, 8, 6, 4)}
-        four_ms = means["full16"]/no_overhead[4]
+        fixed_ms = means["full16"]*(1-fraction)
+        per_round_ms = means["full16"]*fraction/16
+        four_ms = fixed_ms + 4*per_round_ms
+        kv_read = length*layers*kv_per_layer
         result["lengths"][length] = dict(full_ms=means["full16"], native8_ms=means["native8"],
             effective_recurrent_fraction=fraction, native8_speed=means["full16"]/means["native8"],
-            estimated_fixed_ms=means["full16"]*(1-fraction),
-            estimated_ms_per_round=means["full16"]*fraction/16,
-            core_kv_read_bytes_per_pass_at_batch_one=length*layers*kv_per_layer,
+            estimated_fixed_ms=fixed_ms, estimated_ms_per_round=per_round_ms,
+            core_kv_read_bytes_per_pass_at_batch_one=kv_read,
+            core_traffic_ratio_if_all_kv_reads_disappear=(2*core+kv_read)/(2*core),
             predicted_speed_zero_cost_fill=no_overhead,
             fill_budget_ms_to_keep_speed_1_5=means["full16"]/1.5-means["native8"],
             predicted_speed_8_to_4=means["native8"]/four_ms,
+            predicted_speed_5_to_4=(fixed_ms+5*per_round_ms)/four_ms,
+            predicted_speed_6_to_4=(fixed_ms+6*per_round_ms)/four_ms,
             fill_budget_ms_8_to_4_at_speed_1_5=means["native8"]/1.5-four_ms,
             partial_ffn_speed_if_time_scales_with_weight_bytes=1/(1-fraction*ffn/core*(1-9/16)))
     return result

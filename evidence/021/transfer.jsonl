@@ -1,0 +1,708 @@
+{"kind": "setup", "model_revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c", "train_sha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7", "seed": 62101, "steps": 12, "controls_per_token": 32, "positions": 64, "batch": 4, "torch": "2.11.0.post1"}
+{"kind": "match", "i": 32, "position": 20, "token": 291, "donor_i": 185, "donor_position": 59, "donor_token": 291, "same_token": true, "cosine": 0.6330313682556152}
+{"kind": "match", "i": 32, "position": 39, "token": 885, "donor_i": 23, "donor_position": 52, "donor_token": 885, "same_token": true, "cosine": 0.654837429523468}
+{"kind": "match", "i": 32, "position": 59, "token": 48, "donor_i": 31, "donor_position": 10, "donor_token": 48, "same_token": true, "cosine": 0.708836555480957}
+{"kind": "match", "i": 32, "position": 87, "token": 47255, "donor_i": 227, "donor_position": 82, "donor_token": 47255, "same_token": true, "cosine": 0.6941431760787964}
+{"kind": "match", "i": 33, "position": 7, "token": 46864, "donor_i": 253, "donor_position": 28, "donor_token": 50135, "same_token": false, "cosine": 0.3681830167770386}
+{"kind": "match", "i": 33, "position": 31, "token": 361, "donor_i": 189, "donor_position": 87, "donor_token": 361, "same_token": true, "cosine": 0.6354877948760986}
+{"kind": "match", "i": 33, "position": 54, "token": 64, "donor_i": 28, "donor_position": 74, "donor_token": 64, "same_token": true, "cosine": 0.7501987814903259}
+{"kind": "match", "i": 33, "position": 93, "token": 46, "donor_i": 39, "donor_position": 32, "donor_token": 46, "same_token": true, "cosine": 0.6993270516395569}
+{"kind": "match", "i": 34, "position": 8, "token": 46, "donor_i": 22, "donor_position": 63, "donor_token": 46, "same_token": true, "cosine": 0.645632266998291}
+{"kind": "match", "i": 34, "position": 26, "token": 1599, "donor_i": 101, "donor_position": 92, "donor_token": 1599, "same_token": true, "cosine": 0.47624120116233826}
+{"kind": "match", "i": 34, "position": 55, "token": 1898, "donor_i": 44, "donor_position": 36, "donor_token": 1898, "same_token": true, "cosine": 0.7254251837730408}
+{"kind": "match", "i": 34, "position": 72, "token": 259, "donor_i": 66, "donor_position": 91, "donor_token": 259, "same_token": true, "cosine": 0.6462001204490662}
+{"kind": "match", "i": 35, "position": 22, "token": 264, "donor_i": 163, "donor_position": 61, "donor_token": 264, "same_token": true, "cosine": 0.6656402945518494}
+{"kind": "match", "i": 35, "position": 26, "token": 264, "donor_i": 237, "donor_position": 65, "donor_token": 264, "same_token": true, "cosine": 0.6452684998512268}
+{"kind": "match", "i": 35, "position": 65, "token": 264, "donor_i": 49, "donor_position": 21, "donor_token": 264, "same_token": true, "cosine": 0.5901807546615601}
+{"kind": "match", "i": 35, "position": 88, "token": 6288, "donor_i": 76, "donor_position": 62, "donor_token": 6288, "same_token": true, "cosine": 0.565949559211731}
+{"kind": "match", "i": 36, "position": 11, "token": 27161, "donor_i": 132, "donor_position": 35, "donor_token": 18021, "same_token": false, "cosine": 0.31186091899871826}
+{"kind": "match", "i": 36, "position": 32, "token": 58225, "donor_i": 251, "donor_position": 28, "donor_token": 28512, "same_token": false, "cosine": 0.4975382387638092}
+{"kind": "match", "i": 36, "position": 64, "token": 5537, "donor_i": 102, "donor_position": 53, "donor_token": 5537, "same_token": true, "cosine": 0.6376141309738159}
+{"kind": "match", "i": 36, "position": 82, "token": 1220, "donor_i": 65, "donor_position": 91, "donor_token": 1220, "same_token": true, "cosine": 0.7145418524742126}
+{"kind": "match", "i": 37, "position": 5, "token": 29442, "donor_i": 30, "donor_position": 91, "donor_token": 29442, "same_token": true, "cosine": 0.5745103359222412}
+{"kind": "match", "i": 37, "position": 41, "token": 15126, "donor_i": 241, "donor_position": 95, "donor_token": 15126, "same_token": true, "cosine": 0.6023271679878235}
+{"kind": "match", "i": 37, "position": 50, "token": 34122, "donor_i": 154, "donor_position": 81, "donor_token": 47132, "same_token": false, "cosine": 0.3825007975101471}
+{"kind": "match", "i": 37, "position": 83, "token": 44563, "donor_i": 109, "donor_position": 86, "donor_token": 14020, "same_token": false, "cosine": 0.33132684230804443}
+{"kind": "match", "i": 38, "position": 19, "token": 328, "donor_i": 21, "donor_position": 61, "donor_token": 328, "same_token": true, "cosine": 0.7377771139144897}
+{"kind": "match", "i": 38, "position": 29, "token": 286, "donor_i": 127, "donor_position": 35, "donor_token": 286, "same_token": true, "cosine": 0.5970125198364258}
+{"kind": "match", "i": 38, "position": 60, "token": 264, "donor_i": 128, "donor_position": 94, "donor_token": 264, "same_token": true, "cosine": 0.574381411075592}
+{"kind": "match", "i": 38, "position": 84, "token": 16596, "donor_i": 20, "donor_position": 10, "donor_token": 16596, "same_token": true, "cosine": 0.5206337571144104}
+{"kind": "match", "i": 39, "position": 18, "token": 17536, "donor_i": 167, "donor_position": 17, "donor_token": 1880, "same_token": false, "cosine": 0.37198325991630554}
+{"kind": "match", "i": 39, "position": 46, "token": 7739, "donor_i": 70, "donor_position": 41, "donor_token": 7739, "same_token": true, "cosine": 0.4841000735759735}
+{"kind": "match", "i": 39, "position": 55, "token": 2026, "donor_i": 46, "donor_position": 66, "donor_token": 2026, "same_token": true, "cosine": 0.6190453171730042}
+{"kind": "match", "i": 39, "position": 94, "token": 264, "donor_i": 141, "donor_position": 76, "donor_token": 264, "same_token": true, "cosine": 0.6167247891426086}
+{"kind": "match", "i": 40, "position": 13, "token": 35805, "donor_i": 16, "donor_position": 55, "donor_token": 25733, "same_token": false, "cosine": 0.3083004653453827}
+{"kind": "match", "i": 40, "position": 40, "token": 295, "donor_i": 209, "donor_position": 69, "donor_token": 295, "same_token": true, "cosine": 0.5648362636566162}
+{"kind": "match", "i": 40, "position": 53, "token": 1220, "donor_i": 122, "donor_position": 59, "donor_token": 1220, "same_token": true, "cosine": 0.6949585676193237}
+{"kind": "match", "i": 40, "position": 77, "token": 305, "donor_i": 234, "donor_position": 46, "donor_token": 305, "same_token": true, "cosine": 0.6218692660331726}
+{"kind": "match", "i": 41, "position": 11, "token": 2315, "donor_i": 172, "donor_position": 8, "donor_token": 2315, "same_token": true, "cosine": 0.6974475383758545}
+{"kind": "match", "i": 41, "position": 25, "token": 52, "donor_i": 253, "donor_position": 10, "donor_token": 52, "same_token": true, "cosine": 0.7115825414657593}
+{"kind": "match", "i": 41, "position": 64, "token": 295, "donor_i": 154, "donor_position": 43, "donor_token": 295, "same_token": true, "cosine": 0.5824831128120422}
+{"kind": "match", "i": 41, "position": 87, "token": 264, "donor_i": 63, "donor_position": 44, "donor_token": 264, "same_token": true, "cosine": 0.6027517914772034}
+{"kind": "match", "i": 42, "position": 5, "token": 7874, "donor_i": 156, "donor_position": 7, "donor_token": 7874, "same_token": true, "cosine": 0.5388780832290649}
+{"kind": "match", "i": 42, "position": 28, "token": 643, "donor_i": 109, "donor_position": 79, "donor_token": 643, "same_token": true, "cosine": 0.6494197249412537}
+{"kind": "match", "i": 42, "position": 66, "token": 2193, "donor_i": 13, "donor_position": 80, "donor_token": 2193, "same_token": true, "cosine": 0.7325100898742676}
+{"kind": "match", "i": 42, "position": 80, "token": 3228, "donor_i": 183, "donor_position": 81, "donor_token": 3228, "same_token": true, "cosine": 0.7008600234985352}
+{"kind": "match", "i": 43, "position": 9, "token": 1365, "donor_i": 233, "donor_position": 92, "donor_token": 1365, "same_token": true, "cosine": 0.6660157442092896}
+{"kind": "match", "i": 43, "position": 41, "token": 13645, "donor_i": 202, "donor_position": 69, "donor_token": 13645, "same_token": true, "cosine": 0.4810751676559448}
+{"kind": "match", "i": 43, "position": 63, "token": 3108, "donor_i": 146, "donor_position": 32, "donor_token": 3108, "same_token": true, "cosine": 0.5513430237770081}
+{"kind": "match", "i": 43, "position": 87, "token": 4410, "donor_i": 6, "donor_position": 57, "donor_token": 4410, "same_token": true, "cosine": 0.6985597610473633}
+{"kind": "match", "i": 44, "position": 22, "token": 291, "donor_i": 140, "donor_position": 50, "donor_token": 291, "same_token": true, "cosine": 0.6284977197647095}
+{"kind": "match", "i": 44, "position": 38, "token": 2740, "donor_i": 96, "donor_position": 45, "donor_token": 2740, "same_token": true, "cosine": 0.6808182597160339}
+{"kind": "match", "i": 44, "position": 51, "token": 5161, "donor_i": 69, "donor_position": 24, "donor_token": 5161, "same_token": true, "cosine": 0.5766810774803162}
+{"kind": "match", "i": 44, "position": 83, "token": 302, "donor_i": 241, "donor_position": 77, "donor_token": 302, "same_token": true, "cosine": 0.6306300163269043}
+{"kind": "match", "i": 45, "position": 4, "token": 328, "donor_i": 103, "donor_position": 10, "donor_token": 328, "same_token": true, "cosine": 0.6513881087303162}
+{"kind": "match", "i": 45, "position": 43, "token": 341, "donor_i": 118, "donor_position": 58, "donor_token": 341, "same_token": true, "cosine": 0.33329832553863525}
+{"kind": "match", "i": 45, "position": 49, "token": 404, "donor_i": 148, "donor_position": 23, "donor_token": 404, "same_token": true, "cosine": 0.6591687202453613}
+{"kind": "match", "i": 45, "position": 84, "token": 361, "donor_i": 43, "donor_position": 57, "donor_token": 361, "same_token": true, "cosine": 0.6607081294059753}
+{"kind": "match", "i": 46, "position": 19, "token": 3054, "donor_i": 60, "donor_position": 15, "donor_token": 3054, "same_token": true, "cosine": 0.717593789100647}
+{"kind": "match", "i": 46, "position": 39, "token": 286, "donor_i": 155, "donor_position": 35, "donor_token": 286, "same_token": true, "cosine": 0.5435284972190857}
+{"kind": "match", "i": 46, "position": 60, "token": 40075, "donor_i": 101, "donor_position": 80, "donor_token": 53059, "same_token": false, "cosine": 0.32390570640563965}
+{"kind": "match", "i": 46, "position": 78, "token": 10694, "donor_i": 103, "donor_position": 52, "donor_token": 10694, "same_token": true, "cosine": 0.6129862070083618}
+{"kind": "match", "i": 47, "position": 23, "token": 1458, "donor_i": 124, "donor_position": 87, "donor_token": 1458, "same_token": true, "cosine": 0.40515634417533875}
+{"kind": "match", "i": 47, "position": 40, "token": 15663, "donor_i": 16, "donor_position": 29, "donor_token": 15663, "same_token": true, "cosine": 0.5174762010574341}
+{"kind": "match", "i": 47, "position": 48, "token": 1238, "donor_i": 81, "donor_position": 80, "donor_token": 1238, "same_token": true, "cosine": 0.6437121629714966}
+{"kind": "match", "i": 47, "position": 88, "token": 54, "donor_i": 210, "donor_position": 65, "donor_token": 54, "same_token": true, "cosine": 0.6484957337379456}
+{"kind": "check", "partition": "donor", "zero_kl_max": 0.0, "suffix_logprob_difference_max": 0.0}
+{"kind": "check", "partition": "oracle", "zero_kl_max": 0.0, "suffix_logprob_difference_max": 0.0}
+{"kind": "position", "i": 32, "position": 20, "arm": "native4", "kl": 0.28863808512687683, "nll": 11.244094848632812, "top1": 1.0}
+{"kind": "position", "i": 32, "position": 39, "arm": "native4", "kl": 0.11984778195619583, "nll": 4.174639701843262, "top1": 1.0}
+{"kind": "position", "i": 32, "position": 59, "arm": "native4", "kl": 0.18754905462265015, "nll": 2.4662821292877197, "top1": 0.0}
+{"kind": "position", "i": 32, "position": 87, "arm": "native4", "kl": 0.25942355394363403, "nll": 2.0692296028137207, "top1": 0.0}
+{"kind": "position", "i": 32, "position": 20, "arm": "native5", "kl": 0.18491925299167633, "nll": 10.916964530944824, "top1": 1.0}
+{"kind": "position", "i": 32, "position": 39, "arm": "native5", "kl": 0.06116635724902153, "nll": 4.828273773193359, "top1": 0.0}
+{"kind": "position", "i": 32, "position": 59, "arm": "native5", "kl": 0.06274892389774323, "nll": 2.348236560821533, "top1": 0.0}
+{"kind": "position", "i": 32, "position": 87, "arm": "native5", "kl": 0.1012352779507637, "nll": 1.2332794666290283, "top1": 0.0}
+{"kind": "position", "i": 32, "position": 20, "arm": "native6", "kl": 0.03276839852333069, "nll": 10.336336135864258, "top1": 1.0}
+{"kind": "position", "i": 32, "position": 39, "arm": "native6", "kl": 0.052368856966495514, "nll": 5.1130266189575195, "top1": 0.0}
+{"kind": "position", "i": 32, "position": 59, "arm": "native6", "kl": 0.012600068002939224, "nll": 2.151932716369629, "top1": 0.0}
+{"kind": "position", "i": 32, "position": 87, "arm": "native6", "kl": 0.0894281342625618, "nll": 1.095653772354126, "top1": 0.0}
+{"kind": "position", "i": 32, "position": 20, "arm": "teacher8", "kl": 0.0, "nll": 9.521119117736816, "top1": 1.0}
+{"kind": "position", "i": 32, "position": 39, "arm": "teacher8", "kl": 0.0, "nll": 4.581130027770996, "top1": 1.0}
+{"kind": "position", "i": 32, "position": 59, "arm": "teacher8", "kl": 0.0, "nll": 2.0985591411590576, "top1": 1.0}
+{"kind": "position", "i": 32, "position": 87, "arm": "teacher8", "kl": 0.0, "nll": 1.2723783254623413, "top1": 1.0}
+{"kind": "position", "i": 32, "position": 20, "arm": "learned_current", "kl": 0.347761332988739, "nll": 11.566205978393555, "top1": 0.0}
+{"kind": "position", "i": 32, "position": 39, "arm": "learned_current", "kl": 0.13654938340187073, "nll": 3.930333137512207, "top1": 1.0}
+{"kind": "position", "i": 32, "position": 59, "arm": "learned_current", "kl": 0.2510623633861542, "nll": 2.463695764541626, "top1": 0.0}
+{"kind": "position", "i": 32, "position": 87, "arm": "learned_current", "kl": 0.23771430552005768, "nll": 2.1046440601348877, "top1": 0.0}
+{"kind": "position", "i": 32, "position": 20, "arm": "current_oracle", "kl": 0.09210851788520813, "nll": 10.91340160369873, "top1": 1.0}
+{"kind": "position", "i": 32, "position": 39, "arm": "current_oracle", "kl": 0.020925726741552353, "nll": 4.711817741394043, "top1": 1.0}
+{"kind": "position", "i": 32, "position": 59, "arm": "current_oracle", "kl": 0.016743268817663193, "nll": 2.2175652980804443, "top1": 0.0}
+{"kind": "position", "i": 32, "position": 87, "arm": "current_oracle", "kl": 0.06949827075004578, "nll": 1.3479712009429932, "top1": 1.0}
+{"kind": "position", "i": 32, "position": 20, "arm": "training_donor", "kl": 0.16275626420974731, "nll": 11.150644302368164, "top1": 1.0}
+{"kind": "position", "i": 32, "position": 39, "arm": "training_donor", "kl": 0.34743261337280273, "nll": 4.698215961456299, "top1": 1.0}
+{"kind": "position", "i": 32, "position": 59, "arm": "training_donor", "kl": 0.12617841362953186, "nll": 2.359717607498169, "top1": 0.0}
+{"kind": "position", "i": 32, "position": 87, "arm": "training_donor", "kl": 0.28299570083618164, "nll": 1.9763702154159546, "top1": 0.0}
+{"kind": "position", "i": 32, "position": 20, "arm": "shuffled_donor", "kl": 0.5129004716873169, "nll": 10.97512435913086, "top1": 0.0}
+{"kind": "position", "i": 32, "position": 39, "arm": "shuffled_donor", "kl": 0.29280534386634827, "nll": 3.1056337356567383, "top1": 1.0}
+{"kind": "position", "i": 32, "position": 59, "arm": "shuffled_donor", "kl": 0.32474076747894287, "nll": 2.778630495071411, "top1": 0.0}
+{"kind": "position", "i": 32, "position": 87, "arm": "shuffled_donor", "kl": 0.5314007997512817, "nll": 2.6281213760375977, "top1": 0.0}
+{"kind": "position", "i": 33, "position": 7, "arm": "native4", "kl": 0.23437300324440002, "nll": 5.883815288543701, "top1": 0.0}
+{"kind": "position", "i": 33, "position": 31, "arm": "native4", "kl": 0.16246165335178375, "nll": 2.7006278038024902, "top1": 1.0}
+{"kind": "position", "i": 33, "position": 54, "arm": "native4", "kl": 1.0973455905914307, "nll": 5.166350364685059, "top1": 0.0}
+{"kind": "position", "i": 33, "position": 93, "arm": "native4", "kl": 0.6033402681350708, "nll": 1.405045986175537, "top1": 1.0}
+{"kind": "position", "i": 33, "position": 7, "arm": "native5", "kl": 0.10760655999183655, "nll": 5.205245018005371, "top1": 1.0}
+{"kind": "position", "i": 33, "position": 31, "arm": "native5", "kl": 0.1312476247549057, "nll": 2.426192283630371, "top1": 1.0}
+{"kind": "position", "i": 33, "position": 54, "arm": "native5", "kl": 0.32817813754081726, "nll": 5.437960147857666, "top1": 1.0}
+{"kind": "position", "i": 33, "position": 93, "arm": "native5", "kl": 0.38109543919563293, "nll": 1.1434710025787354, "top1": 1.0}
+{"kind": "position", "i": 33, "position": 7, "arm": "native6", "kl": 0.059519603848457336, "nll": 4.58340311050415, "top1": 1.0}
+{"kind": "position", "i": 33, "position": 31, "arm": "native6", "kl": 0.074339359998703, "nll": 3.073920726776123, "top1": 0.0}
+{"kind": "position", "i": 33, "position": 54, "arm": "native6", "kl": 0.17101092636585236, "nll": 5.742772579193115, "top1": 1.0}
+{"kind": "position", "i": 33, "position": 93, "arm": "native6", "kl": 0.07125743478536606, "nll": 0.4642183780670166, "top1": 1.0}
+{"kind": "position", "i": 33, "position": 7, "arm": "teacher8", "kl": 0.0, "nll": 4.510104656219482, "top1": 1.0}
+{"kind": "position", "i": 33, "position": 31, "arm": "teacher8", "kl": 0.0, "nll": 3.135941505432129, "top1": 1.0}
+{"kind": "position", "i": 33, "position": 54, "arm": "teacher8", "kl": 0.0, "nll": 5.968853950500488, "top1": 1.0}
+{"kind": "position", "i": 33, "position": 93, "arm": "teacher8", "kl": 0.0, "nll": 0.3694535493850708, "top1": 1.0}
+{"kind": "position", "i": 33, "position": 7, "arm": "learned_current", "kl": 0.23086200654506683, "nll": 5.552123069763184, "top1": 0.0}
+{"kind": "position", "i": 33, "position": 31, "arm": "learned_current", "kl": 0.15885314345359802, "nll": 3.124887228012085, "top1": 1.0}
+{"kind": "position", "i": 33, "position": 54, "arm": "learned_current", "kl": 1.370102047920227, "nll": 5.080624580383301, "top1": 0.0}
+{"kind": "position", "i": 33, "position": 93, "arm": "learned_current", "kl": 0.6867767572402954, "nll": 1.544540286064148, "top1": 1.0}
+{"kind": "position", "i": 33, "position": 7, "arm": "current_oracle", "kl": 0.12014339864253998, "nll": 4.877964496612549, "top1": 1.0}
+{"kind": "position", "i": 33, "position": 31, "arm": "current_oracle", "kl": 0.055844664573669434, "nll": 3.256284475326538, "top1": 0.0}
+{"kind": "position", "i": 33, "position": 54, "arm": "current_oracle", "kl": 0.3500734567642212, "nll": 7.665989398956299, "top1": 1.0}
+{"kind": "position", "i": 33, "position": 93, "arm": "current_oracle", "kl": 0.12739506363868713, "nll": 0.3388219475746155, "top1": 1.0}
+{"kind": "position", "i": 33, "position": 7, "arm": "training_donor", "kl": 0.5311788320541382, "nll": 6.472570896148682, "top1": 0.0}
+{"kind": "position", "i": 33, "position": 31, "arm": "training_donor", "kl": 0.0830947533249855, "nll": 2.971266746520996, "top1": 0.0}
+{"kind": "position", "i": 33, "position": 54, "arm": "training_donor", "kl": 0.4469663202762604, "nll": 7.347684860229492, "top1": 1.0}
+{"kind": "position", "i": 33, "position": 93, "arm": "training_donor", "kl": 4.871163845062256, "nll": 6.644883632659912, "top1": 0.0}
+{"kind": "position", "i": 33, "position": 7, "arm": "shuffled_donor", "kl": 0.6083956956863403, "nll": 4.607203006744385, "top1": 0.0}
+{"kind": "position", "i": 33, "position": 31, "arm": "shuffled_donor", "kl": 0.17128151655197144, "nll": 2.6183149814605713, "top1": 1.0}
+{"kind": "position", "i": 33, "position": 54, "arm": "shuffled_donor", "kl": 3.587918281555176, "nll": 6.65250301361084, "top1": 0.0}
+{"kind": "position", "i": 33, "position": 93, "arm": "shuffled_donor", "kl": 0.9029197692871094, "nll": 1.812106966972351, "top1": 1.0}
+{"kind": "position", "i": 34, "position": 8, "arm": "native4", "kl": 0.07697853446006775, "nll": 1.9646453857421875, "top1": 1.0}
+{"kind": "position", "i": 34, "position": 26, "arm": "native4", "kl": 0.38153696060180664, "nll": 2.611617088317871, "top1": 0.0}
+{"kind": "position", "i": 34, "position": 55, "arm": "native4", "kl": 0.9639440774917603, "nll": 7.430577278137207, "top1": 1.0}
+{"kind": "position", "i": 34, "position": 72, "arm": "native4", "kl": 0.5830568671226501, "nll": 5.85443639755249, "top1": 0.0}
+{"kind": "position", "i": 34, "position": 8, "arm": "native5", "kl": 0.05492253229022026, "nll": 2.086437225341797, "top1": 1.0}
+{"kind": "position", "i": 34, "position": 26, "arm": "native5", "kl": 0.23057377338409424, "nll": 2.147763252258301, "top1": 0.0}
+{"kind": "position", "i": 34, "position": 55, "arm": "native5", "kl": 0.41579997539520264, "nll": 6.53495454788208, "top1": 1.0}
+{"kind": "position", "i": 34, "position": 72, "arm": "native5", "kl": 0.3392152190208435, "nll": 7.290518283843994, "top1": 0.0}
+{"kind": "position", "i": 34, "position": 8, "arm": "native6", "kl": 0.051991578191518784, "nll": 2.1150052547454834, "top1": 1.0}
+{"kind": "position", "i": 34, "position": 26, "arm": "native6", "kl": 0.10706473886966705, "nll": 2.198784351348877, "top1": 1.0}
+{"kind": "position", "i": 34, "position": 55, "arm": "native6", "kl": 0.21005447208881378, "nll": 6.853321075439453, "top1": 1.0}
+{"kind": "position", "i": 34, "position": 72, "arm": "native6", "kl": 0.26215410232543945, "nll": 7.135906219482422, "top1": 0.0}
+{"kind": "position", "i": 34, "position": 8, "arm": "teacher8", "kl": 0.0, "nll": 1.9665926694869995, "top1": 1.0}
+{"kind": "position", "i": 34, "position": 26, "arm": "teacher8", "kl": 0.0, "nll": 2.471670389175415, "top1": 1.0}
+{"kind": "position", "i": 34, "position": 55, "arm": "teacher8", "kl": 0.0, "nll": 5.621028900146484, "top1": 1.0}
+{"kind": "position", "i": 34, "position": 72, "arm": "teacher8", "kl": 0.0, "nll": 6.811276435852051, "top1": 1.0}
+{"kind": "position", "i": 34, "position": 8, "arm": "learned_current", "kl": 0.07637296617031097, "nll": 1.9962139129638672, "top1": 1.0}
+{"kind": "position", "i": 34, "position": 26, "arm": "learned_current", "kl": 0.44129636883735657, "nll": 2.7320291996002197, "top1": 0.0}
+{"kind": "position", "i": 34, "position": 55, "arm": "learned_current", "kl": 0.7745122909545898, "nll": 7.179760932922363, "top1": 0.0}
+{"kind": "position", "i": 34, "position": 72, "arm": "learned_current", "kl": 0.5585647821426392, "nll": 5.793691635131836, "top1": 0.0}
+{"kind": "position", "i": 34, "position": 8, "arm": "current_oracle", "kl": 0.02741304412484169, "nll": 1.9886356592178345, "top1": 1.0}
+{"kind": "position", "i": 34, "position": 26, "arm": "current_oracle", "kl": 0.1548684537410736, "nll": 2.7833616733551025, "top1": 1.0}
+{"kind": "position", "i": 34, "position": 55, "arm": "current_oracle", "kl": 0.27040910720825195, "nll": 6.772926330566406, "top1": 1.0}
+{"kind": "position", "i": 34, "position": 72, "arm": "current_oracle", "kl": 0.3068735599517822, "nll": 5.693280220031738, "top1": 0.0}
+{"kind": "position", "i": 34, "position": 8, "arm": "training_donor", "kl": 0.1794009506702423, "nll": 1.9701098203659058, "top1": 1.0}
+{"kind": "position", "i": 34, "position": 26, "arm": "training_donor", "kl": 1.1121000051498413, "nll": 3.063685655593872, "top1": 0.0}
+{"kind": "position", "i": 34, "position": 55, "arm": "training_donor", "kl": 1.2807831764221191, "nll": 8.303909301757812, "top1": 0.0}
+{"kind": "position", "i": 34, "position": 72, "arm": "training_donor", "kl": 0.6280006170272827, "nll": 6.3767781257629395, "top1": 0.0}
+{"kind": "position", "i": 34, "position": 8, "arm": "shuffled_donor", "kl": 0.1951015442609787, "nll": 1.8847486972808838, "top1": 1.0}
+{"kind": "position", "i": 34, "position": 26, "arm": "shuffled_donor", "kl": 0.5372313261032104, "nll": 2.3013570308685303, "top1": 0.0}
+{"kind": "position", "i": 34, "position": 55, "arm": "shuffled_donor", "kl": 0.9015888571739197, "nll": 6.98826789855957, "top1": 1.0}
+{"kind": "position", "i": 34, "position": 72, "arm": "shuffled_donor", "kl": 0.8112622499465942, "nll": 6.0035481452941895, "top1": 0.0}
+{"kind": "position", "i": 35, "position": 22, "arm": "native4", "kl": 0.49031323194503784, "nll": 2.905869245529175, "top1": 0.0}
+{"kind": "position", "i": 35, "position": 26, "arm": "native4", "kl": 0.2450709193944931, "nll": 4.77329158782959, "top1": 0.0}
+{"kind": "position", "i": 35, "position": 65, "arm": "native4", "kl": 0.5887187719345093, "nll": 2.6015610694885254, "top1": 0.0}
+{"kind": "position", "i": 35, "position": 88, "arm": "native4", "kl": 0.42868661880493164, "nll": 5.398632526397705, "top1": 1.0}
+{"kind": "position", "i": 35, "position": 22, "arm": "native5", "kl": 0.17147314548492432, "nll": 2.1250171661376953, "top1": 1.0}
+{"kind": "position", "i": 35, "position": 26, "arm": "native5", "kl": 0.09539288282394409, "nll": 4.54056978225708, "top1": 1.0}
+{"kind": "position", "i": 35, "position": 65, "arm": "native5", "kl": 0.43215668201446533, "nll": 2.5673234462738037, "top1": 0.0}
+{"kind": "position", "i": 35, "position": 88, "arm": "native5", "kl": 0.10076248645782471, "nll": 3.1139297485351562, "top1": 1.0}
+{"kind": "position", "i": 35, "position": 22, "arm": "native6", "kl": 0.08464928716421127, "nll": 1.7886629104614258, "top1": 1.0}
+{"kind": "position", "i": 35, "position": 26, "arm": "native6", "kl": 0.09947733581066132, "nll": 4.952549934387207, "top1": 0.0}
+{"kind": "position", "i": 35, "position": 65, "arm": "native6", "kl": 0.13914157450199127, "nll": 2.113643169403076, "top1": 1.0}
+{"kind": "position", "i": 35, "position": 88, "arm": "native6", "kl": 0.014774907380342484, "nll": 2.100414514541626, "top1": 1.0}
+{"kind": "position", "i": 35, "position": 22, "arm": "teacher8", "kl": 0.0, "nll": 1.5900336503982544, "top1": 1.0}
+{"kind": "position", "i": 35, "position": 26, "arm": "teacher8", "kl": 0.0, "nll": 4.913353443145752, "top1": 1.0}
+{"kind": "position", "i": 35, "position": 65, "arm": "teacher8", "kl": 0.0, "nll": 1.9840524196624756, "top1": 1.0}
+{"kind": "position", "i": 35, "position": 88, "arm": "teacher8", "kl": 0.0, "nll": 1.9998927116394043, "top1": 1.0}
+{"kind": "position", "i": 35, "position": 22, "arm": "learned_current", "kl": 0.4256196618080139, "nll": 2.724897623062134, "top1": 0.0}
+{"kind": "position", "i": 35, "position": 26, "arm": "learned_current", "kl": 0.20950496196746826, "nll": 4.812612533569336, "top1": 1.0}
+{"kind": "position", "i": 35, "position": 65, "arm": "learned_current", "kl": 0.5820605158805847, "nll": 2.596806764602661, "top1": 0.0}
+{"kind": "position", "i": 35, "position": 88, "arm": "learned_current", "kl": 0.45891520380973816, "nll": 5.465548038482666, "top1": 1.0}
+{"kind": "position", "i": 35, "position": 22, "arm": "current_oracle", "kl": 0.16376784443855286, "nll": 1.7164779901504517, "top1": 1.0}
+{"kind": "position", "i": 35, "position": 26, "arm": "current_oracle", "kl": 0.10962735116481781, "nll": 5.157679557800293, "top1": 1.0}
+{"kind": "position", "i": 35, "position": 65, "arm": "current_oracle", "kl": 0.25814029574394226, "nll": 1.8653801679611206, "top1": 1.0}
+{"kind": "position", "i": 35, "position": 88, "arm": "current_oracle", "kl": 0.04723826050758362, "nll": 2.035141706466675, "top1": 1.0}
+{"kind": "position", "i": 35, "position": 22, "arm": "training_donor", "kl": 0.6336141228675842, "nll": 2.9014759063720703, "top1": 0.0}
+{"kind": "position", "i": 35, "position": 26, "arm": "training_donor", "kl": 0.37175774574279785, "nll": 5.653395175933838, "top1": 0.0}
+{"kind": "position", "i": 35, "position": 65, "arm": "training_donor", "kl": 0.6571218967437744, "nll": 3.2592406272888184, "top1": 0.0}
+{"kind": "position", "i": 35, "position": 88, "arm": "training_donor", "kl": 0.601124107837677, "nll": 4.1230292320251465, "top1": 1.0}
+{"kind": "position", "i": 35, "position": 22, "arm": "shuffled_donor", "kl": 0.3941084146499634, "nll": 2.5576610565185547, "top1": 0.0}
+{"kind": "position", "i": 35, "position": 26, "arm": "shuffled_donor", "kl": 0.2517523169517517, "nll": 4.490021228790283, "top1": 1.0}
+{"kind": "position", "i": 35, "position": 65, "arm": "shuffled_donor", "kl": 0.5556977987289429, "nll": 2.069821834564209, "top1": 0.0}
+{"kind": "position", "i": 35, "position": 88, "arm": "shuffled_donor", "kl": 1.1313432455062866, "nll": 3.9748289585113525, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 11, "arm": "native4", "kl": 0.006642298772931099, "nll": 0.00882676150649786, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 32, "arm": "native4", "kl": 0.12558573484420776, "nll": 2.411180019378662, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 64, "arm": "native4", "kl": 0.22798281908035278, "nll": 5.540624618530273, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 82, "arm": "native4", "kl": 0.28545981645584106, "nll": 7.018551349639893, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 11, "arm": "native5", "kl": 0.007997374050319195, "nll": 0.006088755559176207, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 32, "arm": "native5", "kl": 0.10424398630857468, "nll": 2.5506999492645264, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 64, "arm": "native5", "kl": 0.16945210099220276, "nll": 4.124389171600342, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 82, "arm": "native5", "kl": 0.18787111341953278, "nll": 6.032410144805908, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 11, "arm": "native6", "kl": 0.0026730475947260857, "nll": 0.010737501084804535, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 32, "arm": "native6", "kl": 0.05232946574687958, "nll": 2.2932093143463135, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 64, "arm": "native6", "kl": 0.15784984827041626, "nll": 3.3877975940704346, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 82, "arm": "native6", "kl": 0.1654273271560669, "nll": 5.763240814208984, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 11, "arm": "teacher8", "kl": 0.0, "nll": 0.01589907519519329, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 32, "arm": "teacher8", "kl": 0.0, "nll": 2.306321144104004, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 64, "arm": "teacher8", "kl": 0.0, "nll": 3.9934041500091553, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 82, "arm": "teacher8", "kl": 0.0, "nll": 5.9941864013671875, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 11, "arm": "learned_current", "kl": 0.004514279309660196, "nll": 0.011055287905037403, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 32, "arm": "learned_current", "kl": 0.15230204164981842, "nll": 2.578887939453125, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 64, "arm": "learned_current", "kl": 0.254738986492157, "nll": 4.696563243865967, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 82, "arm": "learned_current", "kl": 0.28294211626052856, "nll": 7.4730000495910645, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 11, "arm": "current_oracle", "kl": 0.0007356671849265695, "nll": 0.014839503914117813, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 32, "arm": "current_oracle", "kl": 0.06395319849252701, "nll": 2.3326945304870605, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 64, "arm": "current_oracle", "kl": 0.15344706177711487, "nll": 4.461171627044678, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 82, "arm": "current_oracle", "kl": 0.12886205315589905, "nll": 6.659589767456055, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 11, "arm": "training_donor", "kl": 0.01185319758951664, "nll": 0.007672129198908806, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 32, "arm": "training_donor", "kl": 0.15835611522197723, "nll": 2.81565523147583, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 64, "arm": "training_donor", "kl": 0.2336137443780899, "nll": 5.777422904968262, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 82, "arm": "training_donor", "kl": 0.410251259803772, "nll": 7.098543167114258, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 11, "arm": "shuffled_donor", "kl": 0.04854074865579605, "nll": 0.06743741035461426, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 32, "arm": "shuffled_donor", "kl": 0.16071832180023193, "nll": 2.5293164253234863, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 64, "arm": "shuffled_donor", "kl": 0.5942716598510742, "nll": 2.702491521835327, "top1": 1.0}
+{"kind": "position", "i": 36, "position": 82, "arm": "shuffled_donor", "kl": 0.3343636691570282, "nll": 6.126499652862549, "top1": 1.0}
+{"kind": "position", "i": 37, "position": 5, "arm": "native4", "kl": 0.12430676817893982, "nll": 0.578739583492279, "top1": 1.0}
+{"kind": "position", "i": 37, "position": 41, "arm": "native4", "kl": 0.5910979509353638, "nll": 5.248751640319824, "top1": 1.0}
+{"kind": "position", "i": 37, "position": 50, "arm": "native4", "kl": 0.4280796945095062, "nll": 2.008171558380127, "top1": 0.0}
+{"kind": "position", "i": 37, "position": 83, "arm": "native4", "kl": 0.008148791268467903, "nll": 0.021974416449666023, "top1": 1.0}
+{"kind": "position", "i": 37, "position": 5, "arm": "native5", "kl": 0.03569835424423218, "nll": 0.3888358473777771, "top1": 1.0}
+{"kind": "position", "i": 37, "position": 41, "arm": "native5", "kl": 0.5592559576034546, "nll": 5.366879940032959, "top1": 0.0}
+{"kind": "position", "i": 37, "position": 50, "arm": "native5", "kl": 0.19302773475646973, "nll": 2.4344968795776367, "top1": 1.0}
+{"kind": "position", "i": 37, "position": 83, "arm": "native5", "kl": 0.009038261137902737, "nll": 0.030484821647405624, "top1": 1.0}
+{"kind": "position", "i": 37, "position": 5, "arm": "native6", "kl": 0.0054930225014686584, "nll": 0.28182247281074524, "top1": 1.0}
+{"kind": "position", "i": 37, "position": 41, "arm": "native6", "kl": 0.2728695273399353, "nll": 4.9113006591796875, "top1": 0.0}
+{"kind": "position", "i": 37, "position": 50, "arm": "native6", "kl": 0.09927820414304733, "nll": 3.339324712753296, "top1": 1.0}
+{"kind": "position", "i": 37, "position": 83, "arm": "native6", "kl": 0.001325309043750167, "nll": 0.016743838787078857, "top1": 1.0}
+{"kind": "position", "i": 37, "position": 5, "arm": "teacher8", "kl": 0.0, "nll": 0.22660338878631592, "top1": 1.0}
+{"kind": "position", "i": 37, "position": 41, "arm": "teacher8", "kl": 0.0, "nll": 5.298728942871094, "top1": 1.0}
+{"kind": "position", "i": 37, "position": 50, "arm": "teacher8", "kl": 0.0, "nll": 2.9369213581085205, "top1": 1.0}
+{"kind": "position", "i": 37, "position": 83, "arm": "teacher8", "kl": 0.0, "nll": 0.015541862696409225, "top1": 1.0}
+{"kind": "position", "i": 37, "position": 5, "arm": "learned_current", "kl": 0.19049325585365295, "nll": 0.6944434642791748, "top1": 1.0}
+{"kind": "position", "i": 37, "position": 41, "arm": "learned_current", "kl": 0.6252696514129639, "nll": 5.437946319580078, "top1": 0.0}
+{"kind": "position", "i": 37, "position": 50, "arm": "learned_current", "kl": 0.46122071146965027, "nll": 1.8696397542953491, "top1": 0.0}
+{"kind": "position", "i": 37, "position": 83, "arm": "learned_current", "kl": 0.029449138790369034, "nll": 0.04572276026010513, "top1": 1.0}
+{"kind": "position", "i": 37, "position": 5, "arm": "current_oracle", "kl": 0.006014857441186905, "nll": 0.19614918529987335, "top1": 1.0}
+{"kind": "position", "i": 37, "position": 41, "arm": "current_oracle", "kl": 0.2449961006641388, "nll": 5.888789653778076, "top1": 1.0}
+{"kind": "position", "i": 37, "position": 50, "arm": "current_oracle", "kl": 0.18569986522197723, "nll": 3.082916021347046, "top1": 1.0}
+{"kind": "position", "i": 37, "position": 83, "arm": "current_oracle", "kl": 0.001078631030395627, "nll": 0.0157637856900692, "top1": 1.0}
+{"kind": "position", "i": 37, "position": 5, "arm": "training_donor", "kl": 0.12390123307704926, "nll": 0.5778709650039673, "top1": 1.0}
+{"kind": "position", "i": 37, "position": 41, "arm": "training_donor", "kl": 0.8026703000068665, "nll": 5.208343982696533, "top1": 0.0}
+{"kind": "position", "i": 37, "position": 50, "arm": "training_donor", "kl": 0.8634240627288818, "nll": 4.208155632019043, "top1": 0.0}
+{"kind": "position", "i": 37, "position": 83, "arm": "training_donor", "kl": 0.062678761780262, "nll": 0.08607644587755203, "top1": 1.0}
+{"kind": "position", "i": 37, "position": 5, "arm": "shuffled_donor", "kl": 0.2968395948410034, "nll": 0.8052674531936646, "top1": 1.0}
+{"kind": "position", "i": 37, "position": 41, "arm": "shuffled_donor", "kl": 0.979478657245636, "nll": 5.514012336730957, "top1": 0.0}
+{"kind": "position", "i": 37, "position": 50, "arm": "shuffled_donor", "kl": 1.2263082265853882, "nll": 6.038125038146973, "top1": 0.0}
+{"kind": "position", "i": 37, "position": 83, "arm": "shuffled_donor", "kl": 0.059660982340574265, "nll": 0.08478802442550659, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 19, "arm": "native4", "kl": 0.8891706466674805, "nll": 9.218440055847168, "top1": 0.0}
+{"kind": "position", "i": 38, "position": 29, "arm": "native4", "kl": 0.11717866361141205, "nll": 0.6453197598457336, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 60, "arm": "native4", "kl": 0.3290928602218628, "nll": 5.555380821228027, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 84, "arm": "native4", "kl": 0.006697016768157482, "nll": 0.048245351761579514, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 19, "arm": "native5", "kl": 0.4196128845214844, "nll": 8.017924308776855, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 29, "arm": "native5", "kl": 0.05828503891825676, "nll": 0.5586716532707214, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 60, "arm": "native5", "kl": 0.18805310130119324, "nll": 4.7310285568237305, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 84, "arm": "native5", "kl": 0.004555743187665939, "nll": 0.04577263817191124, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 19, "arm": "native6", "kl": 0.1670963615179062, "nll": 7.482964515686035, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 29, "arm": "native6", "kl": 0.03338838368654251, "nll": 0.5394306182861328, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 60, "arm": "native6", "kl": 0.12486845999956131, "nll": 5.077880859375, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 84, "arm": "native6", "kl": 0.0049647861160337925, "nll": 0.03285923972725868, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 19, "arm": "teacher8", "kl": 0.0, "nll": 6.441989898681641, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 29, "arm": "teacher8", "kl": 0.0, "nll": 0.4713327884674072, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 60, "arm": "teacher8", "kl": 0.0, "nll": 4.866394519805908, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 84, "arm": "teacher8", "kl": 0.0, "nll": 0.044105932116508484, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 19, "arm": "learned_current", "kl": 0.7707213163375854, "nll": 8.408731460571289, "top1": 0.0}
+{"kind": "position", "i": 38, "position": 29, "arm": "learned_current", "kl": 0.1170743778347969, "nll": 0.6655532121658325, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 60, "arm": "learned_current", "kl": 0.35549432039260864, "nll": 5.4671525955200195, "top1": 0.0}
+{"kind": "position", "i": 38, "position": 84, "arm": "learned_current", "kl": 0.007099811919033527, "nll": 0.05891383811831474, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 19, "arm": "current_oracle", "kl": 0.18690314888954163, "nll": 5.899608612060547, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 29, "arm": "current_oracle", "kl": 0.0592014342546463, "nll": 0.4570031464099884, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 60, "arm": "current_oracle", "kl": 0.19687281548976898, "nll": 5.825872421264648, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 84, "arm": "current_oracle", "kl": 0.0019870796240866184, "nll": 0.04287954419851303, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 19, "arm": "training_donor", "kl": 0.32476115226745605, "nll": 6.01271390914917, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 29, "arm": "training_donor", "kl": 0.13735532760620117, "nll": 0.6207634210586548, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 60, "arm": "training_donor", "kl": 0.6765964031219482, "nll": 6.903446197509766, "top1": 0.0}
+{"kind": "position", "i": 38, "position": 84, "arm": "training_donor", "kl": 0.011708914302289486, "nll": 0.05666476488113403, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 19, "arm": "shuffled_donor", "kl": 2.0224246978759766, "nll": 12.362655639648438, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 29, "arm": "shuffled_donor", "kl": 0.13094845414161682, "nll": 0.6004841923713684, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 60, "arm": "shuffled_donor", "kl": 0.32845571637153625, "nll": 6.207226276397705, "top1": 1.0}
+{"kind": "position", "i": 38, "position": 84, "arm": "shuffled_donor", "kl": 0.021893121302127838, "nll": 0.04777507111430168, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 18, "arm": "native4", "kl": 0.10359557718038559, "nll": 0.26910027861595154, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 46, "arm": "native4", "kl": 0.1628757268190384, "nll": 1.1779202222824097, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 55, "arm": "native4", "kl": 1.2851450443267822, "nll": 6.005112648010254, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 94, "arm": "native4", "kl": 0.21696127951145172, "nll": 0.8669995665550232, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 18, "arm": "native5", "kl": 0.09689764678478241, "nll": 0.18087154626846313, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 46, "arm": "native5", "kl": 0.13227114081382751, "nll": 0.9059906005859375, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 55, "arm": "native5", "kl": 0.41271698474884033, "nll": 3.17307710647583, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 94, "arm": "native5", "kl": 0.08120930939912796, "nll": 0.6186043620109558, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 18, "arm": "native6", "kl": 0.045343540608882904, "nll": 0.2353062480688095, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 46, "arm": "native6", "kl": 0.040899608284235, "nll": 1.2265205383300781, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 55, "arm": "native6", "kl": 0.11027142405509949, "nll": 1.8038194179534912, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 94, "arm": "native6", "kl": 0.018825821578502655, "nll": 0.4211898446083069, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 18, "arm": "teacher8", "kl": 0.0, "nll": 0.3908006548881531, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 46, "arm": "teacher8", "kl": 0.0, "nll": 1.2955102920532227, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 55, "arm": "teacher8", "kl": 0.0, "nll": 1.4030070304870605, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 94, "arm": "teacher8", "kl": 0.0, "nll": 0.3641304075717926, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 18, "arm": "learned_current", "kl": 0.16060388088226318, "nll": 0.20976750552654266, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 46, "arm": "learned_current", "kl": 0.2667579650878906, "nll": 0.9166758060455322, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 55, "arm": "learned_current", "kl": 1.4529540538787842, "nll": 6.385052680969238, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 94, "arm": "learned_current", "kl": 0.19210611283779144, "nll": 0.8191089630126953, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 18, "arm": "current_oracle", "kl": 0.022856008261442184, "nll": 0.34277117252349854, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 46, "arm": "current_oracle", "kl": 0.034303177148103714, "nll": 1.3050000667572021, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 55, "arm": "current_oracle", "kl": 0.4403087794780731, "nll": 2.728456974029541, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 94, "arm": "current_oracle", "kl": 0.05698559433221817, "nll": 0.3666282892227173, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 18, "arm": "training_donor", "kl": 0.1450977921485901, "nll": 0.23080408573150635, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 46, "arm": "training_donor", "kl": 0.2861444652080536, "nll": 1.338736653327942, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 55, "arm": "training_donor", "kl": 1.8815735578536987, "nll": 6.880072116851807, "top1": 0.0}
+{"kind": "position", "i": 39, "position": 94, "arm": "training_donor", "kl": 0.36717766523361206, "nll": 1.0184417963027954, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 18, "arm": "shuffled_donor", "kl": 0.19418184459209442, "nll": 0.2725503146648407, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 46, "arm": "shuffled_donor", "kl": 0.20189973711967468, "nll": 0.9922178387641907, "top1": 1.0}
+{"kind": "position", "i": 39, "position": 55, "arm": "shuffled_donor", "kl": 2.7454700469970703, "nll": 7.635455131530762, "top1": 0.0}
+{"kind": "position", "i": 39, "position": 94, "arm": "shuffled_donor", "kl": 0.46456265449523926, "nll": 1.1606695652008057, "top1": 1.0}
+{"kind": "position", "i": 40, "position": 13, "arm": "native4", "kl": 0.26705169677734375, "nll": 2.4894261360168457, "top1": 0.0}
+{"kind": "position", "i": 40, "position": 40, "arm": "native4", "kl": 0.7249100208282471, "nll": 4.178073406219482, "top1": 0.0}
+{"kind": "position", "i": 40, "position": 53, "arm": "native4", "kl": 0.2074829638004303, "nll": 8.576610565185547, "top1": 1.0}
+{"kind": "position", "i": 40, "position": 77, "arm": "native4", "kl": 0.5844417214393616, "nll": 9.999893188476562, "top1": 0.0}
+{"kind": "position", "i": 40, "position": 13, "arm": "native5", "kl": 0.15313126146793365, "nll": 2.9470579624176025, "top1": 0.0}
+{"kind": "position", "i": 40, "position": 40, "arm": "native5", "kl": 0.45411765575408936, "nll": 3.5440611839294434, "top1": 0.0}
+{"kind": "position", "i": 40, "position": 53, "arm": "native5", "kl": 0.19835306704044342, "nll": 9.301600456237793, "top1": 0.0}
+{"kind": "position", "i": 40, "position": 77, "arm": "native5", "kl": 0.3433293104171753, "nll": 8.874303817749023, "top1": 0.0}
+{"kind": "position", "i": 40, "position": 13, "arm": "native6", "kl": 0.10944171249866486, "nll": 2.535722017288208, "top1": 1.0}
+{"kind": "position", "i": 40, "position": 40, "arm": "native6", "kl": 0.20077037811279297, "nll": 3.2320919036865234, "top1": 1.0}
+{"kind": "position", "i": 40, "position": 53, "arm": "native6", "kl": 0.2733957767486572, "nll": 9.797457695007324, "top1": 0.0}
+{"kind": "position", "i": 40, "position": 77, "arm": "native6", "kl": 0.22597971558570862, "nll": 9.709602355957031, "top1": 0.0}
+{"kind": "position", "i": 40, "position": 13, "arm": "teacher8", "kl": 0.0, "nll": 2.422801971435547, "top1": 1.0}
+{"kind": "position", "i": 40, "position": 40, "arm": "teacher8", "kl": 0.0, "nll": 2.6067326068878174, "top1": 1.0}
+{"kind": "position", "i": 40, "position": 53, "arm": "teacher8", "kl": 0.0, "nll": 9.753854751586914, "top1": 1.0}
+{"kind": "position", "i": 40, "position": 77, "arm": "teacher8", "kl": 0.0, "nll": 10.03941535949707, "top1": 1.0}
+{"kind": "position", "i": 40, "position": 13, "arm": "learned_current", "kl": 0.26249945163726807, "nll": 2.2802231311798096, "top1": 0.0}
+{"kind": "position", "i": 40, "position": 40, "arm": "learned_current", "kl": 0.7761294841766357, "nll": 4.346188068389893, "top1": 0.0}
+{"kind": "position", "i": 40, "position": 53, "arm": "learned_current", "kl": 0.16754287481307983, "nll": 8.906375885009766, "top1": 1.0}
+{"kind": "position", "i": 40, "position": 77, "arm": "learned_current", "kl": 0.5437765717506409, "nll": 9.785548210144043, "top1": 0.0}
+{"kind": "position", "i": 40, "position": 13, "arm": "current_oracle", "kl": 0.12862896919250488, "nll": 2.405137777328491, "top1": 1.0}
+{"kind": "position", "i": 40, "position": 40, "arm": "current_oracle", "kl": 0.2355860471725464, "nll": 2.722998857498169, "top1": 0.0}
+{"kind": "position", "i": 40, "position": 53, "arm": "current_oracle", "kl": 0.06431950628757477, "nll": 9.086414337158203, "top1": 1.0}
+{"kind": "position", "i": 40, "position": 77, "arm": "current_oracle", "kl": 0.25503721833229065, "nll": 9.124505043029785, "top1": 1.0}
+{"kind": "position", "i": 40, "position": 13, "arm": "training_donor", "kl": 0.35767149925231934, "nll": 2.963533401489258, "top1": 0.0}
+{"kind": "position", "i": 40, "position": 40, "arm": "training_donor", "kl": 1.2729212045669556, "nll": 4.863163948059082, "top1": 0.0}
+{"kind": "position", "i": 40, "position": 53, "arm": "training_donor", "kl": 0.4386785328388214, "nll": 8.7391357421875, "top1": 0.0}
+{"kind": "position", "i": 40, "position": 77, "arm": "training_donor", "kl": 0.6731016039848328, "nll": 9.815977096557617, "top1": 0.0}
+{"kind": "position", "i": 40, "position": 13, "arm": "shuffled_donor", "kl": 0.3934633135795593, "nll": 3.0887131690979004, "top1": 1.0}
+{"kind": "position", "i": 40, "position": 40, "arm": "shuffled_donor", "kl": 0.8693829774856567, "nll": 4.515628337860107, "top1": 0.0}
+{"kind": "position", "i": 40, "position": 53, "arm": "shuffled_donor", "kl": 0.8737787008285522, "nll": 8.720696449279785, "top1": 0.0}
+{"kind": "position", "i": 40, "position": 77, "arm": "shuffled_donor", "kl": 0.5675745606422424, "nll": 9.523969650268555, "top1": 0.0}
+{"kind": "position", "i": 41, "position": 11, "arm": "native4", "kl": 0.13667380809783936, "nll": 4.044443130493164, "top1": 0.0}
+{"kind": "position", "i": 41, "position": 25, "arm": "native4", "kl": 0.5798479914665222, "nll": 1.9033321142196655, "top1": 0.0}
+{"kind": "position", "i": 41, "position": 64, "arm": "native4", "kl": 0.13865169882774353, "nll": 4.96236515045166, "top1": 0.0}
+{"kind": "position", "i": 41, "position": 87, "arm": "native4", "kl": 0.29209423065185547, "nll": 2.5523102283477783, "top1": 1.0}
+{"kind": "position", "i": 41, "position": 11, "arm": "native5", "kl": 0.07447786629199982, "nll": 4.250097274780273, "top1": 0.0}
+{"kind": "position", "i": 41, "position": 25, "arm": "native5", "kl": 0.33590006828308105, "nll": 2.05582332611084, "top1": 0.0}
+{"kind": "position", "i": 41, "position": 64, "arm": "native5", "kl": 0.09139711409807205, "nll": 4.818134784698486, "top1": 1.0}
+{"kind": "position", "i": 41, "position": 87, "arm": "native5", "kl": 0.18748900294303894, "nll": 1.5749346017837524, "top1": 1.0}
+{"kind": "position", "i": 41, "position": 11, "arm": "native6", "kl": 0.04013165459036827, "nll": 4.043990135192871, "top1": 1.0}
+{"kind": "position", "i": 41, "position": 25, "arm": "native6", "kl": 0.23230963945388794, "nll": 2.556062698364258, "top1": 0.0}
+{"kind": "position", "i": 41, "position": 64, "arm": "native6", "kl": 0.04170641675591469, "nll": 4.819469928741455, "top1": 1.0}
+{"kind": "position", "i": 41, "position": 87, "arm": "native6", "kl": 0.12161542475223541, "nll": 2.0447707176208496, "top1": 0.0}
+{"kind": "position", "i": 41, "position": 11, "arm": "teacher8", "kl": 0.0, "nll": 3.9012575149536133, "top1": 1.0}
+{"kind": "position", "i": 41, "position": 25, "arm": "teacher8", "kl": 0.0, "nll": 2.1548731327056885, "top1": 1.0}
+{"kind": "position", "i": 41, "position": 64, "arm": "teacher8", "kl": 0.0, "nll": 4.617578029632568, "top1": 1.0}
+{"kind": "position", "i": 41, "position": 87, "arm": "teacher8", "kl": 0.0, "nll": 1.8872559070587158, "top1": 1.0}
+{"kind": "position", "i": 41, "position": 11, "arm": "learned_current", "kl": 0.1319873183965683, "nll": 4.297037124633789, "top1": 0.0}
+{"kind": "position", "i": 41, "position": 25, "arm": "learned_current", "kl": 0.5910907983779907, "nll": 2.4474151134490967, "top1": 0.0}
+{"kind": "position", "i": 41, "position": 64, "arm": "learned_current", "kl": 0.13319016993045807, "nll": 5.095059394836426, "top1": 0.0}
+{"kind": "position", "i": 41, "position": 87, "arm": "learned_current", "kl": 0.2953205406665802, "nll": 2.6175549030303955, "top1": 1.0}
+{"kind": "position", "i": 41, "position": 11, "arm": "current_oracle", "kl": 0.07935237884521484, "nll": 4.290193557739258, "top1": 0.0}
+{"kind": "position", "i": 41, "position": 25, "arm": "current_oracle", "kl": 0.2550368905067444, "nll": 2.0186638832092285, "top1": 1.0}
+{"kind": "position", "i": 41, "position": 64, "arm": "current_oracle", "kl": 0.0752178505063057, "nll": 4.954803466796875, "top1": 1.0}
+{"kind": "position", "i": 41, "position": 87, "arm": "current_oracle", "kl": 0.13595077395439148, "nll": 2.072425127029419, "top1": 1.0}
+{"kind": "position", "i": 41, "position": 11, "arm": "training_donor", "kl": 0.24918913841247559, "nll": 4.400147914886475, "top1": 0.0}
+{"kind": "position", "i": 41, "position": 25, "arm": "training_donor", "kl": 1.1649188995361328, "nll": 2.005399227142334, "top1": 0.0}
+{"kind": "position", "i": 41, "position": 64, "arm": "training_donor", "kl": 0.15630078315734863, "nll": 5.04005241394043, "top1": 0.0}
+{"kind": "position", "i": 41, "position": 87, "arm": "training_donor", "kl": 0.6063144207000732, "nll": 3.597456216812134, "top1": 0.0}
+{"kind": "position", "i": 41, "position": 11, "arm": "shuffled_donor", "kl": 0.24468021094799042, "nll": 4.844526767730713, "top1": 0.0}
+{"kind": "position", "i": 41, "position": 25, "arm": "shuffled_donor", "kl": 0.6082878112792969, "nll": 1.8667281866073608, "top1": 0.0}
+{"kind": "position", "i": 41, "position": 64, "arm": "shuffled_donor", "kl": 0.17234060168266296, "nll": 4.977672100067139, "top1": 0.0}
+{"kind": "position", "i": 41, "position": 87, "arm": "shuffled_donor", "kl": 0.45553988218307495, "nll": 3.3693251609802246, "top1": 0.0}
+{"kind": "position", "i": 42, "position": 5, "arm": "native4", "kl": 0.3002164959907532, "nll": 4.0935564041137695, "top1": 0.0}
+{"kind": "position", "i": 42, "position": 28, "arm": "native4", "kl": 0.8177258968353271, "nll": 3.1494832038879395, "top1": 0.0}
+{"kind": "position", "i": 42, "position": 66, "arm": "native4", "kl": 0.09617862850427628, "nll": 2.2657604217529297, "top1": 1.0}
+{"kind": "position", "i": 42, "position": 80, "arm": "native4", "kl": 0.0643223375082016, "nll": 1.7065253257751465, "top1": 0.0}
+{"kind": "position", "i": 42, "position": 5, "arm": "native5", "kl": 0.20170029997825623, "nll": 4.241413116455078, "top1": 0.0}
+{"kind": "position", "i": 42, "position": 28, "arm": "native5", "kl": 0.47356563806533813, "nll": 3.048031806945801, "top1": 0.0}
+{"kind": "position", "i": 42, "position": 66, "arm": "native5", "kl": 0.06540575623512268, "nll": 2.3694679737091064, "top1": 1.0}
+{"kind": "position", "i": 42, "position": 80, "arm": "native5", "kl": 0.025024617090821266, "nll": 1.5655332803726196, "top1": 1.0}
+{"kind": "position", "i": 42, "position": 5, "arm": "native6", "kl": 0.09842844307422638, "nll": 3.7945926189422607, "top1": 0.0}
+{"kind": "position", "i": 42, "position": 28, "arm": "native6", "kl": 0.3300461769104004, "nll": 3.4592063426971436, "top1": 0.0}
+{"kind": "position", "i": 42, "position": 66, "arm": "native6", "kl": 0.050015777349472046, "nll": 2.585793972015381, "top1": 1.0}
+{"kind": "position", "i": 42, "position": 80, "arm": "native6", "kl": 0.015423538163304329, "nll": 1.657848834991455, "top1": 1.0}
+{"kind": "position", "i": 42, "position": 5, "arm": "teacher8", "kl": 0.0, "nll": 3.40230655670166, "top1": 1.0}
+{"kind": "position", "i": 42, "position": 28, "arm": "teacher8", "kl": 0.0, "nll": 2.6829233169555664, "top1": 1.0}
+{"kind": "position", "i": 42, "position": 66, "arm": "teacher8", "kl": 0.0, "nll": 2.682271957397461, "top1": 1.0}
+{"kind": "position", "i": 42, "position": 80, "arm": "teacher8", "kl": 0.0, "nll": 1.5615789890289307, "top1": 1.0}
+{"kind": "position", "i": 42, "position": 5, "arm": "learned_current", "kl": 0.2786475419998169, "nll": 3.3607137203216553, "top1": 0.0}
+{"kind": "position", "i": 42, "position": 28, "arm": "learned_current", "kl": 0.654808521270752, "nll": 3.3140997886657715, "top1": 0.0}
+{"kind": "position", "i": 42, "position": 66, "arm": "learned_current", "kl": 0.11218422651290894, "nll": 2.4921350479125977, "top1": 0.0}
+{"kind": "position", "i": 42, "position": 80, "arm": "learned_current", "kl": 0.06310167908668518, "nll": 1.810491681098938, "top1": 0.0}
+{"kind": "position", "i": 42, "position": 5, "arm": "current_oracle", "kl": 0.11418231576681137, "nll": 3.7083606719970703, "top1": 1.0}
+{"kind": "position", "i": 42, "position": 28, "arm": "current_oracle", "kl": 0.3324170708656311, "nll": 3.2160987854003906, "top1": 1.0}
+{"kind": "position", "i": 42, "position": 66, "arm": "current_oracle", "kl": 0.05494506657123566, "nll": 2.539175510406494, "top1": 1.0}
+{"kind": "position", "i": 42, "position": 80, "arm": "current_oracle", "kl": 0.009630212560296059, "nll": 1.5302307605743408, "top1": 1.0}
+{"kind": "position", "i": 42, "position": 5, "arm": "training_donor", "kl": 0.3810930848121643, "nll": 3.2986621856689453, "top1": 0.0}
+{"kind": "position", "i": 42, "position": 28, "arm": "training_donor", "kl": 0.7058719396591187, "nll": 2.93072247505188, "top1": 1.0}
+{"kind": "position", "i": 42, "position": 66, "arm": "training_donor", "kl": 0.18715091049671173, "nll": 2.422313928604126, "top1": 0.0}
+{"kind": "position", "i": 42, "position": 80, "arm": "training_donor", "kl": 0.23887166380882263, "nll": 3.2549030780792236, "top1": 0.0}
+{"kind": "position", "i": 42, "position": 5, "arm": "shuffled_donor", "kl": 2.017320156097412, "nll": 7.715214729309082, "top1": 0.0}
+{"kind": "position", "i": 42, "position": 28, "arm": "shuffled_donor", "kl": 2.0729501247406006, "nll": 4.944619178771973, "top1": 0.0}
+{"kind": "position", "i": 42, "position": 66, "arm": "shuffled_donor", "kl": 0.16706612706184387, "nll": 2.2961554527282715, "top1": 0.0}
+{"kind": "position", "i": 42, "position": 80, "arm": "shuffled_donor", "kl": 0.4417860507965088, "nll": 1.4606162309646606, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 9, "arm": "native4", "kl": 0.2288130223751068, "nll": 0.9438686966896057, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 41, "arm": "native4", "kl": 0.20261844992637634, "nll": 3.414064884185791, "top1": 0.0}
+{"kind": "position", "i": 43, "position": 63, "arm": "native4", "kl": 0.18413661420345306, "nll": 0.35143494606018066, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 87, "arm": "native4", "kl": 0.041940998286008835, "nll": 0.08556804060935974, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 9, "arm": "native5", "kl": 0.09540174156427383, "nll": 0.7821693420410156, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 41, "arm": "native5", "kl": 0.13153725862503052, "nll": 3.612043619155884, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 63, "arm": "native5", "kl": 0.04864705353975296, "nll": 0.6276953220367432, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 87, "arm": "native5", "kl": 0.012125365436077118, "nll": 0.05786367878317833, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 9, "arm": "native6", "kl": 0.04105646535754204, "nll": 0.6494165658950806, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 41, "arm": "native6", "kl": 0.08705054968595505, "nll": 4.222317695617676, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 63, "arm": "native6", "kl": 0.03466840088367462, "nll": 0.7157773375511169, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 87, "arm": "native6", "kl": 0.0018842098070308566, "nll": 0.034219395369291306, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 9, "arm": "teacher8", "kl": 0.0, "nll": 0.5209183692932129, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 41, "arm": "teacher8", "kl": 0.0, "nll": 3.5763700008392334, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 63, "arm": "teacher8", "kl": 0.0, "nll": 0.6148197650909424, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 87, "arm": "teacher8", "kl": 0.0, "nll": 0.030437642708420753, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 9, "arm": "learned_current", "kl": 0.24782328307628632, "nll": 0.900117039680481, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 41, "arm": "learned_current", "kl": 0.18603764474391937, "nll": 3.4713618755340576, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 63, "arm": "learned_current", "kl": 0.17149382829666138, "nll": 0.4263462424278259, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 87, "arm": "learned_current", "kl": 0.0180314090102911, "nll": 0.055652838200330734, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 9, "arm": "current_oracle", "kl": 0.052970174700021744, "nll": 0.5469223856925964, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 41, "arm": "current_oracle", "kl": 0.05417198687791824, "nll": 3.387671947479248, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 63, "arm": "current_oracle", "kl": 0.06649693846702576, "nll": 0.5999739170074463, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 87, "arm": "current_oracle", "kl": 0.007640165276825428, "nll": 0.03826390579342842, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 9, "arm": "training_donor", "kl": 0.21612893044948578, "nll": 0.880566418170929, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 41, "arm": "training_donor", "kl": 0.4304995536804199, "nll": 4.07851505279541, "top1": 0.0}
+{"kind": "position", "i": 43, "position": 63, "arm": "training_donor", "kl": 0.13411173224449158, "nll": 0.49118560552597046, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 87, "arm": "training_donor", "kl": 0.02386864461004734, "nll": 0.043970752507448196, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 9, "arm": "shuffled_donor", "kl": 0.22502011060714722, "nll": 0.9513669610023499, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 41, "arm": "shuffled_donor", "kl": 0.9998753070831299, "nll": 4.3071417808532715, "top1": 0.0}
+{"kind": "position", "i": 43, "position": 63, "arm": "shuffled_donor", "kl": 0.175577774643898, "nll": 0.4487774670124054, "top1": 1.0}
+{"kind": "position", "i": 43, "position": 87, "arm": "shuffled_donor", "kl": 0.08429760485887527, "nll": 0.13963286578655243, "top1": 1.0}
+{"kind": "position", "i": 44, "position": 22, "arm": "native4", "kl": 0.13380774855613708, "nll": 0.8696407675743103, "top1": 1.0}
+{"kind": "position", "i": 44, "position": 38, "arm": "native4", "kl": 0.4206241965293884, "nll": 2.4910695552825928, "top1": 0.0}
+{"kind": "position", "i": 44, "position": 51, "arm": "native4", "kl": 0.4123956263065338, "nll": 1.750256061553955, "top1": 0.0}
+{"kind": "position", "i": 44, "position": 83, "arm": "native4", "kl": 0.4071297347545624, "nll": 0.43819814920425415, "top1": 1.0}
+{"kind": "position", "i": 44, "position": 22, "arm": "native5", "kl": 0.14666831493377686, "nll": 1.0274311304092407, "top1": 1.0}
+{"kind": "position", "i": 44, "position": 38, "arm": "native5", "kl": 0.274433970451355, "nll": 2.7081871032714844, "top1": 0.0}
+{"kind": "position", "i": 44, "position": 51, "arm": "native5", "kl": 0.29478582739830017, "nll": 1.4560619592666626, "top1": 1.0}
+{"kind": "position", "i": 44, "position": 83, "arm": "native5", "kl": 0.218841090798378, "nll": 0.5315690636634827, "top1": 1.0}
+{"kind": "position", "i": 44, "position": 22, "arm": "native6", "kl": 0.06379037350416183, "nll": 0.9766161441802979, "top1": 1.0}
+{"kind": "position", "i": 44, "position": 38, "arm": "native6", "kl": 0.1403387188911438, "nll": 2.7492663860321045, "top1": 0.0}
+{"kind": "position", "i": 44, "position": 51, "arm": "native6", "kl": 0.06192277744412422, "nll": 0.9895543456077576, "top1": 1.0}
+{"kind": "position", "i": 44, "position": 83, "arm": "native6", "kl": 0.026666536927223206, "nll": 0.599309504032135, "top1": 1.0}
+{"kind": "position", "i": 44, "position": 22, "arm": "teacher8", "kl": 0.0, "nll": 0.8244326114654541, "top1": 1.0}
+{"kind": "position", "i": 44, "position": 38, "arm": "teacher8", "kl": 0.0, "nll": 2.659083843231201, "top1": 1.0}
+{"kind": "position", "i": 44, "position": 51, "arm": "teacher8", "kl": 0.0, "nll": 0.850074052810669, "top1": 1.0}
+{"kind": "position", "i": 44, "position": 83, "arm": "teacher8", "kl": 0.0, "nll": 0.6119450330734253, "top1": 1.0}
+{"kind": "position", "i": 44, "position": 22, "arm": "learned_current", "kl": 0.1522214263677597, "nll": 0.9819111227989197, "top1": 1.0}
+{"kind": "position", "i": 44, "position": 38, "arm": "learned_current", "kl": 0.37289777398109436, "nll": 3.275540351867676, "top1": 0.0}
+{"kind": "position", "i": 44, "position": 51, "arm": "learned_current", "kl": 0.3283025622367859, "nll": 1.5028787851333618, "top1": 1.0}
+{"kind": "position", "i": 44, "position": 83, "arm": "learned_current", "kl": 0.44185906648635864, "nll": 0.4457733929157257, "top1": 1.0}
+{"kind": "position", "i": 44, "position": 22, "arm": "current_oracle", "kl": 0.07824966311454773, "nll": 0.836990237236023, "top1": 1.0}
+{"kind": "position", "i": 44, "position": 38, "arm": "current_oracle", "kl": 0.1608107089996338, "nll": 2.837899684906006, "top1": 1.0}
+{"kind": "position", "i": 44, "position": 51, "arm": "current_oracle", "kl": 0.1060476303100586, "nll": 0.8353687524795532, "top1": 1.0}
+{"kind": "position", "i": 44, "position": 83, "arm": "current_oracle", "kl": 0.1948990523815155, "nll": 0.480628103017807, "top1": 1.0}
+{"kind": "position", "i": 44, "position": 22, "arm": "training_donor", "kl": 0.3626413941383362, "nll": 0.9202719330787659, "top1": 1.0}
+{"kind": "position", "i": 44, "position": 38, "arm": "training_donor", "kl": 0.3044116497039795, "nll": 2.702733278274536, "top1": 0.0}
+{"kind": "position", "i": 44, "position": 51, "arm": "training_donor", "kl": 0.40460699796676636, "nll": 1.4311960935592651, "top1": 1.0}
+{"kind": "position", "i": 44, "position": 83, "arm": "training_donor", "kl": 0.7849136590957642, "nll": 0.3030875325202942, "top1": 1.0}
+{"kind": "position", "i": 44, "position": 22, "arm": "shuffled_donor", "kl": 0.20513293147087097, "nll": 0.9597049951553345, "top1": 1.0}
+{"kind": "position", "i": 44, "position": 38, "arm": "shuffled_donor", "kl": 0.3346218764781952, "nll": 2.61297345161438, "top1": 0.0}
+{"kind": "position", "i": 44, "position": 51, "arm": "shuffled_donor", "kl": 0.6079816818237305, "nll": 2.116891622543335, "top1": 0.0}
+{"kind": "position", "i": 44, "position": 83, "arm": "shuffled_donor", "kl": 0.40056782960891724, "nll": 0.48768350481987, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 4, "arm": "native4", "kl": 0.19221024215221405, "nll": 4.940163612365723, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 43, "arm": "native4", "kl": 0.2812024652957916, "nll": 0.02305290289223194, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 49, "arm": "native4", "kl": 0.4284973740577698, "nll": 1.7029318809509277, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 84, "arm": "native4", "kl": 0.392410546541214, "nll": 1.1705321073532104, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 4, "arm": "native5", "kl": 0.10097159445285797, "nll": 5.7024827003479, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 43, "arm": "native5", "kl": 0.10871628671884537, "nll": 0.06646376848220825, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 49, "arm": "native5", "kl": 0.4147721230983734, "nll": 1.5921368598937988, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 84, "arm": "native5", "kl": 0.5791043639183044, "nll": 1.3389921188354492, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 4, "arm": "native6", "kl": 0.09936180710792542, "nll": 6.029962539672852, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 43, "arm": "native6", "kl": 0.059939462691545486, "nll": 0.07838869839906693, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 49, "arm": "native6", "kl": 0.1792733371257782, "nll": 1.5271097421646118, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 84, "arm": "native6", "kl": 0.5744606852531433, "nll": 1.3444907665252686, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 4, "arm": "teacher8", "kl": 0.0, "nll": 5.9878435134887695, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 43, "arm": "teacher8", "kl": 0.0, "nll": 0.16804811358451843, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 49, "arm": "teacher8", "kl": 0.0, "nll": 1.5428597927093506, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 84, "arm": "teacher8", "kl": 0.0, "nll": 1.3096235990524292, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 4, "arm": "learned_current", "kl": 0.20199237763881683, "nll": 4.480379581451416, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 43, "arm": "learned_current", "kl": 0.28499636054039, "nll": 0.024375034496188164, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 49, "arm": "learned_current", "kl": 0.4463919401168823, "nll": 1.734560489654541, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 84, "arm": "learned_current", "kl": 0.39647039771080017, "nll": 1.0827226638793945, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 4, "arm": "current_oracle", "kl": 0.08330847322940826, "nll": 4.5983052253723145, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 43, "arm": "current_oracle", "kl": 0.04901423305273056, "nll": 0.16744260489940643, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 49, "arm": "current_oracle", "kl": 0.17256292700767517, "nll": 1.678114652633667, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 84, "arm": "current_oracle", "kl": 0.08785587549209595, "nll": 1.2780742645263672, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 4, "arm": "training_donor", "kl": 0.20734301209449768, "nll": 4.4239277839660645, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 43, "arm": "training_donor", "kl": 0.523238480091095, "nll": 0.6601925492286682, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 49, "arm": "training_donor", "kl": 0.9252176284790039, "nll": 1.483024001121521, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 84, "arm": "training_donor", "kl": 0.23531270027160645, "nll": 1.4647027254104614, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 4, "arm": "shuffled_donor", "kl": 0.8911924362182617, "nll": 4.711348056793213, "top1": 0.0}
+{"kind": "position", "i": 45, "position": 43, "arm": "shuffled_donor", "kl": 0.28143513202667236, "nll": 0.07741595804691315, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 49, "arm": "shuffled_donor", "kl": 0.5561606884002686, "nll": 1.8094160556793213, "top1": 1.0}
+{"kind": "position", "i": 45, "position": 84, "arm": "shuffled_donor", "kl": 0.40996333956718445, "nll": 1.2293620109558105, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 19, "arm": "native4", "kl": 0.13678811490535736, "nll": 4.825092315673828, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 39, "arm": "native4", "kl": 0.22715651988983154, "nll": 0.9075813889503479, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 60, "arm": "native4", "kl": 0.009802856482565403, "nll": 0.016284778714179993, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 78, "arm": "native4", "kl": 0.48398321866989136, "nll": 3.2956290245056152, "top1": 0.0}
+{"kind": "position", "i": 46, "position": 19, "arm": "native5", "kl": 0.09222143888473511, "nll": 4.8671650886535645, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 39, "arm": "native5", "kl": 0.18128114938735962, "nll": 0.7350983619689941, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 60, "arm": "native5", "kl": 0.0012778801610693336, "nll": 0.003243901301175356, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 78, "arm": "native5", "kl": 0.11385799944400787, "nll": 2.8532190322875977, "top1": 0.0}
+{"kind": "position", "i": 46, "position": 19, "arm": "native6", "kl": 0.054210465401411057, "nll": 4.807633399963379, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 39, "arm": "native6", "kl": 0.1347244828939438, "nll": 0.7061721682548523, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 60, "arm": "native6", "kl": 0.001076659420505166, "nll": 0.0049157715402543545, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 78, "arm": "native6", "kl": 0.09744399785995483, "nll": 2.536445140838623, "top1": 0.0}
+{"kind": "position", "i": 46, "position": 19, "arm": "teacher8", "kl": 0.0, "nll": 4.228555679321289, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 39, "arm": "teacher8", "kl": 0.0, "nll": 1.0766302347183228, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 60, "arm": "teacher8", "kl": 0.0, "nll": 0.0030353444162756205, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 78, "arm": "teacher8", "kl": 0.0, "nll": 2.50244402885437, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 19, "arm": "learned_current", "kl": 0.15527427196502686, "nll": 4.412324905395508, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 39, "arm": "learned_current", "kl": 0.23561322689056396, "nll": 0.9075341820716858, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 60, "arm": "learned_current", "kl": 0.014296679757535458, "nll": 0.020847948268055916, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 78, "arm": "learned_current", "kl": 0.38960498571395874, "nll": 3.069340705871582, "top1": 0.0}
+{"kind": "position", "i": 46, "position": 19, "arm": "current_oracle", "kl": 0.05776044726371765, "nll": 4.206060409545898, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 39, "arm": "current_oracle", "kl": 0.12520869076251984, "nll": 1.0630035400390625, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 60, "arm": "current_oracle", "kl": 0.0015812241472303867, "nll": 0.0027847816236317158, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 78, "arm": "current_oracle", "kl": 0.1158004179596901, "nll": 2.629363775253296, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 19, "arm": "training_donor", "kl": 0.18196022510528564, "nll": 4.421371936798096, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 39, "arm": "training_donor", "kl": 0.32490119338035583, "nll": 1.0258309841156006, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 60, "arm": "training_donor", "kl": 0.006031549535691738, "nll": 0.007735416758805513, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 78, "arm": "training_donor", "kl": 0.5467615127563477, "nll": 3.430640459060669, "top1": 0.0}
+{"kind": "position", "i": 46, "position": 19, "arm": "shuffled_donor", "kl": 0.42089107632637024, "nll": 5.826211929321289, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 39, "arm": "shuffled_donor", "kl": 0.2184956669807434, "nll": 0.7988055348396301, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 60, "arm": "shuffled_donor", "kl": 0.06326448172330856, "nll": 0.07391152530908585, "top1": 1.0}
+{"kind": "position", "i": 46, "position": 78, "arm": "shuffled_donor", "kl": 0.5126510858535767, "nll": 3.018507957458496, "top1": 0.0}
+{"kind": "position", "i": 47, "position": 23, "arm": "native4", "kl": 0.44452914595603943, "nll": 1.596465826034546, "top1": 1.0}
+{"kind": "position", "i": 47, "position": 40, "arm": "native4", "kl": 1.0290553569793701, "nll": 1.1584773063659668, "top1": 1.0}
+{"kind": "position", "i": 47, "position": 48, "arm": "native4", "kl": 0.2780407965183258, "nll": 8.159975051879883, "top1": 0.0}
+{"kind": "position", "i": 47, "position": 88, "arm": "native4", "kl": 0.09080041944980621, "nll": 0.9354913234710693, "top1": 1.0}
+{"kind": "position", "i": 47, "position": 23, "arm": "native5", "kl": 0.21525000035762787, "nll": 1.2666605710983276, "top1": 1.0}
+{"kind": "position", "i": 47, "position": 40, "arm": "native5", "kl": 0.6832725405693054, "nll": 0.8936047554016113, "top1": 1.0}
+{"kind": "position", "i": 47, "position": 48, "arm": "native5", "kl": 0.2207339107990265, "nll": 6.463545322418213, "top1": 0.0}
+{"kind": "position", "i": 47, "position": 88, "arm": "native5", "kl": 0.08771367371082306, "nll": 1.1453875303268433, "top1": 1.0}
+{"kind": "position", "i": 47, "position": 23, "arm": "native6", "kl": 0.0772985965013504, "nll": 0.9069399237632751, "top1": 1.0}
+{"kind": "position", "i": 47, "position": 40, "arm": "native6", "kl": 0.5549386143684387, "nll": 0.8002718091011047, "top1": 1.0}
+{"kind": "position", "i": 47, "position": 48, "arm": "native6", "kl": 0.1067512109875679, "nll": 7.372671604156494, "top1": 1.0}
+{"kind": "position", "i": 47, "position": 88, "arm": "native6", "kl": 0.08818916976451874, "nll": 0.913856565952301, "top1": 0.0}
+{"kind": "position", "i": 47, "position": 23, "arm": "teacher8", "kl": 0.0, "nll": 0.6034373044967651, "top1": 1.0}
+{"kind": "position", "i": 47, "position": 40, "arm": "teacher8", "kl": 0.0, "nll": 0.07565753906965256, "top1": 1.0}
+{"kind": "position", "i": 47, "position": 48, "arm": "teacher8", "kl": 0.0, "nll": 7.718536853790283, "top1": 1.0}
+{"kind": "position", "i": 47, "position": 88, "arm": "teacher8", "kl": 0.0, "nll": 0.9381566047668457, "top1": 1.0}
+{"kind": "position", "i": 47, "position": 23, "arm": "learned_current", "kl": 0.5245696902275085, "nll": 1.7483046054840088, "top1": 0.0}
+{"kind": "position", "i": 47, "position": 40, "arm": "learned_current", "kl": 0.18097804486751556, "nll": 0.27807265520095825, "top1": 1.0}
+{"kind": "position", "i": 47, "position": 48, "arm": "learned_current", "kl": 0.2860172986984253, "nll": 7.72939395904541, "top1": 0.0}
+{"kind": "position", "i": 47, "position": 88, "arm": "learned_current", "kl": 0.09359129518270493, "nll": 0.6645311713218689, "top1": 0.0}
+{"kind": "position", "i": 47, "position": 23, "arm": "current_oracle", "kl": 0.1075289398431778, "nll": 0.5210093259811401, "top1": 1.0}
+{"kind": "position", "i": 47, "position": 40, "arm": "current_oracle", "kl": 0.01741650141775608, "nll": 0.09926757961511612, "top1": 1.0}
+{"kind": "position", "i": 47, "position": 48, "arm": "current_oracle", "kl": 0.1732141375541687, "nll": 7.2130255699157715, "top1": 1.0}
+{"kind": "position", "i": 47, "position": 88, "arm": "current_oracle", "kl": 0.042511362582445145, "nll": 0.962626576423645, "top1": 1.0}
+{"kind": "position", "i": 47, "position": 23, "arm": "training_donor", "kl": 0.6249597072601318, "nll": 1.8920626640319824, "top1": 0.0}
+{"kind": "position", "i": 47, "position": 40, "arm": "training_donor", "kl": 3.897550344467163, "nll": 4.088662624359131, "top1": 0.0}
+{"kind": "position", "i": 47, "position": 48, "arm": "training_donor", "kl": 0.564731240272522, "nll": 9.183696746826172, "top1": 0.0}
+{"kind": "position", "i": 47, "position": 88, "arm": "training_donor", "kl": 0.08925989270210266, "nll": 1.0867819786071777, "top1": 1.0}
+{"kind": "position", "i": 47, "position": 23, "arm": "shuffled_donor", "kl": 1.2575132846832275, "nll": 2.8186609745025635, "top1": 0.0}
+{"kind": "position", "i": 47, "position": 40, "arm": "shuffled_donor", "kl": 0.5503315925598145, "nll": 0.6606140732765198, "top1": 1.0}
+{"kind": "position", "i": 47, "position": 48, "arm": "shuffled_donor", "kl": 0.46569159626960754, "nll": 7.806917667388916, "top1": 0.0}
+{"kind": "position", "i": 47, "position": 88, "arm": "shuffled_donor", "kl": 0.09836798906326294, "nll": 1.2029863595962524, "top1": 1.0}
+{"kind": "article", "i": 32, "arm": "native4", "kl": 0.2138646189123392, "nll": 4.988561570644379, "top1": 0.5}
+{"kind": "article", "i": 32, "arm": "native5", "kl": 0.1025174530223012, "nll": 4.831688582897186, "top1": 0.25}
+{"kind": "article", "i": 32, "arm": "native6", "kl": 0.046791364438831806, "nll": 4.674237310886383, "top1": 0.25}
+{"kind": "article", "i": 32, "arm": "teacher8", "kl": 0.0, "nll": 4.368296653032303, "top1": 1.0}
+{"kind": "article", "i": 32, "arm": "learned_current", "kl": 0.2432718463242054, "nll": 5.016219735145569, "top1": 0.25}
+{"kind": "article", "i": 32, "arm": "current_oracle", "kl": 0.04981894604861736, "nll": 4.797688961029053, "top1": 0.75}
+{"kind": "article", "i": 32, "arm": "training_donor", "kl": 0.2298407480120659, "nll": 5.046237021684647, "top1": 0.5}
+{"kind": "article", "i": 32, "arm": "shuffled_donor", "kl": 0.41546184569597244, "nll": 4.871877491474152, "top1": 0.25}
+{"kind": "article", "i": 33, "arm": "native4", "kl": 0.5243801288306713, "nll": 3.7889598608016968, "top1": 0.5}
+{"kind": "article", "i": 33, "arm": "native5", "kl": 0.2370319403707981, "nll": 3.553217113018036, "top1": 1.0}
+{"kind": "article", "i": 33, "arm": "native6", "kl": 0.09403183124959469, "nll": 3.4660786986351013, "top1": 0.75}
+{"kind": "article", "i": 33, "arm": "teacher8", "kl": 0.0, "nll": 3.4960884153842926, "top1": 1.0}
+{"kind": "article", "i": 33, "arm": "learned_current", "kl": 0.6116484887897968, "nll": 3.8255437910556793, "top1": 0.5}
+{"kind": "article", "i": 33, "arm": "current_oracle", "kl": 0.16336414590477943, "nll": 4.0347650796175, "top1": 0.75}
+{"kind": "article", "i": 33, "arm": "training_donor", "kl": 1.48310093767941, "nll": 5.8591015338897705, "top1": 0.25}
+{"kind": "article", "i": 33, "arm": "shuffled_donor", "kl": 1.3176288157701492, "nll": 3.9225319921970367, "top1": 0.5}
+{"kind": "article", "i": 34, "arm": "native4", "kl": 0.5013791099190712, "nll": 4.465319037437439, "top1": 0.5}
+{"kind": "article", "i": 34, "arm": "native5", "kl": 0.26012787502259016, "nll": 4.514918327331543, "top1": 0.5}
+{"kind": "article", "i": 34, "arm": "native6", "kl": 0.15781622286885977, "nll": 4.575754225254059, "top1": 0.75}
+{"kind": "article", "i": 34, "arm": "teacher8", "kl": 0.0, "nll": 4.217642098665237, "top1": 1.0}
+{"kind": "article", "i": 34, "arm": "learned_current", "kl": 0.46268660202622414, "nll": 4.4254239201545715, "top1": 0.25}
+{"kind": "article", "i": 34, "arm": "current_oracle", "kl": 0.18989104125648737, "nll": 4.30955097079277, "top1": 0.75}
+{"kind": "article", "i": 34, "arm": "training_donor", "kl": 0.8000711873173714, "nll": 4.9286207258701324, "top1": 0.25}
+{"kind": "article", "i": 34, "arm": "shuffled_donor", "kl": 0.6112959943711758, "nll": 4.2944804430007935, "top1": 0.5}
+{"kind": "article", "i": 35, "arm": "native4", "kl": 0.43819738551974297, "nll": 3.919838607311249, "top1": 0.25}
+{"kind": "article", "i": 35, "arm": "native5", "kl": 0.1999462991952896, "nll": 3.086710035800934, "top1": 0.75}
+{"kind": "article", "i": 35, "arm": "native6", "kl": 0.08451077621430159, "nll": 2.7388176321983337, "top1": 0.75}
+{"kind": "article", "i": 35, "arm": "teacher8", "kl": 0.0, "nll": 2.6218330562114716, "top1": 1.0}
+{"kind": "article", "i": 35, "arm": "learned_current", "kl": 0.41902508586645126, "nll": 3.899966239929199, "top1": 0.5}
+{"kind": "article", "i": 35, "arm": "current_oracle", "kl": 0.14469343796372414, "nll": 2.693669855594635, "top1": 1.0}
+{"kind": "article", "i": 35, "arm": "training_donor", "kl": 0.5659044682979584, "nll": 3.9842852354049683, "top1": 0.25}
+{"kind": "article", "i": 35, "arm": "shuffled_donor", "kl": 0.5832254439592361, "nll": 3.2730832695961, "top1": 0.5}
+{"kind": "article", "i": 36, "arm": "native4", "kl": 0.16141766728833318, "nll": 3.7447956872638315, "top1": 1.0}
+{"kind": "article", "i": 36, "arm": "native5", "kl": 0.11739114369265735, "nll": 3.178397005307488, "top1": 1.0}
+{"kind": "article", "i": 36, "arm": "native6", "kl": 0.0945699221920222, "nll": 2.8637463059276342, "top1": 1.0}
+{"kind": "article", "i": 36, "arm": "teacher8", "kl": 0.0, "nll": 3.077452692668885, "top1": 1.0}
+{"kind": "article", "i": 36, "arm": "learned_current", "kl": 0.17362435592804104, "nll": 3.6898766302037984, "top1": 1.0}
+{"kind": "article", "i": 36, "arm": "current_oracle", "kl": 0.08674949515261687, "nll": 3.3670738572254777, "top1": 1.0}
+{"kind": "article", "i": 36, "arm": "training_donor", "kl": 0.20351857924833894, "nll": 3.9248233581893146, "top1": 1.0}
+{"kind": "article", "i": 36, "arm": "shuffled_donor", "kl": 0.2844735998660326, "nll": 2.856436252593994, "top1": 1.0}
+{"kind": "article", "i": 37, "arm": "native4", "kl": 0.28790830122306943, "nll": 1.964409299660474, "top1": 0.75}
+{"kind": "article", "i": 37, "arm": "native5", "kl": 0.1992550769355148, "nll": 2.0551743721589446, "top1": 0.75}
+{"kind": "article", "i": 37, "arm": "native6", "kl": 0.09474151575705037, "nll": 2.137297920882702, "top1": 0.75}
+{"kind": "article", "i": 37, "arm": "teacher8", "kl": 0.0, "nll": 2.119448888115585, "top1": 1.0}
+{"kind": "article", "i": 37, "arm": "learned_current", "kl": 0.32660818938165903, "nll": 2.011938074603677, "top1": 0.5}
+{"kind": "article", "i": 37, "arm": "current_oracle", "kl": 0.10944736358942464, "nll": 2.295904661528766, "top1": 1.0}
+{"kind": "article", "i": 37, "arm": "training_donor", "kl": 0.4631685893982649, "nll": 2.520111756399274, "top1": 0.5}
+{"kind": "article", "i": 37, "arm": "shuffled_donor", "kl": 0.6405718652531505, "nll": 3.110548213124275, "top1": 0.5}
+{"kind": "article", "i": 38, "arm": "native4", "kl": 0.3355347968172282, "nll": 3.866846497170627, "top1": 0.75}
+{"kind": "article", "i": 38, "arm": "native5", "kl": 0.16762669198215008, "nll": 3.3383492892608047, "top1": 1.0}
+{"kind": "article", "i": 38, "arm": "native6", "kl": 0.08257949783001095, "nll": 3.2832838082686067, "top1": 1.0}
+{"kind": "article", "i": 38, "arm": "teacher8", "kl": 0.0, "nll": 2.955955784767866, "top1": 1.0}
+{"kind": "article", "i": 38, "arm": "learned_current", "kl": 0.31259745662100613, "nll": 3.650087776593864, "top1": 0.5}
+{"kind": "article", "i": 38, "arm": "current_oracle", "kl": 0.11124111956451088, "nll": 3.056340930983424, "top1": 1.0}
+{"kind": "article", "i": 38, "arm": "training_donor", "kl": 0.28760544932447374, "nll": 3.398397073149681, "top1": 0.75}
+{"kind": "article", "i": 38, "arm": "shuffled_donor", "kl": 0.6259304974228144, "nll": 4.804535294882953, "top1": 1.0}
+{"kind": "article", "i": 39, "arm": "native4", "kl": 0.4421444069594145, "nll": 2.0797831788659096, "top1": 1.0}
+{"kind": "article", "i": 39, "arm": "native5", "kl": 0.18077377043664455, "nll": 1.2196359038352966, "top1": 1.0}
+{"kind": "article", "i": 39, "arm": "native6", "kl": 0.05383509863168001, "nll": 0.9217090122401714, "top1": 1.0}
+{"kind": "article", "i": 39, "arm": "teacher8", "kl": 0.0, "nll": 0.8633620962500572, "top1": 1.0}
+{"kind": "article", "i": 39, "arm": "learned_current", "kl": 0.5181055031716824, "nll": 2.082651238888502, "top1": 1.0}
+{"kind": "article", "i": 39, "arm": "current_oracle", "kl": 0.1386133898049593, "nll": 1.1857141256332397, "top1": 1.0}
+{"kind": "article", "i": 39, "arm": "training_donor", "kl": 0.6699983701109886, "nll": 2.3670136630535126, "top1": 0.75}
+{"kind": "article", "i": 39, "arm": "shuffled_donor", "kl": 0.9015285708010197, "nll": 2.5152232125401497, "top1": 0.75}
+{"kind": "article", "i": 40, "arm": "native4", "kl": 0.4459716007113457, "nll": 6.311000823974609, "top1": 0.25}
+{"kind": "article", "i": 40, "arm": "native5", "kl": 0.28723282366991043, "nll": 6.166755855083466, "top1": 0.0}
+{"kind": "article", "i": 40, "arm": "native6", "kl": 0.20239689573645592, "nll": 6.318718492984772, "top1": 0.5}
+{"kind": "article", "i": 40, "arm": "teacher8", "kl": 0.0, "nll": 6.205701172351837, "top1": 1.0}
+{"kind": "article", "i": 40, "arm": "learned_current", "kl": 0.43748709559440613, "nll": 6.329583823680878, "top1": 0.25}
+{"kind": "article", "i": 40, "arm": "current_oracle", "kl": 0.17089293524622917, "nll": 5.834764003753662, "top1": 0.75}
+{"kind": "article", "i": 40, "arm": "training_donor", "kl": 0.6855932101607323, "nll": 6.595452547073364, "top1": 0.0}
+{"kind": "article", "i": 40, "arm": "shuffled_donor", "kl": 0.6760498881340027, "nll": 6.462251901626587, "top1": 0.25}
+{"kind": "article", "i": 41, "arm": "native4", "kl": 0.28681693226099014, "nll": 3.365612655878067, "top1": 0.25}
+{"kind": "article", "i": 41, "arm": "native5", "kl": 0.17231601290404797, "nll": 3.174747496843338, "top1": 0.5}
+{"kind": "article", "i": 41, "arm": "native6", "kl": 0.10894078388810158, "nll": 3.3660733699798584, "top1": 0.5}
+{"kind": "article", "i": 41, "arm": "teacher8", "kl": 0.0, "nll": 3.1402411460876465, "top1": 1.0}
+{"kind": "article", "i": 41, "arm": "learned_current", "kl": 0.2878972068428993, "nll": 3.6142666339874268, "top1": 0.25}
+{"kind": "article", "i": 41, "arm": "current_oracle", "kl": 0.1363894734531641, "nll": 3.334021508693695, "top1": 0.75}
+{"kind": "article", "i": 41, "arm": "training_donor", "kl": 0.5441808104515076, "nll": 3.760763943195343, "top1": 0.0}
+{"kind": "article", "i": 41, "arm": "shuffled_donor", "kl": 0.3702121265232563, "nll": 3.7645630538463593, "top1": 0.0}
+{"kind": "article", "i": 42, "arm": "native4", "kl": 0.31961083970963955, "nll": 2.8038313388824463, "top1": 0.25}
+{"kind": "article", "i": 42, "arm": "native5", "kl": 0.19142407784238458, "nll": 2.8061115443706512, "top1": 0.5}
+{"kind": "article", "i": 42, "arm": "native6", "kl": 0.12347848387435079, "nll": 2.87436044216156, "top1": 0.5}
+{"kind": "article", "i": 42, "arm": "teacher8", "kl": 0.0, "nll": 2.5822702050209045, "top1": 1.0}
+{"kind": "article", "i": 42, "arm": "learned_current", "kl": 0.27718549221754074, "nll": 2.7443600594997406, "top1": 0.0}
+{"kind": "article", "i": 42, "arm": "current_oracle", "kl": 0.12779366644099355, "nll": 2.748466432094574, "top1": 1.0}
+{"kind": "article", "i": 42, "arm": "training_donor", "kl": 0.37824689969420433, "nll": 2.9766504168510437, "top1": 0.25}
+{"kind": "article", "i": 42, "arm": "shuffled_donor", "kl": 1.1747806146740913, "nll": 4.104151397943497, "top1": 0.25}
+{"kind": "article", "i": 43, "arm": "native4", "kl": 0.16437727119773626, "nll": 1.1987341418862343, "top1": 0.75}
+{"kind": "article", "i": 43, "arm": "native5", "kl": 0.07192785479128361, "nll": 1.2699429905042052, "top1": 1.0}
+{"kind": "article", "i": 43, "arm": "native6", "kl": 0.04116490643355064, "nll": 1.4054327486082911, "top1": 1.0}
+{"kind": "article", "i": 43, "arm": "teacher8", "kl": 0.0, "nll": 1.1856364444829524, "top1": 1.0}
+{"kind": "article", "i": 43, "arm": "learned_current", "kl": 0.15584654128178954, "nll": 1.2133694989606738, "top1": 1.0}
+{"kind": "article", "i": 43, "arm": "current_oracle", "kl": 0.04531981633044779, "nll": 1.1432080389931798, "top1": 1.0}
+{"kind": "article", "i": 43, "arm": "training_donor", "kl": 0.20115221524611115, "nll": 1.3735594572499394, "top1": 0.75}
+{"kind": "article", "i": 43, "arm": "shuffled_donor", "kl": 0.3711926992982626, "nll": 1.4617297686636448, "top1": 0.75}
+{"kind": "article", "i": 44, "arm": "native4", "kl": 0.3434893265366554, "nll": 1.387291133403778, "top1": 0.5}
+{"kind": "article", "i": 44, "arm": "native5", "kl": 0.2336823008954525, "nll": 1.4308123141527176, "top1": 0.75}
+{"kind": "article", "i": 44, "arm": "native6", "kl": 0.07317960169166327, "nll": 1.3286865949630737, "top1": 0.75}
+{"kind": "article", "i": 44, "arm": "teacher8", "kl": 0.0, "nll": 1.2363838851451874, "top1": 1.0}
+{"kind": "article", "i": 44, "arm": "learned_current", "kl": 0.32382020726799965, "nll": 1.5515259131789207, "top1": 0.75}
+{"kind": "article", "i": 44, "arm": "current_oracle", "kl": 0.1350017637014389, "nll": 1.2477216944098473, "top1": 1.0}
+{"kind": "article", "i": 44, "arm": "training_donor", "kl": 0.46414342522621155, "nll": 1.3393222093582153, "top1": 0.75}
+{"kind": "article", "i": 44, "arm": "shuffled_donor", "kl": 0.38707607984542847, "nll": 1.5443133935332298, "top1": 0.5}
+{"kind": "article", "i": 45, "arm": "native4", "kl": 0.32358015701174736, "nll": 1.9591701258905232, "top1": 1.0}
+{"kind": "article", "i": 45, "arm": "native5", "kl": 0.3008910920470953, "nll": 2.175018861889839, "top1": 1.0}
+{"kind": "article", "i": 45, "arm": "native6", "kl": 0.2282588230445981, "nll": 2.2449879366904497, "top1": 1.0}
+{"kind": "article", "i": 45, "arm": "teacher8", "kl": 0.0, "nll": 2.252093754708767, "top1": 1.0}
+{"kind": "article", "i": 45, "arm": "learned_current", "kl": 0.33246276900172234, "nll": 1.830509442370385, "top1": 1.0}
+{"kind": "article", "i": 45, "arm": "current_oracle", "kl": 0.09818537719547749, "nll": 1.9304841868579388, "top1": 1.0}
+{"kind": "article", "i": 45, "arm": "training_donor", "kl": 0.47277795523405075, "nll": 2.0079617649316788, "top1": 1.0}
+{"kind": "article", "i": 45, "arm": "shuffled_donor", "kl": 0.5346878990530968, "nll": 1.9568855203688145, "top1": 0.75}
+{"kind": "article", "i": 46, "arm": "native4", "kl": 0.21443267748691142, "nll": 2.261146876960993, "top1": 0.75}
+{"kind": "article", "i": 46, "arm": "native5", "kl": 0.09715961696929298, "nll": 2.114681596052833, "top1": 0.75}
+{"kind": "article", "i": 46, "arm": "native6", "kl": 0.07186390139395371, "nll": 2.013791620149277, "top1": 0.75}
+{"kind": "article", "i": 46, "arm": "teacher8", "kl": 0.0, "nll": 1.9526663218275644, "top1": 1.0}
+{"kind": "article", "i": 46, "arm": "learned_current", "kl": 0.19869729108177125, "nll": 2.102511935401708, "top1": 0.75}
+{"kind": "article", "i": 46, "arm": "current_oracle", "kl": 0.07508769503328949, "nll": 1.9753031266154721, "top1": 1.0}
+{"kind": "article", "i": 46, "arm": "training_donor", "kl": 0.2649136201944202, "nll": 2.2213946991832927, "top1": 0.75}
+{"kind": "article", "i": 46, "arm": "shuffled_donor", "kl": 0.3038255777209997, "nll": 2.4293592367321253, "top1": 0.75}
+{"kind": "article", "i": 47, "arm": "native4", "kl": 0.4606064297258854, "nll": 2.962602376937866, "top1": 0.75}
+{"kind": "article", "i": 47, "arm": "native5", "kl": 0.3017425313591957, "nll": 2.442299544811249, "top1": 0.75}
+{"kind": "article", "i": 47, "arm": "native6", "kl": 0.20679439790546894, "nll": 2.4984349757432938, "top1": 0.75}
+{"kind": "article", "i": 47, "arm": "teacher8", "kl": 0.0, "nll": 2.3339470755308867, "top1": 1.0}
+{"kind": "article", "i": 47, "arm": "learned_current", "kl": 0.2712890822440386, "nll": 2.6050755977630615, "top1": 0.25}
+{"kind": "article", "i": 47, "arm": "current_oracle", "kl": 0.08516773534938693, "nll": 2.198982262983918, "top1": 1.0}
+{"kind": "article", "i": 47, "arm": "training_donor", "kl": 1.2941252961754799, "nll": 4.062801003456116, "top1": 0.25}
+{"kind": "article", "i": 47, "arm": "shuffled_donor", "kl": 0.5929761156439781, "nll": 3.122294768691063, "top1": 0.5}
+{"kind": "complete", "seconds": 136.9947248660028}

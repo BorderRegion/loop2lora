@@ -15,6 +15,7 @@
       "estimated_fixed_ms": 10.43087797006592,
       "estimated_ms_per_round": 7.769053144632684,
       "core_kv_read_bytes_per_pass_at_batch_one": 10813440,
+      "core_traffic_ratio_if_all_kv_reads_disappear": 1.0033023735810114,
       "predicted_speed_zero_cost_fill": {
         "12": 1.299791219040342,
         "10": 1.5289783626534315,
@@ -24,6 +25,8 @@
       },
       "fill_budget_ms_to_keep_speed_1_5": 17.240515728998517,
       "predicted_speed_8_to_4": 1.7486964797531783,
+      "predicted_speed_5_to_4": 1.1871741199382946,
+      "predicted_speed_6_to_4": 1.3743482398765892,
       "fill_budget_ms_8_to_4_at_speed_1_5": 6.881778202821607,
       "partial_ffn_speed_if_time_scales_with_weight_bytes": 1.388728276177633
     },
@@ -35,6 +38,7 @@
       "estimated_fixed_ms": 10.250144308277687,
       "estimated_ms_per_round": 8.082819862465842,
       "core_kv_read_bytes_per_pass_at_batch_one": 43253760,
+      "core_traffic_ratio_if_all_kv_reads_disappear": 1.0132094943240455,
       "predicted_speed_zero_cost_fill": {
         "12": 1.3014740654774763,
         "10": 1.5324747641764287,
@@ -44,6 +48,8 @@
       },
       "fill_budget_ms_to_keep_speed_1_5": 18.137471530483012,
       "predicted_speed_8_to_4": 1.759281315568553,
+      "predicted_speed_5_to_4": 1.189820328892138,
+      "predicted_speed_6_to_4": 1.3796406577842764,
       "fill_budget_ms_8_to_4_at_speed_1_5": 7.360378380528566,
       "partial_ffn_speed_if_time_scales_with_weight_bytes": 1.3910605644714897
     }

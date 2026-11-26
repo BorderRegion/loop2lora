@@ -26,5 +26,8 @@
 | [Architectures and KV Replay](https://arxiv.org/abs/2611.19446) | 作者已训练带周期性注意力锚点的循环混合架构，也研究不同轮次读取同一组 KV。冻结模型里每次重用 K/V 的当前查询响应及其可折叠近似需额外检验。 |
 | [Fast Transformers with Clustered Attention](https://arxiv.org/abs/2007.04825) · [WISE](https://arxiv.org/abs/2609.27373) | 复用近邻查询的注意力、早期选出支撑后继续重算其中的权重均已有。E017 测的是同一锚点路由一次汇集历史词多个模拟深度的低维值。单独的线性注意力或固定路由不构成新颖性。 |
 | [MoDr](https://proceedings.iclr.cc/paper_files/paper/2026/hash/8a81180649011d1690e05c68bfeaa57c-Abstract-Conference.html) · [LoopFold](https://arxiv.org/html/2610.35556v1) | Huginn 上 LoRA 分支与可学习路由已有；预测后并行跑真 Core 并用刚得到的结果校正也已有。E019 检验只生成一次、输入每个后续真实非线性的低维控制，与一次注入、终端和普通内部适配比较。 |
+| [Looped Transformers under the Jacobian Lens](https://arxiv.org/abs/2609.01924) | 已在 Ouro 和 Huginn 用跨轮干预研究可写入的概念以及作用的轮数。E019–021 的特定问题是恢复被省略的深度在自然文本上的下一词分布，以及从线上可得信息预测这项干预的能力。仅展示干预影响输出已有先例。 |
+| [What Sets the Serving Speed of Looped Language Models?](https://arxiv.org/abs/2611.05150) · [Continuous Depth Batching](https://arxiv.org/abs/2608.09444) | 原始模型的调度、缓存与算子开销，以及固定前后端限制端到端加速已有实测。E002 数值是本卡本实现的机会估算；若有质量合格的候选，应在同等后端下计时。 |
+| [Revisiting the Architectures like Pointer Networks](https://aclanthology.org/2023.findings-acl.805/) · [DeLTa](https://aclanthology.org/2025.uncertainlp-main.26/) | 词表候选分区、逐词重打分和从若干层预测 logits 轨迹均已有先例。E022 先量化冻结循环模型的额外深度在候选相对顺序、候选总质量和尾部相对概率上分别贡献多少。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。当前尚无可主张的新颖性结论。
