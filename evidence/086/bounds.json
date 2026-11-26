@@ -1,0 +1,235 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "prefix": 32704,
+  "measured_output_limit": 64,
+  "books": {
+    "test/6941.txt": {
+      "decoder_ms": 123.6449524294585,
+      "fixed_passes": false,
+      "comparisons": {
+        "free_repair": {
+          "at": {
+            "1": {
+              "common_decoder_ratio": 1.4787359427325655,
+              "recorded_path_ratio": 1.4787359427325655
+            },
+            "16": {
+              "common_decoder_ratio": 1.379873546930087,
+              "recorded_path_ratio": 1.3811285500406463
+            },
+            "32": {
+              "common_decoder_ratio": 1.3119347447240226,
+              "recorded_path_ratio": 1.3122958375376228
+            },
+            "64": {
+              "common_decoder_ratio": 1.2297537437980832,
+              "recorded_path_ratio": 1.2290314603101062
+            },
+            "128": {
+              "common_decoder_ratio": 1.1504695884157643
+            },
+            "256": {
+              "common_decoder_ratio": 1.0890264945296708
+            },
+            "512": {
+              "common_decoder_ratio": 1.0490049274860294
+            }
+          },
+          "prepared_reference_s": 10.679090170189738,
+          "prepared_candidate_s": 7.228596049826592,
+          "max_outputs": {
+            "1.1": 221,
+            "1.2": 82
+          }
+        },
+        "fixed": {
+          "at": {
+            "1": {
+              "common_decoder_ratio": 1.2181897151204715,
+              "recorded_path_ratio": 1.2181897151204715
+            },
+            "16": {
+              "common_decoder_ratio": 1.1797284053441222,
+              "recorded_path_ratio": 1.177684829944081
+            },
+            "32": {
+              "common_decoder_ratio": 1.1515438879694453,
+              "recorded_path_ratio": 1.1498941874523596
+            },
+            "64": {
+              "common_decoder_ratio": 1.1153622898817244,
+              "recorded_path_ratio": 1.1141900451128663
+            },
+            "128": {
+              "common_decoder_ratio": 1.0780790389035753
+            },
+            "256": {
+              "common_decoder_ratio": 1.0474250198324984
+            },
+            "512": {
+              "common_decoder_ratio": 1.0265655902038153
+            }
+          },
+          "prepared_reference_s": 10.69424233213067,
+          "prepared_candidate_s": 8.782449107151479,
+          "max_outputs": {
+            "1.1": 84,
+            "1.2": 7
+          }
+        }
+      }
+    },
+    "test/28988.txt": {
+      "decoder_ms": 123.66314581595361,
+      "fixed_passes": true,
+      "comparisons": {
+        "free_repair": {
+          "at": {
+            "1": {
+              "common_decoder_ratio": 1.4795864674921448,
+              "recorded_path_ratio": 1.4795864674921448
+            },
+            "16": {
+              "common_decoder_ratio": 1.3806492964893278,
+              "recorded_path_ratio": 1.379768175814105
+            },
+            "32": {
+              "common_decoder_ratio": 1.3126177672883836,
+              "recorded_path_ratio": 1.3113118957489642
+            },
+            "64": {
+              "common_decoder_ratio": 1.2302978283022483,
+              "recorded_path_ratio": 1.2284350319937158
+            },
+            "128": {
+              "common_decoder_ratio": 1.1508518378074222
+            },
+            "256": {
+              "common_decoder_ratio": 1.0892645434515884
+            },
+            "512": {
+              "common_decoder_ratio": 1.049140225640882
+            }
+          },
+          "prepared_reference_s": 10.698039629030973,
+          "prepared_candidate_s": 7.237142200116068,
+          "max_outputs": {
+            "1.1": 222,
+            "1.2": 82
+          }
+        },
+        "fixed": {
+          "at": {
+            "1": {
+              "common_decoder_ratio": 1.2141543253394813,
+              "recorded_path_ratio": 1.2141543253394813
+            },
+            "16": {
+              "common_decoder_ratio": 1.176557497111394,
+              "recorded_path_ratio": 1.1765120138815046
+            },
+            "32": {
+              "common_decoder_ratio": 1.1489640675170076,
+              "recorded_path_ratio": 1.1490019474986242
+            },
+            "64": {
+              "common_decoder_ratio": 1.1134902413168999,
+              "recorded_path_ratio": 1.1139176156677608
+            },
+            "128": {
+              "common_decoder_ratio": 1.0768761572890055
+            },
+            "256": {
+              "common_decoder_ratio": 1.0467264779705292
+            },
+            "512": {
+              "common_decoder_ratio": 1.0261865395276701
+            }
+          },
+          "prepared_reference_s": 10.712563646957278,
+          "prepared_candidate_s": 8.826647945214063,
+          "max_outputs": {
+            "1.1": 82,
+            "1.2": 5
+          }
+        }
+      }
+    },
+    "test/55339.txt": {
+      "decoder_ms": 123.65744542330503,
+      "fixed_passes": true,
+      "comparisons": {
+        "free_repair": {
+          "at": {
+            "1": {
+              "common_decoder_ratio": 1.4802121784773095,
+              "recorded_path_ratio": 1.4802121784773095
+            },
+            "16": {
+              "common_decoder_ratio": 1.3812025043703486,
+              "recorded_path_ratio": 1.3802995481141407
+            },
+            "32": {
+              "common_decoder_ratio": 1.3131173521349555,
+              "recorded_path_ratio": 1.3118966675656947
+            },
+            "64": {
+              "common_decoder_ratio": 1.2307062078948732,
+              "recorded_path_ratio": 1.228809126543143
+            },
+            "128": {
+              "common_decoder_ratio": 1.1511448534466968
+            },
+            "256": {
+              "common_decoder_ratio": 1.089449639263648
+            },
+            "512": {
+              "common_decoder_ratio": 1.0492463210123322
+            }
+          },
+          "prepared_reference_s": 10.71273784013465,
+          "prepared_candidate_s": 7.244165783282369,
+          "max_outputs": {
+            "1.1": 222,
+            "1.2": 82
+          }
+        },
+        "fixed": {
+          "at": {
+            "1": {
+              "common_decoder_ratio": 1.2298168020465665,
+              "recorded_path_ratio": 1.2298168020465665
+            },
+            "16": {
+              "common_decoder_ratio": 1.1890576374376485,
+              "recorded_path_ratio": 1.1892118600489474
+            },
+            "32": {
+              "common_decoder_ratio": 1.1592569908941848,
+              "recorded_path_ratio": 1.159684681631815
+            },
+            "64": {
+              "common_decoder_ratio": 1.1210845328593897,
+              "recorded_path_ratio": 1.1217972392152677
+            },
+            "128": {
+              "common_decoder_ratio": 1.0818480571550695
+            },
+            "256": {
+              "common_decoder_ratio": 1.0496625511311777
+            },
+            "512": {
+              "common_decoder_ratio": 1.0277992695864588
+            }
+          },
+          "prepared_reference_s": 10.717474312987179,
+          "prepared_candidate_s": 8.718499607872218,
+          "max_outputs": {
+            "1.1": 92,
+            "1.2": 11
+          }
+        }
+      }
+    }
+  }
+}

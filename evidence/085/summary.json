@@ -1,0 +1,64 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "seconds": 81.5410902784206,
+  "books": {
+    "test/5396.txt": {
+      "arms": {
+        "dense": {
+          "queries": {
+            "direct0": {
+              "reverses": false,
+              "mean_margin": -0.24999994039535522,
+              "free_correct": 1
+            },
+            "direct1": {
+              "reverses": false,
+              "mean_margin": 0.5,
+              "free_correct": 1
+            },
+            "linked0": {
+              "reverses": false,
+              "mean_margin": -0.234375,
+              "free_correct": 0
+            },
+            "linked1": {
+              "reverses": false,
+              "mean_margin": -0.09375,
+              "free_correct": 0
+            }
+          },
+          "direct_pairs": 0,
+          "direct_mean_margin": 0.1250000298023224
+        },
+        "native": {
+          "queries": {
+            "direct0": {
+              "reverses": false,
+              "mean_margin": -0.3125,
+              "free_correct": 1
+            },
+            "direct1": {
+              "reverses": false,
+              "mean_margin": 0.59375,
+              "free_correct": 1
+            },
+            "linked0": {
+              "reverses": false,
+              "mean_margin": -0.296875,
+              "free_correct": 0
+            },
+            "linked1": {
+              "reverses": false,
+              "mean_margin": 0.3281252384185791,
+              "free_correct": 0
+            }
+          },
+          "direct_pairs": 0,
+          "direct_mean_margin": 0.140625
+        }
+      },
+      "end_reason": "dense reference cannot recover both direct swaps",
+      "seconds": 79.09998376574367
+    }
+  }
+}

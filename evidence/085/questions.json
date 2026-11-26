@@ -1,0 +1,607 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "seed": 85001,
+  "prefix": 32704,
+  "capacity": 32768,
+  "books": [
+    {
+      "name": "test/5396.txt",
+      "char_offset": 191364,
+      "token_sha256": "2e5f45db48addb0ea9cebb47214da810b17ceea5594cd25c5fe4da949b77ba9b",
+      "variants": [
+        "db3b8b04ded60736141337e10b18153bb2e8578e71d81f2a08dbd821f92edcdc",
+        "add8bf2b1d2e246856f6ccfeb25ee5ac35445e094d593ba7bb618105b2d68e64"
+      ],
+      "records": [
+        [
+          {
+            "start": 4096,
+            "text": "\nLedger entry. The code word for locker Aster is red.\n",
+            "ids": [
+              198,
+              48456,
+              2008,
+              6082,
+              30,
+              378,
+              2909,
+              2229,
+              327,
+              8645,
+              259,
+              36277,
+              314,
+              2382,
+              30,
+              198
+            ]
+          },
+          {
+            "start": 12288,
+            "text": "\nLedger entry. The parcel named Cedar is kept in locker Birch.\n",
+            "ids": [
+              198,
+              48456,
+              2008,
+              6082,
+              30,
+              378,
+              35598,
+              3365,
+              40074,
+              314,
+              5454,
+              281,
+              8645,
+              259,
+              22765,
+              322,
+              30,
+              198
+            ]
+          },
+          {
+            "start": 20480,
+            "text": "\nLedger entry. The code word for locker Birch is blue.\n",
+            "ids": [
+              198,
+              48456,
+              2008,
+              6082,
+              30,
+              378,
+              2909,
+              2229,
+              327,
+              8645,
+              259,
+              22765,
+              322,
+              314,
+              4461,
+              30,
+              198
+            ]
+          },
+          {
+            "start": 26624,
+            "text": "\nLedger entry. The parcel named Willow is kept in locker Aster.\n",
+            "ids": [
+              198,
+              48456,
+              2008,
+              6082,
+              30,
+              378,
+              35598,
+              3365,
+              45974,
+              314,
+              5454,
+              281,
+              8645,
+              259,
+              36277,
+              30,
+              198
+            ]
+          }
+        ],
+        [
+          {
+            "start": 4096,
+            "text": "\nLedger entry. The code word for locker Aster is blue.\n",
+            "ids": [
+              198,
+              48456,
+              2008,
+              6082,
+              30,
+              378,
+              2909,
+              2229,
+              327,
+              8645,
+              259,
+              36277,
+              314,
+              4461,
+              30,
+              198
+            ]
+          },
+          {
+            "start": 12288,
+            "text": "\nLedger entry. The parcel named Cedar is kept in locker Birch.\n",
+            "ids": [
+              198,
+              48456,
+              2008,
+              6082,
+              30,
+              378,
+              35598,
+              3365,
+              40074,
+              314,
+              5454,
+              281,
+              8645,
+              259,
+              22765,
+              322,
+              30,
+              198
+            ]
+          },
+          {
+            "start": 20480,
+            "text": "\nLedger entry. The code word for locker Birch is red.\n",
+            "ids": [
+              198,
+              48456,
+              2008,
+              6082,
+              30,
+              378,
+              2909,
+              2229,
+              327,
+              8645,
+              259,
+              22765,
+              322,
+              314,
+              2382,
+              30,
+              198
+            ]
+          },
+          {
+            "start": 26624,
+            "text": "\nLedger entry. The parcel named Willow is kept in locker Aster.\n",
+            "ids": [
+              198,
+              48456,
+              2008,
+              6082,
+              30,
+              378,
+              35598,
+              3365,
+              45974,
+              314,
+              5454,
+              281,
+              8645,
+              259,
+              36277,
+              30,
+              198
+            ]
+          }
+        ]
+      ],
+      "changed_positions": [
+        4109,
+        20494
+      ],
+      "colors": [
+        " red",
+        " blue"
+      ],
+      "labels": [
+        2382,
+        4461
+      ],
+      "questions": [
+        {
+          "id": "direct0",
+          "kind": "direct",
+          "key": 0,
+          "text": "The code word for locker Aster is",
+          "tail": [
+            504,
+            2909,
+            2229,
+            327,
+            8645,
+            259,
+            36277,
+            314
+          ]
+        },
+        {
+          "id": "direct1",
+          "kind": "direct",
+          "key": 1,
+          "text": "The code word for locker Birch is",
+          "tail": [
+            504,
+            2909,
+            2229,
+            327,
+            8645,
+            259,
+            22765,
+            322,
+            314
+          ]
+        },
+        {
+          "id": "linked0",
+          "kind": "linked",
+          "key": 0,
+          "text": "The code word for the locker holding the parcel named Willow is",
+          "tail": [
+            504,
+            2909,
+            2229,
+            327,
+            260,
+            8645,
+            259,
+            6961,
+            260,
+            35598,
+            3365,
+            45974,
+            314
+          ]
+        },
+        {
+          "id": "linked1",
+          "kind": "linked",
+          "key": 1,
+          "text": "The code word for the locker holding the parcel named Cedar is",
+          "tail": [
+            504,
+            2909,
+            2229,
+            327,
+            260,
+            8645,
+            259,
+            6961,
+            260,
+            35598,
+            3365,
+            40074,
+            314
+          ]
+        }
+      ]
+    },
+    {
+      "name": "test/42081.txt",
+      "char_offset": 168916,
+      "token_sha256": "340824ccc0e3d5519038020866cd06d510f915440f66ab682006b73518510bb4",
+      "variants": [
+        "bc731bff2edb97315b44be3084c3708e6ccf881089c7950e92f7efa9fbb51eed",
+        "b2fec6875695ce8c780d7d923ace62bbd2543922e50232e152aee7ccdbc2a644"
+      ],
+      "records": [
+        [
+          {
+            "start": 4096,
+            "text": "\nLedger entry. The code word for locker Maple is green.\n",
+            "ids": [
+              198,
+              48456,
+              2008,
+              6082,
+              30,
+              378,
+              2909,
+              2229,
+              327,
+              8645,
+              259,
+              35576,
+              314,
+              2654,
+              30,
+              198
+            ]
+          },
+          {
+            "start": 12288,
+            "text": "\nLedger entry. The parcel named Finch is kept in locker Elm.\n",
+            "ids": [
+              198,
+              48456,
+              2008,
+              6082,
+              30,
+              378,
+              35598,
+              3365,
+              6527,
+              322,
+              314,
+              5454,
+              281,
+              8645,
+              259,
+              3906,
+              93,
+              30,
+              198
+            ]
+          },
+          {
+            "start": 20480,
+            "text": "\nLedger entry. The code word for locker Elm is gold.\n",
+            "ids": [
+              198,
+              48456,
+              2008,
+              6082,
+              30,
+              378,
+              2909,
+              2229,
+              327,
+              8645,
+              259,
+              3906,
+              93,
+              314,
+              4231,
+              30,
+              198
+            ]
+          },
+          {
+            "start": 26624,
+            "text": "\nLedger entry. The parcel named Raven is kept in locker Maple.\n",
+            "ids": [
+              198,
+              48456,
+              2008,
+              6082,
+              30,
+              378,
+              35598,
+              3365,
+              43967,
+              314,
+              5454,
+              281,
+              8645,
+              259,
+              35576,
+              30,
+              198
+            ]
+          }
+        ],
+        [
+          {
+            "start": 4096,
+            "text": "\nLedger entry. The code word for locker Maple is gold.\n",
+            "ids": [
+              198,
+              48456,
+              2008,
+              6082,
+              30,
+              378,
+              2909,
+              2229,
+              327,
+              8645,
+              259,
+              35576,
+              314,
+              4231,
+              30,
+              198
+            ]
+          },
+          {
+            "start": 12288,
+            "text": "\nLedger entry. The parcel named Finch is kept in locker Elm.\n",
+            "ids": [
+              198,
+              48456,
+              2008,
+              6082,
+              30,
+              378,
+              35598,
+              3365,
+              6527,
+              322,
+              314,
+              5454,
+              281,
+              8645,
+              259,
+              3906,
+              93,
+              30,
+              198
+            ]
+          },
+          {
+            "start": 20480,
+            "text": "\nLedger entry. The code word for locker Elm is green.\n",
+            "ids": [
+              198,
+              48456,
+              2008,
+              6082,
+              30,
+              378,
+              2909,
+              2229,
+              327,
+              8645,
+              259,
+              3906,
+              93,
+              314,
+              2654,
+              30,
+              198
+            ]
+          },
+          {
+            "start": 26624,
+            "text": "\nLedger entry. The parcel named Raven is kept in locker Maple.\n",
+            "ids": [
+              198,
+              48456,
+              2008,
+              6082,
+              30,
+              378,
+              35598,
+              3365,
+              43967,
+              314,
+              5454,
+              281,
+              8645,
+              259,
+              35576,
+              30,
+              198
+            ]
+          }
+        ]
+      ],
+      "changed_positions": [
+        4109,
+        20494
+      ],
+      "colors": [
+        " green",
+        " gold"
+      ],
+      "labels": [
+        2654,
+        4231
+      ],
+      "questions": [
+        {
+          "id": "direct0",
+          "kind": "direct",
+          "key": 0,
+          "text": "The code word for locker Maple is",
+          "tail": [
+            504,
+            2909,
+            2229,
+            327,
+            8645,
+            259,
+            35576,
+            314
+          ]
+        },
+        {
+          "id": "direct1",
+          "kind": "direct",
+          "key": 1,
+          "text": "The code word for locker Elm is",
+          "tail": [
+            504,
+            2909,
+            2229,
+            327,
+            8645,
+            259,
+            3906,
+            93,
+            314
+          ]
+        },
+        {
+          "id": "linked0",
+          "kind": "linked",
+          "key": 0,
+          "text": "The code word for the locker holding the parcel named Raven is",
+          "tail": [
+            504,
+            2909,
+            2229,
+            327,
+            260,
+            8645,
+            259,
+            6961,
+            260,
+            35598,
+            3365,
+            43967,
+            314
+          ]
+        },
+        {
+          "id": "linked1",
+          "kind": "linked",
+          "key": 1,
+          "text": "The code word for the locker holding the parcel named Finch is",
+          "tail": [
+            504,
+            2909,
+            2229,
+            327,
+            260,
+            8645,
+            259,
+            6961,
+            260,
+            35598,
+            3365,
+            6527,
+            322,
+            314
+          ]
+        }
+      ]
+    }
+  ],
+  "instruction": "\nUsing the ledger entries above, complete the answer with just the code word.\n",
+  "instruction_ids": [
+    198,
+    9387,
+    260,
+    30045,
+    12767,
+    2120,
+    28,
+    2994,
+    260,
+    2988,
+    351,
+    915,
+    260,
+    2909,
+    2229,
+    30,
+    198
+  ]
+}
