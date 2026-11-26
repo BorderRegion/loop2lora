@@ -24,6 +24,12 @@ from request_budget import fused
 native_build = recurrent_prefill.build
 
 
+def two_prompt_states(model,ids,positions):
+    with patch.object(model.model,"total_ut_steps",2):
+        _,states,_=model.model(input_ids=ids[None],attention_mask={"full_attention":None},use_cache=False)
+    return states
+
+
 def segments(block_ids, block):
     runs = []
     for _, group in groupby(enumerate(block_ids), key=lambda v:v[1]-v[0]):
@@ -121,8 +127,8 @@ class SparseBuild:
                 events.append((start,end))
             return fused(module,q,k,v,mask,scaling,**kwargs)
 
-        with patch.object(model.model,"total_ut_steps",2),patch.object(source,"eager_attention_forward",early):
-            _,states,_=model.model(input_ids=ids[None],attention_mask={"full_attention":None},use_cache=False)
+        with patch.object(source,"eager_attention_forward",early):
+            states=two_prompt_states(model,ids,columns)
         if calls!=48:
             raise ValueError("incomplete dense prefix")
         if arm=="all":

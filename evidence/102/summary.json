@@ -1,0 +1,176 @@
+{
+  "residents": {
+    "dense": [
+      {
+        "count": 1,
+        "cache_bytes": 19340132352,
+        "allocated": 22210229248,
+        "reserved": 23156752384,
+        "peak": 22778215936,
+        "seconds": 8.750124663114548
+      },
+      {
+        "count": 2,
+        "cache_bytes": 38680264704,
+        "allocated": 41550361600,
+        "reserved": 42448453632,
+        "peak": 42094156288,
+        "seconds": 8.869237174745649
+      }
+    ],
+    "compact": [
+      {
+        "count": 1,
+        "cache_bytes": 14521663488,
+        "allocated": 17391760384,
+        "reserved": 19931332608,
+        "peak": 18917932032,
+        "seconds": 9.799560212064534
+      },
+      {
+        "count": 2,
+        "cache_bytes": 29043326976,
+        "allocated": 31913423872,
+        "reserved": 34064039936,
+        "peak": 33439333376,
+        "seconds": 8.828239889349788
+      },
+      {
+        "count": 3,
+        "cache_bytes": 43564990464,
+        "allocated": 46435087360,
+        "reserved": 47569698816,
+        "peak": 47960996864,
+        "seconds": 8.740990018006414
+      }
+    ]
+  },
+  "timing": {
+    "compact2": {
+      "seconds": [
+        4.3684831210412085,
+        4.369368033017963
+      ],
+      "tokens": 96,
+      "tokens_s": 10.986682916360182,
+      "ms_per_step": 182.0385657095661
+    },
+    "compact3": {
+      "seconds": [
+        5.444470428861678,
+        5.443209394346923
+      ],
+      "tokens": 144,
+      "tokens_s": 13.225958361949992,
+      "ms_per_step": 226.8266629835125
+    },
+    "dense2": {
+      "seconds": [
+        4.35525721590966,
+        4.352671774569899
+      ],
+      "tokens": 96,
+      "tokens_s": 11.024435328418214,
+      "ms_per_step": 181.41518730165748
+    }
+  },
+  "quality": {
+    "test/6941.txt": {
+      "max_kl": 0.002409663051366806,
+      "mean_kl": 0.0008449923885175773,
+      "mean_nll_delta": -0.0036997310956697524,
+      "agreement": 24,
+      "positions": 24,
+      "single_tokens_s": 8.075730983681732
+    },
+    "test/28988.txt": {
+      "max_kl": 0.001862863078713417,
+      "mean_kl": 0.0004361351290326591,
+      "mean_nll_delta": -0.016621728271815073,
+      "agreement": 24,
+      "positions": 24,
+      "single_tokens_s": 8.07171136252612
+    },
+    "test/55339.txt": {
+      "max_kl": 0.00131416623480618,
+      "mean_kl": 0.000529691313322663,
+      "mean_nll_delta": 0.004237672947131917,
+      "agreement": 24,
+      "positions": 24,
+      "single_tokens_s": 8.063569255847403
+    }
+  },
+  "equal_width": {
+    "kind": "equal_width",
+    "max_logp": 0.0,
+    "top_matches": 48,
+    "positions": 48
+  },
+  "throughput_ratio": 1.1996948567385404,
+  "three_dense_bytes": 58020397056,
+  "device_bytes": 51432370176,
+  "gates": {
+    "residency": true,
+    "equal_width": true,
+    "throughput": true,
+    "quality": true
+  },
+  "certified_warm_gain": true,
+  "complete": {
+    "kind": "complete",
+    "seconds": 97.65712153492495,
+    "reason": null
+  },
+  "directories": [
+    {
+      "kind": "directory",
+      "layout": "compact",
+      "ready": 1,
+      "bytes": 402653184,
+      "seconds": 0.020866133272647858,
+      "allocated": 46838003200,
+      "reserved": 47569698816,
+      "peak": 47960996864
+    },
+    {
+      "kind": "directory",
+      "layout": "compact",
+      "ready": 2,
+      "bytes": 402653184,
+      "seconds": 0.02069173799827695,
+      "allocated": 47240919040,
+      "reserved": 47703916544,
+      "peak": 47960996864
+    },
+    {
+      "kind": "directory",
+      "layout": "compact",
+      "ready": 3,
+      "bytes": 402653184,
+      "seconds": 0.020695097278803587,
+      "allocated": 47643834880,
+      "reserved": 48106569728,
+      "peak": 47960996864
+    },
+    {
+      "kind": "directory",
+      "layout": "dense",
+      "ready": 1,
+      "bytes": 402653184,
+      "seconds": 0.02073415368795395,
+      "allocated": 41953277440,
+      "reserved": 42448453632,
+      "peak": 42120721408
+    },
+    {
+      "kind": "directory",
+      "layout": "dense",
+      "ready": 2,
+      "bytes": 402653184,
+      "seconds": 0.020667689852416515,
+      "allocated": 42356193280,
+      "reserved": 42851106816,
+      "peak": 42523637248
+    }
+  ]
+}

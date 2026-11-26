@@ -4,6 +4,7 @@ import argparse
 import json
 from pathlib import Path
 from time import perf_counter
+import traceback
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -21,6 +22,7 @@ from prefill_dependencies import source_ids
 from prompt_kv import last_prompt
 from recurrent_prefill import SharedPromptBank, SharedPromptReader
 from refresh_storage import CompactBank, CompactReader, check_storage
+from request_budget import fused
 
 
 STEPS = 24
@@ -43,6 +45,47 @@ class SlabDense(SlabAllocation,SharedPromptBank):
 
 class SlabCompact(SlabAllocation,CompactBank):
     pass
+
+
+class LastState:
+    def __init__(self):
+        self.location=None
+
+    def __call__(self,model,ids,positions):
+        core=model.model
+        h=core.embed_tokens(ids[None])
+        pos=positions[None]
+        rotary=core.rotary_emb(h,pos)
+        for depth in (0,1):
+            for index,layer in enumerate(core.layers):
+                self.location=(depth,index)
+                h=layer(h,attention_mask=None,position_ids=pos,past_key_value=None,use_cache=False,
+                        cache_position=positions,position_embeddings=rotary,current_ut=depth)
+            h=core.norm(h)
+        self.location=None
+        return (h,)
+
+
+def check_last_cpu():
+    observed=[]
+    def layer(h,**kwargs):
+        observed.append((h.clone(),kwargs["current_ut"],kwargs["cache_position"].clone()))
+        return h+kwargs["position_embeddings"]+kwargs["current_ut"]
+    ids=torch.tensor([3.,7.,5.])
+    pos=torch.arange(3)
+    core=SimpleNamespace(embed_tokens=lambda x:x[...,None],rotary_emb=lambda h,p:p[...,None].float(),
+                         layers=[layer,layer],norm=lambda h:h*.5)
+    actual=LastState()(SimpleNamespace(model=core),ids,pos)[0]
+    expected=ids[None,:,None]
+    for d in (0,1):
+        for j in (0,1):
+            previous,depth,at=observed[2*d+j]
+            if depth!=d or not torch.equal(at,pos) or not torch.equal(previous,expected):
+                raise ValueError("changed recurrent inputs")
+            expected=expected+pos[None,:,None]+d
+        expected=expected*.5
+    if not torch.equal(actual,expected):
+        raise ValueError("different final state")
 
 
 class Ports:
@@ -198,6 +241,7 @@ def main(args):
     tick=perf_counter()
     torch.set_num_threads(8)
     check_ports()
+    check_last_cpu()
     with (patch("refresh_storage.SharedPromptBank",SlabDense),patch("refresh_storage.CompactBank",SlabCompact)):
         check_storage()
     if args.check:
@@ -220,28 +264,47 @@ def main(args):
         emit(kind="setup",revision=REV,torch=str(torch.__version__),transformers=transformers.__version__,
              device=torch.musa.get_device_name(),total_device_bytes=torch.musa.get_device_properties(0).total_memory,
              steps=STEPS,books=docs,slabs=not args.individual_allocations,prior_seconds=args.prior_seconds,
-             deferred=args.defer_directory,
+             deferred=args.defer_directory,last_state=args.last_state,
              raw_dense_cache_each=next(r["cache_bytes"] for r in rows if r.get("arm")=="dense"))
         reason=None
-        outputs=[]
-        for compact in (False,True):
+        outputs={}
+        stream=LastState()
+        if args.last_state:
+            test=inputs[0][:512]
+            at=torch.arange(len(test),device=args.device)
+            with patch.object(source,"eager_attention_forward",fused):
+                ref=real_row_refresh.two_prompt_states(model,test,at)[-1]
+                actual=stream(model,test,at)[0]
+            difference=float((ref-actual).abs().max())
+            emit(kind="short_check",max_state=difference)
+            if difference:
+                emit(kind="complete",seconds=perf_counter()-tick,reason="fixed depth mismatch")
+                return
+            del ref,actual
+        for compact in ((True,False) if args.last_state else (False,True)):
             start=perf_counter()
             try:
-                outputs.append(group(model,source,inputs,compact,base,emit,args.device,
-                                     not args.individual_allocations,args.defer_directory))
+                with patch.object(real_row_refresh,"two_prompt_states",stream if args.last_state else real_row_refresh.two_prompt_states):
+                    outputs[compact]=group(model,source,inputs,compact,base,emit,args.device,
+                                           not args.individual_allocations,args.defer_directory)
             except RuntimeError as exc:
                 if "out of memory" not in str(exc).lower():
                     raise
-                emit(kind="oom",compact=compact,message=str(exc).splitlines()[0][:240],**memory())
+                frames=[(Path(t.filename).name,t.name,t.lineno) for t in traceback.extract_tb(exc.__traceback__)[-16:]]
+                emit(kind="oom",compact=compact,message=str(exc).splitlines()[0][:400],layers=stream.location,
+                     traceback=frames,**memory())
                 reason="device allocation"
                 break
             wall=perf_counter()-start
             emit(kind="group_complete",compact=compact,seconds=wall)
-            if not compact and wall+args.prior_seconds>(51 if args.defer_directory else 70):
+            if args.last_state and compact and wall>87:
+                reason="compact group time"
+                break
+            if not args.last_state and not compact and wall+args.prior_seconds>(51 if args.defer_directory else 70):
                 reason="dense group time"
                 break
         if len(outputs)==2:
-            a,b=outputs
+            a,b=outputs[False],outputs[True]
             err=float((a-b).abs().max())
             agree=int((a.argmax(-1)==b.argmax(-1)).sum())
             emit(kind="equal_width",max_logp=err,top_matches=agree,positions=2*STEPS)
@@ -260,4 +323,5 @@ if __name__=="__main__":
     p.add_argument("--prior-seconds",type=float,default=0.)
     p.add_argument("--individual-allocations",action="store_true")
     p.add_argument("--defer-directory",action="store_true")
+    p.add_argument("--last-state",action="store_true")
     main(p.parse_args())
