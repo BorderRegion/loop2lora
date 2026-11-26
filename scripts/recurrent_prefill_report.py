@@ -12,6 +12,27 @@ GROUND=("native","two","three","cut10","cut12")
 CANDIDATES=("spread","ffn","half","all")
 
 
+def arm_summary(a,r,native,prefix,n):
+    if any(len(r[k])!=n+1 for k in ("top","nll","token_kl")) or len(r["ms"])!=n:
+        raise ValueError("missing output")
+    kl=mean(r["token_kl"][1:])
+    excess=mean(v-w for v,w in zip(r["nll"][1:],native["nll"][1:],strict=True))
+    predicted=sum(r[k] for k in ("build_s","first_s","directory_s","decode_s"))-r["validation_only_s"]
+    if abs(predicted-r["total_s"])>1e-5 or abs(kl-r["kl"])>1e-5 or abs(excess-r["nll_excess"])>1e-5:
+        raise ValueError("timing or quality aggregation mismatch")
+    unique={"native":96,"two":48,"cut10":59,"cut12":61}.get(a,72)
+    cache=(unique*(prefix-1)+96*(n+2))*8192
+    if r["cache_bytes"]!=cache:
+        raise ValueError("persistent bytes differ from address geometry")
+    if r.get("reference") and (r["reference"]["kl_diff"]>.001 or r["reference"]["mean_nll_diff"]>.001):
+        raise ValueError("previous ordinary decoder changed")
+    steady=r["total_s"]-r["decode_s"]+n*median(r["ms"][7:])/1000
+    return dict(kl=kl,nll_excess=excess,top_matches=sum(x==y for x,y in zip(r["top"][1:],native["top"][1:],strict=True)),
+                first_kl=r["token_kl"][0],total_s=r["total_s"],steady_total_s=steady,
+                first_token_s=r["build_s"]+r["first_s"]-r["validation_only_s"],
+                cache_gib=cache/2**30,peak_gib=r["peak_bytes"]/2**30)
+
+
 def report(raw, control):
     run, other=read(raw),read(control)
     if run[0]["revision"]!=other[0]["revision"] or not run[0]["address_check"]:
@@ -32,26 +53,7 @@ def report(raw, control):
         native=paths["native"]
         if n!=63 or native["first_replay_kl"]>.005:
             raise ValueError("missing full request control")
-        arms={}
-        for a,r in paths.items():
-            if len(r["top"])!=n+1 or len(r["nll"])!=n+1 or len(r["ms"])!=n:
-                raise ValueError("missing output")
-            kl=mean(r["token_kl"][1:])
-            excess=mean(v-w for v,w in zip(r["nll"][1:],native["nll"][1:],strict=True))
-            predicted=sum(r[k] for k in ("build_s","first_s","directory_s","decode_s"))-r["validation_only_s"]
-            if abs(predicted-r["total_s"])>1e-5 or abs(kl-r["kl"])>1e-5 or abs(excess-r["nll_excess"])>1e-5:
-                raise ValueError("timing or quality aggregation mismatch")
-            unique={"native":96,"two":48,"cut10":59,"cut12":61}.get(a,72)
-            cache=(unique*(prefix-1)+96*(n+2))*8192
-            if r["cache_bytes"]!=cache:
-                raise ValueError("persistent bytes differ from address geometry")
-            if r["reference"] and (r["reference"]["kl_diff"]>.001 or r["reference"]["mean_nll_diff"]>.001):
-                raise ValueError("previous ordinary decoder changed")
-            steady=r["total_s"]-r["decode_s"]+n*median(r["ms"][7:])/1000
-            arms[a]=dict(kl=kl,nll_excess=excess,top_matches=sum(x==y for x,y in zip(r["top"][1:],native["top"][1:],strict=True)),
-                         first_kl=r["token_kl"][0],total_s=r["total_s"],steady_total_s=steady,
-                         first_token_s=r["build_s"]+r["first_s"]-r["validation_only_s"],
-                         cache_gib=cache/2**30,peak_gib=r["peak_bytes"]/2**30)
+        arms={a:arm_summary(a,r,native,prefix,n) for a,r in paths.items()}
         quality=[a for a,x in arms.items() if x["kl"]<=.02 and x["nll_excess"]<=.05]
         best_plain=min((a for a in GROUND if a in quality),key=lambda a:arms[a]["total_s"])
         kept_time,kept_kl=[],[]

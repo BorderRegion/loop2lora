@@ -61,5 +61,6 @@
 | [KVCOMM](https://proceedings.neurips.cc/paper_files/paper/2025/hash/1a074a28c3a6f2056562d00649ae6416-Abstract-Conference.html) · [AlignPred](https://arxiv.org/abs/2610.17970) | 跨前缀按相似锚点插值 KV 偏移、按词与头或层做对齐预测均有先例。E072 对同一循环模型按较早的已深化词估计未深化词的深层回归残差，与相同边界上的普通回归比较。 |
 | [DuoAttention](https://arxiv.org/abs/2410.10819) · [FlashLoop](https://arxiv.org/abs/2609.29812) · [WISE](https://arxiv.org/abs/2609.27373) | 按头区分完整读和流式窗口、按循环变化选活动词、复用稀疏键集合已有。E073/074 用上一轮或首轮的远区实测输出损失给后续查询选择全读或局部读，连续块未达继续线。 |
 | [EVA](https://arxiv.org/abs/2302.04542) · [Scatterbrain](https://papers.neurips.cc/paper/2021/hash/9185f3ec501c674c7c788464a36e7fb3-Abstract.html) · [LT2](https://arxiv.org/abs/2605.20670) | 基于控制变量的全局注意力近似、稀疏与低秩分解及循环模型线性混合已有。E075 只检验首轮真实远区分区和与条件内容是否能校正后轮廉价汇总。 |
+| [KQ-SVD](https://arxiv.org/abs/2512.05916) · [Looped Latent Attention](https://arxiv.org/abs/2607.15456) | 利用查询和键的乘积选择低秩方向、将已生成的多轮 K/V 编码为低维坐标已有先例。后续若检验两轮生成第三轮历史，关键增量须是避免形成昂贵的真实深状态，同时达到两轮实际请求上方有限预算内的输出质量。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。当前尚无可主张的新颖性结论。

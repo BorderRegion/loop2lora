@@ -141,9 +141,9 @@ def trace(tables,n,blocks,suffix,config):
                 op_ratio_upper=baseline/minimum)
 
 
-def source_ids(args,tok):
+def source_ids(args,tok,count=2):
     rows=json.loads(args.panel.read_text())["books"]
-    for row in sorted(rows,key=lambda r:int(r["size"]),reverse=True)[:2]:
+    for row in sorted(rows,key=lambda r:int(r["size"]),reverse=True)[:count]:
         data=(args.texts/Path(row["name"]).name).read_bytes()
         if hashlib.sha256(data).hexdigest()!=row["sha256"]:
             raise ValueError("book checksum mismatch")
