@@ -68,5 +68,6 @@
 | [FlashInfer](https://arxiv.org/abs/2501.01005) · [FlexAttention](https://arxiv.org/abs/2412.05496) · [ContiguousKV](https://arxiv.org/abs/2601.13631) | 通用块稀疏/变长注意力内核规划，以及让连续块选择与 I/O 粒度匹配已有先例。E080/081 固定循环预填的实际刷新行，考察用现有稠密融合算子时，分散查询、矩形前缀和补齐的因果三角怎样影响同一模型的整请求。 |
 | [LoopDuet，§2–3](https://arxiv.org/html/2611.07211v1) · [FlashLoop，附录 D](https://arxiv.org/html/2609.29812v2) · [FastKV](https://aclanthology.org/2026.findings-acl.1610/) | LoopDuet 已实现浅预填、完整末提示词与解码，并给出按物理层继承最后计算 KV 的定义。FlashLoop 已对 Ouro 后两轮稀疏更新、让未更新词复用原 KV，仅为活动词存放新内容。FastKV 研究浅层所有词参与、入选词继续向深层传播。E084 单独检验在相同因果词对与行数约束下，更换每八层的刷新地址能保留多少额外的续词分布。 |
 | [RULER](https://arxiv.org/abs/2404.06654) · [QUEST](https://proceedings.mlr.press/v235/tang24l.html) · [REST](https://aclanthology.org/2024.naacl-long.88/) | 长文检索与变量追踪任务、按当前查询选择值得访问的历史页、按上下文匹配查出候选续词均有先例。E085/087/088 交换材料中的真实答案，固定冻结模型与问题词状态来确定稀疏循环读出在哪一步失去回答能力。逐字引文的精确匹配和直接复制答案是现成基线。 |
+| [Cascade Inference](https://flashinfer.ai/2024/02/02/cascade-inference.html) · [Flash-Decoding](https://pytorch.org/blog/flash-decoding/) · [WISE §5](https://arxiv.org/html/2609.27373v1) | 共同历史的批量访问、分区注意力按 log 分区合并、按查询块与头从早轮选工作集均已有。E089/090 以完整到达的 29 词查询做端到端校验，同时测数值、完整读及同计算量下全读的位置。只在末词增加读取不保证整块访问的显存流量降低。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。目前尚无可主张的新颖性结论。
