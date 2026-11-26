@@ -59,6 +59,7 @@
 | [SpecPrefill](https://proceedings.mlr.press/v267/liu25g.html) · [FastKV](https://aclanthology.org/2026.findings-acl.1610/) | 草稿模型选取重要提示词、浅层保留全部词再让重要词向深层传播均已有。E069 对未入选历史仍保留同位置真实第一面，在入选处赋予成对准确的二至三轮历史，测混合缓存对后续四轮解码的作用。若进一步考虑丢弃未入选词，必须有相同保留率的普通剪枝对照。 |
 | [ToMe](https://arxiv.org/html/2210.09461) · [MergeOver](https://arxiv.org/abs/2608.13141) · [SelKV](https://arxiv.org/abs/2607.16213) | 合并词并按词数计权、在循环权重共享视觉模型中保持合并布局、以及给合并 KV 作概率补偿均已有。E071 比较同一组真实深位置、直接按头回归和从同组实测代表恢复其余词的跨轮变化。 |
 | [KVCOMM](https://proceedings.neurips.cc/paper_files/paper/2025/hash/1a074a28c3a6f2056562d00649ae6416-Abstract-Conference.html) · [AlignPred](https://arxiv.org/abs/2610.17970) | 跨前缀按相似锚点插值 KV 偏移、按词与头或层做对齐预测均有先例。E072 对同一循环模型按较早的已深化词估计未深化词的深层回归残差，与相同边界上的普通回归比较。 |
-| [DuoAttention](https://arxiv.org/abs/2410.10819) · [FlashLoop](https://arxiv.org/abs/2609.29812) · [WISE](https://arxiv.org/abs/2609.27373) | 按头区分完整读和流式窗口、按循环变化选活动词、复用稀疏键集合已有。E073 研究以每个查询省去远区造成的上轮实测输出损失，给后续同一物理层的查询选择全读或局部读。需要验证一次首轮信号、普通静态方法、连续成组及真实内核费用。 |
+| [DuoAttention](https://arxiv.org/abs/2410.10819) · [FlashLoop](https://arxiv.org/abs/2609.29812) · [WISE](https://arxiv.org/abs/2609.27373) | 按头区分完整读和流式窗口、按循环变化选活动词、复用稀疏键集合已有。E073/074 用上一轮或首轮的远区实测输出损失给后续查询选择全读或局部读，连续块未达继续线。 |
+| [EVA](https://arxiv.org/abs/2302.04542) · [Scatterbrain](https://papers.neurips.cc/paper/2021/hash/9185f3ec501c674c7c788464a36e7fb3-Abstract.html) · [LT2](https://arxiv.org/abs/2605.20670) | 基于控制变量的全局注意力近似、稀疏与低秩分解及循环模型线性混合已有。E075 只检验首轮真实远区分区和与条件内容是否能校正后轮廉价汇总。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。当前尚无可主张的新颖性结论。
