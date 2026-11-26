@@ -24,7 +24,7 @@
 | [Huginn](https://arxiv.org/abs/2502.05171) | 直接降低深度、跨轮缓存复用、收敛早退均已有。原生等实付深度必须比较。 |
 | [LoopFold](https://arxiv.org/html/2610.35556v1) | 已有基于早期差分的预测、共享线性映射与跨深度并行，联合训练后仍执行并行 Core。一次外推或线性预测本身已有先例。 |
 | [LoopFormer](https://arxiv.org/abs/2602.11451) | 用步长调制与一致性训练构造不同深度轨迹。 |
-| [Late Entry](https://arxiv.org/abs/2611.24576) | 跳过早轮、深历史 KV 和补全验证。全深度教师前缀和自己生成的锚点前缀要分开。 |
+| [Late Entry](https://arxiv.org/html/2611.24576v1) · [WaveFront](https://arxiv.org/abs/2609.23033) | Late Entry 附录 H 明确从后续组才开始该组的真轮，提议者短期使用同深暂定 KV。WaveFront 已将不同词深度的真轮和浅层提议合批。E145 的增量假设限于单词末轮提议时让其真轮同组起步、读取近期词已经算出的中间真 KV。单独的深历史、滚回、共享投影或跨深度合批都有先例。 |
 | [WISE](https://arxiv.org/abs/2609.27373) · [LLA](https://arxiv.org/abs/2607.15456) | 稀疏支撑复用及跨轮 KV 低秩压缩。两者仍计算后续注意力。 |
 | [TaylorSeer](https://arxiv.org/abs/2503.06923) | 扩散模型已利用有限差分预测未来特征，时间外推应作为对照。 |
 | [Rethinking at Fixed Points](https://arxiv.org/abs/2610.06833) | 终端 KV 分享、用蒸馏学生预填已有。 |
