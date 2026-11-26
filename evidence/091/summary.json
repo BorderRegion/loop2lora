@@ -1,0 +1,97 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "device": "MTT S4000",
+  "seconds": 84.52191960765049,
+  "book_seconds": [
+    {
+      "kind": "document_complete",
+      "i": 0,
+      "seconds": 74.32666301215068
+    }
+  ],
+  "common_weight_bytes": 10066329600,
+  "prefix_kv_bytes": 6429671424.0,
+  "directory_bytes": 401866752.0,
+  "assumed_full_read_bytes": 35785015296.0,
+  "books": {
+    "test/3754.txt": {
+      "continuation": {
+        "evaluated_positions": 29,
+        "normalized_squared_error": {
+          "small": 0.02871136998537982,
+          "wide": 0.009570617566972497,
+          "hold": 0.0021685984379873294,
+          "forecast": 0.024221857175551913,
+          "interpolated": 0.0019657457500847357,
+          "plane": 0.001773440564362094,
+          "identity": 1.2133527419970975e-10
+        },
+        "gain_over_wide": {
+          "hold": 0.7734108146300815,
+          "forecast": -1.5308562384876576,
+          "interpolated": 0.794606174959035,
+          "plane": 0.8146994640678039
+        },
+        "gain_over_hold": {
+          "forecast": -10.169360242660764,
+          "interpolated": 0.0935409176494938,
+          "plane": 0.18221809381730458
+        },
+        "fraction_q_change_in_plane": 0.10450977275242435,
+        "covered_prefix": {
+          "single": 0.03204178608333071,
+          "union": 0.13992281444370747
+        },
+        "ideal_full_to_candidate_payload": {
+          "single": 1.1942977026382176,
+          "union": 1.1672756294803541
+        }
+      },
+      "decision": {
+        "evaluated_positions": 4,
+        "normalized_squared_error": {
+          "small": 0.069029766340488,
+          "wide": 0.02619171936562985,
+          "hold": 0.010256456539928613,
+          "forecast": 0.04229642451302985,
+          "interpolated": 0.009263189325893777,
+          "plane": 0.008784882864650009,
+          "identity": 1.965175764046235e-11
+        },
+        "gain_over_wide": {
+          "hold": 0.608408428757538,
+          "forecast": -0.6148777376002827,
+          "interpolated": 0.6463313768530439,
+          "plane": 0.6645931203669664
+        },
+        "gain_over_hold": {
+          "forecast": -3.1238827804094846,
+          "interpolated": 0.09684311634998155,
+          "plane": 0.1434777858756321
+        },
+        "fraction_q_change_in_plane": 0.07540933723309762,
+        "covered_prefix": {
+          "single": 0.03204267495311797,
+          "union": 0.14603129432847103
+        },
+        "ideal_full_to_candidate_payload": {
+          "single": 1.1942974748397344,
+          "union": 1.1657821078232957
+        }
+      }
+    }
+  },
+  "complete_panel": false,
+  "criteria_in_observed_tasks": {
+    "hold": true,
+    "forecast": false,
+    "interpolated": false,
+    "plane": false
+  },
+  "decisions": {
+    "hold": false,
+    "forecast": false,
+    "interpolated": false,
+    "plane": false
+  }
+}
