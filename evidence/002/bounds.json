@@ -23,6 +23,8 @@
         "4": 3.246089439259535
       },
       "fill_budget_ms_to_keep_speed_1_5": 17.240515728998517,
+      "predicted_speed_8_to_4": 1.7486964797531783,
+      "fill_budget_ms_8_to_4_at_speed_1_5": 6.881778202821607,
       "partial_ffn_speed_if_time_scales_with_weight_bytes": 1.388728276177633
     },
     "512": {
@@ -41,6 +43,8 @@
         "4": 3.277843946705658
       },
       "fill_budget_ms_to_keep_speed_1_5": 18.137471530483012,
+      "predicted_speed_8_to_4": 1.759281315568553,
+      "fill_budget_ms_8_to_4_at_speed_1_5": 7.360378380528566,
       "partial_ffn_speed_if_time_scales_with_weight_bytes": 1.3910605644714897
     }
   }

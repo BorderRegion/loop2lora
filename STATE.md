@@ -1,11 +1,23 @@
-# 当前状态
+# 当前研究状态
 
-目标是找到相对已知工作有实质增量、且有真实单卡收益的循环模型优化，最终用论文呈现。已建立 BorderRegion/loop2lora 私库。远程为单张 MTT S4000 48 GiB，MUSA 5.2，系统 Python 含 torch 2.11.0.post1。Huginn 固定发布 bb6621b65e90b6a4b9b29ef88dc83866d450470c；复用 WikiText-2 raw b08601e04326c79dfdd32d625aee71d232d685c3。远程独立工作目录为 /root/autodl-tmp/loop2lora，公共只读资产位于相邻 looped-rope-quant/assets。运行用 /usr/bin/python，PYTHONPATH 加相邻 hf4（Transformers 4.57.3）。
+目标是找到相对已知工作有实质增量、能在单卡实测的循环模型优化。到 E018，已经定位有任务价值的深度区间和可用延迟预算，试过的低秩代理尚未取得等质量墙钟加速。暂未写论文。
 
-[E001](experiments/001-orbit/review.md) 的固定共享 rank-64 回归不及直接八轮。[E002](experiments/002-decode/review.md) 实测 16→8 解码机会约 1.86×。[E003](experiments/003-return/review.md) 终端回写未过筛。[E004](experiments/004-ffn/review.md) 局部差分远输给原生 11 轮。[E005](experiments/005-initial/review.md) 孤立词型表有害。[E006](experiments/006-prefix/review.md) 额外同篇回归只有约 1.6% KL 恢复。[E007](experiments/007-planes/review.md) 原生浅前缀 KL 0.1246，真实深前缀晚/晚为 0.0563。[E008](experiments/008-cache-write/review.md) 只用浅前缀时，统一末面为 0.080883，头内回归没有可靠增量。[E009](experiments/009-residual/review.md) 逐词局部残差外推和半径校正未达到原生十轮。文章级筛查已重复使用同一验证面板。独立语料、任务质量及自由生成仍待发现正向候选后验证。
+## 最影响下一步的三项结果
 
-[E010](experiments/010-weight-span/review.md) 保留真实非线性与全部 KV，四个锚点读量化权重残差。单纯保留锚点乘积明显好于直接跳过，但不及固定三位。[E011](experiments/011-precision-switch/review.md) 的通道缩放降低四位质量。[E012](experiments/012-unscaled/review.md) 的强四位锚点加两位变化量在 PG-19 复现了对固定三位和四位十轮的精度优势。[E013](experiments/013-frontier/review.md) 补齐位宽与深度对照后，普通四位十一轮在两组文本上都有相当的精度，权重字节差仅约 1.1%。32 轮方案也在更便宜的普通模型后面。该系列在数值筛查止步，未开发内核。
+* 单请求 BF16 解码，16→8 真实 Core 从约 135/140 ms 降至 72/75 ms，对应 128/512 长度。16→4 零代理开销的拟合机会为 3.25–3.28×；8→4 则为 1.75–1.76×，要保住 1.5× 只剩 6.88–7.36 ms/token 给代理和调度。循环矩阵一次约 3.27 GB，512 长度的循环 KV 一次逻辑读取约 43 MB。[单卡基线](experiments/002-decode/review.md)
+* 完整 ARC-Challenge 测试集 1,172 题，4/8/16/32 轮归一化正确率为 27.73%/35.75%/37.63%/37.97%。早中期有明确的任务能力差；选择题成绩尚不能外推到自由生成。[任务基线](experiments/016-arc-depth/review.md)
+* 固定路由并保留各模拟轮的低维值，可以一次读历史且保持因果多跳。浮点核查通过，但真实冻结 Huginn 上四次 Core 加四步线性传播 KL 0.48088，直接四轮 0.40482，直接六轮 0.11916。继续扩大同一固定特征或先做内核没有依据。新的候选需要说明当轮引入什么有用的信息，以及如何写回足够宽的状态。[代数核查](experiments/017-folded-history/review.md) · [真实模型对照](experiments/018-graph-fold/review.md)
 
-[E014](experiments/014-readout/review.md) 把锚点后注意力变化分成路由与值的贡献。已知真实未来输入时，加法分解可解释 90.7% 的输出变化；给真实查询、固定 K/V 的一阶展开为 27.3%。[E015](experiments/015-causal-readout/review.md) 用真实可得历史只能解释 10.2%，简单前缀均值达到同样数值。这种历史方向外推到此停止。
+## 已复盘的分支
 
-[E016](experiments/016-arc-depth/review.md) 已完成 ARC-Challenge 全部 1,172 题的原生任务基线。4、8、16、32 轮归一化正确率依次为 27.73%、35.75%、37.63%、37.97%。早中期更适合验证真正改变答案的代理。题集不用于校准。[E017](experiments/017-folded-history/review.md) 验证了一种机制，固定锚点路由，把同一历史词多个模拟轮的低维值按列合并，一次读取历史并显式折入自注意力项；保留多跳传播。CPU 与逐轮参考误差 2.22×10⁻¹⁶。尚待用冻结 Huginn 数据检验真实代理，比对固定上下文与相同预算的原生真轮。等质量墙钟加速仍未获得。
+| 分支 | 证据和决定 |
+|---|---|
+| 全局轨迹外推、终端修正 | 固定 rank-64、终端代理、逐通道真实残差外推均没有打赢相同预算的直接推理。[E001](experiments/001-orbit/review.md) · [E003](experiments/003-return/review.md) · [E009](experiments/009-residual/review.md) |
+| 部分非线性、热启动 | 局部差分拟合比普通回归有效，但远输给相似权重预算的原生十一轮。孤立词型状态无优势。[E004](experiments/004-ffn/review.md) · [E005](experiments/005-initial/review.md) |
+| 前缀与缓存 | 深前缀有收益，其中晚 V 较重要。额外同篇回归只恢复约 1.6% KL；用浅轮线性拟合深缓存没有超过简单末面复用。[E006](experiments/006-prefix/review.md) · [E007](experiments/007-planes/review.md) · [E008](experiments/008-cache-write/review.md) |
+| 权重精度与跨轮增量 | 对状态变化读低位权重，在八本 PG-19 书上也胜过固定三位。四位十一轮却达到相当质量，权重读只差约 1.1%。发布深度 32 轮处也有更便宜的普通基线。[E010](experiments/010-weight-span/review.md) · [E011](experiments/011-precision-switch/review.md) · [E012](experiments/012-unscaled/review.md) · [E013](experiments/013-frontier/review.md) |
+| 跨词信息 | 给定未来路由和值，加法分解可解释 90.7% 的注意力输出变化。实际可得历史只能解释约 10.2%，等宽的普通前缀均值同样达到 10.2%。[E014](experiments/014-readout/review.md) · [E015](experiments/015-causal-readout/review.md) |
+
+## 接续环境与证据
+
+私库 BorderRegion/loop2lora。远程目录 /root/autodl-tmp/loop2lora，S4000 48 GiB GDDR6，MUSA 5.2，系统 /usr/bin/python，torch 2.11.0.post1。Transformers 4.57.3 使用相邻只读的 looped-rope-quant/hf4。公开 Huginn 固定 bb6621b65e90b6a4b9b29ef88dc83866d450470c，WikiText-2 raw 固定 b08601e04326c79dfdd32d625aee71d232d685c3，ARC-Challenge 固定 210d026faf9955653af8916fad021475a3f00453。默认语言建模筛查用 32 篇校准、16 篇按文章分开的开发文本。已有多轮选择复用同一开发集，跨语料与任务结论按具体实验判断。已有研究边界见 [PRIOR.md](PRIOR.md)。
