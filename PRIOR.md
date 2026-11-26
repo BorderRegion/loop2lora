@@ -54,5 +54,6 @@
 | [WaveFront](https://arxiv.org/abs/2609.23033) · [LoopSpec](https://arxiv.org/abs/2609.17184) · [LoopCache](https://arxiv.org/abs/2611.24301) | 跨词、跨循环合批草稿与验证，使用多个深度的预测，以及令同时更新的词分享循环 KV 工作集均有先例。E059 只测当前词的 h1 能否利用与上一词验证同拍的末轮读取显著超越普通两轮草稿。 |
 | [KV Prediction](https://arxiv.org/abs/2410.08391) · [Rethinking at Fixed Points](https://arxiv.org/abs/2610.06833) · [CacheBlend](https://arxiv.org/abs/2405.16444) · [ProphetKV](https://arxiv.org/abs/2602.02579) | 学生构建提示缓存、固定点循环模型的蒸馏预填、选择性重算已有 KV 以及基于查询选择恢复位置均有先例。E060/061 计算的是冻结 Ouro 强基线上的整请求物理预算；普通融合注意力和延迟分项本身不构成新算法。 |
 | [SwiftKV](https://aclanthology.org/2025.emnlp-main.1306/) | SingleInputKV 让多个晚层从一个浅层状态写提示 KV，结合模型蒸馏及 AcrossKV。E063 的对照使用单一冻结早层输入。待检验的增量是在循环模型中取上轮同一物理层的状态，并用同位置真实跨轮位移来校正；还须优于直接多算几层。 |
+| [DiTFastAttn](https://proceedings.nips.cc/paper_files/paper/2024/hash/0267925e3c276e79189251585b4100bf-Abstract-Conference.html) · [Re-ttention](https://openreview.net/pdf?id=GMvRmyunw4) · [DELTA](https://aclanthology.org/2026.findings-acl.558/) · [Lean Attention](https://www.microsoft.com/en-us/research/uploads/prod/2024/05/Lean_Attention___arxiv_version.pdf) | 缓存全注意力与稀疏注意力的输出差、共享归一化比例与遗漏贡献、跨层沿用支撑，以及分区注意力的精确归并均有先例。E065 测旧远区的质量和均值能否随已读远区共同变化；候选必须与前两种残差校正在完全相同的支撑和稠密锚点上直接比较。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。当前尚无可主张的新颖性结论。
