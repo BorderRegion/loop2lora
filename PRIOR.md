@@ -4,6 +4,7 @@
 
 | 工作 | 已覆盖的机制及本实验的对照 |
 |---|---|
+| [CALM](https://arxiv.org/abs/2207.07061) · [Late Entry 的 Wake verification](https://arxiv.org/html/2611.24576v1) | 逐词从置信度选择更多计算及按真实晚轮结果回退均已有。E159 在相同的可补齐原生历史下按一、三、四次补算和二次输出的真实矩阵价求逐词最优预算，检验先前词已有的深浅分歧是否给当前恢复决策提供额外收益。 |
 | [Csiszár 的 I 投影](https://web.mit.edu/course/6/6.291/www/handouts/csiszar_Idiv.pdf) · [Calibrate Before Use](https://proceedings.mlr.press/v139/zhao21c.html) · [DoLa](https://arxiv.org/abs/2309.03883) | 给定边际的矩阵缩放、上下文校准输出概率、按深浅层分数差修正输出已有成熟方法。E158 在两个上下文上求冻结模型共享任意全词表偏置的确切最优，使用错词配对和独立训练文区分表示空间与可迁移修正，再给固定方向任意强度的条件上界。 |
 | [Depth-Attention](https://arxiv.org/abs/2606.05014) · [Cross-Layer Attention](https://proceedings.neurips.cc/paper_files/paper/2024/hash/9e23d020c18e4c40d81c6a0fc7a46f68-Abstract-Conference.html) · [LoopFold 式 3](https://arxiv.org/html/2610.35556v1) · [Parareal](https://doi.org/10.1016/S0764-4442(00)01793-6) | 跨层重用 K/V、混合历史值与深度并行纠正已存在，LoopFold 已明确以共享线性映射把本级刚更新的输入差传到下一级，和线性粗传播器的 Parareal 修正同形。E157 直接检验冻结模型首扫 35 种非降地址与两种四库读，逐词先知等 KL 字节比也不足 1.10×。 |
 | [SkipBERT](https://aclanthology.org/2022.acl-long.503/) · [Engram](https://arxiv.org/abs/2601.07372) · [Late Entry](https://arxiv.org/html/2611.24576v1) | 按词串预存浅层表示、可扩展词串记忆、循环后几轮读取深层过去均已有。E005 已检查词型热启动。E156 在已知连续晚入上交叉干预早轮的 Prelude 和真实历史，加入置换词表、同训练量入口及等质成本。单词离线原生三轮校准仅有约 1% 的理论读量收益。 |
