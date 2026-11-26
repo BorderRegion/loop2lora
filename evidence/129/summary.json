@@ -1,0 +1,784 @@
+{
+  "panels": {
+    "pg19": {
+      "n": 2048,
+      "documents": 8,
+      "scores": {
+        "native4": {
+          "kl": 0.41567593540135306,
+          "nll": 3.670448396127995,
+          "teacher_top": 1319,
+          "teacher_top_rate": 0.64404296875
+        },
+        "native5": {
+          "kl": 0.24344769281506373,
+          "nll": 3.5126460028791247,
+          "teacher_top": 1460,
+          "teacher_top_rate": 0.712890625
+        },
+        "native6": {
+          "kl": 0.12963179973234773,
+          "nll": 3.409430455803406,
+          "teacher_top": 1616,
+          "teacher_top_rate": 0.7890625
+        },
+        "native8": {
+          "kl": 0.0,
+          "nll": 3.2779340754182655,
+          "teacher_top": 2048,
+          "teacher_top_rate": 1.0
+        },
+        "fixed1": {
+          "kl": 0.39011323749042504,
+          "nll": 3.6478466102590588,
+          "teacher_top": 1328,
+          "teacher_top_rate": 0.6484375
+        },
+        "fixed2": {
+          "kl": 0.39717318544981595,
+          "nll": 3.6547455122568735,
+          "teacher_top": 1309,
+          "teacher_top_rate": 0.63916015625
+        },
+        "spread1": {
+          "kl": 0.3252763360049684,
+          "nll": 3.5863165933678687,
+          "teacher_top": 1379,
+          "teacher_top_rate": 0.67333984375
+        },
+        "spread2": {
+          "kl": 0.28440953486702725,
+          "nll": 3.5500778594452527,
+          "teacher_top": 1413,
+          "teacher_top_rate": 0.68994140625
+        },
+        "all_heads1": {
+          "kl": 0.33813022669199455,
+          "nll": 3.6017632272844438,
+          "teacher_top": 1377,
+          "teacher_top_rate": 0.67236328125
+        },
+        "all_heads2": {
+          "kl": 0.3049387057213693,
+          "nll": 3.572776148682138,
+          "teacher_top": 1405,
+          "teacher_top_rate": 0.68603515625
+        },
+        "ffn_only1": {
+          "kl": 0.34162472325062154,
+          "nll": 3.6009531259339838,
+          "teacher_top": 1362,
+          "teacher_top_rate": 0.6650390625
+        },
+        "ffn_only2": {
+          "kl": 0.31888467607444504,
+          "nll": 3.5743150261117975,
+          "teacher_top": 1394,
+          "teacher_top_rate": 0.6806640625
+        },
+        "privileged1": {
+          "kl": 0.30847775174165903,
+          "nll": 3.579242276347964,
+          "teacher_top": 1400,
+          "teacher_top_rate": 0.68359375
+        },
+        "privileged2": {
+          "kl": 0.25845815722226995,
+          "nll": 3.536231947274157,
+          "teacher_top": 1447,
+          "teacher_top_rate": 0.70654296875
+        },
+        "dense_mixed1": {
+          "kl": 0.3251506241388782,
+          "nll": 3.5857974505082204,
+          "teacher_top": 1376,
+          "teacher_top_rate": 0.671875
+        },
+        "dense_mixed2": {
+          "kl": 0.28436437010440585,
+          "nll": 3.5500255223511488,
+          "teacher_top": 1418,
+          "teacher_top_rate": 0.6923828125
+        },
+        "full1": {
+          "kl": 0.2963952433109398,
+          "nll": 3.5651724814168624,
+          "teacher_top": 1417,
+          "teacher_top_rate": 0.69189453125
+        },
+        "full2": {
+          "kl": 0.24291842394926633,
+          "nll": 3.5237578482145793,
+          "teacher_top": 1466,
+          "teacher_top_rate": 0.7158203125
+        }
+      },
+      "budget_comparisons": {
+        "fixed1": {
+          "mixture": {
+            "mean_depth": 4.148423380085997,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.14842338008599645,
+            "kl": 0.3901132374904251,
+            "nll": 3.647026831536338,
+            "teacher_top_rate": 0.6542615706016238
+          },
+          "logical_ratio": 0.98282590372959,
+          "excess_nll_vs_mix": 0.0008197787227208764,
+          "top_rate_diff_vs_mix": -0.005824070601623821,
+          "accepted": false,
+          "per_head_energy_fraction": 0.1970445773839984,
+          "per_neuron_energy_fraction": 0.24991129825373654,
+          "native5_gain_fraction": 0.14842338008599645
+        },
+        "fixed2": {
+          "mixture": {
+            "mean_depth": 4.107431566819054,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.10743156681905358,
+            "kl": 0.39717318544981595,
+            "nll": 3.653495437773472,
+            "teacher_top_rate": 0.6514393803327571
+          },
+          "logical_ratio": 0.9336532213111988,
+          "excess_nll_vs_mix": 0.00125007448340142,
+          "top_rate_diff_vs_mix": -0.012279224082757056,
+          "accepted": false,
+          "per_head_energy_fraction": 0.029314521648210246,
+          "per_neuron_energy_fraction": 0.04832457411245132,
+          "native5_gain_fraction": 0.10743156681905358
+        },
+        "spread1": {
+          "mixture": {
+            "mean_depth": 4.5248825514264475,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.5248825514264472,
+            "kl": 0.3252763360049684,
+            "nll": 3.5876206733383285,
+            "teacher_top_rate": 0.680179902222231
+          },
+          "logical_ratio": 1.052298924417656,
+          "excess_nll_vs_mix": -0.0013040799704597816,
+          "top_rate_diff_vs_mix": -0.006840058472231014,
+          "accepted": false,
+          "per_head_energy_fraction": 0.5208771544827316,
+          "per_neuron_energy_fraction": 0.7956433137348279,
+          "native5_gain_fraction": 0.5248825514264472
+        },
+        "spread2": {
+          "mixture": {
+            "mean_depth": 4.762165360124134,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.7621653601241334,
+            "kl": 0.28440953486702725,
+            "nll": 3.5501768782490197,
+            "teacher_top_rate": 0.6965162674694838
+          },
+          "logical_ratio": 1.0493250864134127,
+          "excess_nll_vs_mix": -9.901880376705918e-05,
+          "top_rate_diff_vs_mix": -0.006574861219483807,
+          "accepted": false,
+          "per_head_energy_fraction": 0.43229316435122833,
+          "per_neuron_energy_fraction": 0.6092277166530906,
+          "native5_gain_fraction": 0.7621653601241334
+        },
+        "all_heads1": {
+          "mixture": {
+            "mean_depth": 4.4502496660529225,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.45024966605292255,
+            "kl": 0.3381302266919946,
+            "nll": 3.5993979212653393,
+            "teacher_top_rate": 0.675041602985089
+          },
+          "logical_ratio": 1.038525924888642,
+          "excess_nll_vs_mix": 0.0023653060191044517,
+          "top_rate_diff_vs_mix": -0.002678321735088973,
+          "accepted": false,
+          "per_head_energy_fraction": 0.9999999817898761,
+          "per_neuron_energy_fraction": 0.5566329183879639,
+          "native5_gain_fraction": 0.45024966605292255
+        },
+        "all_heads2": {
+          "mixture": {
+            "mean_depth": 4.642967889685703,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.6429678896857031,
+            "kl": 0.3049387057213693,
+            "nll": 3.568986524353415,
+            "teacher_top_rate": 0.6883098009988692
+          },
+          "logical_ratio": 1.0282664609658414,
+          "excess_nll_vs_mix": 0.0037896243287227627,
+          "top_rate_diff_vs_mix": -0.0022746447488691812,
+          "accepted": false,
+          "per_head_energy_fraction": 0.9999999621122114,
+          "per_neuron_energy_fraction": 0.36238829824822033,
+          "native5_gain_fraction": 0.6429678896857031
+        },
+        "ffn_only1": {
+          "mixture": {
+            "mean_depth": 4.429959750147428,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.42995975014742766,
+            "kl": 0.34162472325062154,
+            "nll": 3.6025997185540444,
+            "teacher_top_rate": 0.6736446898294859
+          },
+          "logical_ratio": 1.0347815566947622,
+          "excess_nll_vs_mix": -0.0016465926200606162,
+          "top_rate_diff_vs_mix": -0.008605627329485888,
+          "accepted": false,
+          "per_head_energy_fraction": null,
+          "per_neuron_energy_fraction": 0.8407830191687407,
+          "native5_gain_fraction": 0.42995975014742766
+        },
+        "ffn_only2": {
+          "mixture": {
+            "mean_depth": 4.56199411823188,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.5619941182318802,
+            "kl": 0.31888467607444504,
+            "nll": 3.5817643792792158,
+            "teacher_top_rate": 0.6827349466165503
+          },
+          "logical_ratio": 1.0139608190939855,
+          "excess_nll_vs_mix": -0.007449353167418238,
+          "top_rate_diff_vs_mix": -0.00207088411655032,
+          "accepted": false,
+          "per_head_energy_fraction": null,
+          "per_neuron_energy_fraction": 0.6682555706721788,
+          "native5_gain_fraction": 0.5619941182318802
+        },
+        "privileged1": {
+          "mixture": {
+            "mean_depth": 4.622419308528832,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.6224193085288313,
+            "kl": 0.30847775174165903,
+            "nll": 3.5722291396378383,
+            "teacher_top_rate": 0.6868950793469557
+          },
+          "logical_ratio": 1.0702986801943395,
+          "excess_nll_vs_mix": 0.0070131367101256,
+          "top_rate_diff_vs_mix": -0.003301329346955706,
+          "accepted": false,
+          "per_head_energy_fraction": 0.7957067798890439,
+          "per_neuron_energy_fraction": 0.9243332874120399,
+          "native5_gain_fraction": 0.6224193085288313
+        },
+        "privileged2": {
+          "mixture": {
+            "mean_depth": 4.912845511387682,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.9128455113876824,
+            "kl": 0.25845815722226995,
+            "nll": 3.52639918976453,
+            "teacher_top_rate": 0.7068902427273746
+          },
+          "logical_ratio": 1.0759457592865125,
+          "excess_nll_vs_mix": 0.009832757509626866,
+          "top_rate_diff_vs_mix": -0.00034727397737455146,
+          "accepted": false,
+          "per_head_energy_fraction": 0.7247183418957628,
+          "per_neuron_energy_fraction": 0.8751469941116169,
+          "native5_gain_fraction": 0.9128455113876824
+        },
+        "dense_mixed1": {
+          "mixture": {
+            "mean_depth": 4.525612465778487,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.5256124657784865,
+            "kl": 0.3251506241388782,
+            "nll": 3.58750549110671,
+            "teacher_top_rate": 0.6802301551146321
+          },
+          "logical_ratio": 1.0524336252265092,
+          "excess_nll_vs_mix": -0.001708040598489724,
+          "top_rate_diff_vs_mix": -0.00835515511463214,
+          "accepted": false,
+          "per_head_energy_fraction": 0.5208911919242457,
+          "per_neuron_energy_fraction": 0.7956433375544327,
+          "native5_gain_fraction": 0.5256124657784865
+        },
+        "dense_mixed2": {
+          "mixture": {
+            "mean_depth": 4.762427597965867,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.762427597965867,
+            "kl": 0.28436437010440585,
+            "nll": 3.5501354964899936,
+            "teacher_top_rate": 0.6965343219302671
+          },
+          "logical_ratio": 1.0493714159912713,
+          "excess_nll_vs_mix": -0.0001099741388448372,
+          "top_rate_diff_vs_mix": -0.004151509430267097,
+          "accepted": false,
+          "per_head_energy_fraction": 0.4324122750832948,
+          "per_neuron_energy_fraction": 0.609234391375396,
+          "native5_gain_fraction": 0.762427597965867
+        },
+        "full1": {
+          "mixture": {
+            "mean_depth": 4.692573356722557,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.692573356722557,
+            "kl": 0.2963952433109398,
+            "nll": 3.561158662936772,
+            "teacher_top_rate": 0.6917250211415432
+          },
+          "logical_ratio": 0.9716600469206595,
+          "excess_nll_vs_mix": 0.004013818480090414,
+          "top_rate_diff_vs_mix": 0.00016951010845678294,
+          "accepted": false,
+          "per_head_energy_fraction": 0.9999999831715806,
+          "per_neuron_energy_fraction": 1.0000000157668076,
+          "native5_gain_fraction": 0.692573356722557
+        },
+        "full2": {
+          "mixture": {
+            "mean_depth": 5.004650219327566,
+            "shallow": 5,
+            "deep": 6,
+            "deep_probability": 0.004650219327565772,
+            "kl": 0.24291842394926633,
+            "nll": 3.512166027947208,
+            "teacher_top_rate": 0.7132448409253419
+          },
+          "logical_ratio": 0.8953049056209141,
+          "excess_nll_vs_mix": 0.011591820267371489,
+          "top_rate_diff_vs_mix": 0.0025754715746580947,
+          "accepted": false,
+          "per_head_energy_fraction": 1.0,
+          "per_neuron_energy_fraction": 1.0000001058894652,
+          "native5_gain_fraction": 1.003073066634424
+        }
+      },
+      "dense_mixed_vs_delta": {
+        "1": {
+          "top_disagreements": 13,
+          "mean_teacher_kl_difference": 0.00012571186609022789
+        },
+        "2": {
+          "top_disagreements": 17,
+          "mean_teacher_kl_difference": 4.51647626213969e-05
+        }
+      }
+    },
+    "wiki_test": {
+      "n": 1536,
+      "documents": 16,
+      "scores": {
+        "native4": {
+          "kl": 0.3832041515613203,
+          "nll": 3.8691650504231156,
+          "teacher_top": 1073,
+          "teacher_top_rate": 0.6985677083333334
+        },
+        "native5": {
+          "kl": 0.22285366466648307,
+          "nll": 3.7028270109652417,
+          "teacher_top": 1149,
+          "teacher_top_rate": 0.748046875
+        },
+        "native6": {
+          "kl": 0.11875357958243644,
+          "nll": 3.6004275133070585,
+          "teacher_top": 1247,
+          "teacher_top_rate": 0.8118489583333334
+        },
+        "native8": {
+          "kl": 0.0,
+          "nll": 3.4674178125221906,
+          "teacher_top": 1536,
+          "teacher_top_rate": 1.0
+        },
+        "fixed1": {
+          "kl": 0.35190135659584126,
+          "nll": 3.831082676890096,
+          "teacher_top": 1079,
+          "teacher_top_rate": 0.7024739583333334
+        },
+        "fixed2": {
+          "kl": 0.3555764339433125,
+          "nll": 3.841298808016821,
+          "teacher_top": 1072,
+          "teacher_top_rate": 0.6979166666666666
+        },
+        "spread1": {
+          "kl": 0.2927853185803902,
+          "nll": 3.775369900070951,
+          "teacher_top": 1116,
+          "teacher_top_rate": 0.7265625
+        },
+        "spread2": {
+          "kl": 0.24886456113462666,
+          "nll": 3.74811263388087,
+          "teacher_top": 1120,
+          "teacher_top_rate": 0.7291666666666666
+        },
+        "all_heads1": {
+          "kl": 0.3086380216603146,
+          "nll": 3.7917637789432206,
+          "teacher_top": 1106,
+          "teacher_top_rate": 0.7200520833333334
+        },
+        "all_heads2": {
+          "kl": 0.27858348430054986,
+          "nll": 3.779917374632722,
+          "teacher_top": 1109,
+          "teacher_top_rate": 0.7220052083333334
+        },
+        "ffn_only1": {
+          "kl": 0.3045853956306151,
+          "nll": 3.78574630639555,
+          "teacher_top": 1121,
+          "teacher_top_rate": 0.7298177083333334
+        },
+        "ffn_only2": {
+          "kl": 0.27083564337084454,
+          "nll": 3.763616556622921,
+          "teacher_top": 1125,
+          "teacher_top_rate": 0.732421875
+        },
+        "privileged1": {
+          "kl": 0.27531862625329023,
+          "nll": 3.7620490854062134,
+          "teacher_top": 1125,
+          "teacher_top_rate": 0.732421875
+        },
+        "privileged2": {
+          "kl": 0.22434453712750724,
+          "nll": 3.726819399960116,
+          "teacher_top": 1144,
+          "teacher_top_rate": 0.7447916666666666
+        },
+        "dense_mixed1": {
+          "kl": 0.2923472463073911,
+          "nll": 3.774438630795693,
+          "teacher_top": 1115,
+          "teacher_top_rate": 0.7259114583333334
+        },
+        "dense_mixed2": {
+          "kl": 0.24885356030232467,
+          "nll": 3.7484843074986665,
+          "teacher_top": 1126,
+          "teacher_top_rate": 0.7330729166666666
+        },
+        "full1": {
+          "kl": 0.26574840077698053,
+          "nll": 3.756084370158637,
+          "teacher_top": 1120,
+          "teacher_top_rate": 0.7291666666666666
+        },
+        "full2": {
+          "kl": 0.2083343116883493,
+          "nll": 3.711357785337403,
+          "teacher_top": 1152,
+          "teacher_top_rate": 0.75
+        }
+      },
+      "budget_comparisons": {
+        "fixed1": {
+          "mixture": {
+            "mean_depth": 4.195214842010479,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.1952148420104791,
+            "kl": 0.3519013565958412,
+            "nll": 3.8366933963300136,
+            "teacher_top_rate": 0.7082267760369768
+          },
+          "logical_ratio": 0.9914609548846184,
+          "excess_nll_vs_mix": -0.005610719439917755,
+          "top_rate_diff_vs_mix": -0.0057528177036434425,
+          "accepted": false,
+          "per_head_energy_fraction": 0.21600297269422192,
+          "per_neuron_energy_fraction": 0.24985369424930387,
+          "native5_gain_fraction": 0.1952148420104791
+        },
+        "fixed2": {
+          "mixture": {
+            "mean_depth": 4.172295813707924,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.17229581370792413,
+            "kl": 0.3555764339433125,
+            "nll": 3.8405057025641405,
+            "teacher_top_rate": 0.7070927616157567
+          },
+          "logical_ratio": 0.9451127923503098,
+          "excess_nll_vs_mix": 0.0007931054526806314,
+          "top_rate_diff_vs_mix": -0.009176094949090108,
+          "accepted": false,
+          "per_head_energy_fraction": 0.03211248124302902,
+          "per_neuron_energy_fraction": 0.04899236683131506,
+          "native5_gain_fraction": 0.17229581370792413
+        },
+        "spread1": {
+          "mixture": {
+            "mean_depth": 4.563882497221412,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.5638824972214119,
+            "kl": 0.2927853185803902,
+            "nll": 3.775369941350696,
+            "teacher_top_rate": 0.7264681443937678
+          },
+          "logical_ratio": 1.059496103414251,
+          "excess_nll_vs_mix": -4.127974495560238e-08,
+          "top_rate_diff_vs_mix": 9.435560623216599e-05,
+          "accepted": false,
+          "per_head_energy_fraction": 0.5399856639686174,
+          "per_neuron_energy_fraction": 0.8023322776557478,
+          "native5_gain_fraction": 0.5638824972214119
+        },
+        "spread2": {
+          "mixture": {
+            "mean_depth": 4.837787231134494,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.8377872311344939,
+            "kl": 0.24886456113462666,
+            "nll": 3.7298091649133633,
+            "teacher_top_rate": 0.7400207223738422
+          },
+          "logical_ratio": 1.0626852076592264,
+          "excess_nll_vs_mix": 0.018303468967506564,
+          "top_rate_diff_vs_mix": -0.01085405570717557,
+          "accepted": false,
+          "per_head_energy_fraction": 0.4474953489180396,
+          "per_neuron_energy_fraction": 0.6160029465208511,
+          "native5_gain_fraction": 0.8377872311344939
+        },
+        "all_heads1": {
+          "mixture": {
+            "mean_depth": 4.465019666263368,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.4650196662633675,
+            "kl": 0.3086380216603146,
+            "nll": 3.7918145908275123,
+            "teacher_top_rate": 0.7215764939036562
+          },
+          "logical_ratio": 1.0412516295820071,
+          "excess_nll_vs_mix": -5.081188429167938e-05,
+          "top_rate_diff_vs_mix": -0.0015244105703228206,
+          "accepted": false,
+          "per_head_energy_fraction": 0.9999999574813537,
+          "per_neuron_energy_fraction": 0.5651449064803049,
+          "native5_gain_fraction": 0.4650196662633675
+        },
+        "all_heads2": {
+          "mixture": {
+            "mean_depth": 4.652449950647071,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.6524499506470716,
+            "kl": 0.27858348430054986,
+            "nll": 3.7606378047880953,
+            "teacher_top_rate": 0.7308503881830583
+          },
+          "logical_ratio": 1.029941657339741,
+          "excess_nll_vs_mix": 0.019279569844626643,
+          "top_rate_diff_vs_mix": -0.008845179849724882,
+          "accepted": false,
+          "per_head_energy_fraction": 1.0000000409778753,
+          "per_neuron_energy_fraction": 0.3683545217989704,
+          "native5_gain_fraction": 0.6524499506470716
+        },
+        "ffn_only1": {
+          "mixture": {
+            "mean_depth": 4.490293216148859,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.490293216148859,
+            "kl": 0.3045853956306151,
+            "nll": 3.7876106380894186,
+            "teacher_top_rate": 0.7228270080906988
+          },
+          "logical_ratio": 1.0459156940748544,
+          "excess_nll_vs_mix": -0.0018643316938686816,
+          "top_rate_diff_vs_mix": 0.0069907002426345954,
+          "accepted": false,
+          "per_head_energy_fraction": null,
+          "per_neuron_energy_fraction": 0.8465866033927952,
+          "native5_gain_fraction": 0.490293216148859
+        },
+        "ffn_only2": {
+          "mixture": {
+            "mean_depth": 4.70076811343997,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.7007681134399704,
+            "kl": 0.27083564337084454,
+            "nll": 3.7526006563189176,
+            "teacher_top_rate": 0.7332411306129153
+          },
+          "logical_ratio": 1.0384780305431978,
+          "excess_nll_vs_mix": 0.011015900304003345,
+          "top_rate_diff_vs_mix": -0.0008192556129152928,
+          "accepted": false,
+          "per_head_energy_fraction": null,
+          "per_neuron_energy_fraction": 0.6726991786837127,
+          "native5_gain_fraction": 0.7007681134399704
+        },
+        "privileged1": {
+          "mixture": {
+            "mean_depth": 4.672810712316606,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.6728107123166063,
+            "kl": 0.27531862625329023,
+            "nll": 3.757251035610116,
+            "teacher_top_rate": 0.7318578217031654
+          },
+          "logical_ratio": 1.0795980765282989,
+          "excess_nll_vs_mix": 0.004798049796097548,
+          "top_rate_diff_vs_mix": 0.0005640532968346212,
+          "accepted": false,
+          "per_head_energy_fraction": 0.8085276575879623,
+          "per_neuron_energy_fraction": 0.9261913821703581,
+          "native5_gain_fraction": 0.6728107123166063
+        },
+        "privileged2": {
+          "mixture": {
+            "mean_depth": 4.99070241388165,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.9907024138816496,
+            "kl": 0.22434453712750724,
+            "nll": 3.704373553211859,
+            "teacher_top_rate": 0.7475868381868525
+          },
+          "logical_ratio": 1.0897007437010136,
+          "excess_nll_vs_mix": 0.022445846748257114,
+          "top_rate_diff_vs_mix": -0.002795171520185824,
+          "accepted": false,
+          "per_head_energy_fraction": 0.7330525266704345,
+          "per_neuron_energy_fraction": 0.8755966897120818,
+          "native5_gain_fraction": 0.9907024138816496
+        },
+        "dense_mixed1": {
+          "mixture": {
+            "mean_depth": 4.566614464435745,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.5666144644357453,
+            "kl": 0.2923472463073911,
+            "nll": 3.7749155112804003,
+            "teacher_top_rate": 0.7266033198548937
+          },
+          "logical_ratio": 1.060000269680475,
+          "excess_nll_vs_mix": -0.00047688048470728717,
+          "top_rate_diff_vs_mix": -0.0006918615215603108,
+          "accepted": false,
+          "per_head_energy_fraction": 0.5399993705818302,
+          "per_neuron_energy_fraction": 0.8023288722181244,
+          "native5_gain_fraction": 0.5666144644357453
+        },
+        "dense_mixed2": {
+          "mixture": {
+            "mean_depth": 4.837855836054348,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.8378558360543481,
+            "kl": 0.2488535603023247,
+            "nll": 3.7297977533054976,
+            "teacher_top_rate": 0.7400241168881058
+          },
+          "logical_ratio": 1.06269732809522,
+          "excess_nll_vs_mix": 0.01868655419316889,
+          "top_rate_diff_vs_mix": -0.0069512002214391355,
+          "accepted": false,
+          "per_head_energy_fraction": 0.447543604619732,
+          "per_neuron_energy_fraction": 0.6159945103886292,
+          "native5_gain_fraction": 0.8378558360543481
+        },
+        "full1": {
+          "mixture": {
+            "mean_depth": 4.7324938829862795,
+            "shallow": 4,
+            "deep": 5,
+            "deep_probability": 0.732493882986279,
+            "kl": 0.26574840077698053,
+            "nll": 3.747323454012293,
+            "teacher_top_rate": 0.7348108952519253
+          },
+          "logical_ratio": 0.9782682313392506,
+          "excess_nll_vs_mix": 0.008760916146344222,
+          "top_rate_diff_vs_mix": -0.005644228585258704,
+          "accepted": false,
+          "per_head_energy_fraction": 1.0000000216465135,
+          "per_neuron_energy_fraction": 1.0000001144298372,
+          "native5_gain_fraction": 0.732493882986279
+        },
+        "full2": {
+          "mixture": {
+            "mean_depth": 5.13947493862672,
+            "shallow": 5,
+            "deep": 6,
+            "deep_probability": 0.13947493862672047,
+            "kl": 0.2083343116883493,
+            "nll": 3.6885448473139597,
+            "teacher_top_rate": 0.7569456666571736
+          },
+          "logical_ratio": 0.9148309941306408,
+          "excess_nll_vs_mix": 0.02281293802344342,
+          "top_rate_diff_vs_mix": -0.006945666657173555,
+          "accepted": false,
+          "per_head_energy_fraction": 0.9999999794724859,
+          "per_neuron_energy_fraction": 0.9999999209032765,
+          "native5_gain_fraction": 1.0905476076767764
+        }
+      },
+      "dense_mixed_vs_delta": {
+        "1": {
+          "top_disagreements": 10,
+          "mean_teacher_kl_difference": 0.00043807227299907936
+        },
+        "2": {
+          "top_disagreements": 13,
+          "mean_teacher_kl_difference": 1.100083230198834e-05
+        }
+      }
+    }
+  },
+  "partial_bytes": {
+    "fixed": 790732800,
+    "spread": 790732800,
+    "all_heads": 790732800,
+    "ffn_only": 790732800,
+    "privileged": 790732800,
+    "dense_mixed": 790732800,
+    "full": 2828390400
+  },
+  "input_statistics_bytes": 1147760,
+  "physical_samples": 16,
+  "max_physical_relative_error": {
+    "attention": 0.0014942853013053536,
+    "ffn": 0.001970988931134343,
+    "head_values": 0.0012319298693910241,
+    "activations": 0.00113137427251786
+  },
+  "seconds": 35.604043412953615,
+  "inputs_sha256": {
+    "evidence/129/refresh.jsonl": "e3ba222f888e3345d745a6368b9686c2719e08d840208a6bd35993099293141b",
+    "evidence/128/blocks.jsonl": "6eda2e98d09cfd2d217b767fa557f38c02a1545f2035c001aeb1a59ff5485523",
+    "evidence/002/bounds.json": "e1d90e8499c636e675f15b467b4f113594ba8d9661702b03691f345c94603ef0",
+    "evidence/117/summary.json": "b29a491337212dd0781704947b960a24d0f176734b10f6e20f1f106d9b1b7d1e"
+  }
+}
