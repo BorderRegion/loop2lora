@@ -1,0 +1,156 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "books": {
+    "test/45313.txt": {
+      "valid": true,
+      "control_s": 13.874112677294761,
+      "instrumented_s": 13.922787616029382,
+      "complete_request_s": 22.7694176803343,
+      "required_saving_at_1_3": 5.254481003154071,
+      "cases": {
+        "late_aggregate": {
+          "device_s": 5.50834326171875,
+          "normalized_s": 5.48910212457317,
+          "prefill_fraction": 0.3956350849866419,
+          "whole_request_free_ratio": 1.3176505722283032,
+          "minimum_fraction_to_save_at_1_3": 0.957256921788945,
+          "max_replacement_s_at_1_3": 0.2346211214190994
+        },
+        "late_entire_attention": {
+          "device_s": 7.098650924682618,
+          "normalized_s": 7.07385470020989,
+          "prefill_fraction": 0.5098584507968722,
+          "whole_request_free_ratio": 1.4506913647613433,
+          "minimum_fraction_to_save_at_1_3": 0.7428030721352199,
+          "max_replacement_s_at_1_3": 1.819373697055819
+        },
+        "late_ffn": {
+          "device_s": 2.246863477706909,
+          "normalized_s": 2.2390149820217538,
+          "prefill_fraction": 0.16138028817735342,
+          "whole_request_free_ratio": 1.1090585028907292,
+          "minimum_fraction_to_save_at_1_3": 2.346782422335314,
+          "max_replacement_s_at_1_3": -3.015466021132317
+        },
+        "middle_two_loops": {
+          "device_s": 6.96293115234375,
+          "normalized_s": 6.938609009210704,
+          "prefill_fraction": 0.5001104192904078,
+          "whole_request_free_ratio": 1.4382978250420757,
+          "minimum_fraction_to_save_at_1_3": 0.7572816102159632,
+          "max_replacement_s_at_1_3": 1.6841280060566328
+        },
+        "late_three_loops": {
+          "device_s": 10.44449853515625,
+          "normalized_s": 10.40801496483695,
+          "prefill_fraction": 0.7501729411667128,
+          "whole_request_free_ratio": 1.8419768536291226,
+          "minimum_fraction_to_save_at_1_3": 0.50484948579591,
+          "max_replacement_s_at_1_3": 5.153533961682879
+        }
+      },
+      "by_depth_device_s": [
+        {
+          "layer": 3.472268524169922,
+          "attention": 2.3618980026245118,
+          "aggregate": 1.8321657104492188,
+          "ffn": 0.7481632900238037
+        },
+        {
+          "layer": 3.475822479248047,
+          "attention": 2.365138313293457,
+          "aggregate": 1.835324203491211,
+          "ffn": 0.7485912399291992
+        },
+        {
+          "layer": 3.478868698120117,
+          "attention": 2.366980049133301,
+          "aggregate": 1.8369070358276367,
+          "ffn": 0.7496812057495117
+        },
+        {
+          "layer": 3.4774500427246093,
+          "attention": 2.3665325622558595,
+          "aggregate": 1.8361120223999023,
+          "ffn": 0.7485910320281982
+        }
+      ]
+    },
+    "test/30312.txt": {
+      "valid": true,
+      "control_s": 13.908661206718534,
+      "instrumented_s": 13.94109194772318,
+      "complete_request_s": 21.744189077988267,
+      "required_saving_at_1_3": 5.0178897872280634,
+      "cases": {
+        "late_aggregate": {
+          "device_s": 5.5129886169433595,
+          "normalized_s": 5.500163918084183,
+          "prefill_fraction": 0.39544883841353085,
+          "whole_request_free_ratio": 1.338596121585708,
+          "minimum_fraction_to_save_at_1_3": 0.9123164076491551,
+          "max_replacement_s_at_1_3": 0.48227413085611914
+        },
+        "late_entire_attention": {
+          "device_s": 7.105045745849609,
+          "normalized_s": 7.088517492591266,
+          "prefill_fraction": 0.5096477214620182,
+          "whole_request_free_ratio": 1.4836706016020655,
+          "minimum_fraction_to_save_at_1_3": 0.7078898785920513,
+          "max_replacement_s_at_1_3": 2.0706277053632025
+        },
+        "late_ffn": {
+          "device_s": 2.251817087173462,
+          "normalized_s": 2.2465787531162875,
+          "prefill_fraction": 0.1615237239390866,
+          "whole_request_free_ratio": 1.1152232871456282,
+          "minimum_fraction_to_save_at_1_3": 2.2335695021897712,
+          "max_replacement_s_at_1_3": -2.771311034111776
+        },
+        "middle_two_loops": {
+          "device_s": 6.971138671875,
+          "normalized_s": 6.954921922597196,
+          "prefill_fraction": 0.5000425144612511,
+          "whole_request_free_ratio": 1.4702681917583689,
+          "minimum_fraction_to_save_at_1_3": 0.7214875800293986,
+          "max_replacement_s_at_1_3": 1.9370321353691322
+        },
+        "late_three_loops": {
+          "device_s": 10.455826416015626,
+          "normalized_s": 10.43150334291928,
+          "prefill_fraction": 0.7500005347660906,
+          "whole_request_free_ratio": 1.9221067027948926,
+          "minimum_fraction_to_save_at_1_3": 0.48103227524095254,
+          "max_replacement_s_at_1_3": 5.413613555691216
+        }
+      },
+      "by_depth_device_s": [
+        {
+          "layer": 3.4789928283691407,
+          "attention": 2.3673009719848634,
+          "aggregate": 1.836840087890625,
+          "ffn": 0.749422721862793
+        },
+        {
+          "layer": 3.4808426818847655,
+          "attention": 2.3685693054199217,
+          "aggregate": 1.838077476501465,
+          "ffn": 0.7501691589355469
+        },
+        {
+          "layer": 3.4819942779541018,
+          "attention": 2.3689241638183596,
+          "aggregate": 1.8376544036865234,
+          "ffn": 0.7508720684051514
+        },
+        {
+          "layer": 3.4805408020019533,
+          "attention": 2.367552276611328,
+          "aggregate": 1.8372567367553712,
+          "ffn": 0.7507758598327636
+        }
+      ]
+    }
+  },
+  "seconds": 54.590755389072
+}
