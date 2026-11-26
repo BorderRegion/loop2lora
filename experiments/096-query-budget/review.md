@@ -18,5 +18,5 @@ E095 的两本书都要先付约 14.124 秒原生预填，普通密集四轮每�
 两书在 0.10 的较宽条件下均留下了高于 1.30× 的理想空间。值得先检查原生退出门、浅轮置信度，以及在首轮选中的历史地址上付很少代价测得的跨轮读出差，是否能在独立整书上区分要加深的作答。可见信号须同时胜过普通门并符合实付速度与质量。前瞻门、预循环门及冻结 Ouro 门的评估已有直接先例。[Continuous Depth Batching](https://arxiv.org/abs/2608.09444) · [Adaptive Depth](https://arxiv.org/abs/2607.20519)
 
 ```sh
-timeout 30s python3 scripts/query_budget.py evidence/095/interventions.jsonl
+timeout 30s python3 scripts/paired_depth_budget.py evidence/095/interventions.jsonl
 ```

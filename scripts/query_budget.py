@@ -1,121 +1,122 @@
-"""Exact conditional routing frontiers on complete paired quotation decisions."""
+"""Bound full-versus-local query selection on measured prefill attention errors."""
 
 import argparse
-import hashlib
-from itertools import product
 import json
-from math import ceil, inf
+from collections import defaultdict
 from pathlib import Path
-from statistics import mean, median
 
 from core_depth_report import read
 
 
-ARMS = ("14dense", "134dense", "full4")
-DEPTH = dict(zip(ARMS, "234"))
+def allocation(ordered, cost, error, energy, limit, fractional=False):
+    cap = int(sum(cost.values()) * limit)
+    remaining = cap
+    saved = 0.
+    chosen = 0
+    for cell in ordered:
+        price = cost[cell]
+        if price <= remaining:
+            remaining -= price
+            saved += error[cell]
+            chosen += 1
+        elif fractional:
+            saved += error[cell] * remaining / price
+            remaining = 0
+        if remaining == 0:
+            break
+    return dict(error=(sum(error.values())-saved)/energy,
+                far_pair_fraction=(cap-remaining)/sum(cost.values()), whole_queries=chosen)
 
 
-def actions(pair, shared):
-    a, b = pair
-    robust = all(r["arms"][t]["margin"] > 0 for r in pair for t in ("full4", "fp32"))
-    options = []
-    for u, v in product(ARMS, repeat=2):
-        if shared and u != v:
-            continue
-        yes = robust and min(a["arms"][u]["margin"], b["arms"][v]["margin"]) > 0
-        gap = a["arms"][u]["kl"] + b["arms"][v]["kl"]
-        options.append(((u, v).count(ARMS[0]), (u, v).count(ARMS[1]), int(yes), gap, DEPTH[u] + DEPTH[v]))
-    return options
+def table(rows, book, depth, metric):
+    return {(r["layer"], j):v for r in rows if r["kind"]=="layer" and r["i"]==book and r["depth"]==depth
+            for j,v in enumerate(r["sse"][metric])}
 
 
-def frontier(groups):
-    best = {(0, 0, 0): (0., ())}
-    for group in groups:
-        after = {}
-        for (n2, n3, wins), (loss, path) in best.items():
-            for c2, c3, win, diff, code in group:
-                key = (n2+c2, n3+c3, wins+win)
-                if key not in after or loss+diff < after[key][0]:
-                    after[key] = (loss+diff, path+(code,))
-        best = after
-    return best
+def grouped(values, group):
+    total, count = defaultdict(float), defaultdict(int)
+    for (l, j), value in values.items():
+        k = group(l,j)
+        total[k] += value
+        count[k] += 1
+    return {cell:total[group(*cell)]/count[group(*cell)] for cell in values}
 
 
-def verify(groups):
-    small = groups[:3]
-    expected = {}
-    for path in product(*small):
-        counts = tuple(sum(x[i] for x in path) for i in range(3))
-        kl = sum(x[3] for x in path)
-        expected[counts] = min(kl, expected.get(counts, inf))
-    actual = {k:v[0] for k,v in frontier(small).items()}
-    if actual.keys() != expected.keys() or any(abs(v-expected[k])>1e-9 for k,v in actual.items()):
-        raise ValueError("dynamic program disagrees with exhaustive enumeration")
+def measure(cost, error, guesses, energy):
+    limit = .4
+    result = {"uniform_expected": dict(error=(1-limit)*sum(error.values())/energy, far_pair_fraction=limit)}
+    for name, predicted in {"oracle":error, **guesses}.items():
+        # Fixed tie order independent of error and position magnitude.
+        ranks = sorted(cost, key=lambda cell: (-predicted[cell] / cost[cell], (431*cell[0]+73*cell[1])%997, cell))
+        result[name] = allocation(ranks,cost,error,energy,limit)
+        if name == "oracle":
+            result["fractional_oracle"] = allocation(ranks,cost,error,energy,limit,True)
+    if any(v["far_pair_fraction"]>limit+1e-10 or v["error"]+1e-10<result["fractional_oracle"]["error"]
+           for v in result.values()):
+        raise ValueError("relaxation or budget violated")
+    return result
 
 
-def amortize(prompt_ms, full_ms, cost_ms):
-    def needed(speed):
-        savings = full_ms - speed*cost_ms
-        return ceil(prompt_ms*(speed-1)/savings) if savings>0 else None
-    return dict(speed={str(n):(prompt_ms+n*full_ms)/(prompt_ms+n*cost_ms) for n in (1,8,32)},
-                questions_needed={str(s):needed(s) for s in (1.1,1.2,1.3)})
-
-
-def cheapest(table, n, retained, max_kl, costs, full, three, prefill):
-    candidates = []
-    for (n2,n3,wins), (loss,path) in table.items():
-        if wins < retained or loss/n > max_kl+1e-12:
-            continue
-        n4 = n-n2-n3
-        ms = (n2*costs[0]+n3*costs[1]+n4*costs[2])/n
-        candidates.append((ms, loss/n, -wins, (n2,n3,n4), path))
-    ms, kl, minus_wins, counts, path = min(candidates)
-    return dict(ms=ms, kl=kl, retained=-minus_wins, counts=counts, actions=path,
-                speed4=full/ms, speed3=three/ms, cold=amortize(prefill,full,ms))
-
-
-def report(raw):
-    rows = read(raw)
-    if rows[-1]["reason"] or len([r for r in rows if r["kind"]=="query"]) != 32:
-        raise ValueError("expected all 32 frozen decisions")
-    materials = [r for r in rows if r["kind"]=="material"]
-    steady = median(r["build_s"] for r in materials if (r["i"],r["swap"])!=(0,0))*1000
+def report(raw, comparison, time_budget):
+    trace, indices = read(raw), read(comparison)
+    timing = json.loads(time_budget.read_text())
+    if (trace[0]["revision"] != indices[0]["revision"] or trace[0]["revision"] != timing["revision"]
+            or any(trace[0][k]!=indices[0][k] for k in ("positions", "local_words", "prefix", "remote_words"))):
+        raise ValueError("different model or probe geometry")
+    pos = trace[0]["positions"]
+    local = trace[0]["local_words"]
+    if len(pos)!=32 or len(local)!=len(pos):
+        raise ValueError("incomplete sample")
+    far = [p+1-n for p,n in zip(pos,local,strict=True)]
+    cost = {(l,j):f for l in range(24) for j,f in enumerate(far)}
+    docs = {r["i"]:r for r in trace if r["kind"]=="document"}
+    names = {r["i"]:r["name"] for r in indices if r["kind"]=="document"}
+    if len(docs)!=2 or any(names[i]!=r["name"] for i,r in docs.items()):
+        raise ValueError("different books")
+    ordinary = ("uniform_expected", "other_layer", "other_position", "other_layer_quarter", "other_cell")
+    advance = set(("previous", "previous_scaled"))
     books = {}
-    for doc in (r for r in rows if r["kind"]=="document"):
-        query = [r for r in rows if r["kind"]=="query" and r["i"]==doc["i"]]
-        qids = [r["query"] for r in query if not r["swap"]]
-        by_key = {(r["query"], r["swap"]):r for r in query}
-        pairs = [(by_key[q,0],by_key[q,1]) for q in qids]
-        if len(pairs)!=8 or any((a["gold"],a["foil"]) != (b["foil"],b["gold"]) for a,b in pairs):
-            raise ValueError("unmatched counterfactual pairs")
-        robust = sum(all(r["arms"][t]["margin"]>0 for r in pair for t in ("full4","fp32")) for pair in pairs)
-        n = len(query)
-        costs = [1000*median(r["seconds"][a] for r in query) for a in ARMS]
-        two, three, full = costs
-        if min(1000*median(r["seconds"][a] for r in query) for a in ("14wide","14last")) <= full:
-            raise ValueError("sparse paths cannot be discarded by dominance")
-        extra = (full-two)/2
-        model = {"advance":costs, "after_two":[two,three+extra,full+extra]}
-        gaps = {a:mean(r["arms"][a]["kl"] for r in query) for a in ARMS}
-        limits = {"0.02":.02, "0.05":.05, "0.10":.10, "0.25":.25, "three":gaps["134dense"], "answers":inf}
-        controls = dict(prompt_ms=steady, fixed_cost_ms=costs, fixed_mean_kl=gaps, extra_pass_ms=extra,
-                        free_query=amortize(steady,full,0.), all_two=amortize(steady,full,two))
+    pair_fraction = (sum(local)+.4*sum(far))/(sum(local)+sum(far))
+    for i, doc in docs.items():
+        name = doc["name"]
         results = {}
-        for name, same in (("text_only",True),("context_oracle",False)):
-            groups = [actions(pair,same) for pair in pairs]
-            verify(groups)
-            table = frontier(groups)
-            results[name] = {price: {str(keep): {
-                label:cheapest(table,n,keep,threshold,times,full,three,steady) for label,threshold in limits.items()
-            } for keep in (robust-1,robust)} for price,times in model.items()}
-        books[doc["name"]] = dict(controls=controls, query_order=qids, robust=robust, results=results)
-    gates = {price:all(b["results"]["context_oracle"][price][str(b["robust"])]["0.10"]["speed4"]>=1.3
-                       for b in books.values()) for price in ("advance","after_two")}
-    return dict(input_sha256=hashlib.sha256(raw.read_bytes()).hexdigest(), revision=rows[0]["revision"],
-                questions_sha256=rows[0]["questions_sha256"], books=books, gates=gates)
+        for depth in (2,3):
+            rows = [r for r in trace if r["kind"]=="layer" and r["i"]==i and r["depth"]==depth]
+            energy = sum(sum(r["native_squared"]) for r in rows)
+            err = table(trace,i,depth,"local")
+            other = table(trace,1-i,depth,"local")
+            sparse = table(indices,i,depth,"query_sparse")
+            if any(keys.keys()!=cost.keys() for keys in (err,other,sparse)) or len(rows)!=24:
+                raise ValueError("missing physical layers or queries")
+            guesses = dict(other_layer=grouped(other,lambda l,j:l), other_position=grouped(other,lambda l,j:j),
+                           other_layer_quarter=grouped(other,lambda l,j:(l,j//8)), other_cell=other)
+            if depth==3:
+                prev = table(trace,i,2,"local")
+                old = grouped(table(trace,1-i,2,"local"),lambda l,j:l)
+                target = guesses["other_layer"]
+                guesses.update(previous=prev, previous_scaled={k:v*target[k]/max(old[k],1e-12) for k,v in prev.items()})
+            paths = measure(cost,err,guesses,energy)
+            threshold = 2*sum(sparse.values())/energy
+            best = min(ordinary,key=lambda a:paths[a]["error"])
+            results[depth] = dict(local_error=sum(err.values())/energy, sparse_error=threshold/2,
+                                  best_ordinary=best, arms=paths)
+            if depth==2 and paths["fractional_oracle"]["error"]>threshold:
+                advance.clear()
+            if depth==3:
+                for arm in ("previous","previous_scaled"):
+                    value = paths[arm]["error"]
+                    paths[arm]["gain_vs_best_ordinary"] = 1-value/paths[best]["error"]
+                    if value>threshold or value>.8*paths[best]["error"]:
+                        advance.discard(arm)
+        b = timing["budgets"][name]
+        books[name] = dict(loops=results, modeled_aggregate_s=b["two_aggregates_s"]*pair_fraction,
+                           extra_time_budget_s=b["all_replacement_budget_s"]-b["two_aggregates_s"]*pair_fraction)
+    return dict(revision=trace[0]["revision"], prefix=trace[0]["prefix"], positions=pos, physical_layers=24,
+                far_pair_budget=.4, sampled_pair_fraction=pair_fraction, books=books, advance=sorted(advance))
 
 
-if __name__ == "__main__":
-    p = argparse.ArgumentParser(description=__doc__)
-    p.add_argument("raw", type=Path)
-    print(json.dumps(report(p.parse_args().raw),indent=2,allow_nan=False))
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    for name in ("raw","comparison","time_budget"):
+        p.add_argument(name,type=Path)
+    print(json.dumps(report(**vars(p.parse_args())),indent=2))
