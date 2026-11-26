@@ -15,6 +15,7 @@
 | [ICC](https://arxiv.org/abs/2505.05829) · [Chipmunk](https://arxiv.org/abs/2506.03275) | 扩散模型已有锚点输出加低价当前修正、通道感知权重 SVD，以及利用当前变化选取稀疏列更新。不能把锚点差分恒等式或部分神经元刷新作为新发明。 |
 | [FLAP](https://arxiv.org/abs/2312.11983) · [SparseGPT](https://arxiv.org/abs/2301.00774) | 结构化神经元删除、输出补偿、按校准数据重构删减后的权重已有先例。E004 设置同宽、同样本普通绝对激活回归对照。 |
 | [SkipBERT](https://aclanthology.org/2022.acl-long.503/) · [Huginn 原生热启动](https://huggingface.co/tomg-group-umd/huginn-0125) | 离线预计算局部词组浅层状态与在线以上一个词的末状态热启动已有。E005 检验不同前缀的词型对齐和真实 prelude 条件下的状态误差。 |
+| [CLaSp](https://aclanthology.org/2025.acl-long.1525/) | 已使用特定上下文完整验证阶段的隐藏状态动态优化跳层草拟路径。E006 需区分每请求路径选择、深前缀本身与用预填配对状态拟合跨轮变化的额外贡献。 |
 | [Hard to Remove, Cheap to Replace](https://openreview.net/forum?id=AMWKs1d4Je) | 已公开冻结通用 LLM、用紧凑代理替换敏感层的同期投稿。检索页和论坛编号已核对，原文受站点访问限制；仅凭低秩替代不能主张新颖性。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。当前尚无可主张的新颖性结论。
