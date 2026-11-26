@@ -160,8 +160,8 @@ class SparseDecode:
         return self.native(module, q, kk, vv, mask, scaling)
 
 
-def run_arm(model, source, bank, ids, prefix, name, device, reader_override=None):
-    depth = 3 if name == "full3" else 4
+def run_arm(model, source, bank, ids, prefix, name, device, reader_override=None,depth_override=None):
+    depth = depth_override if depth_override is not None else (3 if name == "full3" else 4)
     reader = None if name in ("full4","full3") else SparseDecode(
         source.eager_attention_forward, name, len(ids), model.config.num_attention_heads, device)
     if reader_override is not None:

@@ -1,0 +1,105 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "seconds": 96.56477625109255,
+  "decision": {
+    "kind": "decision",
+    "native3_kl": 0.034142862919733966,
+    "second_book_interventions": []
+  },
+  "books": {
+    "test/45313.txt": {
+      "full4": {
+        "kl": 0.0,
+        "nll": 2.32030603766549,
+        "nll_excess": 0.0,
+        "top_agreement": 1,
+        "median_ms": 190.15847449190915,
+        "speed_to_full4": 1.0,
+        "speed_to_previous_wide": 0.6467470339374408
+      },
+      "shared3": {
+        "kl": 0.0569647177992068,
+        "nll": 2.3311923408583093,
+        "nll_excess": 0.010886303192819469,
+        "top_agreement": 0.873015873015873,
+        "median_ms": 94.3748983554542,
+        "speed_to_full4": 2.01492640315961,
+        "speed_to_previous_wide": 1.303147674845714
+      },
+      "shared2": {
+        "kl": 0.4766267449392347,
+        "nll": 2.6314753987924573,
+        "nll_excess": 0.31116936112696764,
+        "top_agreement": 0.7301587301587301,
+        "median_ms": 65.96853607334197,
+        "speed_to_full4": 2.882563200743098,
+        "speed_to_previous_wide": 1.8642892002178146
+      },
+      "zero_middle": {
+        "kl": 2.893678795228461,
+        "nll": 4.815053040263361,
+        "nll_excess": 2.4947470025978715,
+        "top_agreement": 0.49206349206349204,
+        "median_ms": 113.20682289078832,
+        "speed_to_full4": 1.679743938007666,
+        "speed_to_previous_wide": 1.0863694096808545
+      },
+      "hold_middle": {
+        "kl": 0.6675587632510412,
+        "nll": 2.8330539802038173,
+        "nll_excess": 0.5127479425383272,
+        "top_agreement": 0.6349206349206349,
+        "median_ms": 112.40058136172593,
+        "speed_to_full4": 1.6917926240963461,
+        "speed_to_previous_wide": 1.0941618616715516
+      },
+      "shared4096_previous": {
+        "kl": 0.022250321434173187,
+        "nll": 2.303152852805007,
+        "nll_excess": -0.01715318486048278,
+        "top_agreement": 0.8888888888888888,
+        "median_ms": 122.98442935571074,
+        "speed_to_full4": 1.546199591998019,
+        "speed_to_previous_wide": 1.0
+      }
+    },
+    "test/30312.txt": {
+      "full4": {
+        "kl": 0.0,
+        "nll": 1.5374656273570797,
+        "nll_excess": 0.0,
+        "top_agreement": 1,
+        "median_ms": 190.10517001152039,
+        "speed_to_full4": 1.0,
+        "speed_to_previous_wide": 0.6449351989560536
+      },
+      "shared3": {
+        "kl": 0.0512771041989297,
+        "nll": 1.693352044104546,
+        "nll_excess": 0.1558864167474663,
+        "top_agreement": 0.9047619047619048,
+        "median_ms": 94.29175918921828,
+        "speed_to_full4": 2.0161376948120173,
+        "speed_to_previous_wide": 1.3002781653263873
+      },
+      "shared2": {
+        "kl": 0.6950080667781245,
+        "nll": 2.3257631195035446,
+        "nll_excess": 0.788297492146465,
+        "top_agreement": 0.7619047619047619,
+        "median_ms": 65.95967803150415,
+        "speed_to_full4": 2.882142176629803,
+        "speed_to_previous_wide": 1.8587949381043751
+      },
+      "shared4096_previous": {
+        "kl": 0.01671495149078542,
+        "nll": 1.5948159475027506,
+        "nll_excess": 0.05735032014567084,
+        "top_agreement": 0.9365079365079365,
+        "median_ms": 122.60551564395428,
+        "speed_to_full4": 1.550543374929271,
+        "speed_to_previous_wide": 1.0
+      }
+    }
+  }
+}

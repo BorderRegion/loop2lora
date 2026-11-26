@@ -42,5 +42,7 @@
 | [Prism Attention](https://arxiv.org/abs/2610.22985) · [LatentIndex](https://arxiv.org/abs/2610.04635) · [Reuse Transformers](https://arxiv.org/abs/2110.06821) | 跨层复用并细化候选、共享连续索引表示再由每层选择、复用多个注意力头的已有得分均有先例。若做跨循环索引，必须指出循环结构提供了哪些可独立验证的新信息。 |
 | [COBS](https://arxiv.org/abs/2607.09052) · [Lost in a Few Heads](https://arxiv.org/abs/2611.21917) · [Multipole Attention](https://arxiv.org/abs/2506.13059) · [SparQ](https://arxiv.org/abs/2312.04985) | 当前真实块质量、其累积量近似、按校准输出梯度找盲头，以及少量精读配合其余聚类或平均贡献均有先例。E042 在权重共享、逐词真实解码的 96 个层轮位置比较与这些机制相关的基本对照；不把普通块索引或均值补偿作为创新。 |
 | [Sparse Transformer](https://arxiv.org/abs/1904.10509) · [BigBird](https://arxiv.org/abs/2007.14062) · [MagicPIG](https://arxiv.org/abs/2410.16179) | 结构化稀疏连接、随机连接与经概率修正的注意力抽样已有。E043 保持初次排名、首轮样本、每轮抽样边际和读取数，单独检验冻结模型四次访问之间的互补性；对固定场的未归一化求和恒等式不等于保留真实整模型轨迹。 |
+| [RULER](https://github.com/NVIDIA/RULER) | 长上下文检索、追踪变量和聚合已有公开任务。E045 用同一道自然引文分别匹配和错配原书，以确认答案是否依赖上下文；这 16 题不能替代标准多跳评估。 |
+| [What Matters in Transformers?](https://arxiv.org/abs/2406.15786) · [Attention Is All You Need But You Don’t Need All Of It For Inference](https://arxiv.org/abs/2407.15516) | 在冻结模型中分别跳过注意力和 FFN 子层已有。E047 带真实四轮预填、以同宽低成本三轮解码为对照，检验两次中间 FFN 的置零或原输出复用是否值得在 32K 循环解码上进一步投入。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。当前尚无可主张的新颖性结论。
