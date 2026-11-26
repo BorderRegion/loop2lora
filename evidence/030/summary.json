@@ -1,0 +1,634 @@
+{
+  "wiki": {
+    "layer_queries": 952,
+    "native_squared_change": 22367.995593868767,
+    "explained": {
+      "own": {
+        "feasible": 0.8343333412380225,
+        "maximum": 0.8881609902391694,
+        "teacher_routing": 0.43876230947136274
+      },
+      "endpoints": {
+        "feasible": 0.12603707116933416,
+        "maximum": 0.14010873412249314,
+        "teacher_routing": -0.5931549331902577
+      },
+      "foreign_next": {
+        "feasible": 0.4055853425924082,
+        "maximum": 0.517983687126458,
+        "teacher_routing": -0.7260571562840585
+      },
+      "hybrid_next": {
+        "feasible": 0.5749814759575143,
+        "maximum": 0.6762253747825864,
+        "teacher_routing": -0.3726580187239301
+      },
+      "foreign_half": {
+        "feasible": 0.39375096021953504,
+        "maximum": 0.5082238370612304,
+        "teacher_routing": -0.7129364674713152
+      },
+      "hybrid_half": {
+        "feasible": 0.569548741926621,
+        "maximum": 0.6732726652503025,
+        "teacher_routing": -0.3812620833915592
+      }
+    },
+    "own_minus_control": {
+      "endpoints": [
+        0.6942246071155294,
+        0.7621239190698352
+      ],
+      "foreign_next": [
+        0.31634965411156446,
+        0.4825756476467612
+      ],
+      "hybrid_next": [
+        0.15810796645543612,
+        0.31317951428165514
+      ],
+      "foreign_half": [
+        0.3261095041767921,
+        0.49441003001963435
+      ],
+      "hybrid_half": [
+        0.16106067598772,
+        0.3186122483125484
+      ]
+    },
+    "per_layer": {
+      "0": {
+        "own": {
+          "feasible": 0.8894478488899209,
+          "maximum": 0.915125337020686,
+          "teacher_routing": 0.043167704455807754
+        },
+        "endpoints": {
+          "feasible": 0.7190336189027301,
+          "maximum": 0.7265772448519177,
+          "teacher_routing": -0.023058776532236536
+        },
+        "foreign_next": {
+          "feasible": 0.8448634437422787,
+          "maximum": 0.8804390424552014,
+          "teacher_routing": -0.15931471530652708
+        },
+        "hybrid_next": {
+          "feasible": 0.8797574991959646,
+          "maximum": 0.9034131282418874,
+          "teacher_routing": 0.04110929853405021
+        },
+        "foreign_half": {
+          "feasible": 0.8395459779618447,
+          "maximum": 0.8753341554530711,
+          "teacher_routing": -0.13960408694263093
+        },
+        "hybrid_half": {
+          "feasible": 0.8744836445443279,
+          "maximum": 0.9006493458221455,
+          "teacher_routing": 0.03948113942531628
+        }
+      },
+      "3": {
+        "own": {
+          "feasible": 0.6682945303408084,
+          "maximum": 0.7281286316443323,
+          "teacher_routing": 0.2341623717422674
+        },
+        "endpoints": {
+          "feasible": 0.02979452758168477,
+          "maximum": 0.04311952334989655,
+          "teacher_routing": -0.6729071804154236
+        },
+        "foreign_next": {
+          "feasible": 0.254703223069327,
+          "maximum": 0.34878731059300727,
+          "teacher_routing": -1.3296285187202295
+        },
+        "hybrid_next": {
+          "feasible": 0.4954215739597905,
+          "maximum": 0.5786799861880756,
+          "teacher_routing": -0.4045704346072685
+        },
+        "foreign_half": {
+          "feasible": 0.2692454844439831,
+          "maximum": 0.3639146190935537,
+          "teacher_routing": -1.3112904010966657
+        },
+        "hybrid_half": {
+          "feasible": 0.5047453365011891,
+          "maximum": 0.5886463062108978,
+          "teacher_routing": -0.39974948718499226
+        }
+      },
+      "6": {
+        "own": {
+          "feasible": 0.7108537068564378,
+          "maximum": 0.7824900623903368,
+          "teacher_routing": 0.4047208965850838
+        },
+        "endpoints": {
+          "feasible": -0.8053653458750216,
+          "maximum": -0.7861121608565564,
+          "teacher_routing": -1.5501443645582276
+        },
+        "foreign_next": {
+          "feasible": -0.040980955658546314,
+          "maximum": 0.09512411247280395,
+          "teacher_routing": -1.8998177853825324
+        },
+        "hybrid_next": {
+          "feasible": 0.19207241322503166,
+          "maximum": 0.32222399767609433,
+          "teacher_routing": -1.4779852250951482
+        },
+        "foreign_half": {
+          "feasible": -0.05514419644087276,
+          "maximum": 0.08365415447714819,
+          "teacher_routing": -1.829706790917423
+        },
+        "hybrid_half": {
+          "feasible": 0.18178083555290736,
+          "maximum": 0.3127540739622814,
+          "teacher_routing": -1.470008005892677
+        }
+      },
+      "9": {
+        "own": {
+          "feasible": 0.8140860644902458,
+          "maximum": 0.9072817549753127,
+          "teacher_routing": 0.6338590789467249
+        },
+        "endpoints": {
+          "feasible": -0.7031152343464395,
+          "maximum": -0.6769486151658357,
+          "teacher_routing": -1.7188554903131985
+        },
+        "foreign_next": {
+          "feasible": 0.11354785942545298,
+          "maximum": 0.3548646293109088,
+          "teacher_routing": -1.3541038641814596
+        },
+        "hybrid_next": {
+          "feasible": 0.30533427934481416,
+          "maximum": 0.5366976866120572,
+          "teacher_routing": -1.0771481543474528
+        },
+        "foreign_half": {
+          "feasible": 0.10638612986452356,
+          "maximum": 0.3580402290967474,
+          "teacher_routing": -1.4050134793835491
+        },
+        "hybrid_half": {
+          "feasible": 0.2995467830478593,
+          "maximum": 0.5371988907189191,
+          "teacher_routing": -1.0858167709555442
+        }
+      },
+      "12": {
+        "own": {
+          "feasible": 0.8610564434176381,
+          "maximum": 0.9448725281807383,
+          "teacher_routing": 0.6746176002828868
+        },
+        "endpoints": {
+          "feasible": -0.06638339596049048,
+          "maximum": -0.049343187844553604,
+          "teacher_routing": -0.8891373404274949
+        },
+        "foreign_next": {
+          "feasible": 0.3054162456609384,
+          "maximum": 0.5349944041688004,
+          "teacher_routing": -0.5746605290099456
+        },
+        "hybrid_next": {
+          "feasible": 0.4573684761371364,
+          "maximum": 0.6695891296026091,
+          "teacher_routing": -0.3651115425921918
+        },
+        "foreign_half": {
+          "feasible": 0.2871310212166477,
+          "maximum": 0.5216099927624216,
+          "teacher_routing": -0.5952457837808718
+        },
+        "hybrid_half": {
+          "feasible": 0.44418958103731787,
+          "maximum": 0.6645056150019739,
+          "teacher_routing": -0.3933890345269644
+        }
+      },
+      "15": {
+        "own": {
+          "feasible": 0.8803487295739055,
+          "maximum": 0.9453626046985092,
+          "teacher_routing": 0.7446599839500938
+        },
+        "endpoints": {
+          "feasible": -0.5180334635828798,
+          "maximum": -0.4869461330127307,
+          "teacher_routing": -2.3186574590820377
+        },
+        "foreign_next": {
+          "feasible": 0.03150871155609836,
+          "maximum": 0.22186689208668597,
+          "teacher_routing": -1.2325362948307008
+        },
+        "hybrid_next": {
+          "feasible": 0.34899900055356303,
+          "maximum": 0.5161275501692474,
+          "teacher_routing": -0.7321188158160636
+        },
+        "foreign_half": {
+          "feasible": -0.005812420465196366,
+          "maximum": 0.18632400741722888,
+          "teacher_routing": -1.1813417746763468
+        },
+        "hybrid_half": {
+          "feasible": 0.34115064055756816,
+          "maximum": 0.511518183427787,
+          "teacher_routing": -0.7945849505399838
+        }
+      },
+      "18": {
+        "own": {
+          "feasible": 0.7271302484503788,
+          "maximum": 0.8247423454317734,
+          "teacher_routing": 0.491606835622341
+        },
+        "endpoints": {
+          "feasible": -0.1820260304635004,
+          "maximum": -0.15994591352979382,
+          "teacher_routing": -0.5956129491328155
+        },
+        "foreign_next": {
+          "feasible": -0.6821391787992233,
+          "maximum": -0.42411561653525287,
+          "teacher_routing": -2.437882484181124
+        },
+        "hybrid_next": {
+          "feasible": 0.07424279456793492,
+          "maximum": 0.2916974851287705,
+          "teacher_routing": -1.3003017114761364
+        },
+        "foreign_half": {
+          "feasible": -0.7266138011656216,
+          "maximum": -0.46416332880510947,
+          "teacher_routing": -2.493906956173418
+        },
+        "hybrid_half": {
+          "feasible": 0.06528862607401265,
+          "maximum": 0.28411235988486583,
+          "teacher_routing": -1.362771678519958
+        }
+      },
+      "23": {
+        "own": {
+          "feasible": 0.8876668718077106,
+          "maximum": 0.9246477482174856,
+          "teacher_routing": 0.6734107911453069
+        },
+        "endpoints": {
+          "feasible": 0.7031335510435461,
+          "maximum": 0.7076270998542584,
+          "teacher_routing": 0.5947794574366896
+        },
+        "foreign_next": {
+          "feasible": 0.6992602724808297,
+          "maximum": 0.7442402841891236,
+          "teacher_routing": 0.16652706224149327
+        },
+        "hybrid_next": {
+          "feasible": 0.7925352361052724,
+          "maximum": 0.8366736671230625,
+          "teacher_routing": 0.3524778524783203
+        },
+        "foreign_half": {
+          "feasible": 0.6911145000038562,
+          "maximum": 0.7362641127878933,
+          "teacher_routing": 0.16759121118597176
+        },
+        "hybrid_half": {
+          "feasible": 0.7897020691560293,
+          "maximum": 0.834307977846161,
+          "teacher_routing": 0.3633919918826306
+        }
+      }
+    }
+  },
+  "pg19": {
+    "layer_queries": 496,
+    "native_squared_change": 11414.583797050644,
+    "explained": {
+      "own": {
+        "feasible": 0.8693964287472875,
+        "maximum": 0.9322915491492428,
+        "teacher_routing": 0.427257576703836
+      },
+      "endpoints": {
+        "feasible": 0.01381879209711212,
+        "maximum": 0.027274709646847972,
+        "teacher_routing": -0.7878324396019276
+      },
+      "foreign_next": {
+        "feasible": 0.5362690895886075,
+        "maximum": 0.6926797499925459,
+        "teacher_routing": -0.7546563419556738
+      },
+      "hybrid_next": {
+        "feasible": 0.6386421437598258,
+        "maximum": 0.776726488817995,
+        "teacher_routing": -0.4415578554229751
+      },
+      "foreign_half": {
+        "feasible": 0.5329162277210793,
+        "maximum": 0.6908838509539612,
+        "teacher_routing": -0.7629784147654017
+      },
+      "hybrid_half": {
+        "feasible": 0.6385172111442057,
+        "maximum": 0.7777058116612021,
+        "teacher_routing": -0.46401169432247213
+      }
+    },
+    "own_minus_control": {
+      "endpoints": [
+        0.8421217191004395,
+        0.9184727570521307
+      ],
+      "foreign_next": [
+        0.17671667875474162,
+        0.3960224595606353
+      ],
+      "hybrid_next": [
+        0.09266993992929251,
+        0.2936494053894171
+      ],
+      "foreign_half": [
+        0.1785125777933263,
+        0.39937532142816357
+      ],
+      "hybrid_half": [
+        0.09169061708608539,
+        0.29377433800503716
+      ]
+    },
+    "per_layer": {
+      "0": {
+        "own": {
+          "feasible": 0.9220551269660889,
+          "maximum": 0.9550109139697677,
+          "teacher_routing": 0.0671215302277014
+        },
+        "endpoints": {
+          "feasible": 0.7564828289599731,
+          "maximum": 0.7627550969805225,
+          "teacher_routing": -0.013832212110236553
+        },
+        "foreign_next": {
+          "feasible": 0.8852104538801805,
+          "maximum": 0.9358160985242301,
+          "teacher_routing": -0.07734613713809146
+        },
+        "hybrid_next": {
+          "feasible": 0.9091762376592648,
+          "maximum": 0.9449062486947495,
+          "teacher_routing": 0.06841247567848474
+        },
+        "foreign_half": {
+          "feasible": 0.8819378646482476,
+          "maximum": 0.9354463454847433,
+          "teacher_routing": -0.03893975693815399
+        },
+        "hybrid_half": {
+          "feasible": 0.9092537168078314,
+          "maximum": 0.9428377431368715,
+          "teacher_routing": 0.0668287309466965
+        }
+      },
+      "3": {
+        "own": {
+          "feasible": 0.7274389799942915,
+          "maximum": 0.7999988855273499,
+          "teacher_routing": 0.281443352843214
+        },
+        "endpoints": {
+          "feasible": 0.04948352174983239,
+          "maximum": 0.062460678665925085,
+          "teacher_routing": -0.6921000245820599
+        },
+        "foreign_next": {
+          "feasible": 0.4416036404909731,
+          "maximum": 0.5578442240019417,
+          "teacher_routing": -1.1002853033038433
+        },
+        "hybrid_next": {
+          "feasible": 0.5938601908202511,
+          "maximum": 0.6934118823223614,
+          "teacher_routing": -0.31578096317401205
+        },
+        "foreign_half": {
+          "feasible": 0.4380478570880796,
+          "maximum": 0.5536930587019027,
+          "teacher_routing": -1.1751398678459153
+        },
+        "hybrid_half": {
+          "feasible": 0.594955821900748,
+          "maximum": 0.694450984836818,
+          "teacher_routing": -0.3204909835713883
+        }
+      },
+      "6": {
+        "own": {
+          "feasible": 0.7601281505910557,
+          "maximum": 0.848837476538191,
+          "teacher_routing": 0.39349575542259974
+        },
+        "endpoints": {
+          "feasible": -1.050095999715143,
+          "maximum": -1.031642721144955,
+          "teacher_routing": -1.8773728172539803
+        },
+        "foreign_next": {
+          "feasible": 0.1287317020265818,
+          "maximum": 0.30892898119467016,
+          "teacher_routing": -2.2551628042884926
+        },
+        "hybrid_next": {
+          "feasible": 0.2767693326958274,
+          "maximum": 0.4455374774382016,
+          "teacher_routing": -1.6883141363649838
+        },
+        "foreign_half": {
+          "feasible": 0.123851812206479,
+          "maximum": 0.3083004319239794,
+          "teacher_routing": -2.117894895596991
+        },
+        "hybrid_half": {
+          "feasible": 0.28177821168111283,
+          "maximum": 0.4527472220200174,
+          "teacher_routing": -1.584697124592068
+        }
+      },
+      "9": {
+        "own": {
+          "feasible": 0.8137915760732951,
+          "maximum": 0.9495969530761997,
+          "teacher_routing": 0.587789498705601
+        },
+        "endpoints": {
+          "feasible": -1.4998084771375169,
+          "maximum": -1.4680521730323899,
+          "teacher_routing": -3.0764070281856677
+        },
+        "foreign_next": {
+          "feasible": 0.0507986223757414,
+          "maximum": 0.4769298416921509,
+          "teacher_routing": -1.9511696826213942
+        },
+        "hybrid_next": {
+          "feasible": 0.2206735908032713,
+          "maximum": 0.6136489986820669,
+          "teacher_routing": -1.691081113704982
+        },
+        "foreign_half": {
+          "feasible": 0.07807291561500385,
+          "maximum": 0.4938447771027692,
+          "teacher_routing": -1.9035206248719208
+        },
+        "hybrid_half": {
+          "feasible": 0.23233324021277568,
+          "maximum": 0.6245390123115633,
+          "teacher_routing": -1.6738677096908705
+        }
+      },
+      "12": {
+        "own": {
+          "feasible": 0.8727214922016291,
+          "maximum": 0.9748613854630213,
+          "teacher_routing": 0.6353216693065732
+        },
+        "endpoints": {
+          "feasible": -0.32121670477870423,
+          "maximum": -0.3024608175784025,
+          "teacher_routing": -1.1732079632942085
+        },
+        "foreign_next": {
+          "feasible": 0.3101312064097892,
+          "maximum": 0.658256076391672,
+          "teacher_routing": -0.813300433107782
+        },
+        "hybrid_next": {
+          "feasible": 0.4304740958789366,
+          "maximum": 0.7528826715992412,
+          "teacher_routing": -0.6129307612170543
+        },
+        "foreign_half": {
+          "feasible": 0.3139700729375432,
+          "maximum": 0.6693582839403904,
+          "teacher_routing": -0.7666234361537068
+        },
+        "hybrid_half": {
+          "feasible": 0.4265389688132416,
+          "maximum": 0.7570123896600751,
+          "teacher_routing": -0.5767669438932133
+        }
+      },
+      "15": {
+        "own": {
+          "feasible": 0.9050193855195292,
+          "maximum": 0.9718038042942551,
+          "teacher_routing": 0.7532450035158911
+        },
+        "endpoints": {
+          "feasible": -0.9929319874970237,
+          "maximum": -0.9639854928282447,
+          "teacher_routing": -3.127393772563029
+        },
+        "foreign_next": {
+          "feasible": 0.2988555241214025,
+          "maximum": 0.5731818471108607,
+          "teacher_routing": -1.0319644664959022
+        },
+        "hybrid_next": {
+          "feasible": 0.45330171041467937,
+          "maximum": 0.6974705219161961,
+          "teacher_routing": -0.72739285296196
+        },
+        "foreign_half": {
+          "feasible": 0.29433066383371764,
+          "maximum": 0.5706558601749265,
+          "teacher_routing": -1.046558042301795
+        },
+        "hybrid_half": {
+          "feasible": 0.44998641607281775,
+          "maximum": 0.7009579264437723,
+          "teacher_routing": -0.7891460251856852
+        }
+      },
+      "18": {
+        "own": {
+          "feasible": 0.8253828358652846,
+          "maximum": 0.9399033892373855,
+          "teacher_routing": 0.678984641608309
+        },
+        "endpoints": {
+          "feasible": -0.45291683540897165,
+          "maximum": -0.42305150468283803,
+          "teacher_routing": -0.9797050038237578
+        },
+        "foreign_next": {
+          "feasible": -0.39589487375086185,
+          "maximum": 0.056475415439152576,
+          "teacher_routing": -2.426568652121931
+        },
+        "hybrid_next": {
+          "feasible": 0.11958401807588948,
+          "maximum": 0.4913551904768557,
+          "teacher_routing": -1.4398115706244097
+        },
+        "foreign_half": {
+          "feasible": -0.4327234605607533,
+          "maximum": 0.015970584927722853,
+          "teacher_routing": -2.608671005737972
+        },
+        "hybrid_half": {
+          "feasible": 0.10196736945410179,
+          "maximum": 0.47126975387047165,
+          "teacher_routing": -1.6116124078853704
+        }
+      },
+      "23": {
+        "own": {
+          "feasible": 0.9231186839568704,
+          "maximum": 0.9640180312108981,
+          "teacher_routing": 0.7210525775601166
+        },
+        "endpoints": {
+          "feasible": 0.6589167378500091,
+          "maximum": 0.6632683013912087,
+          "teacher_routing": 0.5593991556280258
+        },
+        "foreign_next": {
+          "feasible": 0.8016029173651853,
+          "maximum": 0.8665710060622139,
+          "teacher_routing": 0.11217433381774156
+        },
+        "hybrid_next": {
+          "feasible": 0.8508921694347527,
+          "maximum": 0.9101089757512255,
+          "teacher_routing": 0.27311124602822745
+        },
+        "foreign_half": {
+          "feasible": 0.7936886335998611,
+          "maximum": 0.8599750338728385,
+          "teacher_routing": -0.029223330766417366
+        },
+        "hybrid_half": {
+          "feasible": 0.848788829533274,
+          "maximum": 0.9100973877541123,
+          "teacher_routing": 0.14806050139152527
+        }
+      }
+    }
+  }
+}

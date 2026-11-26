@@ -8,10 +8,13 @@
 
 官方文件清单与校验在 `evidence/028/model.json` 和 `verified-assets.txt`。Huginn 共用环境 Transformers 4.57.3 的装饰器接口与 Ouro 作者代码不兼容，首次尝试在进入首层前退出。随后隔离安装发布配置的 Transformers 4.55.0 和 tokenizers 0.21.4，先在 CPU 用两词核对官方输出，再运行 S4000；完整测量用时 37.54 秒，上限 300 秒。全部 1,536 个物理层查询都做了 CPU FP64 核证，抽样、文本与两词表标识随原始结果保存。每次循环包含 24 层；局部注意力结论只针对预选八层。
 
+在同一 32K 账本里，固定 BF16 权重，将 KV 有效载荷按每元素 16/4/0.5 位设定，继续把历史读取减半的字节比分别是 1.561/1.242/1.038；最后一档即使删除全部剩余历史有效载荷，也只有 1.080。码本、元数据、解码开销及精度均未计入。这些数值用于判断强压缩基线下的剩余空间，各实现的实际延迟需另测。完整账本见 `evidence/028/bytes.json`。
+
 ```sh
 /usr/bin/python -m pip install --no-deps --target scratch/ouro-hf transformers==4.55.0 tokenizers==0.21.4
 PYTHONPATH=scratch/ouro-hf:../looped-rope-quant/hf4 OMP_NUM_THREADS=8 OPENBLAS_NUM_THREADS=8 /usr/bin/python -u scripts/ouro_frontier.py assets/ouro ../looped-rope-quant/assets/huginn evidence/028/model.json scratch/e001 ../looped-rope-quant/pg19.json evidence/026/hull.jsonl evidence/028/ouro.jsonl
 python3 scripts/hull_report.py evidence/028/ouro.jsonl
 python3 scripts/report.py evidence/028/ouro.jsonl --corpus wiki --reference native2
 python3 scripts/report.py evidence/028/ouro.jsonl --corpus pg19 --reference native2
+python3 scripts/ouro_bytes.py evidence/028/ouro.jsonl
 ```

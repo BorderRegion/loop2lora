@@ -1,0 +1,132 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "batch": 1,
+  "weight_bits": 16,
+  "core_bytes": 2466250752,
+  "head_bytes": 201326592,
+  "kv_bf16_bytes_per_loop_per_position": 196608,
+  "bf16_crossover_length": 12544.0,
+  "assumptions": "one weight and one history read per loop, single fixed output head, ideal payload only; excludes writes, metadata, workspaces, compute and dispatch",
+  "rows": [
+    {
+      "length": 512,
+      "kv_payload_bits": 16,
+      "kv_payload_gib": 0.375,
+      "four_loops_half_history_reads": 1.0196078431372548,
+      "four_loops_zero_history_reads": 1.04,
+      "two_loops_same_payload": 1.9622641509433962
+    },
+    {
+      "length": 512,
+      "kv_payload_bits": 4,
+      "kv_payload_gib": 0.09375,
+      "four_loops_half_history_reads": 1.0049751243781095,
+      "four_loops_zero_history_reads": 1.01,
+      "two_loops_same_payload": 1.9611650485436893
+    },
+    {
+      "length": 512,
+      "kv_payload_bits": 0.5,
+      "kv_payload_gib": 0.01171875,
+      "four_loops_half_history_reads": 1.0006246096189881,
+      "four_loops_zero_history_reads": 1.00125,
+      "two_loops_same_payload": 1.9608323133414933
+    },
+    {
+      "length": 4096,
+      "kv_payload_bits": 16,
+      "kv_payload_gib": 3.0,
+      "four_loops_half_history_reads": 1.1379310344827587,
+      "four_loops_zero_history_reads": 1.32,
+      "two_loops_same_payload": 1.9701492537313432
+    },
+    {
+      "length": 4096,
+      "kv_payload_bits": 4,
+      "kv_payload_gib": 0.75,
+      "four_loops_half_history_reads": 1.0384615384615385,
+      "four_loops_zero_history_reads": 1.08,
+      "two_loops_same_payload": 1.9636363636363636
+    },
+    {
+      "length": 4096,
+      "kv_payload_bits": 0.5,
+      "kv_payload_gib": 0.09375,
+      "four_loops_half_history_reads": 1.0049751243781095,
+      "four_loops_zero_history_reads": 1.01,
+      "two_loops_same_payload": 1.9611650485436893
+    },
+    {
+      "length": 16384,
+      "kv_payload_bits": 16,
+      "kv_payload_gib": 12.0,
+      "four_loops_half_history_reads": 1.3902439024390243,
+      "four_loops_zero_history_reads": 2.28,
+      "two_loops_same_payload": 1.982608695652174
+    },
+    {
+      "length": 16384,
+      "kv_payload_bits": 4,
+      "kv_payload_gib": 3.0,
+      "four_loops_half_history_reads": 1.1379310344827587,
+      "four_loops_zero_history_reads": 1.32,
+      "two_loops_same_payload": 1.9701492537313432
+    },
+    {
+      "length": 16384,
+      "kv_payload_bits": 0.5,
+      "kv_payload_gib": 0.375,
+      "four_loops_half_history_reads": 1.0196078431372548,
+      "four_loops_zero_history_reads": 1.04,
+      "two_loops_same_payload": 1.9622641509433962
+    },
+    {
+      "length": 32768,
+      "kv_payload_bits": 16,
+      "kv_payload_gib": 24.0,
+      "four_loops_half_history_reads": 1.5614035087719298,
+      "four_loops_zero_history_reads": 3.56,
+      "two_loops_same_payload": 1.988826815642458
+    },
+    {
+      "length": 32768,
+      "kv_payload_bits": 4,
+      "kv_payload_gib": 6.0,
+      "four_loops_half_history_reads": 1.2424242424242424,
+      "four_loops_zero_history_reads": 1.64,
+      "two_loops_same_payload": 1.9759036144578312
+    },
+    {
+      "length": 32768,
+      "kv_payload_bits": 0.5,
+      "kv_payload_gib": 0.75,
+      "four_loops_half_history_reads": 1.0384615384615385,
+      "four_loops_zero_history_reads": 1.08,
+      "two_loops_same_payload": 1.9636363636363636
+    },
+    {
+      "length": 65536,
+      "kv_payload_bits": 16,
+      "kv_payload_gib": 48.0,
+      "four_loops_half_history_reads": 1.7191011235955056,
+      "four_loops_zero_history_reads": 6.12,
+      "two_loops_same_payload": 1.993485342019544
+    },
+    {
+      "length": 65536,
+      "kv_payload_bits": 4,
+      "kv_payload_gib": 12.0,
+      "four_loops_half_history_reads": 1.3902439024390243,
+      "four_loops_zero_history_reads": 2.28,
+      "two_loops_same_payload": 1.982608695652174
+    },
+    {
+      "length": 65536,
+      "kv_payload_bits": 0.5,
+      "kv_payload_gib": 1.5,
+      "four_loops_half_history_reads": 1.0740740740740742,
+      "four_loops_zero_history_reads": 1.16,
+      "two_loops_same_payload": 1.9661016949152543
+    }
+  ]
+}

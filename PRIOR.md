@@ -33,5 +33,6 @@
 | [ResidualQuant](https://arxiv.org/abs/2610.10381) · [ZipFusion](https://arxiv.org/abs/2610.33719) · [AnchorKV](https://arxiv.org/abs/2611.00117) | 跨轮低位残差、无损解压与注意力融合、从隐藏锚点无损重算 KV 均已有。相邻 looped-rope-quant 仓库另有跨轮 INT4 精确码流的实测，此处不重新开展同一条缓存编码路线。 |
 | [Normalized Attention Without Probability Cage](https://arxiv.org/abs/2005.09561) · [End-To-End Memory Networks](https://arxiv.org/abs/1503.08895) | softmax 注意力的值凸包限制、多跳条件读内存都是已知机制。E026 允许每个因果查询、每个头自行重选旧值权重，以冻结 Wₒ 的输出距离给将来每轮注意力的恢复比例设上下界。 |
 | [LoopKV](https://arxiv.org/abs/2611.04137) · [LoopVQ](https://arxiv.org/abs/2611.05304) · [Looped CED](https://arxiv.org/abs/2611.13378) | Ouro 上按层及轮次分配精度或共享 KV、沿循环轴联合矢量量化，已有真实长文服务测量。训练非对称编码器/解码器并隔离产生全局 KV 的循环也已有。E028 的短文凸包测量只回答冻结旧 V 的表示上限；任何长文方案都需要对比已压缩的执行路径。 |
+| [On Identifiability in Transformers](https://arxiv.org/abs/1908.04211) · [StreamingLLM](https://arxiv.org/abs/2309.17453) | 不同注意力系数能给出相同输出、保留初始位置可稳定流式注意力，这两点已有研究。E030 对同一冻结循环模型保持真实目标、每个查询的可用词数和位置一致，更换来源文档，以分开具体历史值与共享几何自由度对跨轮重构的贡献。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。当前尚无可主张的新颖性结论。
