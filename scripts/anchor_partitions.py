@@ -40,6 +40,14 @@ def estimates(anchor,current):
 class AnchorCapture(Capture):
     checks=("native","query_reconstructed","tile_reconstructed")
 
+    def supports(self,scores,scores_at,q,k,scale):
+        g=self.geom
+        tile_starts=g.rows//256*256
+        tile_scores=scores_at(tile_starts)
+        causal=torch.arange(k.shape[-2],device=k.device)[None]<=tile_starts[:,None]
+        tile_scores.masked_fill_(~causal,-torch.inf)
+        return {"query":g.top(scores.softmax(-1)),"tile":g.top(tile_scores.softmax(-1))}
+
     def __call__(self,module,q,k,v,mask,scaling,**kwargs):
         output=fused(module,q,k,v,mask,scaling,**kwargs)
         depth,layer=divmod(self.calls,24)
@@ -53,14 +61,8 @@ class AnchorCapture(Capture):
         scores.masked_fill_(~(g.local|g.far),-torch.inf)
         values=v[0].float()
         if depth==0:
-            tile_starts=g.rows//256*256
-            tile_scores=scores_at(tile_starts)
-            causal=torch.arange(k.shape[-2],device=k.device)[None]<=tile_starts[:,None]
-            tile_scores.masked_fill_(~causal,-torch.inf)
-            by_query=g.top(scores.softmax(-1))
-            by_tile=g.top(tile_scores.softmax(-1))
             self.previous[layer]={}
-            for arm,indices in (("query",by_query),("tile",by_tile)):
+            for arm,indices in self.supports(scores,scores_at,q,k,scaling).items():
                 selected=g.mask(indices)
                 self.previous[layer][arm]=(indices,statistics(scores,values,g.local,g.far,selected))
             pending={}

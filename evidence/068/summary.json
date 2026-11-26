@@ -1,0 +1,165 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "books": {
+    "test/55871.txt": {
+      "seconds": 25.432197032961994,
+      "depths": {
+        "2": {
+          "relative_sse": {
+            "centroid_ditfast": 0.05351925607506613,
+            "centroid_mass": 0.03607788401526651,
+            "centroid_moments": 0.03095728559278483,
+            "centroid_reconstructed": 1.798211648038137e-05,
+            "centroid_rettention": 0.514721659613106,
+            "centroid_sparse": 0.03430870373555312,
+            "native": 0.0,
+            "region_ditfast": 0.04858152430607466,
+            "region_mass": 0.025282457863414955,
+            "region_moments": 0.020303896243252722,
+            "region_reconstructed": 1.798211648038137e-05,
+            "region_rettention": 0.49410784411961994,
+            "region_sparse": 0.028915099049503134
+          },
+          "global_sparse": 0.009294098057915178,
+          "uniform_sparse": 0.07249444760244045,
+          "uniform_weighted": 0.06248228581620641,
+          "comparisons": {
+            "region": {
+              "best_control": "sparse",
+              "gain": 0.2978099017232446,
+              "vs_global_sparse": 2.184601035703644
+            },
+            "centroid": {
+              "best_control": "sparse",
+              "gain": 0.09768419607457546,
+              "vs_global_sparse": 3.3308542044508047
+            }
+          },
+          "max_dense_relative": 7.617830851813778e-05
+        },
+        "3": {
+          "relative_sse": {
+            "centroid_ditfast": 0.09022921793836612,
+            "centroid_mass": 0.029506742750656727,
+            "centroid_moments": 0.02872235805138439,
+            "centroid_reconstructed": 1.511283598159392e-05,
+            "centroid_rettention": 0.6902136444193308,
+            "centroid_sparse": 0.02868143906191116,
+            "native": 0.0,
+            "region_ditfast": 0.08575176717904184,
+            "region_mass": 0.021564042006257802,
+            "region_moments": 0.019337697987218263,
+            "region_reconstructed": 1.511283598159392e-05,
+            "region_rettention": 0.6706154453415024,
+            "region_sparse": 0.025623355918841746
+          },
+          "global_sparse": 0.01041666707105674,
+          "uniform_sparse": 0.05112790055918999,
+          "uniform_weighted": 0.04341629681153876,
+          "comparisons": {
+            "region": {
+              "best_control": "sparse",
+              "gain": 0.2453097069537804,
+              "vs_global_sparse": 1.856418934704084
+            },
+            "centroid": {
+              "best_control": "sparse",
+              "gain": -0.001426671422758874,
+              "vs_global_sparse": 2.7573462658887293
+            }
+          },
+          "max_dense_relative": 7.510390423703939e-05
+        }
+      },
+      "additional_value_gain": {
+        "region": 0.15379816334722685,
+        "centroid": 0.09003608639612093
+      }
+    },
+    "test/6412.txt": {
+      "seconds": 16.075505074113607,
+      "depths": {
+        "2": {
+          "relative_sse": {
+            "centroid_ditfast": 0.05185787507514792,
+            "centroid_mass": 0.029387832112155877,
+            "centroid_moments": 0.022360061986595837,
+            "centroid_reconstructed": 1.8809821828151775e-05,
+            "centroid_rettention": 0.5554160477857712,
+            "centroid_sparse": 0.030650394736833717,
+            "native": 0.0,
+            "region_ditfast": 0.04021354474624245,
+            "region_mass": 0.019917318962684376,
+            "region_moments": 0.014598709623582425,
+            "region_reconstructed": 1.8809821828151775e-05,
+            "region_rettention": 0.5385211670086506,
+            "region_sparse": 0.022703445591545485
+          },
+          "global_sparse": 0.008415445293961382,
+          "uniform_sparse": 0.05380000908972433,
+          "uniform_weighted": 0.04189130864784979,
+          "comparisons": {
+            "region": {
+              "best_control": "sparse",
+              "gain": 0.3569826410393485,
+              "vs_global_sparse": 1.7347518893691733
+            },
+            "centroid": {
+              "best_control": "sparse",
+              "gain": 0.27048045617093075,
+              "vs_global_sparse": 2.6570265987755404
+            }
+          },
+          "max_dense_relative": 8.323236397700384e-05
+        },
+        "3": {
+          "relative_sse": {
+            "centroid_ditfast": 0.0811107839859393,
+            "centroid_mass": 0.024464071432759728,
+            "centroid_moments": 0.02269571575140615,
+            "centroid_reconstructed": 1.5409552465156235e-05,
+            "centroid_rettention": 0.7086378211299424,
+            "centroid_sparse": 0.025851705423054698,
+            "native": 0.0,
+            "region_ditfast": 0.0704687724103184,
+            "region_mass": 0.017839473843412515,
+            "region_moments": 0.015409189724509793,
+            "region_reconstructed": 1.5409552465156235e-05,
+            "region_rettention": 0.6919216617333587,
+            "region_sparse": 0.02155978973105666
+          },
+          "global_sparse": 0.009442827359330302,
+          "uniform_sparse": 0.041090285993389444,
+          "uniform_weighted": 0.032599455954835696,
+          "comparisons": {
+            "region": {
+              "best_control": "sparse",
+              "gain": 0.2852810757095181,
+              "vs_global_sparse": 1.6318406699752088
+            },
+            "centroid": {
+              "best_control": "sparse",
+              "gain": 0.12208052118813084,
+              "vs_global_sparse": 2.403487312407643
+            }
+          },
+          "max_dense_relative": 7.554406329290941e-05
+        }
+      },
+      "additional_value_gain": {
+        "region": 0.20523177108288182,
+        "centroid": 0.1633391807510972
+      }
+    }
+  },
+  "passes": {
+    "region": false,
+    "centroid": false
+  },
+  "vector_gain_on_both": {
+    "region": true,
+    "centroid": false
+  },
+  "packed_directory_bytes": 795893760,
+  "seconds": 47.44009642768651
+}
