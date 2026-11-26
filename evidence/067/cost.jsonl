@@ -1,0 +1,9 @@
+{"kind": "setup", "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1", "name": "test/55871.txt", "token_sha256": "4a9a0d506e0ee4f06f6cfd6b27a8c31f981ec255d66ec2d59528ae1aeeee293f", "char_offset": 288647, "prefix": 32704, "layer": 6, "torch": "2.11.0.post1", "triton": "3.2.0"}
+{"kind": "native", "seconds": [0.0757394027709961, 0.07564043426513672, 0.07507908630371093]}
+{"kind": "check", "start": 4096, "rows": 64, "max_score_diff": 0.02253246307373047, "selected_overlap": 1.0, "retained_mass_ratio": 1.0, "union_per_query_support": {"8": 2.6171875, "32": 5.033203125, "64": 6.83203125}}
+{"kind": "check", "start": 12288, "rows": 64, "max_score_diff": 0.03985023498535156, "selected_overlap": 1.0, "retained_mass_ratio": 1.0, "union_per_query_support": {"8": 2.6544596354166665, "32": 4.943359375, "64": 6.498046875}}
+{"kind": "check", "start": 20480, "rows": 64, "max_score_diff": 0.04866981506347656, "selected_overlap": 1.0, "retained_mass_ratio": 1.0, "union_per_query_support": {"8": 2.4994140625, "32": 4.4990234375, "64": 5.793359375}}
+{"kind": "check", "start": 31744, "rows": 64, "max_score_diff": 0.09043693542480469, "selected_overlap": 1.0, "retained_mass_ratio": 1.0, "union_per_query_support": {"8": 2.373172883064516, "32": 4.17741935483871, "64": 5.39289314516129}}
+{"kind": "rank", "wall_s": 2.8274955563247204, "scores_s": 2.3079052765071393, "selection_s": 0.5177417114973069, "compact_bytes": 132648960}
+{"kind": "rank", "wall_s": 2.8274614098481834, "scores_s": 2.308021226644516, "selection_s": 0.5175994971096516, "compact_bytes": 132648960}
+{"kind": "complete", "seconds": 24.62144243903458}

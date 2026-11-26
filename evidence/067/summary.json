@@ -1,0 +1,81 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "native_attention_s": 0.07507908630371093,
+  "budgets": {
+    "test/55871.txt": {
+      "phase_reference": "test/45313.txt",
+      "original_three_s": 18.507109456229955,
+      "original_four_s": 22.74978236015886,
+      "two_aggregates_s": 3.6593928885860234,
+      "floor_if_free_s": 14.847716567643932,
+      "free_vs_three": 1.2464616610853518,
+      "free_vs_four": 1.5322074782687507,
+      "all_replacement_budget_s": 1.9769283925651173,
+      "all_replacement_budget_ms_per_layer": 82.37201635687988
+    },
+    "test/6412.txt": {
+      "phase_reference": "test/30312.txt",
+      "original_three_s": 18.513563612941653,
+      "original_four_s": 21.738000926095992,
+      "two_aggregates_s": 3.6671811361676556,
+      "floor_if_free_s": 14.846382476773996,
+      "free_vs_three": 1.2470083969549266,
+      "free_vs_four": 1.464195130369529,
+      "all_replacement_budget_s": 1.8751566971459965,
+      "all_replacement_budget_ms_per_layer": 78.13152904774985
+    }
+  },
+  "ledger": {
+    "causal_far_query_key_pairs": 203549442048,
+    "bandwidth_gb_s": 768.0,
+    "bf16_rank_score_write_plus_read_floor_s": 1.060153344,
+    "fp32_rank_score_write_plus_read_floor_s": 2.120306688,
+    "selected_kv_expanded_bytes_per_use": 6519961681920,
+    "selected_kv_expanded_write_read_floor_s_per_use": 16.97906688
+  },
+  "rank": {
+    "kind": "rank",
+    "wall_s": 2.8274614098481834,
+    "scores_s": 2.308021226644516,
+    "selection_s": 0.5175994971096516,
+    "compact_bytes": 132648960
+  },
+  "measured_rank_times_tight_layer_budget": 36.18848170909581,
+  "measured_selection_times_tight_layer_budget": 6.624719923160882,
+  "rank_within_budget": false,
+  "union": [
+    {
+      "start": 4096,
+      "amplification": {
+        "8": 2.6171875,
+        "32": 5.033203125,
+        "64": 6.83203125
+      }
+    },
+    {
+      "start": 12288,
+      "amplification": {
+        "8": 2.6544596354166665,
+        "32": 4.943359375,
+        "64": 6.498046875
+      }
+    },
+    {
+      "start": 20480,
+      "amplification": {
+        "8": 2.4994140625,
+        "32": 4.4990234375,
+        "64": 5.793359375
+      }
+    },
+    {
+      "start": 31744,
+      "amplification": {
+        "8": 2.373172883064516,
+        "32": 4.17741935483871,
+        "64": 5.39289314516129
+      }
+    }
+  ],
+  "seconds": 24.62144243903458
+}
