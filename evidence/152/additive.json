@@ -1,0 +1,98 @@
+{
+  "raw_sha256": "6b57fd49a35656ca7bc87e02389c8fa3b4ba6e7ddae134c8c45002ba667055db",
+  "summary_sha256": "7923e331445f3a49b3727df281e8d2aa01c80b55ffa814787e8f1b0b42e87966",
+  "corpora": {
+    "wiki_test": {
+      "best": {
+        "equivalent_sources": 55.0,
+        "fraction": 0.21484375,
+        "kl": 0.14794377446974655,
+        "cost_GB": 21.63420336,
+        "feasible_native_GB": 22.949027656211264,
+        "kl_only_matrix_ratio": 1.0607752582488095,
+        "native_kl_at_1_15_cost": 0.09159034086482692,
+        "additional_kl_gain_to_that_quality": 0.05635343360491962
+      },
+      "quarter": {
+        "equivalent_sources": 64.0,
+        "fraction": 0.25,
+        "kl": 0.14014207194512884,
+        "cost_GB": 21.86443776,
+        "feasible_native_GB": 23.168363600384566,
+        "kl_only_matrix_ratio": 1.0596368337799218,
+        "native_kl_at_1_15_cost": 0.08453779036321216,
+        "additional_kl_gain_to_that_quality": 0.05560428158191669
+      },
+      "full": {
+        "equivalent_sources": 256,
+        "fraction": 1.0,
+        "kl": 0.09059373627555267,
+        "cost_GB": 26.77610496,
+        "feasible_native_GB": 24.916748776312318,
+        "kl_only_matrix_ratio": 0.9305591240225074,
+        "native_kl_at_1_15_cost": 0.0,
+        "additional_kl_gain_to_that_quality": 0.09059373627555267
+      },
+      "number_of_knots": 258,
+      "grid_max": 1.0607752582488095,
+      "quarter_observed_nonlinear_gains": {
+        "phase0": -0.0024266950324284275,
+        "phase1": -0.0001912552633333009,
+        "phase2": 0.00319216377917636,
+        "phase3": 0.0008278775717848741,
+        "movement": -0.003891209566565912,
+        "read": -0.00011177173565712906,
+        "combined": -0.0010633908656547675,
+        "hindsight_self": 0.0007626907621250401,
+        "hindsight_total": -0.0003241902627141302
+      },
+      "full_observed_gain_over_sum": 0.049526854166872525
+    },
+    "pg19": {
+      "best": {
+        "equivalent_sources": 53.0,
+        "fraction": 0.20703125,
+        "kl": 0.13975880816929928,
+        "cost_GB": 21.58304016,
+        "feasible_native_GB": 22.65803549620088,
+        "kl_only_matrix_ratio": 1.0498074102736081,
+        "native_kl_at_1_15_cost": 0.0840621056725605,
+        "additional_kl_gain_to_that_quality": 0.055696702496738776
+      },
+      "quarter": {
+        "equivalent_sources": 64.0,
+        "fraction": 0.25,
+        "kl": 0.1315305797790563,
+        "cost_GB": 21.86443776,
+        "feasible_native_GB": 22.93012646090886,
+        "kl_only_matrix_ratio": 1.0487407319871032,
+        "native_kl_at_1_15_cost": 0.07665553995006749,
+        "additional_kl_gain_to_that_quality": 0.05487503982898881
+      },
+      "full": {
+        "equivalent_sources": 256,
+        "fraction": 1.0,
+        "kl": 0.08809043715389633,
+        "cost_GB": 26.77610496,
+        "feasible_native_GB": 24.644490558542394,
+        "kl_only_matrix_ratio": 0.9203911694907844,
+        "native_kl_at_1_15_cost": 0.0,
+        "additional_kl_gain_to_that_quality": 0.08809043715389633
+      },
+      "number_of_knots": 258,
+      "grid_max": 1.0498074102736081,
+      "quarter_observed_nonlinear_gains": {
+        "phase0": 0.0003975369584736377,
+        "phase1": 0.002994526699203026,
+        "phase2": -0.0003856879647475969,
+        "phase3": 0.0001684760713934752,
+        "movement": 0.0031281886817531857,
+        "read": 0.0007969205526381085,
+        "combined": 0.0026128355079755305,
+        "hindsight_self": 0.0013269174953088603,
+        "hindsight_total": -0.001311608978524198
+      },
+      "full_observed_gain_over_sum": 0.04878735766050282
+    }
+  }
+}

@@ -1,0 +1,779 @@
+{
+  "revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+  "sources_sha256": "6b57fd49a35656ca7bc87e02389c8fa3b4ba6e7ddae134c8c45002ba667055db",
+  "previous_sha256": "afbd9de7382c3cb5dab4eb54963eca2a4a9ad3c31073b730964648894fcc4dbc",
+  "prices_sha256": "d5624772968a0aa126f30037e79937f78413918be4f61d0d5dcc5dc88f3d1217",
+  "seconds": 33.559397239238024,
+  "paid_matrix_bytes": 21864437760,
+  "native_matrix_bytes": {
+    "native5": 20227215360,
+    "native6": 23501660160,
+    "native7": 26776104960,
+    "native8": 30050549760
+  },
+  "target_matrix_bytes_for_15_percent": 25144103423.999996,
+  "corpora": {
+    "wiki_test": {
+      "positions": 256,
+      "documents": 4,
+      "scores": {
+        "combined": {
+          "kl": 0.2025273431253254,
+          "nll": 4.390586078200386,
+          "teacher_matches": 187
+        },
+        "combined_current": {
+          "kl": 0.2205346219270723,
+          "nll": 4.429762559680512,
+          "teacher_matches": 186
+        },
+        "combined_past": {
+          "kl": 0.22601826705442818,
+          "nll": 4.41402084872675,
+          "teacher_matches": 181
+        },
+        "combined_teacher_rows": {
+          "kl": 0.18785803218497676,
+          "nll": 4.370040720335055,
+          "teacher_matches": 189
+        },
+        "hindsight_self": {
+          "kl": 0.1730954319864395,
+          "nll": 4.359553592237489,
+          "teacher_matches": 192
+        },
+        "hindsight_self_teacher_rows": {
+          "kl": 0.151469520832336,
+          "nll": 4.338466578573161,
+          "teacher_matches": 194
+        },
+        "hindsight_total": {
+          "kl": 0.16646470826094628,
+          "nll": 4.343177062685754,
+          "teacher_matches": 191
+        },
+        "hindsight_total_current": {
+          "kl": 0.20349176959757642,
+          "nll": 4.403741349523898,
+          "teacher_matches": 184
+        },
+        "hindsight_total_past": {
+          "kl": 0.20595235945916102,
+          "nll": 4.388333486619558,
+          "teacher_matches": 184
+        },
+        "hindsight_total_teacher_rows": {
+          "kl": 0.1465723305117308,
+          "nll": 4.320988105416063,
+          "teacher_matches": 192
+        },
+        "movement": {
+          "kl": 0.20590915715274605,
+          "nll": 4.440831620937615,
+          "teacher_matches": 189
+        },
+        "movement_teacher_rows": {
+          "kl": 0.1846490702491792,
+          "nll": 4.415809231845287,
+          "teacher_matches": 193
+        },
+        "native4": {
+          "kl": 0.39642646070387855,
+          "nll": 4.614348468740445,
+          "teacher_matches": 179
+        },
+        "native5": {
+          "kl": 0.2447576822080464,
+          "nll": 4.452339894457964,
+          "teacher_matches": 178
+        },
+        "native6": {
+          "kl": 0.12828683034121013,
+          "nll": 4.31106391608364,
+          "teacher_matches": 197
+        },
+        "native7": {
+          "kl": 0.04106688210868015,
+          "nll": 4.204061882252631,
+          "teacher_matches": 215
+        },
+        "native8": {
+          "kl": 0.0,
+          "nll": 4.147630844896526,
+          "teacher_matches": 256
+        },
+        "phase0": {
+          "kl": 0.21475896053357246,
+          "nll": 4.407385251990263,
+          "teacher_matches": 183
+        },
+        "phase0_teacher_rows": {
+          "kl": 0.19854622652860598,
+          "nll": 4.388190646663361,
+          "teacher_matches": 188
+        },
+        "phase1": {
+          "kl": 0.19945351231967834,
+          "nll": 4.392549070282712,
+          "teacher_matches": 186
+        },
+        "phase1_teacher_rows": {
+          "kl": 0.1752860879214495,
+          "nll": 4.362679088635559,
+          "teacher_matches": 192
+        },
+        "phase2": {
+          "kl": 0.19970086933381026,
+          "nll": 4.432830326149315,
+          "teacher_matches": 188
+        },
+        "phase2_teacher_rows": {
+          "kl": 0.1764855343041063,
+          "nll": 4.410802159545028,
+          "teacher_matches": 189
+        },
+        "phase3": {
+          "kl": 0.20955134965743127,
+          "nll": 4.404637156603712,
+          "teacher_matches": 186
+        },
+        "phase3_teacher_rows": {
+          "kl": 0.18025203523495748,
+          "nll": 4.370333797011199,
+          "teacher_matches": 194
+        },
+        "read": {
+          "kl": 0.19989808525883745,
+          "nll": 4.3845291153286325,
+          "teacher_matches": 191
+        },
+        "read_teacher_rows": {
+          "kl": 0.18548254738493597,
+          "nll": 4.369725740527201,
+          "teacher_matches": 191
+        }
+      },
+      "bands": {
+        "self": {
+          "signed_per_source": 0.07617567172655981,
+          "absolute_per_source": 0.08918199580239161
+        },
+        "next": {
+          "signed_per_source": 0.018242031996962282,
+          "absolute_per_source": 0.02527804102847142
+        },
+        "two_to_eight": {
+          "signed_per_source": 0.03179934610071844,
+          "absolute_per_source": 0.06578334526506713
+        },
+        "later": {
+          "signed_per_source": 0.027946896108253183,
+          "absolute_per_source": 0.11447494546568282
+        }
+      },
+      "routes": {
+        "phase0": {
+          "single_sum_gain": 0.032425416706902355,
+          "self_single_gain": 0.015292304762169806,
+          "actual_joint_gain": 0.029998721674473927,
+          "gifted_extra_gain": 0.016212734004966478,
+          "fraction_shared_with_hindsight_total": 0.234375
+        },
+        "phase1": {
+          "single_sum_gain": 0.04549542515170135,
+          "self_single_gain": 0.024860278410869796,
+          "actual_joint_gain": 0.04530416988836805,
+          "gifted_extra_gain": 0.02416742439822883,
+          "fraction_shared_with_hindsight_total": 0.28125
+        },
+        "phase2": {
+          "single_sum_gain": 0.04186464909505977,
+          "self_single_gain": 0.019003837107447907,
+          "actual_joint_gain": 0.04505681287423613,
+          "gifted_extra_gain": 0.023215335029703965,
+          "fraction_shared_with_hindsight_total": 0.25
+        },
+        "phase3": {
+          "single_sum_gain": 0.03437845497883024,
+          "self_single_gain": 0.017019251446072303,
+          "actual_joint_gain": 0.035206332550615116,
+          "gifted_extra_gain": 0.0292993144224738,
+          "fraction_shared_with_hindsight_total": 0.234375
+        },
+        "movement": {
+          "single_sum_gain": 0.042739734621866254,
+          "self_single_gain": 0.022006804081684095,
+          "actual_joint_gain": 0.03884852505530034,
+          "gifted_extra_gain": 0.021260086903566844,
+          "fraction_shared_with_hindsight_total": 0.3125
+        },
+        "read": {
+          "single_sum_gain": 0.044971368684866064,
+          "self_single_gain": 0.021595523619907908,
+          "actual_joint_gain": 0.044859596949208935,
+          "gifted_extra_gain": 0.014415537873901485,
+          "fraction_shared_with_hindsight_total": 0.3125
+        },
+        "combined": {
+          "single_sum_gain": 0.04329372994837577,
+          "self_single_gain": 0.021997727075358853,
+          "actual_joint_gain": 0.042230339082721,
+          "gifted_extra_gain": 0.014669310940348623,
+          "fraction_shared_with_hindsight_total": 0.265625,
+          "current_gain": 0.024223060280974096,
+          "past_gain": 0.01873941515361821
+        },
+        "hindsight_self": {
+          "single_sum_gain": 0.07089955945948184,
+          "self_single_gain": 0.044289770172326826,
+          "actual_joint_gain": 0.07166225022160688,
+          "gifted_extra_gain": 0.021625911154103505,
+          "fraction_shared_with_hindsight_total": 0.625
+        },
+        "hindsight_total": {
+          "single_sum_gain": 0.07861716420981424,
+          "self_single_gain": 0.037979704304234474,
+          "actual_joint_gain": 0.07829297394710011,
+          "gifted_extra_gain": 0.019892377749215484,
+          "fraction_shared_with_hindsight_total": 1.0,
+          "current_gain": 0.04126591261046997,
+          "past_gain": 0.038805322748885374
+        }
+      },
+      "individual_self_future_spearman": 0.3087300239083242,
+      "best_periodic": "phase1",
+      "paired_kl": {
+        "combined_minus_phase1": {
+          "mean": 0.0030738308056470487,
+          "doc_interval": [
+            -0.009941426181285351,
+            0.01282026644491907
+          ]
+        },
+        "movement_minus_phase1": {
+          "mean": 0.0064556448330677085,
+          "doc_interval": [
+            -0.003740695980923192,
+            0.018138572812631537
+          ]
+        },
+        "read_minus_phase1": {
+          "mean": 0.0004445729391591158,
+          "doc_interval": [
+            -0.009837333421273797,
+            0.0077109646026656264
+          ]
+        },
+        "hindsight_total_minus_hindsight_self": {
+          "mean": -0.006630723725493226,
+          "doc_interval": [
+            -0.012789706605644824,
+            -0.001546548662645364
+          ]
+        },
+        "hindsight_total_minus_phase1": {
+          "mean": -0.03298880405873206,
+          "doc_interval": [
+            -0.0397017734903784,
+            -0.021023856525971496
+          ]
+        },
+        "hindsight_total_minus_native6": {
+          "mean": 0.03817787791973615,
+          "doc_interval": [
+            0.025135997790926012,
+            0.056164798765905743
+          ]
+        },
+        "combined_minus_native6": {
+          "mean": 0.07424051278411525,
+          "doc_interval": [
+            0.04887252409378107,
+            0.10206303299827368
+          ]
+        }
+      },
+      "previous_native_matches": {
+        "4": 256,
+        "5": 256,
+        "6": 256,
+        "7": 256,
+        "8": 256
+      },
+      "previous_native_max_kl": 0.0,
+      "max_early_change": 0.0,
+      "max_independent_source_relative": 0.009274983778595924,
+      "max_explicit_delta_error": 1.7399380989802032e-07,
+      "max_explicit_output_error": 0.0030772819470446097
+    },
+    "pg19": {
+      "positions": 256,
+      "documents": 4,
+      "scores": {
+        "combined": {
+          "kl": 0.18237224334251323,
+          "nll": 4.086986621043195,
+          "teacher_matches": 190
+        },
+        "combined_current": {
+          "kl": 0.197376329138649,
+          "nll": 4.104548503238803,
+          "teacher_matches": 187
+        },
+        "combined_past": {
+          "kl": 0.19915900786719476,
+          "nll": 4.1177363331279935,
+          "teacher_matches": 187
+        },
+        "combined_teacher_rows": {
+          "kl": 0.16871772692252307,
+          "nll": 4.086671866175635,
+          "teacher_matches": 194
+        },
+        "hindsight_self": {
+          "kl": 0.14845333244096537,
+          "nll": 4.087043124623122,
+          "teacher_matches": 197
+        },
+        "hindsight_self_teacher_rows": {
+          "kl": 0.12991391836590083,
+          "nll": 4.067225878081317,
+          "teacher_matches": 198
+        },
+        "hindsight_total": {
+          "kl": 0.14327356816824022,
+          "nll": 4.0736584612652535,
+          "teacher_matches": 197
+        },
+        "hindsight_total_current": {
+          "kl": 0.1741535342856082,
+          "nll": 4.098498935805438,
+          "teacher_matches": 192
+        },
+        "hindsight_total_past": {
+          "kl": 0.18018828108409934,
+          "nll": 4.107652848169195,
+          "teacher_matches": 191
+        },
+        "hindsight_total_teacher_rows": {
+          "kl": 0.12560880268210894,
+          "nll": 4.058966433583549,
+          "teacher_matches": 202
+        },
+        "movement": {
+          "kl": 0.17908305503779332,
+          "nll": 4.099382870400348,
+          "teacher_matches": 187
+        },
+        "movement_teacher_rows": {
+          "kl": 0.16144226667334394,
+          "nll": 4.084461628755605,
+          "teacher_matches": 187
+        },
+        "native4": {
+          "kl": 0.35514520001447636,
+          "nll": 4.232595064158886,
+          "teacher_matches": 172
+        },
+        "native5": {
+          "kl": 0.21326857457307824,
+          "nll": 4.134412498178463,
+          "teacher_matches": 183
+        },
+        "native6": {
+          "kl": 0.11424698561822311,
+          "nll": 4.064916768310667,
+          "teacher_matches": 196
+        },
+        "native7": {
+          "kl": 0.03930307949339351,
+          "nll": 4.002827290951302,
+          "teacher_matches": 222
+        },
+        "native8": {
+          "kl": 0.0,
+          "nll": 3.960879137624204,
+          "teacher_matches": 256
+        },
+        "phase0": {
+          "kl": 0.18099459764953707,
+          "nll": 4.100222120883018,
+          "teacher_matches": 191
+        },
+        "phase0_teacher_rows": {
+          "kl": 0.16717308809629472,
+          "nll": 4.091806843502297,
+          "teacher_matches": 195
+        },
+        "phase1": {
+          "kl": 0.18657855233641385,
+          "nll": 4.099989305402289,
+          "teacher_matches": 186
+        },
+        "phase1_teacher_rows": {
+          "kl": 0.16283950021829696,
+          "nll": 4.077688975459509,
+          "teacher_matches": 193
+        },
+        "phase2": {
+          "kl": 0.17935418102899803,
+          "nll": 4.101163871390867,
+          "teacher_matches": 187
+        },
+        "phase2_teacher_rows": {
+          "kl": 0.16033766373107028,
+          "nll": 4.074965705505377,
+          "teacher_matches": 190
+        },
+        "phase3": {
+          "kl": 0.17779397809385955,
+          "nll": 4.126979120347286,
+          "teacher_matches": 185
+        },
+        "phase3_teacher_rows": {
+          "kl": 0.15717921461759943,
+          "nll": 4.121019175425339,
+          "teacher_matches": 192
+        },
+        "read": {
+          "kl": 0.18730144393083492,
+          "nll": 4.0863784965239205,
+          "teacher_matches": 190
+        },
+        "read_teacher_rows": {
+          "kl": 0.17147135017512483,
+          "nll": 4.0819253011024585,
+          "teacher_matches": 193
+        }
+      },
+      "bands": {
+        "self": {
+          "signed_per_source": 0.06907613257857292,
+          "absolute_per_source": 0.07520310104899863
+        },
+        "next": {
+          "signed_per_source": 0.013870271975250148,
+          "absolute_per_source": 0.024552853187557844
+        },
+        "two_to_eight": {
+          "signed_per_source": 0.022366890774361853,
+          "absolute_per_source": 0.06115539232656228
+        },
+        "later": {
+          "signed_per_source": 0.019864842090996995,
+          "absolute_per_source": 0.11476673171613384
+        }
+      },
+      "routes": {
+        "phase0": {
+          "single_sum_gain": 0.03187643996506753,
+          "self_single_gain": 0.013011129800872823,
+          "actual_joint_gain": 0.03227397692354117,
+          "gifted_extra_gain": 0.01382150955324235,
+          "fraction_shared_with_hindsight_total": 0.265625
+        },
+        "phase1": {
+          "single_sum_gain": 0.023695495537461364,
+          "self_single_gain": 0.017138380398591835,
+          "actual_joint_gain": 0.02669002223666439,
+          "gifted_extra_gain": 0.023739052118116888,
+          "fraction_shared_with_hindsight_total": 0.21875
+        },
+        "phase2": {
+          "single_sum_gain": 0.03430008150882781,
+          "self_single_gain": 0.01618733726888877,
+          "actual_joint_gain": 0.03391439354408021,
+          "gifted_extra_gain": 0.01901651729792775,
+          "fraction_shared_with_hindsight_total": 0.296875
+        },
+        "phase3": {
+          "single_sum_gain": 0.035306120407825214,
+          "self_single_gain": 0.022739285110219498,
+          "actual_joint_gain": 0.03547459647921869,
+          "gifted_extra_gain": 0.020614763476260123,
+          "fraction_shared_with_hindsight_total": 0.21875
+        },
+        "movement": {
+          "single_sum_gain": 0.03105733085353174,
+          "self_single_gain": 0.013961438693570472,
+          "actual_joint_gain": 0.034185519535284925,
+          "gifted_extra_gain": 0.017640788364449378,
+          "fraction_shared_with_hindsight_total": 0.203125
+        },
+        "read": {
+          "single_sum_gain": 0.02517021008960521,
+          "self_single_gain": 0.013030504613652738,
+          "actual_joint_gain": 0.02596713064224332,
+          "gifted_extra_gain": 0.015830093755710095,
+          "fraction_shared_with_hindsight_total": 0.140625
+        },
+        "combined": {
+          "single_sum_gain": 0.02828349572258948,
+          "self_single_gain": 0.015108373760540417,
+          "actual_joint_gain": 0.03089633123056501,
+          "gifted_extra_gain": 0.01365451641999016,
+          "fraction_shared_with_hindsight_total": 0.1875,
+          "current_gain": 0.015892245434429242,
+          "past_gain": 0.01410956670588348
+        },
+        "hindsight_self": {
+          "single_sum_gain": 0.06348832463680401,
+          "self_single_gain": 0.04302238964737626,
+          "actual_joint_gain": 0.06481524213211287,
+          "gifted_extra_gain": 0.018539414075064542,
+          "fraction_shared_with_hindsight_total": 0.65625
+        },
+        "hindsight_total": {
+          "single_sum_gain": 0.07130661538336222,
+          "self_single_gain": 0.037169371358686476,
+          "actual_joint_gain": 0.06999500640483802,
+          "gifted_extra_gain": 0.017664765486131273,
+          "fraction_shared_with_hindsight_total": 1.0,
+          "current_gain": 0.03911504028747004,
+          "past_gain": 0.033080293488978896
+        }
+      },
+      "individual_self_future_spearman": 0.006447067490904052,
+      "best_periodic": "phase3",
+      "paired_kl": {
+        "combined_minus_phase3": {
+          "mean": 0.004578265248653679,
+          "doc_interval": [
+            -0.012600252576135063,
+            0.02175678307344242
+          ]
+        },
+        "movement_minus_phase3": {
+          "mean": 0.0012890769439337646,
+          "doc_interval": [
+            -0.013520674195206084,
+            0.01460983573288388
+          ]
+        },
+        "read_minus_phase3": {
+          "mean": 0.00950746583697537,
+          "doc_interval": [
+            -0.006604920872064213,
+            0.025619852546014954
+          ]
+        },
+        "hindsight_total_minus_hindsight_self": {
+          "mean": -0.005179764272725151,
+          "doc_interval": [
+            -0.007044921761917067,
+            -0.002442654419610335
+          ]
+        },
+        "hindsight_total_minus_phase3": {
+          "mean": -0.03452040992561933,
+          "doc_interval": [
+            -0.04980871930729336,
+            -0.024212935068135266
+          ]
+        },
+        "hindsight_total_minus_native6": {
+          "mean": 0.02902658255001711,
+          "doc_interval": [
+            0.013951804058422113,
+            0.0484186217181275
+          ]
+        },
+        "combined_minus_native6": {
+          "mean": 0.06812525772429012,
+          "doc_interval": [
+            0.048084843903950514,
+            0.09222593768254228
+          ]
+        }
+      },
+      "previous_native_matches": {
+        "4": 256,
+        "5": 256,
+        "6": 256,
+        "7": 256,
+        "8": 256
+      },
+      "previous_native_max_kl": 0.0,
+      "max_early_change": 0.0,
+      "max_independent_source_relative": 0.008905543945729733,
+      "max_explicit_delta_error": 1.286641226427482e-07,
+      "max_explicit_output_error": 0.002542848519117066
+    }
+  },
+  "common_depth_policies": {
+    "movement": {
+      "mean_GB": 21.954408831688397,
+      "fractions_of_a_billion": {
+        "native5": 565660591,
+        "native6": 387770743,
+        "native7": 0,
+        "native8": 46568666
+      },
+      "exact_upper_GB": "214398523746957/9765625000000",
+      "exact_lower_GB": "21233001345169298630252428445759153/967140655691703339764940800000000",
+      "dual_multipliers": [
+        "0",
+        "0",
+        "1941883458870809/140737488355328",
+        "0",
+        "2278650605940745/70368744177664",
+        "0"
+      ],
+      "gap_GB": 7.892895488695705e-09,
+      "excess_losses": [
+        -0.017713502464626343,
+        -0.05746431153811897,
+        -2.5390625e-10,
+        -0.014143788604369616,
+        -1.355560638285027e-10,
+        -0.01734582920703125
+      ],
+      "ratio_to_paid": 1.0041149501613527
+    },
+    "read": {
+      "mean_GB": 22.490443444917045,
+      "fractions_of_a_billion": {
+        "native5": 308820818,
+        "native6": 691179181,
+        "native7": 0,
+        "native8": 1
+      },
+      "exact_upper_GB": "13727077297923/610351562500",
+      "exact_lower_GB": "43502844421366095867029591137221431/1934281311383406679529881600000000",
+      "dual_multipliers": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "3315578797336385/70368744177664",
+        "0"
+      ],
+      "gap_GB": 9.751624477511917e-09,
+      "excess_losses": [
+        -0.03564263129924095,
+        -0.02983623620311663,
+        -0.00051720514453125,
+        -0.04247453032616067,
+        -1.7201140019409422e-10,
+        -0.0077551930703125
+      ],
+      "ratio_to_paid": 1.0286312271913205
+    },
+    "combined": {
+      "mean_GB": 22.461790314186853,
+      "fractions_of_a_billion": {
+        "native5": 317571349,
+        "native6": 682428650,
+        "native7": 0,
+        "native8": 1
+      },
+      "exact_upper_GB": "219353421036981/9765625000000",
+      "exact_lower_GB": "43447421207841134817524982294252681/1934281311383406679529881600000000",
+      "dual_multipliers": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "6631157594672769/140737488355328",
+        "0"
+      ],
+      "gap_GB": 8.84220725820879e-09,
+      "excess_losses": [
+        -0.037252707365871725,
+        -0.03465695924654984,
+        -0.015492751671875,
+        -0.03667883825402026,
+        -1.5271023387246884e-10,
+        -0.00731083016796875
+      ],
+      "ratio_to_paid": 1.027320737022549
+    },
+    "hindsight_self": {
+      "mean_GB": 22.65251638636462,
+      "fractions_of_a_billion": {
+        "native5": 588707903,
+        "native6": 93063006,
+        "native7": 307074783,
+        "native8": 11154308
+      },
+      "exact_upper_GB": "27651997541949/1220703125000",
+      "exact_lower_GB": "21908169539603919275671817328439493/967140655691703339764940800000000",
+      "dual_multipliers": [
+        "0",
+        "4596509209270707/281474976710656",
+        "5875580745863009/1125899906842624",
+        "0",
+        "0",
+        "1607663985757679/140737488355328"
+      ],
+      "gap_GB": 1.1758180493469267e-08,
+      "excess_losses": [
+        -0.004455288176825548,
+        -3.134503596417062e-10,
+        -4.2578125e-10,
+        -0.00019928461351318466,
+        -0.0014402514775077758,
+        -3.8671875e-10
+      ],
+      "ratio_to_paid": 1.036043855095436
+    },
+    "hindsight_total": {
+      "mean_GB": 23.153701633693593,
+      "fractions_of_a_billion": {
+        "native5": 289452870,
+        "native6": 527359155,
+        "native7": 183187973,
+        "native8": 2
+      },
+      "exact_upper_GB": "226110367516539/9765625000000",
+      "exact_lower_GB": "1399555385473379058040899010639773/60446290980731458735308800000000",
+      "dual_multipliers": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "93633220389481/2199023255552",
+        "6991897441903113/1125899906842624"
+      ],
+      "gap_GB": 1.2538424407592893e-08,
+      "excess_losses": [
+        -0.020442701353991295,
+        -0.010821895210854308,
+        -0.0148350746171875,
+        -0.014093321915277781,
+        -2.017750403049945e-10,
+        -4.21875e-10
+      ],
+      "ratio_to_paid": 1.058966248656631
+    },
+    "hindsight_total_teacher_rows": {
+      "mean_GB": 23.900570308055656,
+      "fractions_of_a_billion": {
+        "native5": 217887912,
+        "native6": 442398900,
+        "native7": 339713186,
+        "native8": 2
+      },
+      "exact_upper_GB": "116702003457303/4882812500000",
+      "exact_lower_GB": "23115213228180074809462790295626993/967140655691703339764940800000000",
+      "dual_multipliers": [
+        "0",
+        "0",
+        "0",
+        "0",
+        "2996263052463391/70368744177664",
+        "436993590118945/70368744177664"
+      ],
+      "gap_GB": 1.1330851208956913e-08,
+      "excess_losses": [
+        -0.022537676201795902,
+        -0.015491863536762613,
+        -0.0272459653828125,
+        -0.015245643153034937,
+        -1.7797228479003023e-10,
+        -3.90625e-10
+      ],
+      "ratio_to_paid": 1.0931253101683076
+    }
+  }
+}
