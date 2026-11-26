@@ -1,0 +1,129 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "books": {
+    "test/55871.txt": {
+      "arms": {
+        "native": {
+          "kl": 0.0,
+          "nll_excess": 0.0,
+          "first_kl": 0.0,
+          "top_matches": 63,
+          "control_max_nll_abs": 0.0
+        },
+        "three": {
+          "kl": 0.009344590496102539,
+          "nll_excess": -0.007449057832543206,
+          "first_kl": 0.017815714702010155,
+          "top_matches": 62,
+          "control_max_nll_abs": 0.0
+        },
+        "recent_equal": {
+          "kl": 0.09434183259243524,
+          "nll_excess": 0.09297295265758525,
+          "first_kl": 0.15443402528762817,
+          "top_matches": 55
+        },
+        "sample_only": {
+          "kl": 0.07849281290441829,
+          "nll_excess": 0.08296964738872789,
+          "first_kl": 0.2176806628704071,
+          "top_matches": 54
+        },
+        "weighted": {
+          "kl": 0.10085538631698462,
+          "nll_excess": 0.14914332003952172,
+          "first_kl": 0.1362161934375763,
+          "top_matches": 53
+        },
+        "true_mean": {
+          "kl": 0.11267640688322625,
+          "nll_excess": 0.06735700526076557,
+          "first_kl": 0.7083731889724731,
+          "top_matches": 55
+        },
+        "absolute": {
+          "kl": 0.07216615528918666,
+          "nll_excess": 0.056622554685403996,
+          "first_kl": 0.17360274493694305,
+          "top_matches": 56
+        },
+        "scalar": {
+          "kl": 0.1089877229631326,
+          "nll_excess": 0.013048671338072467,
+          "first_kl": 0.6278092861175537,
+          "top_matches": 56,
+          "gain_vs_matched": -0.5102331907026683
+        },
+        "linear": {
+          "kl": 0.14676273596954176,
+          "nll_excess": -0.01589421211605123,
+          "first_kl": 0.17063026130199432,
+          "top_matches": 57,
+          "gain_vs_matched": -1.0336781886388318
+        }
+      },
+      "best_control": "absolute",
+      "seconds": 101.69045458594337
+    },
+    "test/6412.txt": {
+      "arms": {
+        "native": {
+          "kl": 0.0,
+          "nll_excess": 0.0,
+          "first_kl": 0.0,
+          "top_matches": 63,
+          "control_max_nll_abs": 0.0
+        },
+        "three": {
+          "kl": 0.009022447055810647,
+          "nll_excess": 0.0003265044662319789,
+          "first_kl": 0.037738170474767685,
+          "top_matches": 58,
+          "control_max_nll_abs": 0.0
+        },
+        "sample_only": {
+          "kl": 0.02478413813062775,
+          "nll_excess": -0.010579687299642024,
+          "first_kl": 0.07752165198326111,
+          "top_matches": 57
+        },
+        "true_mean": {
+          "kl": 0.02834471975014215,
+          "nll_excess": -0.002936324549655038,
+          "first_kl": 0.0840386226773262,
+          "top_matches": 57
+        },
+        "absolute": {
+          "kl": 0.019735359101220623,
+          "nll_excess": -0.0014660722914009562,
+          "first_kl": 0.10992587357759476,
+          "top_matches": 59
+        },
+        "scalar": {
+          "kl": 0.033291374386184514,
+          "nll_excess": -0.0008458566203083296,
+          "first_kl": 0.07729405164718628,
+          "top_matches": 54,
+          "gain_vs_matched": -0.6868897198898933
+        }
+      },
+      "best_control": "absolute",
+      "seconds": 65.06038681976497
+    }
+  },
+  "qualified": [],
+  "further_probe": [],
+  "decision": {
+    "kind": "decision",
+    "second": [
+      "native",
+      "three",
+      "sample_only",
+      "true_mean",
+      "absolute",
+      "scalar"
+    ],
+    "stop": false
+  },
+  "seconds": 169.12822200311348
+}

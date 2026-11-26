@@ -51,6 +51,9 @@ class GroupReader:
         self.pos=pos
         self.base.begin(pos)
 
+    def outside_positions(self,ids):
+        return (ids>=16)&(ids<self.cut)
+
     def __call__(self,module,q,k,v,mask,scaling,dropout=0.,**kwargs):
         depth,layer=divmod(self.count,24)
         if depth==0:
@@ -62,7 +65,7 @@ class GroupReader:
         def gather(data):
             return data if self.dense else data[0,self.base.heads,ids][None]
         present=(ids<=self.pos)[None,:,None,:]
-        outside=((ids>=16)&(ids<self.cut))[None,:,None,:]&present
+        outside=self.outside_positions(ids)[None,:,None,:]&present
         inside=~outside&present
         keys,values=gather(k),gather(v)
         scores=((q@keys.transpose(-1,-2))*scaling).float().masked_fill(~present,-torch.inf)
@@ -103,8 +106,8 @@ class GroupReader:
         return output.transpose(1,2).contiguous(),None
 
 
-def last_with(model,source,bank,ids,arm):
-    reader=GroupReader(PaddedFull(),bank,arm,dense=True)
+def last_with(model,source,bank,ids,arm,reader_class=GroupReader):
+    reader=reader_class(PaddedFull(),bank,arm,dense=True)
     bank.pos=bank.prefix-1
     reader.begin(bank.pos)
     at=torch.tensor([bank.pos],device=ids.device)

@@ -57,5 +57,6 @@
 | [DiTFastAttn](https://proceedings.nips.cc/paper_files/paper/2024/hash/0267925e3c276e79189251585b4100bf-Abstract-Conference.html) · [Re-ttention](https://openreview.net/pdf?id=GMvRmyunw4) · [DELTA](https://aclanthology.org/2026.findings-acl.558/) · [Lean Attention](https://www.microsoft.com/en-us/research/uploads/prod/2024/05/Lean_Attention___arxiv_version.pdf) | 缓存全注意力与稀疏注意力的输出差、共享归一化比例与遗漏贡献、跨层沿用支撑，以及分区注意力的精确归并均有先例。E065 测旧远区的质量和均值能否随已读远区共同变化；候选必须与前两种残差校正在完全相同的支撑和稠密锚点上直接比较。 |
 | [Top-Theta](https://arxiv.org/abs/2502.08363) · [InfiniteHiP](https://arxiv.org/abs/2502.08910) · [Stratified Sparse Attention](https://arxiv.org/abs/2610.28441) | 校准阈值规避整行 topk、分层剪枝、确定性检索与补偿抽样已有。E068 用读数相等的首轮局部块目录，对照同支撑下的普通注意力与跨轮校正。 |
 | [SpecPrefill](https://proceedings.mlr.press/v267/liu25g.html) · [FastKV](https://aclanthology.org/2026.findings-acl.1610/) | 草稿模型选取重要提示词、浅层保留全部词再让重要词向深层传播均已有。E069 对未入选历史仍保留同位置真实第一面，在入选处赋予成对准确的二至三轮历史，测混合缓存对后续四轮解码的作用。若进一步考虑丢弃未入选词，必须有相同保留率的普通剪枝对照。 |
+| [ToMe](https://arxiv.org/html/2210.09461) · [MergeOver](https://arxiv.org/abs/2608.13141) · [SelKV](https://arxiv.org/abs/2607.16213) | 合并词并按词数计权、在循环权重共享视觉模型中保持合并布局、以及给合并 KV 作概率补偿均已有。E071 比较同一组真实深位置、直接按头回归和从同组实测代表恢复其余词的跨轮变化。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。当前尚无可主张的新颖性结论。
