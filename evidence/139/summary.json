@@ -1,0 +1,394 @@
+{
+  "model_revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+  "wiki_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "seconds": 33.399074050132185,
+  "inputs_sha256": {
+    "evidence/139/successors.jsonl": "3c994f2a48f0c39bbc36d702415be870a10ec5aa900a1867a94bf0604714478f",
+    "evidence/132/sources.jsonl": "d200775a4662ae7d47514bf21b58f765e7cb9a5c811bdc290be1922be7bfeb06",
+    "evidence/022/shortlist.jsonl": "38b0d8f604ba885e2d2a68219892e0ee5cac12291e2b34af37201fd40bf865a4"
+  },
+  "corpora": {
+    "wiki_test": {
+      "methods": {
+        "native4": {
+          "n": 1536,
+          "teacher_matches": 1073,
+          "kl": 0.3832041515613203,
+          "nll": 3.8691650504231156
+        },
+        "native5": {
+          "n": 1536,
+          "teacher_matches": 1149,
+          "kl": 0.22285366466648307,
+          "nll": 3.7028270109652417
+        },
+        "native6": {
+          "n": 1536,
+          "teacher_matches": 1247,
+          "kl": 0.11875357958243644,
+          "nll": 3.6004275133070585
+        },
+        "native8": {
+          "n": 1536,
+          "teacher_matches": 1536,
+          "kl": 0.0,
+          "nll": 3.4674178125221906
+        },
+        "lex_actual": {
+          "n": 1536,
+          "teacher_matches": 1213,
+          "kl": 0.3018763493234952,
+          "nll": 3.7779770273511275,
+          "reachable": 1258,
+          "inside": 651,
+          "mean_support": 37.220052083333336,
+          "mean_mass": 0.2727036021294454
+        },
+        "lex_past8": {
+          "n": 1536,
+          "teacher_matches": 1347,
+          "kl": 0.23106824052255823,
+          "nll": 3.7145017888093483,
+          "reachable": 1393,
+          "inside": 1089,
+          "mean_support": 196.09375,
+          "mean_mass": 0.5117273378070878
+        },
+        "lex_current8": {
+          "n": 1536,
+          "teacher_matches": 1457,
+          "kl": 0.20618814699564206,
+          "nll": 3.7003474417959032,
+          "reachable": 1471,
+          "inside": 1455,
+          "mean_support": 8,
+          "mean_mass": 0.6156863629388075
+        },
+        "lex_signed": {
+          "n": 1536,
+          "teacher_matches": 1264,
+          "kl": 0.28457433644269514,
+          "nll": 3.76683465003309,
+          "reachable": 1319,
+          "inside": 843,
+          "mean_support": 52.790364583333336,
+          "mean_mass": 0.34614797195359537
+        },
+        "positive": {
+          "n": 1536,
+          "teacher_matches": 1118,
+          "kl": 0.3453601445385554,
+          "nll": 3.8430244401743985,
+          "maximum_bracket_gap": 3.2855496101547033e-10,
+          "average_bracket_gap": 8.22668319056526e-12,
+          "negative_gain_fraction": 0.490234375
+        },
+        "hard": {
+          "n": 1536,
+          "teacher_matches": 1140,
+          "kl": 0.34300634625589055,
+          "nll": 3.839563672117189,
+          "maximum_bracket_gap": 1.5456862456630915e-09,
+          "average_bracket_gap": 9.640305874417031e-12,
+          "negative_gain_fraction": 0.4661458333333333
+        },
+        "soft": {
+          "n": 1536,
+          "teacher_matches": 1137,
+          "kl": 0.344611022307068,
+          "nll": 3.8495236831536395,
+          "maximum_bracket_gap": 4.561115929391235e-10,
+          "average_bracket_gap": 8.609733243841716e-12,
+          "negative_gain_fraction": 0.4798177083333333
+        },
+        "joint_soft": {
+          "n": 1536,
+          "teacher_matches": 1287,
+          "kl": 0.2605546071711373,
+          "nll": 3.7568752314915295,
+          "maximum_bracket_gap": 2.459260017850795e-10,
+          "average_bracket_gap": 4.936335547940667e-12,
+          "negative_gain_fraction": 0.4798177083333333
+        },
+        "uniform_soft": {
+          "n": 1536,
+          "teacher_matches": 1123,
+          "kl": 0.34165419871201647,
+          "nll": 3.831358832455161,
+          "maximum_bracket_gap": 4.1541170503478497e-10,
+          "average_bracket_gap": 8.83438863479579e-12,
+          "negative_gain_fraction": 0.4641927083333333
+        },
+        "reversed_soft": {
+          "n": 1536,
+          "teacher_matches": 1126,
+          "kl": 0.34776885459145507,
+          "nll": 3.8390733727371753,
+          "maximum_bracket_gap": 9.624727681512013e-10,
+          "average_bracket_gap": 9.234793485764208e-12,
+          "negative_gain_fraction": 0.474609375
+        },
+        "true_history": {
+          "n": 1536,
+          "teacher_matches": 1126,
+          "kl": 0.29913996480574667,
+          "nll": 3.7746635770802848,
+          "maximum_bracket_gap": 8.066081136348657e-10,
+          "average_bracket_gap": 1.3854556848536669e-11,
+          "negative_gain_fraction": 0.16796875
+        },
+        "joint_true_history": {
+          "n": 1536,
+          "teacher_matches": 1292,
+          "kl": 0.22591859553586366,
+          "nll": 3.6971811389156293,
+          "maximum_bracket_gap": 2.5455432206555884e-10,
+          "average_bracket_gap": 9.565344918638733e-12,
+          "negative_gain_fraction": 0.138671875
+        }
+      },
+      "paired_kl": {
+        "soft_minus_positive": {
+          "difference": -0.0007491222314873341,
+          "interval": [
+            -0.0053938966783562,
+            0.003374371570809373
+          ]
+        },
+        "soft_minus_uniform_soft": {
+          "difference": 0.0029568235950516043,
+          "interval": [
+            -0.0027646761747253824,
+            0.007973438247555953
+          ]
+        },
+        "soft_minus_reversed_soft": {
+          "difference": -0.0031578322843870375,
+          "interval": [
+            -0.006771677900663534,
+            0.0003836681743223415
+          ]
+        },
+        "joint_soft_minus_lex_signed": {
+          "difference": -0.02401972927155782,
+          "interval": [
+            -0.027102217801006148,
+            -0.02100281719462772
+          ]
+        },
+        "joint_soft_minus_native5": {
+          "difference": 0.03770094250465424,
+          "interval": [
+            0.026557149260919274,
+            0.04991312626511994
+          ]
+        },
+        "joint_true_history_minus_joint_soft": {
+          "difference": -0.034636011635273675,
+          "interval": [
+            -0.044717780389627634,
+            -0.02477572545925475
+          ]
+        }
+      },
+      "max_doc_current8_difference_from_native_topk_ties": 0.00424029827850822,
+      "max_attention_relative_error": 0.0017432186286896467
+    },
+    "pg19": {
+      "methods": {
+        "native4": {
+          "n": 2048,
+          "teacher_matches": 1319,
+          "kl": 0.41567593540135306,
+          "nll": 3.670448396127995
+        },
+        "native5": {
+          "n": 2048,
+          "teacher_matches": 1460,
+          "kl": 0.24344769281506373,
+          "nll": 3.5126460028791247
+        },
+        "native6": {
+          "n": 2048,
+          "teacher_matches": 1616,
+          "kl": 0.12963179973234773,
+          "nll": 3.409430455803406
+        },
+        "native8": {
+          "n": 2048,
+          "teacher_matches": 2048,
+          "kl": 0.0,
+          "nll": 3.2779340754182655
+        },
+        "lex_actual": {
+          "n": 2048,
+          "teacher_matches": 1603,
+          "kl": 0.29074246087351696,
+          "nll": 3.54186127347252,
+          "reachable": 1700,
+          "inside": 1094,
+          "mean_support": 85.5224609375,
+          "mean_mass": 0.38499572178455477
+        },
+        "lex_past8": {
+          "n": 2048,
+          "teacher_matches": 1788,
+          "kl": 0.2062954105882362,
+          "nll": 3.449740464341673,
+          "reachable": 1873,
+          "inside": 1554,
+          "mean_support": 421.232421875,
+          "mean_mass": 0.5996191134758935
+        },
+        "lex_current8": {
+          "n": 2048,
+          "teacher_matches": 1938,
+          "kl": 0.22459883617741028,
+          "nll": 3.4990429550503492,
+          "reachable": 1951,
+          "inside": 1937,
+          "mean_support": 8,
+          "mean_mass": 0.6273630863288417
+        },
+        "lex_signed": {
+          "n": 2048,
+          "teacher_matches": 1662,
+          "kl": 0.2711926528682653,
+          "nll": 3.516547555093325,
+          "reachable": 1767,
+          "inside": 1259,
+          "mean_support": 118.46875,
+          "mean_mass": 0.4410597485124577
+        },
+        "positive": {
+          "n": 2048,
+          "teacher_matches": 1390,
+          "kl": 0.37801503343912657,
+          "nll": 3.631571870383027,
+          "maximum_bracket_gap": 3.155093963869149e-10,
+          "average_bracket_gap": 8.149291885376804e-12,
+          "negative_gain_fraction": 0.48046875
+        },
+        "hard": {
+          "n": 2048,
+          "teacher_matches": 1396,
+          "kl": 0.37644133914201205,
+          "nll": 3.633220875986936,
+          "maximum_bracket_gap": 2.8819613362429664e-10,
+          "average_bracket_gap": 8.259001506558341e-12,
+          "negative_gain_fraction": 0.474609375
+        },
+        "soft": {
+          "n": 2048,
+          "teacher_matches": 1381,
+          "kl": 0.3769632998887431,
+          "nll": 3.633216696926098,
+          "maximum_bracket_gap": 3.6271785575081594e-10,
+          "average_bracket_gap": 7.950219031860683e-12,
+          "negative_gain_fraction": 0.50341796875
+        },
+        "joint_soft": {
+          "n": 2048,
+          "teacher_matches": 1692,
+          "kl": 0.2522949772616343,
+          "nll": 3.500008416046768,
+          "maximum_bracket_gap": 3.594280706398223e-10,
+          "average_bracket_gap": 4.0336287966201955e-12,
+          "negative_gain_fraction": 0.51513671875
+        },
+        "uniform_soft": {
+          "n": 2048,
+          "teacher_matches": 1397,
+          "kl": 0.37082742681229774,
+          "nll": 3.6265276926891232,
+          "maximum_bracket_gap": 3.4378899727016687e-10,
+          "average_bracket_gap": 9.013917393242292e-12,
+          "negative_gain_fraction": 0.46435546875
+        },
+        "reversed_soft": {
+          "n": 2048,
+          "teacher_matches": 1396,
+          "kl": 0.37681398265860366,
+          "nll": 3.6321923949970625,
+          "maximum_bracket_gap": 3.00883584714029e-09,
+          "average_bracket_gap": 1.0018579688421965e-11,
+          "negative_gain_fraction": 0.4853515625
+        },
+        "true_history": {
+          "n": 2048,
+          "teacher_matches": 1443,
+          "kl": 0.3164904538585631,
+          "nll": 3.572509149630932,
+          "maximum_bracket_gap": 4.638422979041934e-10,
+          "average_bracket_gap": 1.6145173387715285e-11,
+          "negative_gain_fraction": 0.1357421875
+        },
+        "joint_true_history": {
+          "n": 2048,
+          "teacher_matches": 1718,
+          "kl": 0.20624182858877305,
+          "nll": 3.449141458159218,
+          "maximum_bracket_gap": 3.0959482200110244e-10,
+          "average_bracket_gap": 9.965423009350534e-12,
+          "negative_gain_fraction": 0.1005859375
+        }
+      },
+      "paired_kl": {
+        "soft_minus_positive": {
+          "difference": -0.0010517335503834602,
+          "interval": [
+            -0.002818415978353528,
+            0.0011699740517059354
+          ]
+        },
+        "soft_minus_uniform_soft": {
+          "difference": 0.006135873076445364,
+          "interval": [
+            0.003536259975334133,
+            0.008945019922904862
+          ]
+        },
+        "soft_minus_reversed_soft": {
+          "difference": 0.0001493172301394452,
+          "interval": [
+            -0.0023575142456451204,
+            0.0032348954913032912
+          ]
+        },
+        "joint_soft_minus_lex_signed": {
+          "difference": -0.018897675606631026,
+          "interval": [
+            -0.021638790940976094,
+            -0.0163248722994922
+          ]
+        },
+        "joint_soft_minus_native5": {
+          "difference": 0.008847284446570569,
+          "interval": [
+            -0.007414026679086305,
+            0.024259811762338046
+          ]
+        },
+        "joint_true_history_minus_joint_soft": {
+          "difference": -0.046053148672861255,
+          "interval": [
+            -0.05239278345517562,
+            -0.040416513644800034
+          ]
+        }
+      },
+      "max_doc_current8_difference_from_native_topk_ties": 0.001840860010815959,
+      "max_attention_relative_error": 0.001718908199109137
+    }
+  },
+  "costs": {
+    "bf16_head_bytes": 692060160,
+    "bf16_source_vector_bytes": 10560,
+    "source_vector_stream_by_length": {
+      "128": 1351680,
+      "512": 5406720,
+      "32768": 346030080
+    },
+    "soft_source_macs": 346030080
+  }
+}
