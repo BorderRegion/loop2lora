@@ -4,6 +4,7 @@
 
 | 工作 | 已覆盖的机制及本实验的对照 |
 |---|---|
+| [Late Entry](https://arxiv.org/html/2611.24576v1) · [DoLa](https://arxiv.org/abs/2309.03883) · [LoopFold](https://arxiv.org/abs/2610.35556) | 直接用末几轮的深度对齐历史、通过跨词流水完成缓存、跨层对比分数及并行多状态均已有先例。E154 保留开头两次真实计算，让上一词在相同扫描中提供所有分支共享的原生逐深度历史，量出两条不同地址路径实际能提供多少增量。单路留下的问题是其相对连续晚入的质量及成本。 |
 | [FREE](https://aclanthology.org/2023.emnlp-main.362/) · [Loop Behind](https://huggingface.co/blog/XijieGong/loop-behind-rethinking-where-extra-loops-pay-off-i) · [FlashLoop](https://arxiv.org/abs/2609.29812) | 攒起浅退词后同步补算、跨词延后完成循环、稀疏更新都已有。E153 用同一触发地址和收费将普通同步与浅后缀读取已补齐历史分开，按已经发出的分布计分，以最近已补完前缀为状态，在全部触发预算求严格的给定文本 KL/矩阵成本界。 |
 | [Self-Pruned KV](https://arxiv.org/abs/2605.14037) · [FlashLoop](https://arxiv.org/abs/2609.29812) · [CALM](https://arxiv.org/abs/2207.07061) | 预计一份写入对未来有用、选择稀疏位置更新和自适应深度已有。E152 对冻结 Huginn 的每个源词单独实算两轮，在全部受影响后继上测得有符号因果收益，核对实际联合重算、缺失深度槽的生产损失及等质原生成本。真实在线选址没有取得足够收益。 |
 | [LoopFold](https://arxiv.org/html/2610.35556v1) · [Predictability Enables Parallelization](https://openreview.net/pdf/ce3962ea4a5fbcc9516e7750a99733855fb35d9d.pdf) | 非线性递归的并行预测、迭代校正均已有先例。E151 将上下扰动在同一半段 Core 内合批，对比将同一组读数在中点或轮末交付，并干预后继实际读取的 KV。可支付的预测没有胜过普通五轮。 |
