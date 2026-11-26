@@ -1,0 +1,59 @@
+{
+  "capture_sha256": "d14e871fe3dc299cda9897c1f11990ecacc114d1cecdc74d816d8dd81dca2341",
+  "protocol_sha256": "1f7c0c324695d67afe42e98403a015341bab146b5b20ddda952e039962fa0a53",
+  "rank": 128,
+  "group": 128,
+  "ridge": 0.05,
+  "layers": [
+    {
+      "file": "layer0.npz",
+      "sha256": "55dcc7ab305aef12a8fd0dd7c4f989e620285f878cc20e1738ac11b42c55cfa6",
+      "bytes": 73130564,
+      "packed_bytes": 14636160,
+      "penalty": 110.86486755428892,
+      "relative_normal_equation_error": 7.640447847734322e-07,
+      "x_energy": 0.35467615694938265,
+      "y_energy": 0.3167814359936047,
+      "dense_train_error_fraction": 0.29878888140249493,
+      "relative_packing_error": 0.11864016950130463
+    },
+    {
+      "file": "layer1.npz",
+      "sha256": "8d52c023c953678040a3eb1a0f1ee59d8275dfff45e44a477750e70c82867127",
+      "bytes": 73130564,
+      "packed_bytes": 14636160,
+      "penalty": 94.60789547313344,
+      "relative_normal_equation_error": 8.152068176059402e-07,
+      "x_energy": 0.3205856459054287,
+      "y_energy": 0.24775162598438652,
+      "dense_train_error_fraction": 0.29212274362389706,
+      "relative_packing_error": 0.11747833341360092
+    },
+    {
+      "file": "layer2.npz",
+      "sha256": "bbf9d69fb26e7760a5eff0f965d0805c0465845d9451c667c4f55e62e4ba1002",
+      "bytes": 73130564,
+      "packed_bytes": 14636160,
+      "penalty": 88.73615575270219,
+      "relative_normal_equation_error": 7.592063298034191e-07,
+      "x_energy": 0.2919156644975935,
+      "y_energy": 0.25466917500336317,
+      "dense_train_error_fraction": 0.2765046181862267,
+      "relative_packing_error": 0.11747534573078156
+    },
+    {
+      "file": "layer3.npz",
+      "sha256": "872020e16c2a462615465ec0b165e2bc6c8813442b4a430a7e3b9fe9b944fe99",
+      "bytes": 73130564,
+      "packed_bytes": 14636160,
+      "penalty": 71.6408859466784,
+      "relative_normal_equation_error": 4.7277532644329767e-07,
+      "x_energy": 0.2681462012990411,
+      "y_energy": 0.5013195872866946,
+      "dense_train_error_fraction": 0.148937649034848,
+      "relative_packing_error": 0.12065521627664566
+    }
+  ],
+  "seconds": 36.42177477059886,
+  "scratch_bytes": 1071090960
+}

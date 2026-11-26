@@ -1,0 +1,82 @@
+{
+  "capture_sha256": "d14e871fe3dc299cda9897c1f11990ecacc114d1cecdc74d816d8dd81dca2341",
+  "fit_sha256": "614a06158c16439c9d04960c9fbbb9ed778c604985ea090e14a9fd0cb29fdbf5",
+  "layers": [
+    {
+      "layer": 0,
+      "checked_output_columns": [
+        169,
+        499,
+        640,
+        1151,
+        3497,
+        4024,
+        4638,
+        4931
+      ],
+      "packed_values": 42240,
+      "relative_fp64_normal_residual": 0.00031356549692860305,
+      "max_basis_gram_error": [
+        2.387455489483159e-05,
+        2.3540033840419028e-05
+      ]
+    },
+    {
+      "layer": 1,
+      "checked_output_columns": [
+        1353,
+        2108,
+        2199,
+        2832,
+        3005,
+        3136,
+        3443,
+        4426
+      ],
+      "packed_values": 42240,
+      "relative_fp64_normal_residual": 0.0003401420493990144,
+      "max_basis_gram_error": [
+        2.7317955062500232e-05,
+        3.252606423842508e-05
+      ]
+    },
+    {
+      "layer": 2,
+      "checked_output_columns": [
+        278,
+        375,
+        691,
+        1740,
+        2179,
+        2672,
+        3081,
+        4847
+      ],
+      "packed_values": 42240,
+      "relative_fp64_normal_residual": 0.0003027555390303548,
+      "max_basis_gram_error": [
+        2.85096964098841e-05,
+        3.5522723113246e-05
+      ]
+    },
+    {
+      "layer": 3,
+      "checked_output_columns": [
+        522,
+        793,
+        1246,
+        2962,
+        3038,
+        3085,
+        4903,
+        5064
+      ],
+      "packed_values": 42240,
+      "relative_fp64_normal_residual": 0.00015964639613710567,
+      "max_basis_gram_error": [
+        2.9479634459761428e-05,
+        2.414469575029443e-05
+      ]
+    }
+  ]
+}
