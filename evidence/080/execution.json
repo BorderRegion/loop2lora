@@ -1,0 +1,6 @@
+{
+  "initial": {"raw": "requests.jsonl", "exit_code": 1, "charged_s": 82, "last_successful_arm": "first book three", "error": "Run MUDNN failed in: mudnnGetTopKWorkspaceSize on integer recency scores"},
+  "first_recovery": {"exit_code": 1, "charged_s": 5, "error": "incomplete experiment while opening the partial trace before device allocation"},
+  "final": {"raw": "requests-resumed.jsonl", "wrapper": "timeout 158s", "exit_code": 124, "limit_s": 158, "last_successful_arm": "second book two", "missing": {"book": "test/6412.txt", "arm": "recent"}},
+  "total_limit_s": 245
+}
