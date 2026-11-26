@@ -1,0 +1,246 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "prefix": 32704,
+  "positions": [
+    4097,
+    5020,
+    5943,
+    6865,
+    7788,
+    8711,
+    9634,
+    10556,
+    11479,
+    12402,
+    13325,
+    14248,
+    15170,
+    16093,
+    17016,
+    17939,
+    18861,
+    19784,
+    20707,
+    21630,
+    22552,
+    23475,
+    24398,
+    25321,
+    26244,
+    27166,
+    28089,
+    29012,
+    29935,
+    30857,
+    31780,
+    32703
+  ],
+  "physical_layers": 24,
+  "far_pair_budget": 0.4,
+  "sampled_pair_fraction": 0.40446714852453675,
+  "books": {
+    "test/55871.txt": {
+      "loops": {
+        "2": {
+          "local_error": 0.08887784006167311,
+          "sparse_error": 0.009294098057915178,
+          "best_ordinary": "other_layer",
+          "arms": {
+            "uniform_expected": {
+              "error": 0.05332670403700386,
+              "far_pair_fraction": 0.4
+            },
+            "oracle": {
+              "error": 0.009499360633673737,
+              "far_pair_fraction": 0.3996968079281647,
+              "whole_queries": 349
+            },
+            "fractional_oracle": {
+              "error": 0.00948604468429535,
+              "far_pair_fraction": 0.39999994296612645,
+              "whole_queries": 349
+            },
+            "other_layer": {
+              "error": 0.027585125936250336,
+              "far_pair_fraction": 0.3999956654256096,
+              "whole_queries": 391
+            },
+            "other_position": {
+              "error": 0.03514432179890149,
+              "far_pair_fraction": 0.39992950613228206,
+              "whole_queries": 353
+            },
+            "other_layer_quarter": {
+              "error": 0.028385102865856823,
+              "far_pair_fraction": 0.39998197729595564,
+              "whole_queries": 371
+            },
+            "other_cell": {
+              "error": 0.030027904304082587,
+              "far_pair_fraction": 0.39970593334793403,
+              "whole_queries": 357
+            }
+          }
+        },
+        "3": {
+          "local_error": 0.06332804315166375,
+          "sparse_error": 0.01041666707105674,
+          "best_ordinary": "other_layer",
+          "arms": {
+            "uniform_expected": {
+              "error": 0.03799682589099825,
+              "far_pair_fraction": 0.4
+            },
+            "oracle": {
+              "error": 0.008492120193404975,
+              "far_pair_fraction": 0.39976410789896333,
+              "whole_queries": 354
+            },
+            "fractional_oracle": {
+              "error": 0.00848348153439422,
+              "far_pair_fraction": 0.39999994296612645,
+              "whole_queries": 354
+            },
+            "other_layer": {
+              "error": 0.018304143683773557,
+              "far_pair_fraction": 0.3999603044240035,
+              "whole_queries": 390
+            },
+            "other_position": {
+              "error": 0.03038776789642793,
+              "far_pair_fraction": 0.39988045700102204,
+              "whole_queries": 348
+            },
+            "other_layer_quarter": {
+              "error": 0.019232481523045603,
+              "far_pair_fraction": 0.3999238027449263,
+              "whole_queries": 374
+            },
+            "other_cell": {
+              "error": 0.021452752779189236,
+              "far_pair_fraction": 0.3998416739670025,
+              "whole_queries": 350
+            },
+            "previous": {
+              "error": 0.01538352841585954,
+              "far_pair_fraction": 0.3996968079281647,
+              "whole_queries": 349,
+              "gain_vs_best_ordinary": 0.15956033335244812
+            },
+            "previous_scaled": {
+              "error": 0.013840634570436026,
+              "far_pair_fraction": 0.3997527011242517,
+              "whole_queries": 348,
+              "gain_vs_best_ordinary": 0.24385238612907023
+            }
+          }
+        }
+      },
+      "modeled_aggregate_s": 1.4801042069773567,
+      "extra_time_budget_s": 0.49682418558776065
+    },
+    "test/6412.txt": {
+      "loops": {
+        "2": {
+          "local_error": 0.0715250687792981,
+          "sparse_error": 0.008415445293961382,
+          "best_ordinary": "other_layer",
+          "arms": {
+            "uniform_expected": {
+              "error": 0.04291504126757886,
+              "far_pair_fraction": 0.4
+            },
+            "oracle": {
+              "error": 0.008129697342820008,
+              "far_pair_fraction": 0.39970593334793403,
+              "whole_queries": 357
+            },
+            "fractional_oracle": {
+              "error": 0.00811776611508411,
+              "far_pair_fraction": 0.39999994296612645,
+              "whole_queries": 355
+            },
+            "other_layer": {
+              "error": 0.022004979329437565,
+              "far_pair_fraction": 0.3997663892539057,
+              "whole_queries": 400
+            },
+            "other_position": {
+              "error": 0.03154435137862633,
+              "far_pair_fraction": 0.3997412943495401,
+              "whole_queries": 358
+            },
+            "other_layer_quarter": {
+              "error": 0.022504257485325422,
+              "far_pair_fraction": 0.3999922433931961,
+              "whole_queries": 410
+            },
+            "other_cell": {
+              "error": 0.024162903856025722,
+              "far_pair_fraction": 0.3996968079281647,
+              "whole_queries": 349
+            }
+          }
+        },
+        "3": {
+          "local_error": 0.05570148222275269,
+          "sparse_error": 0.009442827359330302,
+          "best_ordinary": "other_layer",
+          "arms": {
+            "uniform_expected": {
+              "error": 0.03342088933365161,
+              "far_pair_fraction": 0.4
+            },
+            "oracle": {
+              "error": 0.006482640943115189,
+              "far_pair_fraction": 0.3998416739670025,
+              "whole_queries": 350
+            },
+            "fractional_oracle": {
+              "error": 0.006475675962282849,
+              "far_pair_fraction": 0.39999994296612645,
+              "whole_queries": 347
+            },
+            "other_layer": {
+              "error": 0.014461647604500097,
+              "far_pair_fraction": 0.39998197729595564,
+              "whole_queries": 403
+            },
+            "other_position": {
+              "error": 0.021315730342536185,
+              "far_pair_fraction": 0.39989870784056064,
+              "whole_queries": 396
+            },
+            "other_layer_quarter": {
+              "error": 0.015389042910947911,
+              "far_pair_fraction": 0.39980289093298294,
+              "whole_queries": 400
+            },
+            "other_cell": {
+              "error": 0.017549397159932357,
+              "far_pair_fraction": 0.39976410789896333,
+              "whole_queries": 354
+            },
+            "previous": {
+              "error": 0.011206490278321232,
+              "far_pair_fraction": 0.39970593334793403,
+              "whole_queries": 357,
+              "gain_vs_best_ordinary": 0.22508896739856554
+            },
+            "previous_scaled": {
+              "error": 0.009890171188523061,
+              "far_pair_fraction": 0.3998907230982625,
+              "whole_queries": 355,
+              "gain_vs_best_ordinary": 0.3161103451694196
+            }
+          }
+        }
+      },
+      "modeled_aggregate_s": 1.4832542972687026,
+      "extra_time_budget_s": 0.3919023998772939
+    }
+  },
+  "advance": [
+    "previous_scaled"
+  ]
+}
