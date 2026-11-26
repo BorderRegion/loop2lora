@@ -1,0 +1,257 @@
+{
+  "inputs_sha256": {
+    "114/margins.jsonl": "0897d19dd22c0abcdf83c3a678eea74fee1d22c4876b3c725bcaf9018b23125a",
+    "116/fifth.jsonl": "108b564bc37e1744f1fc24648ee4fc7e67648e56695b8f0f49e4e631b0cb1f4b",
+    "010/weight.jsonl": "5cba63aba0ba8b12e24c104258cd8c04fd6fa730ce838822e3412d29f72c112d",
+    "002/bounds.json": "e1d90e8499c636e675f15b467b4f113594ba8d9661702b03691f345c94603ef0",
+    "013/frontier.json": "6bfa9d14bafeb9347899ff1f3eafca44b82113da85a956336e027797ed9b3d9d"
+  },
+  "model_and_data": {
+    "revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+    "bits": 4,
+    "group": 128,
+    "wiki_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "wiki_test_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+    "pg19_panel_sha256": "df092833f5f1497441d38f6a9866bb23d836607b30f396411db1d2c0d2664d56"
+  },
+  "shallow_gap_threshold": 0.5,
+  "corpora": {
+    "wiki_test": {
+      "all": {
+        "n": 1536,
+        "teacher_repairs": 132,
+        "teacher_losses": 57,
+        "repair_joint_hits": {
+          "both": {
+            "n": 42,
+            "oldkv_ffn_hits": 39
+          },
+          "attention_only": {
+            "n": 12,
+            "oldkv_ffn_hits": 3
+          },
+          "ffn_only": {
+            "n": 38,
+            "oldkv_ffn_hits": 32
+          },
+          "neither": {
+            "n": 40,
+            "oldkv_ffn_hits": 13
+          }
+        },
+        "loss_joint_hits": {
+          "both": {
+            "n": 16,
+            "oldkv_ffn_hits": 10
+          },
+          "attention_only": {
+            "n": 13,
+            "oldkv_ffn_hits": 3
+          },
+          "ffn_only": {
+            "n": 9,
+            "oldkv_ffn_hits": 3
+          },
+          "neither": {
+            "n": 19,
+            "oldkv_ffn_hits": 2
+          }
+        },
+        "repair_rank_2": 87,
+        "repair_rank_3_to_8": 38,
+        "repair_rank_above_8": 7,
+        "repair_new_matches_text": 34,
+        "repair_old_matches_text": 12,
+        "matches_text": {
+          "shallow": 524,
+          "fifth": 541,
+          "teacher": 577
+        },
+        "teacher_within_shallow_pair": 1256,
+        "teacher_within_shallow_eight": 1446
+      },
+      "near": {
+        "n": 571,
+        "teacher_repairs": 109,
+        "teacher_losses": 48,
+        "repair_joint_hits": {
+          "both": {
+            "n": 38,
+            "oldkv_ffn_hits": 36
+          },
+          "attention_only": {
+            "n": 11,
+            "oldkv_ffn_hits": 3
+          },
+          "ffn_only": {
+            "n": 31,
+            "oldkv_ffn_hits": 27
+          },
+          "neither": {
+            "n": 29,
+            "oldkv_ffn_hits": 12
+          }
+        },
+        "loss_joint_hits": {
+          "both": {
+            "n": 12,
+            "oldkv_ffn_hits": 7
+          },
+          "attention_only": {
+            "n": 12,
+            "oldkv_ffn_hits": 3
+          },
+          "ffn_only": {
+            "n": 8,
+            "oldkv_ffn_hits": 2
+          },
+          "neither": {
+            "n": 16,
+            "oldkv_ffn_hits": 2
+          }
+        },
+        "repair_rank_2": 73,
+        "repair_rank_3_to_8": 31,
+        "repair_rank_above_8": 5,
+        "repair_new_matches_text": 24,
+        "repair_old_matches_text": 11,
+        "matches_text": {
+          "shallow": 98,
+          "fifth": 108,
+          "teacher": 120
+        },
+        "teacher_within_shallow_pair": 391,
+        "teacher_within_shallow_eight": 520
+      }
+    },
+    "pg19": {
+      "all": {
+        "n": 2048,
+        "teacher_repairs": 223,
+        "teacher_losses": 86,
+        "repair_joint_hits": {
+          "both": {
+            "n": 70,
+            "oldkv_ffn_hits": 64
+          },
+          "attention_only": {
+            "n": 36,
+            "oldkv_ffn_hits": 14
+          },
+          "ffn_only": {
+            "n": 53,
+            "oldkv_ffn_hits": 44
+          },
+          "neither": {
+            "n": 64,
+            "oldkv_ffn_hits": 12
+          }
+        },
+        "loss_joint_hits": {
+          "both": {
+            "n": 11,
+            "oldkv_ffn_hits": 2
+          },
+          "attention_only": {
+            "n": 20,
+            "oldkv_ffn_hits": 5
+          },
+          "ffn_only": {
+            "n": 29,
+            "oldkv_ffn_hits": 21
+          },
+          "neither": {
+            "n": 26,
+            "oldkv_ffn_hits": 2
+          }
+        },
+        "repair_rank_2": 146,
+        "repair_rank_3_to_8": 71,
+        "repair_rank_above_8": 6,
+        "repair_new_matches_text": 69,
+        "repair_old_matches_text": 24,
+        "matches_text": {
+          "shallow": 664,
+          "fifth": 707,
+          "teacher": 772
+        },
+        "teacher_within_shallow_pair": 1625,
+        "teacher_within_shallow_eight": 1928
+      },
+      "near": {
+        "n": 827,
+        "teacher_repairs": 177,
+        "teacher_losses": 61,
+        "repair_joint_hits": {
+          "both": {
+            "n": 60,
+            "oldkv_ffn_hits": 55
+          },
+          "attention_only": {
+            "n": 30,
+            "oldkv_ffn_hits": 13
+          },
+          "ffn_only": {
+            "n": 42,
+            "oldkv_ffn_hits": 34
+          },
+          "neither": {
+            "n": 45,
+            "oldkv_ffn_hits": 11
+          }
+        },
+        "loss_joint_hits": {
+          "both": {
+            "n": 6,
+            "oldkv_ffn_hits": 1
+          },
+          "attention_only": {
+            "n": 16,
+            "oldkv_ffn_hits": 5
+          },
+          "ffn_only": {
+            "n": 17,
+            "oldkv_ffn_hits": 11
+          },
+          "neither": {
+            "n": 22,
+            "oldkv_ffn_hits": 2
+          }
+        },
+        "repair_rank_2": 115,
+        "repair_rank_3_to_8": 56,
+        "repair_rank_above_8": 6,
+        "repair_new_matches_text": 48,
+        "repair_old_matches_text": 18,
+        "matches_text": {
+          "shallow": 155,
+          "fifth": 183,
+          "teacher": 217
+        },
+        "teacher_within_shallow_pair": 552,
+        "teacher_within_shallow_eight": 747
+      }
+    }
+  },
+  "matrix_budget": {
+    "prelude_bytes": 1581465600,
+    "packed_core_with_adapter_bytes": 927298560,
+    "coda_and_head_bytes": 2273525760,
+    "five_loop_total_bytes": 8491484160,
+    "break_even_escalated_fraction": 0.2897061716901726,
+    "last_coda_ffn_bytes": 567705600,
+    "byte_ratio_if_last_coda_ffn_free": 1.071645818431352,
+    "corpora": {
+      "wiki_test": {
+        "escalated_fraction": 0.3717447916666667,
+        "byte_ratio_full_shallow_readout": 0.9700035470450833,
+        "byte_ratio_free_gate_before_readout": 1.073661299879653
+      },
+      "pg19": {
+        "escalated_fraction": 0.40380859375,
+        "byte_ratio_full_shallow_readout": 0.9587632457439375,
+        "byte_ratio_free_gate_before_readout": 1.069640097094366
+      }
+    }
+  }
+}

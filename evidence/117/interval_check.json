@@ -1,0 +1,8 @@
+{
+  "seed": 117,
+  "width": 11,
+  "neurons": 17,
+  "trials": 120,
+  "checked_subset_prefixes": 2160,
+  "max_abs_native_score_error": 1.3322676295501878e-15
+}
