@@ -50,7 +50,8 @@ def batches(records, cap):
 def materialize(model, group, device):
     t = max(r["maxlen"] for r in group)
     n = sum(len(r["choices"]) for r in group)
-    ids = torch.full((n,t), model.config.pad_token_id, dtype=torch.long)
+    # A regular right filler keeps MUSA on native causal SDPA. All scored positions precede it.
+    ids = torch.zeros((n,t), dtype=torch.long)
     batch, positions, targets, lengths, states = [], [], [], [], []
     i = 0
     for r in group:
@@ -91,7 +92,8 @@ def main(args):
     if len(records) != 1172:
         raise ValueError("unexpected dataset cardinality")
     already = set()
-    if args.output.exists():
+    resume = args.output.exists()
+    if resume:
         rows = [json.loads(s) for s in args.output.read_text().splitlines()]
         if rows[0]["sha256"] != SHA256 or rows[0]["cap"] != args.cap or rows[-1]["kind"] == "complete":
             raise ValueError("existing file has incompatible or complete measurements")
@@ -100,9 +102,9 @@ def main(args):
     with args.output.open("a", buffering=1) as out:
         def write(**row):
             out.write(json.dumps(row, allow_nan=False)+"\n")
-        if not already:
+        if not resume:
             write(kind="setup", sha256=SHA256, cap=args.cap, depths=DEPTHS, seed_base=3211600,
-                  bos=False, padding="right", samples=len(records), normalized="option character length",
+                  bos=False, padding="right, ordinary token ID 0", samples=len(records), normalized="option character length",
                   data_revision="210d026faf9955653af8916fad021475a3f00453")
         check = not already
         count = len(already)
@@ -123,10 +125,18 @@ def main(args):
                         official = model(input_ids=ids, input_states=h0, position_ids=pos, num_steps=t).logits
                         reference = option_scores(official, indices, lengths)
                         err = max(abs(a-b) for a, b in zip(scores[t], reference))
-                        write(kind="native_check", depth=t, options=len(lengths), max_option_loglikelihood_error=err)
+                        seq = group[0]["choices"][0]
+                        ctx = group[0]["start"]
+                        end = len(seq)-1
+                        single = model(input_ids=ids[:1,:end], input_states=h0[:1,:end],
+                                       position_ids=pos[:end], num_steps=t).logits
+                        gold = torch.tensor(seq[ctx:], device=pos.device)
+                        ref_single = single[0,ctx-1:end].log_softmax(-1).gather(-1, gold[:,None]).sum().item()
+                        write(kind="native_check", depth=t, options=len(lengths), max_option_loglikelihood_error=err,
+                              first_option_unpadded_difference=abs(ref_single-scores[t][0]))
                         if err > .001:
                             raise RuntimeError("native option score mismatch")
-                        del official
+                        del official, single
                         check = False
                     del logits
             start = 0

@@ -5,3 +5,5 @@
 参考 lm-evaluation-harness 的 ARC 模板，提示为 Question 加题干、换行、Answer，选项文本作为续写。统计各选项续写 token 的总对数似然，同时报告总分最高的准确率和按选项文本字符长度归一化的准确率。逐题保存选择、对错和分数，按题配对估计相对 8、16、32 轮的准确率差区间。记录数据校验和、填充、BOS 方式与实际评估题数。先用第一批核对稀疏读出的分数和原版 Coda 相同，再完成全体。基线表现不代表自由生成和长程数学，后续方法须以实际有深度收益的任务为目标。
 
 [ARC 官方数据](https://huggingface.co/datasets/allenai/ai2_arc) · [评测模板](https://github.com/EleutherAI/lm-evaluation-harness/blob/main/lm_eval/tasks/arc/arc_easy.yaml)
+
+MUSA 上官方在检测到专用 PAD 时会选择未支持的 FlexAttention。使用普通词 ID 0 作为右侧填充，所有有效上下文和选项得分位置都严格位于填充前，用发布实现自身的因果 SDPA。第一批 56 个选项的得分与官方完整调用逐个一致，第一条另行去除所有填充再计算的总对数似然差为 4.77×10⁻⁷。每份原始得分保留题目 ID 及本题独立的随机初始状态种子生成规则。
