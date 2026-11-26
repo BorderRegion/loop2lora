@@ -33,7 +33,7 @@ class Basis:
     decoder: torch.Tensor
 
 
-def fit_bases(attn):
+def fit_bases(attn, targets=("output", "plain")):
     d = attn.head_dim
     heads = attn.n_head
     if (d, heads, attn.chunks) != (96, 55, [5280, 5280, 5280]):
@@ -43,7 +43,7 @@ def fit_bases(attn):
     covariance = (val @ val.transpose(1, 2)).cpu().double().numpy()
     gram = (out @ out.transpose(1, 2)).cpu().double().numpy()
     modes, checks = {}, {}
-    for name in ("output", "plain"):
+    for name in targets:
         metric = np.linalg.cholesky(gram).transpose(0, 2, 1) if name == "output" else np.broadcast_to(np.eye(d), gram.shape)
         target = metric @ covariance @ metric.transpose(0, 2, 1)
         eig, axes = np.linalg.eigh(target)
