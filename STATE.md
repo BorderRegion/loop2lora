@@ -6,7 +6,7 @@
 
 * 单请求 BF16 解码，16→8 真实 Core 从约 135/140 ms 降至 72/75 ms，对应 128/512 长度。16→4 零代理开销的拟合机会为 3.25–3.28×；8→4 则为 1.75–1.76×，要保住 1.5× 只剩 6.88–7.36 ms/token 给代理和调度。循环矩阵一次约 3.27 GB，512 长度的循环 KV 一次逻辑读取约 43 MB。[单卡基线](experiments/002-decode/review.md)
 * 完整 ARC-Challenge 测试集 1,172 题，4/8/16/32 轮归一化正确率为 27.73%/35.75%/37.63%/37.97%。早中期有明确的任务能力差；选择题成绩尚不能外推到自由生成。[任务基线](experiments/016-arc-depth/review.md)
-* 固定路由并保留各模拟轮的低维值，可以一次读历史且保持因果多跳。浮点核查通过，但真实冻结 Huginn 上四次 Core 加四步线性传播 KL 0.48088，直接四轮 0.40482，直接六轮 0.11916。继续扩大同一固定特征或先做内核没有依据。新的候选需要说明当轮引入什么有用的信息，以及如何写回足够宽的状态。[代数核查](experiments/017-folded-history/review.md) · [真实模型对照](experiments/018-graph-fold/review.md)
+* Ouro 在 32K 有真实的 BF16 历史访存空间。相同四轮、受控半读的较快路径 192.38→140.11 ms，保住 1.3× 留给新方法 7.87 ms/token。第 6、15、18 个物理层在两个语料上对真实逐词历史的依赖明显强于第 0 层。新机制需要同时过自然文本选路、已压缩 KV 与实际时间预算三关。[实际解码](experiments/031-ouro-decode/review.md) · [历史对照](experiments/030-history-identity/review.md)
 
 [E019](experiments/019-control/review.md) 用八轮教师逐词优化 32 个坐标。原生四轮/六轮 KL 0.4035/0.1122，末端校正 0.1142，第二轮前注入一次 0.0831，同一控制在后三轮持续注入为 0.0726。坐标来自整篇教师损失。[E020](experiments/020-causal-control/review.md) 用独立训练分区的 24,576 个位置学习从可见状态预测控制。开发集上首轮一次控制 0.3490，原生四轮 0.4048，原生五轮 0.2331；逐轮非线性 0.3129，普通可合并 LoRA 0.3166。停止该策略的搜索。[E021](experiments/021-control-transfer/review.md) 在 64 个独立预测位置固定历史，只用当前教师求理想坐标，KL 0.1167，原生六轮 0.1103。用早期状态找训练供体后直接移植，KL 0.5630，高于原生四轮 0.3415。已关掉该查表方案。
 
@@ -22,7 +22,7 @@
 
 [E030](experiments/030-history-identity/review.md) 把 Ouro 中间轮旧 V 换成外篇同位置的 V，同时保留本篇首词和当前词。第 6、15、18 个物理层上，完整本篇历史的最优解释率比两个外篇控制中更强者至少高逾 20 个百分点，两个语料均成立；第 0 层同一优势至多 4.6 点。聚合后未达到两语料均高 15 点的预设门槛。不要用共享字典拟合得好或首层结果推断整个模型都可省去历史。
 
-[E031](experiments/031-ouro-decode/protocol.md) 检查 Ouro 的 512、16K、32K 长度，四轮完整读/理想半读与实际两轮的同步耗时。受控重复的长历史用来隔离执行成本。作业与原始证据路径为远端 `evidence/031/`。
+[E031](experiments/031-ouro-decode/review.md) 在两种后端中按较快的完整臂比较，Ouro 四轮历史减半的受控实测为 1.002×（512）、1.232×（16K）、1.373×（32K）。32K 的 192.38→140.11 ms，若要保住 1.3×，额外机制只余 7.87 ms/token；只跑两轮为 96.76 ms。长前缀使用已知可合并的重复数据，未取得自然文本等质量加速。强压缩也是现有基线；32K 从 0.5 位 KV 有效载荷再减半，在 BF16 权重账本只余 1.038×。[字节复算](evidence/028/bytes.json)
 
 ## 已复盘的分支
 
@@ -33,6 +33,7 @@
 | 前缀与缓存 | 深前缀有收益，其中晚 V 较重要。额外同篇回归只恢复约 1.6% KL；用浅轮线性拟合深缓存没有超过简单末面复用。[E006](experiments/006-prefix/review.md) · [E007](experiments/007-planes/review.md) · [E008](experiments/008-cache-write/review.md) |
 | 权重精度与跨轮增量 | 对状态变化读低位权重，在八本 PG-19 书上也胜过固定三位。四位十一轮却达到相当质量，权重读只差约 1.1%。发布深度 32 轮处也有更便宜的普通基线。[E010](experiments/010-weight-span/review.md) · [E011](experiments/011-precision-switch/review.md) · [E012](experiments/012-unscaled/review.md) · [E013](experiments/013-frontier/review.md) |
 | 跨词信息 | 给定未来路由和值，加法分解可解释 90.7% 的注意力输出变化。实际可得历史只能解释约 10.2%，等宽的普通前缀均值同样达到 10.2%。[E014](experiments/014-readout/review.md) · [E015](experiments/015-causal-readout/review.md) |
+| 固定路由的多步折叠 | 固定路由并保留各模拟轮的低维值可一次读历史。代数核查通过，真实冻结 Huginn 上四次 Core 加四步传播 KL 0.48088，原生四轮 0.40482，六轮 0.11916。关闭该线性代理。[E017](experiments/017-folded-history/review.md) · [E018](experiments/018-graph-fold/review.md) |
 
 ## 接续环境与证据
 

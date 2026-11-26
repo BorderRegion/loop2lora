@@ -9,6 +9,7 @@ from unittest.mock import patch
 
 import torch
 from torch.nn import functional as F
+from transformers import DynamicCache
 
 from huginn_runtime import sync
 from ouro_frontier import load_ouro
@@ -19,9 +20,9 @@ class Bank:
         self.copies = copies
         self.unique = unique
         self.buffers = []
-        for pair in zip(prefix.key_cache,prefix.value_cache,strict=True):
+        for layer in prefix.layers:
             block = []
-            for source in pair:
+            for source in (layer.keys,layer.values):
                 size = source.shape[2]
                 base = source.repeat(1,1,(unique+size-1)//size,1)[:,:,:unique]
                 h = unique*copies
@@ -69,8 +70,7 @@ def native_check(model,source,prefix,x,device,write):
     pos = torch.tensor([64],device=device)
     static = Bank(prefix,64,1)
     for depth in (2,4):
-        dynamic = source.UniversalTransformerCache(len(prefix.key_cache))
-        dynamic.key_cache,dynamic.value_cache = list(prefix.key_cache),list(prefix.value_cache)
+        dynamic = DynamicCache.from_legacy_cache(prefix.to_legacy_cache())
         model.model.total_ut_steps = 4
         ref = model(input_ids=x,cache_position=pos,past_key_values=dynamic,use_cache=True,
                     exit_at_step=depth-1).logits[0,-1]
@@ -95,8 +95,10 @@ def main(args):
         raise ValueError("incomplete Ouro reference")
     seed_ids = torch.arange(1,65,device=args.device)[None]
     x = torch.tensor([[65]],device=args.device)
-    prefix = model(input_ids=seed_ids,use_cache=True,exit_at_step=3).past_key_values
-    if len(prefix.key_cache)!=96 or prefix.get_seq_length()!=64:
+    prefix = DynamicCache()
+    prefix.append_new_layers(95)
+    prefix = model(input_ids=seed_ids,use_cache=True,past_key_values=prefix,exit_at_step=3).past_key_values
+    if len(prefix.layers)!=96 or prefix.get_seq_length()!=64:
         raise ValueError("unexpected source cache geometry")
     with args.output.open("x",buffering=1) as out:
         def write(**r):
