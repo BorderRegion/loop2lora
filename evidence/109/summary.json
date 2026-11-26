@@ -1,0 +1,186 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "timing": {
+    "packed2": {
+      "tokens": 96,
+      "tokens_s": 10.53005997161981,
+      "ms_per_step": 189.93244154262356,
+      "seconds": [
+        4.556578652001917,
+        4.560178542044014
+      ]
+    },
+    "packed3": {
+      "tokens": 144,
+      "tokens_s": 12.569121500610102,
+      "ms_per_step": 238.6801655035621,
+      "seconds": [
+        5.727690685074776,
+        5.728957259096205
+      ]
+    },
+    "dense2": {
+      "tokens": 96,
+      "tokens_s": 10.997936390898506,
+      "ms_per_step": 181.8522974596514,
+      "seconds": [
+        4.376474424730986,
+        4.352435853332281
+      ]
+    }
+  },
+  "quality": {
+    "packed": {
+      "test/6941.txt": {
+        "matches": 24,
+        "max_kl": 0.0032093306072056293,
+        "mean_kl": 0.0009189734142580619,
+        "mean_nll_excess": 0.008604790930500409
+      },
+      "test/28988.txt": {
+        "matches": 24,
+        "max_kl": 0.0029379827901721,
+        "mean_kl": 0.0004916350374766232,
+        "mean_nll_excess": -0.008026694132846993
+      },
+      "test/55339.txt": {
+        "matches": 23,
+        "max_kl": 0.002561246044933796,
+        "mean_kl": 0.0006196289723190418,
+        "mean_nll_excess": 0.0025649156214058166
+      }
+    },
+    "dense": {
+      "test/6941.txt": {
+        "matches": 24,
+        "max_kl": 0.004843013361096382,
+        "mean_kl": 0.0010965071764701406,
+        "mean_nll_excess": 0.013346265100456852
+      },
+      "test/28988.txt": {
+        "matches": 24,
+        "max_kl": 0.0029955811332911253,
+        "mean_kl": 0.0007255604177193545,
+        "mean_nll_excess": 0.0025715694770269693
+      }
+    }
+  },
+  "residents": {
+    "packed": [
+      {
+        "kind": "resident",
+        "layout": "packed",
+        "count": 1,
+        "seconds": 12.49966645380482,
+        "cache_bytes": 14618394624,
+        "allocated": 17494049792,
+        "reserved": 20155727872,
+        "peak": 19020481024
+      },
+      {
+        "kind": "resident",
+        "layout": "packed",
+        "count": 2,
+        "seconds": 11.40594071475789,
+        "cache_bytes": 29236789248,
+        "allocated": 32116253696,
+        "reserved": 34758197248,
+        "peak": 33642422784
+      },
+      {
+        "kind": "resident",
+        "layout": "packed",
+        "count": 3,
+        "seconds": 11.768796796910465,
+        "cache_bytes": 43855183872,
+        "allocated": 46736819200,
+        "reserved": 48052043776,
+        "peak": 48023265792
+      }
+    ],
+    "dense": [
+      {
+        "kind": "resident",
+        "layout": "dense",
+        "count": 1,
+        "seconds": 10.684985014144331,
+        "cache_bytes": 19340132352,
+        "allocated": 22210225152,
+        "reserved": 24505221120,
+        "peak": 23736918528
+      },
+      {
+        "kind": "resident",
+        "layout": "dense",
+        "count": 2,
+        "seconds": 10.755062848795205,
+        "cache_bytes": 38680264704,
+        "allocated": 41550357504,
+        "reserved": 43692064768,
+        "peak": 43077050880
+      }
+    ]
+  },
+  "directories": {
+    "packed": [
+      {
+        "kind": "directory",
+        "layout": "packed",
+        "ready": 1,
+        "bytes": 402653184,
+        "allocated": 47139735040,
+        "reserved": 48052043776,
+        "peak": 48023265792
+      },
+      {
+        "kind": "directory",
+        "layout": "packed",
+        "ready": 2,
+        "bytes": 402653184,
+        "allocated": 47542650880,
+        "reserved": 48052043776,
+        "peak": 48023265792
+      },
+      {
+        "kind": "directory",
+        "layout": "packed",
+        "ready": 3,
+        "bytes": 402653184,
+        "allocated": 47945566720,
+        "reserved": 48320479232,
+        "peak": 48112748544
+      }
+    ],
+    "dense": [
+      {
+        "kind": "directory",
+        "layout": "dense",
+        "ready": 1,
+        "bytes": 402653184,
+        "allocated": 41953273344,
+        "reserved": 43692064768,
+        "peak": 43077050880
+      },
+      {
+        "kind": "directory",
+        "layout": "dense",
+        "ready": 2,
+        "bytes": 402653184,
+        "allocated": 42356189184,
+        "reserved": 43692064768,
+        "peak": 43077050880
+      }
+    ]
+  },
+  "allocation_failures": [],
+  "packed3_over_dense2": 1.142861810967724,
+  "packed3_over_prior_sparse3": 0.9503372955392362,
+  "gain_at_quality": false,
+  "prior_sparse3_tokens_s": 13.225958361949992,
+  "device_bytes": 51432370176,
+  "complete": {
+    "kind": "complete",
+    "seconds": 117.41033845767379,
+    "reason": null
+  }
+}

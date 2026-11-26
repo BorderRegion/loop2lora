@@ -1,9 +1,11 @@
 """Measure true dense-three versus four-bit-three warm serving on independent 32K prompts."""
 
 import argparse
+from contextlib import nullcontext
 import json
 from pathlib import Path
 from time import perf_counter
+import traceback
 from types import SimpleNamespace
 from unittest.mock import patch
 
@@ -27,17 +29,49 @@ class SlabPacked(SlabAllocation,FusedThird):
     pass
 
 
-def short_check(model,source,ids):
+def chunked(module,h,forward,chunk):
+    if h.shape[1]<=chunk:
+        return forward(module,h)
+    out=torch.empty_like(h)
+    for a in range(0,h.shape[1],chunk):
+        b=min(a+chunk,h.shape[1])
+        out[:,a:b].copy_(forward(module,h[:,a:b]))
+    return out
+
+
+def chunk_context(model,stream,chunk):
+    if chunk is None:
+        return nullcontext()
+    typ=type(model.model.layers[0].mlp)
+    original=typ.forward
+    def wrapped(module,h):
+        if stream.location[0]==2:
+            return chunked(module,h,original,chunk)
+        return original(module,h)
+    return patch.object(typ,"forward",wrapped)
+
+
+def check_chunk():
+    h=torch.arange(3*17*7).reshape(3,17,7).float()
+    def op(module,x):
+        return (x+2)*x.square()-1
+    if not torch.equal(chunked(None,h,op,4),op(None,h)):
+        raise ValueError("chunked nonlinearity changed positions")
+
+
+def short_check(model,source,ids,chunk=None):
     test=ids[:512]
     pos=torch.arange(len(test),device=ids.device)
     with patch.object(source,"eager_attention_forward",fused):
         with patch.object(model.model,"total_ut_steps",3):
             _,states,_=model.model(input_ids=test[None],attention_mask={"full_attention":None},use_cache=False)
-        candidate=LastState(3)(model,test,pos)[0]
+        stream=LastState(3)
+        with chunk_context(model,stream,min(chunk,128) if chunk else None):
+            candidate=stream(model,test,pos)[0]
     return float((candidate-states[-1]).abs().max())
 
 
-def build_lane(model,source,ids,bank_class,stream):
+def build_lane(model,source,ids,bank_class,stream,chunk=None):
     n=len(ids)-64
     bank=bank_class(n,len(ids),prompt_sources("three"))
     calls=0
@@ -49,7 +83,7 @@ def build_lane(model,source,ids,bank_class,stream):
             raise ValueError("different prefill order")
         bank.store(depth,l,k,v)
         return fused(module,q,k,v,mask,scaling,**kwargs)
-    with patch.object(source,"eager_attention_forward",capture):
+    with patch.object(source,"eager_attention_forward",capture),chunk_context(model,stream,chunk):
         stream(model,ids[:n],torch.arange(n,device=ids.device))
     if calls!=72 or any(p is None for p in bank.buffers):
         raise ValueError("incomplete dense-three prefill")
@@ -57,14 +91,14 @@ def build_lane(model,source,ids,bank_class,stream):
     return SimpleNamespace(ids=ids,bank=bank,reader=None,first=first)
 
 
-def run_layout(model,source,inputs,layout,refs,stream,emit,device):
+def run_layout(model,source,inputs,layout,refs,stream,emit,device,chunk=None):
     torch.musa.empty_cache()
     torch.musa.reset_peak_memory_stats()
     packed=layout=="packed"
     lanes=[]
     for i,ids in enumerate(inputs[:3 if packed else 2]):
         tick=perf_counter()
-        lane=build_lane(model,source,ids,SlabPacked if packed else SlabDense,stream)
+        lane=build_lane(model,source,ids,SlabPacked if packed else SlabDense,stream,chunk if packed and i==2 else None)
         lanes.append(lane)
         sync(device)
         n=lane.bank.prefix
@@ -110,6 +144,11 @@ def main(args):
     start=perf_counter()
     torch.set_num_threads(8)
     check_ports()
+    if args.chunk:
+        check_chunk()
+    if args.check:
+        print("chunked final-row write and independent request ports verified")
+        return
     packed,dense=read(args.packed),read(args.dense)
     gate=json.loads(args.gate.read_text())
     if not gate["gate"] or not (packed[0]["revision"]==dense[0]["revision"]==gate["revision"]==REV):
@@ -129,7 +168,9 @@ def main(args):
             if (name,offset,digest(cpu))!=(docs[i]["name"],docs[i]["char_offset"],docs[i]["token_sha256"]):
                 raise ValueError("different 32K request")
             inputs.append(cpu.to(args.device))
-        error=short_check(model,source,inputs[0])
+        if args.chunk:
+            emit(kind="chunk",rows=args.chunk,request=2,depth=2)
+        error=short_check(model,source,inputs[0],args.chunk)
         emit(kind="short_check",max_state=error)
         reason="three-loop state mismatch" if error else None
         stream=LastState(3)
@@ -137,19 +178,22 @@ def main(args):
             if reason:
                 break
             try:
-                run_layout(model,source,inputs,layout,baselines[layout],stream,emit,args.device)
+                run_layout(model,source,inputs,layout,baselines[layout],stream,emit,args.device,args.chunk)
             except torch.OutOfMemoryError as exc:
                 reason="device allocation failed"
-                emit(kind="allocation_failure",layout=layout,location=stream.location,
+                emit(kind="allocation_failure",layout=layout,location=stream.location,trace=traceback.format_exc().splitlines()[-18:],
                      message=str(exc).splitlines()[0][:900],**memory())
-            if layout=="packed" and not reason and perf_counter()-start>92:
+            if layout=="packed" and not reason and perf_counter()-start>(95 if args.chunk else 92):
                 reason="packed time limit"
         emit(kind="complete",seconds=perf_counter()-start,reason=reason)
 
 
 if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
-    for name in ("ouro","texts","panel","packed","dense","gate","output"):
+    for name in ("ouro","texts","panel","packed","dense","gate"):
         p.add_argument(name,type=Path)
+    p.add_argument("output",type=Path,nargs="?")
+    p.add_argument("--chunk",type=int,choices=(2048,))
+    p.add_argument("--check",action="store_true")
     p.add_argument("--device",default="musa")
     main(p.parse_args())
