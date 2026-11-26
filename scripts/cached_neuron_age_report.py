@@ -50,7 +50,8 @@ def report(raw, books, previous, budget):
                 if name in modes:
                     for (t, _), (part, whole, *counts) in zip(visits, r["visits"], strict=True):
                         oldest = t-max(a for a in anchors if a < t)
-                        if (sum(counts) != 128*4480 or any(counts[oldest:]) or part < 0
+                        width = setup.get("widths", {}).get(name, 4480)
+                        if (sum(counts) != 128*width or any(counts[oldest:]) or part < 0
                                 or part > whole*(1+1e-5) or len(counts) != 3):
                             raise ValueError("invalid row age or retained energy")
                         for j in range(3):
@@ -67,6 +68,9 @@ def report(raw, books, previous, budget):
                                                                  in after_anchor.items()}
                 values["docs_KL_bf_at_most_q14"] = sum(r["kl_bf"] <= arms[corpus,i,"q14"]["kl_bf"]
                                                         for i,r in enumerate(panel_rows))
+                if name == "sketch_delta":
+                    pairs = [r["projection_energy"] for r in panel_rows]
+                    values["observed_displacement_energy"] = sum(x[0] for x in pairs) / sum(x[1] for x in pairs)
             scores[name] = values
         if abs(scores["bf16_depth16"]["kl_bf"]) > 1e-7 or abs(scores["q16"]["kl_q"]) > 1e-7:
             raise ValueError("native self KL is nonzero")
@@ -84,11 +88,20 @@ def report(raw, books, previous, budget):
     candidate = fixed+16*core-10*.75*ffn
     passing = {t:[n for n in modes if all(t in result[c][n]["matched_native_depths"] for c in result)]
                for t in depths}
-    return dict(setup=setup, complete=rows[-1], corpora=result, passing=passing,
-                candidate_matrix_bytes=int(candidate),
-                extra_bytes_per_partial_round_for_speed_over_q14={
-                    str(target):((fixed+14*core)/target - candidate)/10 for target in (1.10, 1.15, 1.17)},
-                native_to_candidate_matrix_byte_ratios={t:(fixed+t*core)/candidate for t in depths})
+    result = dict(setup=setup, complete=rows[-1], corpora=result, passing=passing,
+                  candidate_matrix_bytes=int(candidate),
+                  extra_bytes_per_partial_round_for_speed_over_q14={
+                      str(target):((fixed+14*core)/target - candidate)/10 for target in (1.10, 1.15, 1.17)},
+                  native_to_candidate_matrix_byte_ratios={t:(fixed+t*core)/candidate for t in depths})
+    if "rank" in setup:
+        bank = 2*4*(d+2*m)*setup["rank"]
+        wider = 4*(setup["widths"]["wide_distance"]-4480)*(3*d//2+4*((d+127)//128))
+        charges = dict(sketch_delta=14*bank, sketch_absolute=10*bank, wide_distance=10*wider,
+                       distance=0, true_delta=0)
+        result["routing_matrix_budget"] = {
+            name: dict(extra_bytes=charge, ratio_to_q14=(fixed+14*core)/(candidate+charge))
+            for name, charge in charges.items()}
+    return result
 
 
 if __name__ == "__main__":

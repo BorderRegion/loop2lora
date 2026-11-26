@@ -46,12 +46,25 @@ class Refresh:
         self.moments = moments
         self.down = down
         self.mode = mode
+        self.keep = layers[0].proj.weight.shape[1] // 4
         self.cache = {}
         self.visits = []
 
     def install(self, stack):
         for i, layer in enumerate(self.layers):
             stack.enter_context(patch.object(layer, "forward", partial(self.forward, i)))
+
+    def select(self, i, x, gate, up, activation, stamp, history):
+        if self.mode == "level":
+            power = activation.float().square()
+        else:
+            power = square_norm(*sensitivity(gate.float(), up.float()), self.moments[i]).clamp_min(0.)
+            if self.mode == "age":
+                power = power * (len(history) - stamp)
+            elif self.mode == "distance":
+                distances = torch.stack([(x.float() - v.float()).square().sum(-1) for v in history], -1)
+                power = power * distances.gather(-1, stamp)
+        return (power*self.down[i]).topk(self.keep, sorted=False).indices
 
     def forward(self, i, x):
         layer = self.layers[i]
@@ -62,24 +75,13 @@ class Refresh:
             return layer.proj(activation)
         gate, up, activation, stamp, history = self.cache[i]
         elapsed = len(history) - stamp
-        if self.mode == "level":
-            score = activation.float().square()
-        elif self.mode != "true_delta":
-            score = square_norm(*sensitivity(gate.float(), up.float()), self.moments[i]).clamp_min(0.)
-            if self.mode == "age":
-                score = score * elapsed
-            if self.mode == "distance":
-                distances = torch.stack([(x.float() - v.float()).square().sum(-1) for v in history], -1)
-                score = score * distances.gather(-1, stamp)
-        def select(power):
-            return (power * self.down[i]).topk(activation.shape[-1]//4, sorted=False).indices
         if self.mode != "true_delta":
-            ids = select(score)
+            ids = self.select(i, x, gate, up, activation, stamp, history)
         new_g, new_u = layer.fc(x).chunk(2, -1)
         fresh = layer.nonlin(new_g) * new_u
         delta2 = (fresh.float() - activation.float()).square()
         if self.mode == "true_delta":
-            ids = select(delta2)
+            ids = (delta2 * self.down[i]).topk(self.keep, sorted=False).indices
         en = delta2 * self.down[i]
         selected_age = elapsed.gather(-1, ids)
         self.visits.append(torch.stack((en.gather(-1, ids).sum(), en.sum(),
@@ -115,7 +117,7 @@ def check():
 
 
 @torch.inference_mode()
-def run(args):
+def run(args, prepare=None):
     start = perf_counter()
     torch.set_num_threads(8)
     check()
@@ -131,6 +133,15 @@ def run(args):
     with quant.apply():
         moments = [row_moments(layer.fc.weight, 32)[0] for layer in layers]
         down = [layer.proj.weight.float().square().sum(0) for layer in layers]
+        if prepare is None:
+            modes, metadata = MODES, {}
+            def make_runner(mode):
+                return Refresh(layers, moments, down, mode)
+        else:
+            modes, make_runner, metadata = prepare(args, model, tok, layers, moments, down)
+    audit = {}
+    if getattr(args, "control", None):
+        audit = {(r["corpus"], r["i"], r["arm"]):r for r in read(args.control) if r["kind"] == "arm"}
     pos = torch.arange(128, device=args.device)
     freq = model.freqs_cis.index_select(1, pos)
     args.output.parent.mkdir(parents=True, exist_ok=True)
@@ -140,8 +151,8 @@ def run(args):
         emit(kind="setup", revision=REV, wiki_revision=reference[0]["wiki_revision"],
              wiki_sha256=reference[0]["wiki_test_sha256"], books_sha256=fingerprint(args.books),
              previous_sha256=fingerprint(args.previous), seeds=[120021, 120031, 120041],
-             modes=MODES, depths=DEPTHS, anchors=sorted(ANCHORS), fraction=.25,
-             torch=str(torch.__version__), device=torch.musa.get_device_name(), bits=4, group=128)
+             modes=modes, depths=DEPTHS, anchors=sorted(ANCHORS), fraction=.25,
+             torch=str(torch.__version__), device=torch.musa.get_device_name(), bits=4, group=128, **metadata)
         count = 0
         for corpus, i, meta, cpu in documents(args, tok, reference, books):
             ids = cpu.to(args.device)
@@ -167,14 +178,19 @@ def run(args):
                         second = h
                     if t in DEPTHS:
                         native[t] = decode(h)
-                def record(name, lp, visits=None):
-                    emit(kind="arm", corpus=corpus, i=i, arm=name, visits=visits,
-                         **scores(lp, bf, native[16], ids[1:]))
+                def record(name, lp, visits=None, **extra):
+                    values = scores(lp, bf, native[16], ids[1:])
+                    if (corpus, i, name) in audit:
+                        prev = audit[corpus, i, name]
+                        if values["chosen"] != prev["chosen"] or any(abs(values[k] - prev[k]) > 1e-5
+                                                                   for k in ("kl_bf", "kl_q", "nll")):
+                            raise ValueError(f"E120 differs at {corpus} {i} {name}")
+                    emit(kind="arm", corpus=corpus, i=i, arm=name, visits=visits, **extra, **values)
                 record("bf16_depth16", bf)
                 for depth in DEPTHS:
                     record(f"q{depth}", native[depth])
-                for mode in MODES:
-                    runner = Refresh(layers, moments, down, mode)
+                for mode in modes:
+                    runner = make_runner(mode)
                     h = h0
                     with ExitStack() as stack:
                         runner.install(stack)
@@ -185,7 +201,10 @@ def run(args):
                                 raise ValueError("full anchor differs from native")
                     if len(runner.visits) != 40:
                         raise ValueError("incomplete partial trajectory")
-                    record(mode, decode(h), torch.stack(runner.visits).tolist())
+                    extra = {}
+                    if getattr(runner, "projection_energy", None):
+                        extra["projection_energy"] = torch.stack(runner.projection_energy).sum(0).tolist()
+                    record(mode, decode(h), torch.stack(runner.visits).tolist(), **extra)
             count += 1
             if i in (0, 3, 7):
                 print(corpus, i, "verified", round(perf_counter()-start,1), flush=True)

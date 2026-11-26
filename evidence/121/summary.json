@@ -1,0 +1,485 @@
+{
+  "setup": {
+    "kind": "setup",
+    "revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+    "wiki_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+    "wiki_sha256": "5f1bea067869d04849c0f975a2b29c4ff47d867f484f5010ea5e861eab246d91",
+    "books_sha256": "734c8c898ff042229749d32b7fbf797cf7796db50da300508d902e25a0f6e0bc",
+    "previous_sha256": "0897d19dd22c0abcdf83c3a678eea74fee1d22c4876b3c725bcaf9018b23125a",
+    "seeds": [
+      120021,
+      120031,
+      120041
+    ],
+    "modes": [
+      "distance",
+      "wide_distance",
+      "sketch_absolute",
+      "sketch_delta",
+      "true_delta"
+    ],
+    "depths": [
+      11,
+      12,
+      14,
+      15,
+      16
+    ],
+    "anchors": [
+      1,
+      2,
+      5,
+      9,
+      13,
+      16
+    ],
+    "fraction": 0.25,
+    "torch": "2.11.0.post1",
+    "device": "MTT S4000",
+    "bits": 4,
+    "group": 128,
+    "rank": 64,
+    "training_sha256": "e83889baabc497075506f91975be5fac0d45c5290b6b20582c8cd1e853d0c9f7",
+    "training_docs": [
+      {
+        "article": "The Fox , the Wolf and the Husbandman",
+        "offset": 632,
+        "sha256": "1655c3c9d9d0d238c0f93130fce275966d93cc790ad49c6d67414ca446fc4d73"
+      },
+      {
+        "article": "Croatian independence referendum , 1991",
+        "offset": 972,
+        "sha256": "80b74004b08300079a33542892d25e8637d085236a34c11ba17b8e03e8f91b17"
+      },
+      {
+        "article": "Sclerodermatineae",
+        "offset": 1565,
+        "sha256": "ac59b770ed6c786dcc2174626c786713e34d91634929943f61caa7798bb527e9"
+      },
+      {
+        "article": "World War I Memorial ( East Providence , Rhode Island )",
+        "offset": 938,
+        "sha256": "46cccc0123ac8422033fc61c46b74fc6b8488eb889cfec777ccee7fad9f97dda"
+      },
+      {
+        "article": "HMS Hostile ( H55 )",
+        "offset": 257,
+        "sha256": "0859d4f7fa816fbfe14e80de6051e901285a195b000bbb24e7d34fbcb674487c"
+      },
+      {
+        "article": "Washington State Route 221",
+        "offset": 376,
+        "sha256": "e9de967c01df8fc2ae440d00592a2a7125f0bdd20374154626a619150e09cd9f"
+      },
+      {
+        "article": "Battle of Merville Gun Battery",
+        "offset": 1265,
+        "sha256": "d757e345be861175a8179b41e2900f4b480ec76bf41486ecdeae74b343ca509e"
+      },
+      {
+        "article": "Rob Howard",
+        "offset": 275,
+        "sha256": "855d40ef10ed185569f4e6950416b5f0e0e90f2ec5671f7c5cfc0ef3dfb59273"
+      },
+      {
+        "article": "Ireland",
+        "offset": 10506,
+        "sha256": "099f933539a0eea980c6600b9f15145ded217a2a9f13b88ebdf0551fa7b33d44"
+      },
+      {
+        "article": "My Boo ( Usher and Alicia Keys song )",
+        "offset": 584,
+        "sha256": "5b9ed9c777ebe9c49ebb9cb922ebad89dc57629fb82f8d428d5b5a075ea8f038"
+      },
+      {
+        "article": "Sandwich Day",
+        "offset": 746,
+        "sha256": "dca0bbf5f120894be2fe985423c225b75bb8eac95b5b3dd554b45aeca6c73f6a"
+      },
+      {
+        "article": "Ace Attorney",
+        "offset": 1655,
+        "sha256": "2288efe1d95e093064f3758f681dc73e6113d26fe909094e095ff7d90c8dd099"
+      },
+      {
+        "article": "England national rugby union team",
+        "offset": 6662,
+        "sha256": "82ea21ebf628ba24d4c1a204690c962ef99a45c429510366a5d4c805f6518039"
+      },
+      {
+        "article": "1940 Atlantic hurricane season",
+        "offset": 1775,
+        "sha256": "4918da64e48f2519dc0374083019bd831ed935b4bc4a86eee4357526aa92dc98"
+      },
+      {
+        "article": "Plunketts Creek ( Loyalsock Creek )",
+        "offset": 4230,
+        "sha256": "fbd1de1145c6096eeab8be27b613fac18e192daa9dd1e3a38e66c2e67ff42f29"
+      },
+      {
+        "article": "Hurricane Omar ( 2008 )",
+        "offset": 103,
+        "sha256": "c868ca03b9dd1f3781eadfa7ee2df005df534df142394f3543e093ca7e7bdfa1"
+      }
+    ],
+    "training_energy_fractions": [
+      0.35766640305519104,
+      0.3316204249858856,
+      0.31304043531417847,
+      0.2979971468448639
+    ],
+    "bases_sha256": "4bb595529c62d6ed1d9c0b7896092131f8e8d99a3753154bc117617c247a227e",
+    "control_sha256": "ff2c4d91821dcbcb673708a33f52a428bd444498ee4e2956693d5c40f13cbf80",
+    "widths": {
+      "wide_distance": 5408
+    },
+    "preparation_seconds": 12.386544342152774
+  },
+  "complete": {
+    "kind": "complete",
+    "documents": 16,
+    "seconds": 65.73144868901
+  },
+  "corpora": {
+    "wiki_test": {
+      "bf16_depth16": {
+        "kl_bf": 0.0,
+        "kl_q": 0.036502538714557886,
+        "nll": 3.28181329369545,
+        "top1_bf": 1.0
+      },
+      "q11": {
+        "kl_bf": 0.0779975182376802,
+        "kl_q": 0.03468161798082292,
+        "nll": 3.3332725167274475,
+        "top1_bf": 0.853515625
+      },
+      "q12": {
+        "kl_bf": 0.06444359198212624,
+        "kl_q": 0.023456959053874016,
+        "nll": 3.3213504552841187,
+        "top1_bf": 0.8671875
+      },
+      "q14": {
+        "kl_bf": 0.045649691950529814,
+        "kl_q": 0.006870485900435597,
+        "nll": 3.3071039617061615,
+        "top1_bf": 0.88671875
+      },
+      "q15": {
+        "kl_bf": 0.03978785406798124,
+        "kl_q": 0.0020955659419996664,
+        "nll": 3.3040727078914642,
+        "top1_bf": 0.890625
+      },
+      "q16": {
+        "kl_bf": 0.03605044214054942,
+        "kl_q": 0.0,
+        "nll": 3.30216982960701,
+        "top1_bf": 0.8984375
+      },
+      "distance": {
+        "kl_bf": 0.07038480183109641,
+        "kl_q": 0.027098373975604773,
+        "nll": 3.33010932803154,
+        "top1_bf": 0.8564453125,
+        "own_weighted_energy": 0.6750622947303752,
+        "selected_age_fractions": [
+          0.7245104054042272,
+          0.24133628300258092,
+          0.034153311593191966
+        ],
+        "energy_by_distance_from_full_anchor": {
+          "1": 0.7651200638528979,
+          "2": 0.5723098598533439,
+          "3": 0.6422364991231914
+        },
+        "docs_KL_bf_at_most_q14": 0,
+        "matched_native_depths": [
+          11
+        ]
+      },
+      "wide_distance": {
+        "kl_bf": 0.058250974863767624,
+        "kl_q": 0.016914865002036095,
+        "nll": 3.3232558369636536,
+        "top1_bf": 0.8662109375,
+        "own_weighted_energy": 0.7323220448151853,
+        "selected_age_fractions": [
+          0.7606329562395987,
+          0.20671360986472587,
+          0.03265343389567539
+        ],
+        "energy_by_distance_from_full_anchor": {
+          "1": 0.808152244411345,
+          "2": 0.6402513150710846,
+          "3": 0.6979815082869807
+        },
+        "docs_KL_bf_at_most_q14": 0,
+        "matched_native_depths": [
+          11,
+          12
+        ]
+      },
+      "sketch_absolute": {
+        "kl_bf": 0.11170865967869759,
+        "kl_q": 0.061713014729321,
+        "nll": 3.3604395389556885,
+        "top1_bf": 0.8212890625,
+        "own_weighted_energy": 0.5724349583205728,
+        "selected_age_fractions": [
+          0.8637189810616629,
+          0.10243989127022879,
+          0.03384112766810826
+        ],
+        "energy_by_distance_from_full_anchor": {
+          "1": 0.7124958897791052,
+          "2": 0.46514920400406257,
+          "3": 0.39492699156602246
+        },
+        "docs_KL_bf_at_most_q14": 0,
+        "matched_native_depths": []
+      },
+      "sketch_delta": {
+        "kl_bf": 0.059673285111784935,
+        "kl_q": 0.018038799869827926,
+        "nll": 3.3188154101371765,
+        "top1_bf": 0.8671875,
+        "own_weighted_energy": 0.7332686096307118,
+        "selected_age_fractions": [
+          0.7134888131277902,
+          0.24735535757882254,
+          0.039155829293387276
+        ],
+        "energy_by_distance_from_full_anchor": {
+          "1": 0.8066343405694631,
+          "2": 0.6598287151973943,
+          "3": 0.6492134744052291
+        },
+        "docs_KL_bf_at_most_q14": 0,
+        "observed_displacement_energy": 0.16163568613867516,
+        "matched_native_depths": [
+          11,
+          12
+        ]
+      },
+      "true_delta": {
+        "kl_bf": 0.04153775796294212,
+        "kl_q": 0.003735325182788074,
+        "nll": 3.305595248937607,
+        "top1_bf": 0.8916015625,
+        "own_weighted_energy": 0.9074113170919549,
+        "selected_age_fractions": [
+          0.653092395237514,
+          0.2704369354248047,
+          0.07647066933768136
+        ],
+        "energy_by_distance_from_full_anchor": {
+          "1": 0.9236286693756355,
+          "2": 0.8895533178380195,
+          "3": 0.8677128913874701
+        },
+        "docs_KL_bf_at_most_q14": 8,
+        "matched_native_depths": [
+          11,
+          12,
+          14
+        ]
+      }
+    },
+    "pg19": {
+      "bf16_depth16": {
+        "kl_bf": 0.0,
+        "kl_q": 0.03880678815767169,
+        "nll": 3.2109479904174805,
+        "top1_bf": 1.0
+      },
+      "q11": {
+        "kl_bf": 0.07535674748942256,
+        "kl_q": 0.034093193244189024,
+        "nll": 3.2630535364151,
+        "top1_bf": 0.8271484375
+      },
+      "q12": {
+        "kl_bf": 0.06172569841146469,
+        "kl_q": 0.022063365671783686,
+        "nll": 3.2526762187480927,
+        "top1_bf": 0.8466796875
+      },
+      "q14": {
+        "kl_bf": 0.045931904343888164,
+        "kl_q": 0.0068082420621067286,
+        "nll": 3.245229035615921,
+        "top1_bf": 0.8779296875
+      },
+      "q15": {
+        "kl_bf": 0.04097915533930063,
+        "kl_q": 0.0022368978679878637,
+        "nll": 3.2423103153705597,
+        "top1_bf": 0.8837890625
+      },
+      "q16": {
+        "kl_bf": 0.0380614991299808,
+        "kl_q": 0.0,
+        "nll": 3.243574172258377,
+        "top1_bf": 0.884765625
+      },
+      "distance": {
+        "kl_bf": 0.07689307723194361,
+        "kl_q": 0.029983021318912506,
+        "nll": 3.2659894824028015,
+        "top1_bf": 0.8232421875,
+        "own_weighted_energy": 0.6733543913018397,
+        "selected_age_fractions": [
+          0.7273348672049386,
+          0.24229928697858538,
+          0.030365845816476004
+        ],
+        "energy_by_distance_from_full_anchor": {
+          "1": 0.7669207217275356,
+          "2": 0.5641024797476827,
+          "3": 0.6564233783327396
+        },
+        "docs_KL_bf_at_most_q14": 0,
+        "matched_native_depths": []
+      },
+      "wide_distance": {
+        "kl_bf": 0.0612341184169054,
+        "kl_q": 0.01690524781588465,
+        "nll": 3.259028047323227,
+        "top1_bf": 0.84375,
+        "own_weighted_energy": 0.727840705702034,
+        "selected_age_fractions": [
+          0.7626443490474182,
+          0.20679142066007536,
+          0.03056423029250647
+        ],
+        "energy_by_distance_from_full_anchor": {
+          "1": 0.8082966928640171,
+          "2": 0.6313229030585047,
+          "3": 0.7035918321399748
+        },
+        "docs_KL_bf_at_most_q14": 0,
+        "matched_native_depths": [
+          11,
+          12
+        ]
+      },
+      "sketch_absolute": {
+        "kl_bf": 0.11149405129253864,
+        "kl_q": 0.06193937826901674,
+        "nll": 3.2942978739738464,
+        "top1_bf": 0.8076171875,
+        "own_weighted_energy": 0.5764170202748157,
+        "selected_age_fractions": [
+          0.8532368741716657,
+          0.11051237923758371,
+          0.03625074659075056
+        ],
+        "energy_by_distance_from_full_anchor": {
+          "1": 0.7189762063694454,
+          "2": 0.4633929677114803,
+          "3": 0.4133221584683111
+        },
+        "docs_KL_bf_at_most_q14": 0,
+        "matched_native_depths": []
+      },
+      "sketch_delta": {
+        "kl_bf": 0.06238589156419039,
+        "kl_q": 0.019105005194433033,
+        "nll": 3.258248955011368,
+        "top1_bf": 0.841796875,
+        "own_weighted_energy": 0.7254748831285718,
+        "selected_age_fractions": [
+          0.7146409661429269,
+          0.24691397530691964,
+          0.03844505855015346
+        ],
+        "energy_by_distance_from_full_anchor": {
+          "1": 0.8023928311975371,
+          "2": 0.6505352447475051,
+          "3": 0.6466722280433117
+        },
+        "docs_KL_bf_at_most_q14": 0,
+        "observed_displacement_energy": 0.14098368460370286,
+        "matched_native_depths": [
+          11
+        ]
+      },
+      "true_delta": {
+        "kl_bf": 0.04159731697291136,
+        "kl_q": 0.0030426693556364626,
+        "nll": 3.2402214407920837,
+        "top1_bf": 0.8798828125,
+        "own_weighted_energy": 0.9069350496912582,
+        "selected_age_fractions": [
+          0.6529973275320871,
+          0.27109527587890625,
+          0.07590739658900669
+        ],
+        "energy_by_distance_from_full_anchor": {
+          "1": 0.9233383143168639,
+          "2": 0.8895142642327455,
+          "3": 0.8685475343760789
+        },
+        "docs_KL_bf_at_most_q14": 8,
+        "matched_native_depths": [
+          11,
+          12,
+          14
+        ]
+      }
+    }
+  },
+  "passing": {
+    "11": [
+      "wide_distance",
+      "sketch_delta",
+      "true_delta"
+    ],
+    "12": [
+      "wide_distance",
+      "true_delta"
+    ],
+    "14": [
+      "true_delta"
+    ],
+    "15": [],
+    "16": []
+  },
+  "candidate_matrix_bytes": 14299307520,
+  "extra_bytes_per_partial_round_for_speed_over_q14": {
+    "1.1": 100721175.2727272,
+    "1.15": 34171091.478260994,
+    "1.17": 9143709.538461685
+  },
+  "native_to_candidate_matrix_byte_ratios": {
+    "11": 0.9829339987507311,
+    "12": 1.0477831922311158,
+    "14": 1.1774815791918853,
+    "15": 1.2423307726722699,
+    "16": 1.3071799661526546
+  },
+  "routing_matrix_budget": {
+    "sketch_delta": {
+      "extra_bytes": 294748160,
+      "ratio_to_q14": 1.1537006277887518
+    },
+    "sketch_absolute": {
+      "extra_bytes": 210534400,
+      "ratio_to_q14": 1.1603965978976014
+    },
+    "wide_distance": {
+      "extra_bytes": 300226560,
+      "ratio_to_q14": 1.1532677075678295
+    },
+    "distance": {
+      "extra_bytes": 0,
+      "ratio_to_q14": 1.1774815791918853
+    },
+    "true_delta": {
+      "extra_bytes": 0,
+      "ratio_to_q14": 1.1774815791918853
+    }
+  }
+}
