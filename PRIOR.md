@@ -24,5 +24,6 @@
 | [Ditto](https://arxiv.org/abs/2501.11211) · [ICC](https://openaccess.thecvf.com/content/CVPR2025/papers/Chen_Accelerating_Diffusion_Transformer_via_Increment-Calibrated_Caching_with_Channel-Aware_Singular_Value_Decomposition_CVPR_2025_paper.pdf) · [CacheQuant](https://openaccess.thecvf.com/content/CVPR2025/papers/Liu_CacheQuant_Comprehensively_Accelerated_Diffusion_Models_CVPR_2025_paper.pdf) | 利用步间增量、用低价算子计算输入差分和联合缓存量化已有。下一步要单独验证当前词收集的权重残差乘积能否在多个输入方向上复用，并与单锚点加差分和相同位宽对照。 |
 | [A Tilted Bowl Is Not a Slippery Slope](https://arxiv.org/abs/2609.39277) · [LoopSkim](https://arxiv.org/abs/2611.19896) | 先低精度迭代再用高精度末轮修正、基于共享 Gumbel 的跨深度抽样验证已有。不能单独作为新机制。 |
 | [Architectures and KV Replay](https://arxiv.org/abs/2611.19446) | 作者已训练带周期性注意力锚点的循环混合架构，也研究不同轮次读取同一组 KV。冻结模型里每次重用 K/V 的当前查询响应及其可折叠近似需额外检验。 |
+| [Fast Transformers with Clustered Attention](https://arxiv.org/abs/2007.04825) · [WISE](https://arxiv.org/abs/2609.27373) | 复用近邻查询的注意力、早期选出支撑后继续重算其中的权重均已有。E017 测的是同一锚点路由一次汇集历史词多个模拟深度的低维值。单独的线性注意力或固定路由不构成新颖性。 |
 
 本机 `loop-decode-lab`（3e187c8）研究 TaH2 早交付与调度，`looped-rope-quant`（b460b32）研究 Huginn 的量化缓存。此处复用已下载的公开资产。当前尚无可主张的新颖性结论。

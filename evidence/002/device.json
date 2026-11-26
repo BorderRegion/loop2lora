@@ -1,0 +1,9 @@
+{
+  "source": "mthreads-gmi -q",
+  "device": "MTT S4000",
+  "driver": "5.2.0-server",
+  "memory_type": "GDDR6",
+  "memory_mib": 49152,
+  "bus_bits": 384,
+  "advertised_bandwidth_decimal_GB_per_second": 768
+}

@@ -1,0 +1,20 @@
+{
+  "dtype": "float64",
+  "positions": 32,
+  "test_rank": 6,
+  "max_absolute_error": {
+    "2": 2.220446049250313e-16,
+    "4": 2.220446049250313e-16,
+    "8": 2.220446049250313e-16
+  },
+  "future_perturbation_prefix_change": 0.0,
+  "third_token_two_hop": [
+    0.0,
+    0.0,
+    1.0
+  ],
+  "example_rank": 32,
+  "example_horizon": 4,
+  "low_value_bytes_per_token": 256,
+  "original_four_round_KV_bytes_per_token": 337920
+}
