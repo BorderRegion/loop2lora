@@ -24,8 +24,10 @@ from prefill_dependencies import source_ids
 NAMES = ("first","second","third_history","fourth_history")
 
 
-def pass_once(model,h,bank,position,rotary,depth):
-    for layer in model.model.layers:
+def pass_once(model,h,bank,position,rotary,depth,switch_at=None):
+    for index,layer in enumerate(model.model.layers):
+        if index==switch_at:
+            depth+=1
         h = layer(h,attention_mask=None,position_ids=position[None],past_key_value=bank,
                   cache_position=position,position_embeddings=rotary,current_ut=depth)
     return model.model.norm(h)

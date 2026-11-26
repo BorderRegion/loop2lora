@@ -1,0 +1,120 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "seconds": 3.8192966780625284,
+  "inversion_synthetic_sse": 0.0002486510493326932,
+  "books": {
+    "test/45313.txt": {
+      "fit_seconds": 0.9093182049691677,
+      "load_seconds": 0.6951775792986155,
+      "own": {
+        "identity": {
+          "relative_sse": 1.0,
+          "intermediate_kl": 2.0885998112962625,
+          "top": 0.75
+        },
+        "endpoint": {
+          "relative_sse": 0.5722640196252676,
+          "intermediate_kl": 1.1129643708314347,
+          "top": 0.609375
+        },
+        "phase": {
+          "relative_sse": 0.593191860470037,
+          "intermediate_kl": 1.1292176455297067,
+          "top": 0.625
+        },
+        "state_product": {
+          "relative_sse": 0.6177329353777855,
+          "intermediate_kl": 1.0413257951978494,
+          "top": 0.640625
+        },
+        "phase_product": {
+          "relative_sse": 0.6387141080621189,
+          "intermediate_kl": 1.1826289969297932,
+          "top": 0.59375
+        }
+      },
+      "other": {
+        "endpoint": {
+          "relative_sse": 1.0324923130041113,
+          "intermediate_kl": 1.6538565919876191,
+          "top": 0.59375
+        },
+        "phase": {
+          "relative_sse": 1.0439606028424757,
+          "intermediate_kl": 1.630950925974389,
+          "top": 0.578125
+        },
+        "state_product": {
+          "relative_sse": 1.0832081844380752,
+          "intermediate_kl": 1.6520601783098527,
+          "top": 0.578125
+        },
+        "phase_product": {
+          "relative_sse": 1.1257585539667436,
+          "intermediate_kl": 1.710804527182347,
+          "top": 0.53125
+        }
+      }
+    },
+    "test/30312.txt": {
+      "fit_seconds": 0.8881555101834238,
+      "load_seconds": 0.6585906129330397,
+      "own": {
+        "identity": {
+          "relative_sse": 1.0,
+          "intermediate_kl": 2.5192981812338076,
+          "top": 0.5625
+        },
+        "endpoint": {
+          "relative_sse": 0.5712058394696763,
+          "intermediate_kl": 1.4092465824094802,
+          "top": 0.453125
+        },
+        "phase": {
+          "relative_sse": 0.5936008119841177,
+          "intermediate_kl": 1.379707631281292,
+          "top": 0.484375
+        },
+        "state_product": {
+          "relative_sse": 0.6126437075508427,
+          "intermediate_kl": 1.3796645948530113,
+          "top": 0.40625
+        },
+        "phase_product": {
+          "relative_sse": 0.6361430987358015,
+          "intermediate_kl": 1.4416289086849474,
+          "top": 0.421875
+        }
+      },
+      "other": {
+        "endpoint": {
+          "relative_sse": 0.9151388595556644,
+          "intermediate_kl": 2.4146293640375234,
+          "top": 0.421875
+        },
+        "phase": {
+          "relative_sse": 0.9637947627870717,
+          "intermediate_kl": 2.4441575932281694,
+          "top": 0.4375
+        },
+        "state_product": {
+          "relative_sse": 0.937206505998372,
+          "intermediate_kl": 2.4571357025923817,
+          "top": 0.375
+        },
+        "phase_product": {
+          "relative_sse": 0.9748386704177997,
+          "intermediate_kl": 2.4016196711217503,
+          "top": 0.421875
+        }
+      }
+    }
+  },
+  "eligible": [
+    "endpoint",
+    "phase",
+    "state_product",
+    "phase_product"
+  ],
+  "distinct": []
+}

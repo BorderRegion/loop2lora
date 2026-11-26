@@ -1,0 +1,87 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "books": {
+    "test/45313.txt": {
+      "tokens": 63,
+      "inverse_sse": {
+        "24": 0.00027979561127722263,
+        "72": 0.0002294238656759262
+      },
+      "arms": {
+        "123": {
+          "kl": 0.05696471743044279,
+          "nll_excess": 0.010886303192819469,
+          "teacher_top_matches": 55,
+          "median_ms": 93.90802239067852,
+          "requires_current_teacher": false
+        },
+        "14": {
+          "kl": 0.15290315942573734,
+          "nll_excess": 0.05761235937190202,
+          "teacher_top_matches": 52,
+          "median_ms": 65.71688456460834,
+          "requires_current_teacher": false
+        },
+        "own_endpoint": {
+          "kl": 0.2596422992610026,
+          "nll_excess": 0.1555680659926905,
+          "teacher_top_matches": 51,
+          "median_ms": 65.97102945670485,
+          "requires_current_teacher": false
+        },
+        "own_phase": {
+          "kl": 0.2629926648329592,
+          "nll_excess": 0.18011991305447447,
+          "teacher_top_matches": 52,
+          "median_ms": 66.1336372140795,
+          "requires_current_teacher": false
+        },
+        "other_endpoint": {
+          "kl": 0.3075839263641221,
+          "nll_excess": 0.13901996579425896,
+          "teacher_top_matches": 49,
+          "median_ms": 65.97215356305242,
+          "requires_current_teacher": false
+        },
+        "124": {
+          "kl": 0.05462497378658872,
+          "nll_excess": -0.02439186661326352,
+          "teacher_top_matches": 53,
+          "median_ms": 93.94692606292665,
+          "requires_current_teacher": false
+        },
+        "134": {
+          "kl": 0.04172346902088889,
+          "nll_excess": -0.009849653455256928,
+          "teacher_top_matches": 53,
+          "median_ms": 93.92212331295013,
+          "requires_current_teacher": false
+        },
+        "true_h3": {
+          "kl": 0.009535593478971358,
+          "nll_excess": -0.012172292131932437,
+          "teacher_top_matches": 59,
+          "median_ms": 65.90391602367163,
+          "requires_current_teacher": true
+        },
+        "wide4_reference": {
+          "kl": 0.022250321434173187,
+          "nll_excess": -0.01715318486048278,
+          "teacher_top_matches": 56,
+          "median_ms": 122.98442935571074,
+          "requires_current_teacher": false
+        }
+      }
+    }
+  },
+  "decision": {
+    "kind": "decision",
+    "second_book_fitted": [],
+    "quality_stop": false
+  },
+  "gate": "first book exceeded 90 seconds",
+  "charged_book_seconds": [
+    115.00654177879915
+  ],
+  "charged_total_seconds": 122.5675481078215
+}

@@ -58,11 +58,26 @@ class Boundary:
         both=torch.cat((phases,phases),dim=-1)[:,None]
         return both.cos().bfloat16(),both.sin().bfloat16()
 
-    def recover(self,k,v,pos):
+    def precision_inverse(self,k,v,pos):
+        c,s=self.angles(pos)
+        c,s,y=c.float(),s.float(),k.float()
+        mate=rotate_half(y)
+        unrotated=(y*c-mate*s)/(c.square()+s.square())
+        # K is rounded once in projection and again in the two rotary products and addition.
+        noise_k=(unrotated.square()+2*(c.square()*y.square()+s.square()*mate.square())
+                 +(c*s).square()*(unrotated.square()+rotate_half(unrotated).square()))
+        variance=torch.cat((noise_k.flatten(1),v.float().flatten(1).square()),1).mean(0)
+        scale=variance.clamp_min(1e-9).rsqrt()
+        w=scale[:,None]*torch.cat((self.key,self.value)).float()
+        gram=w.T@w
+        gram.diagonal().add_(1e-6*gram.diagonal().mean())
+        return scale[:,None]*torch.cholesky_solve(w.T.contiguous(),torch.linalg.cholesky(gram)).T
+
+    def recover(self,k,v,pos,inverse=None):
         c,s=self.angles(pos)
         c,s,y=c.float(),s.float(),k.float()
         unrotated=(y*c-rotate_half(y)*s)/(c.square()+s.square())
-        z=torch.cat((unrotated.flatten(1),v.float().flatten(1)),dim=-1)@self.inverse
+        z=torch.cat((unrotated.flatten(1),v.float().flatten(1)),dim=-1)@(self.inverse if inverse is None else inverse)
         return norm_boundary(z/self.layer,self.final)
 
     def check(self):
@@ -84,19 +99,27 @@ def rows(t,positions):
     return t[0].index_select(1,positions).transpose(0,1).contiguous()
 
 
-def sample_data(book,snapshots,revision,boundary,columns,i):
+def partition(i):
+    g=torch.Generator().manual_seed(7050+i)
+    train=torch.randperm(24576,generator=g)[:4096].sort().values
+    return train,torch.randperm(4096,generator=g)[:512]+28608
+
+
+def sample_data(book,snapshots,revision,boundary,columns,i,weighted):
     name=f"{revision}-{book['prefix_sha256']}-{book['capacity']}-4-bf16"
     cache=torch.load(snapshots/(name+".pt"),weights_only=True,mmap=True,map_location="cpu")
     if cache["key"]!=name or len(cache["buffers"])!=96:
         raise ValueError("invalid snapshot")
-    g=torch.Generator().manual_seed(7050+i)
-    train=torch.randperm(24576,generator=g)[:4096].sort().values
-    test=torch.randperm(4096,generator=g)[:512]+28608
+    train,test=partition(i)
     pos=torch.cat((train,test))
     states=[]
     for slot in (24,72):
         k,v=cache["buffers"][slot]
-        states.append(boundary.recover(rows(k,pos),rows(v,pos),pos))
+        inverse=None
+        if weighted:
+            cal=train[::16]
+            inverse=boundary.precision_inverse(rows(k,cal),rows(v,cal),cal)
+        states.append(boundary.recover(rows(k,pos),rows(v,pos),pos,inverse))
     phase=torch.cat([rows(cache["buffers"][l][1],pos).flatten(1)[:,cols] for l,cols in zip(PHASES,columns)],1)
     samples=(states[0],phase.float(),states[1])
     return train,test,tuple(t[:len(train)] for t in samples),tuple(t[len(train):] for t in samples)
@@ -169,10 +192,11 @@ def main(args):
         def write(**row):
             out.write(json.dumps(row,allow_nan=False)+"\n")
         write(kind="setup",revision=panel["revision"],torch=str(torch.__version__),seed=6050,
-              train=4096,test=512,readout=64,phase_layers=PHASES,arms=ARMS,synthetic_relative_sse=error)
+              train=4096,test=512,readout=64,phase_layers=PHASES,arms=ARMS,synthetic_relative_sse=error,
+              weighted_cache_inverse=args.weighted)
         for i,book in enumerate(panel["books"]):
             tick=perf_counter()
-            train_pos,test_pos,train,tests[i]=sample_data(book,args.snapshots,panel["revision"],b,cols,i)
+            train_pos,test_pos,train,tests[i]=sample_data(book,args.snapshots,panel["revision"],b,cols,i,args.weighted)
             ready=perf_counter()
             bundles[i]=fit_bundle(train,proj,other)
             path=args.models/f"fit-{i}.pt"
@@ -199,4 +223,5 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     for name in ("ouro","snapshots","manifest","models","output"):
         p.add_argument(name,type=Path)
+    p.add_argument("--weighted",action="store_true")
     main(p.parse_args())

@@ -14,6 +14,8 @@ Ouro-1.4B 两本相同的 32K 前缀。每书只用早段 4,096 个位置学习�
 
 不重跑预填，以已有第 0 层的 K 和 V 反推输入，轮末权重限定归一化尺度；真实权重的 BF16 合成反演相对平方误差 0.000249。完整 CPU 实验 3.00 秒，分别拟合四个模型及写盘约 0.83 / 0.80 秒。近作已有跨层线性短接，本项目的附加问题是能否利用已付费的前缀配对信息，把状态交给原模型的后续真实非线性。[线性短接](https://arxiv.org/abs/2303.09435) · [逐词指标及位置](../../evidence/050/transport.jsonl) · [汇总](../../evidence/050/summary.json)
 
+后续用真实追加词审计，初版等权反演的 h1/h3 相对平方误差为 0.00748/0.00537。按通道量化误差加权后降至 0.000280/0.000229。同一划分与岭系数下重新拟合，端点误差为恒等的 0.572/0.571，内部 V 特征仍未超过端点。实际第四轮消费该端点后，首本 KL 反而升高。[修正后的配对回归](../../evidence/051/refit-summary.json) · [真实末轮](../051-transport-decode/review.md)
+
 ```sh
 OMP_NUM_THREADS=12 OPENBLAS_NUM_THREADS=12 /usr/bin/python -u scripts/prefix_transport.py assets/ouro scratch/prefix-snapshots evidence/045/queries.json scratch/prefix-fit-050 evidence/050/transport.jsonl
 python3 scripts/prefix_transport_report.py evidence/050/transport.jsonl

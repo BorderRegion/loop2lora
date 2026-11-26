@@ -1,0 +1,69 @@
+{
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "books": {
+    "test/45313.txt": {
+      "selected": 20,
+      "arms": {
+        "0": {
+          "kl": 0.04172346902088889,
+          "nll_excess": -0.009849653455256928,
+          "top_matches": 53,
+          "median_ms": 93.89098803512752,
+          "kl_reduction_over_123": 0.26755594282133244,
+          "speed_over_wide": 1.3098640447760381
+        },
+        "24": {
+          "kl": 0.05462497378658872,
+          "nll_excess": -0.02439186661326352,
+          "top_matches": 53,
+          "median_ms": 93.88132416643202,
+          "kl_reduction_over_123": 0.04107356453279343,
+          "speed_over_wide": 1.3099988783465066
+        },
+        "20": {
+          "kl": 0.050152267757914794,
+          "nll_excess": -0.024097475631389812,
+          "top_matches": 54,
+          "median_ms": 93.81121955811977,
+          "kl_reduction_over_123": 0.11959069235285258,
+          "speed_over_wide": 1.3109778333018793
+        },
+        "12": {
+          "kl": 0.04857921377911153,
+          "nll_excess": -0.020581899586273173,
+          "top_matches": 53,
+          "median_ms": 93.85280800051987,
+          "kl_reduction_over_123": 0.147205223585116,
+          "speed_over_wide": 1.3103969074109056
+        },
+        "1": {
+          "kl": 0.04181090695621808,
+          "nll_excess": -0.007531102863255896,
+          "top_matches": 53,
+          "median_ms": 93.75698119401932,
+          "kl_reduction_over_123": 0.2660209938440129,
+          "speed_over_wide": 1.311736233286016
+        }
+      }
+    },
+    "test/30312.txt": {
+      "selected": 20,
+      "arms": {
+        "0": {
+          "kl": 0.04502874811690899,
+          "nll_excess": 0.14782031529740913,
+          "top_matches": 59,
+          "median_ms": 93.86405628174543,
+          "kl_reduction_over_123": 0.12185469869320609,
+          "speed_over_wide": 1.306203039808311
+        }
+      }
+    }
+  },
+  "replicate_selected": false,
+  "book_seconds": [
+    72.49152814270929,
+    29.926721880212426
+  ],
+  "total_seconds": 105.32584399404004
+}
