@@ -1,0 +1,22 @@
+{
+  "core_matrix_bytes": 3274444800,
+  "ffn_fraction": 0.6934984520123839,
+  "kv_bytes_per_layer_position": 21120,
+  "fraction_ffn_reads_candidate": 0.5625,
+  "lengths": {
+    "128": {
+      "full_ms": 134.73572828418887,
+      "native8_ms": 72.5833031271274,
+      "effective_recurrent_fraction": 0.9225826875848047,
+      "native8_speed": 1.8562909440509126,
+      "partial_ffn_speed_if_time_scales_with_weight_bytes": 1.388728276177633
+    },
+    "512": {
+      "full_ms": 139.57526210773116,
+      "native8_ms": 74.91270320800443,
+      "effective_recurrent_fraction": 0.9265618838647345,
+      "native8_speed": 1.8631721474551932,
+      "partial_ffn_speed_if_time_scales_with_weight_bytes": 1.3910605644714897
+    }
+  }
+}
