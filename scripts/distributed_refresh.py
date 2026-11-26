@@ -162,22 +162,31 @@ def physical_check(block, freq, kv, t, ax, fx, state, heads, ao, fresh_h, neuron
                 head_values=relative(result,fresh_h[0,t,hids]), activations=relative(actual,fresh_a[0,t,ids]))
 
 
-def advance(blocks, adapter, embeds, h, freq, kv, states, stats, mode, audit=False):
+def advance(blocks, adapter, embeds, h, freq, kv, states, stats, mode, audit=False, history_reader=None, ffn_count=None):
     x = adapter(torch.cat((h, embeds), dim=-1))
     updated, checks, retained = [], [], []
     for i, (b, state, stat) in enumerate(zip(blocks, states, stats, strict=True)):
         moments, down, head_weight = stat
         nh, nf = allocation(mode, i, b.attn.n_head, b.mlp.proj.weight.shape[1])
+        if ffn_count is not None:
+            nf = ffn_count
         ax = b.norm_1(x)
         hd = state.head_x.distance(ax)
         ay = state.heads
+        planned = None
         if nh:
             q = rotated_query(b.attn, ax, freq)
-            y = F.scaled_dot_product_attention(q, *kv[i], is_causal=True, dropout_p=0.)
+            history = kv[i]
+            if history_reader is not None:
+                if mode == "privileged":
+                    raise ValueError("write decisions require an observable head selection")
+                planned = select(state.head_rate*hd*head_weight, nh, mode, i)
+                history = history_reader(i, b.attn, ax, freq, history, q, planned)
+            y = F.scaled_dot_product_attention(q, *history, is_causal=True, dropout_p=0.)
             ay = y.transpose(1,2).contiguous()
         head_delta = (ay.float()-state.heads.float()).square().sum(-1)
         hp = head_delta if mode == "privileged" else state.head_rate*hd
-        hm = select(hp*head_weight, nh, mode, i)
+        hm = select(hp*head_weight, nh, mode, i) if planned is None else planned
         if nh:
             ao, new_heads = projected(b.attn.proj,state.attention,state.heads,ay,hm,mode=="dense_mixed",nh==b.attn.n_head)
         else:
@@ -207,6 +216,39 @@ def advance(blocks, adapter, embeds, h, freq, kv, states, stats, mode, audit=Fal
             LastInput(state.ffn_x.anchor,fx,fm), torch.where(fm,gate,state.gates), torch.where(fm,up,state.up), mixed_a, fo))
         x = b.norm_4(r+fo)
     return x, updated, checks, torch.stack(retained).sum(0).tolist()
+
+
+def native_observations(model, cpu, seed, device):
+    pos = torch.arange(len(cpu)-1, device=device)
+    freq = model.freqs_cis.index_select(1,pos)
+    e,_ = model.embed_inputs(cpu[None,:-1].to(device),position_ids=pos)
+    h = initial(model,e,seed)
+    for depth in (1,2):
+        h = step(model,h,e,freq,depth)
+    third = records(model,h,e,freq,3)
+    fourth = records(model,third[0],e,freq,4)
+    states = prepare(third,fourth)
+    h4, trace = fourth[:2]
+    natives = {4:coda(model,h4,freq)[0]}
+    h = h4
+    for depth in range(5,9):
+        h = step(model,h,e,freq,depth)
+        if depth != 7:
+            natives[depth] = coda(model,h,freq)[0]
+    return e, freq, h4, trace.kv, states, natives
+
+
+def arm_result(logits, teacher, prob, pair, labels):
+    lp = logits.log_softmax(-1)
+    margin = logits.gather(1,pair)
+    return dict(chosen=logits.argmax(-1).tolist(),kl=(prob*(teacher-lp)).sum(-1).tolist(),
+                nll=(-lp.gather(1,labels[:,None])[:,0]).tolist(),margin=(margin[:,0]-margin[:,1]).tolist())
+
+
+def verify_arm(current, previous, where):
+    if (current["chosen"]!=previous["chosen"] or current["margin"]!=previous["margin"] or any(
+            abs(a-b)>1e-5 for field in ("nll","kl") for a,b in zip(current[field],previous[field],strict=True))):
+        raise ValueError(f"control mismatch at {where}")
 
 
 @torch.inference_mode()
@@ -241,48 +283,26 @@ def run(args):
             def event(**row):
                 emit(corpus=corpus,i=i,**row)
             labels = cpu[1:].to(args.device)
-            pos = torch.arange(len(labels),device=args.device)
-            freq = model.freqs_cis.index_select(1,pos)
-            e,_ = model.embed_inputs(cpu[None,:-1].to(args.device),position_ids=pos)
-            h = initial(model,e,doc["seed"])
-            for depth in (1,2):
-                h = step(model,h,e,freq,depth)
-            third = records(model,h,e,freq,3)
-            fourth = records(model,third[0],e,freq,4)
-            initial_states = prepare(third,fourth)
-            h4, trace = fourth[:2]
-            natives = {4:coda(model,h4,freq)[0]}
-            h = h4
-            for depth in range(5,9):
-                h = step(model,h,e,freq,depth)
-                if depth != 7:
-                    natives[depth] = coda(model,h,freq)[0]
+            e, freq, h4, kv, initial_states, natives = native_observations(model,cpu,doc["seed"],args.device)
             teacher = natives[8].log_softmax(-1)
             prob = teacher.exp()
             pair = ordered_candidates(natives[4])[1][:,:2]
             event(kind="document",token_sha256=tokhash,seed=doc["seed"],labels=labels.tolist(),pair=pair.tolist())
             def score(label, logits, source=None):
-                lp = logits.log_softmax(-1)
-                kl = (prob*(teacher-lp)).sum(-1)
-                chosen = logits.argmax(-1).tolist()
-                nll = (-lp.gather(1,labels[:,None])[:,0]).tolist()
+                result=arm_result(logits,teacher,prob,pair,labels)
                 if source:
-                    prev = old[corpus,i,source]
-                    if (chosen!=prev["chosen"] or max(abs(a-b) for a,b in zip(nll,prev["nll"],strict=True))>1e-5
-                            or max(abs(a-b) for a,b in zip(kl.tolist(),prev["kl"],strict=True))>1e-5):
-                        raise ValueError(f"control mismatch at {corpus} {i} {label}")
-                margin = logits.gather(1,pair)
-                event(kind="arm",arm=label,chosen=chosen,kl=kl.tolist(),nll=nll,margin=(margin[:,0]-margin[:,1]).tolist())
+                    verify_arm(result,old[corpus,i,source],(corpus,i,label))
+                event(kind="arm",arm=label,**result)
             for depth,value in natives.items():
                 score(f"native{depth}",value,f"native{depth}")
             for mode in MODES:
                 h, states = h4, initial_states
                 for k in (1,2):
-                    h,states,check,en = advance(blocks,model.transformer.adapter,e,h,freq,trace.kv,states,stats,mode,
+                    h,states,check,en = advance(blocks,model.transformer.adapter,e,h,freq,kv,states,stats,mode,
                                                  audit=mode=="spread" and i==0)
                     score(f"{mode}{k}",coda(model,h,freq)[0],"mask15" if mode=="full" and k==1 else None)
                     event(kind="refresh",mode=mode,k=k,weighted_energy=en,physical_check=check)
-            n += len(pos)
+            n += len(labels)
         sync(args.device)
         if n != 3584 or out.tell()>8*2**20:
             raise ValueError("wrong number of positions or evidence exceeded budget")
