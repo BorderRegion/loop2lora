@@ -4,6 +4,7 @@
 
 | 工作 | 已覆盖的机制及本实验的对照 |
 |---|---|
+| [Loop-wise Contrastive Decoding](https://arxiv.org/abs/2609.24196) · [Decoding Looped Transformers Better for (Almost) Free](https://arxiv.org/abs/2610.02185) · [Late Entry](https://arxiv.org/abs/2611.24576) | 早晚轮分布对比、循环保留末段和用真实历史均已有。E165 固定外部历史和同一物理终点，增加早期入口产生同候选的真实分差；把共享尾部扫描实际支付五、六轮与四轮只购买候选读数分别计价，并用条件分布的精确交换区分质量和名次。 |
 | [动态模态分解](https://arxiv.org/abs/1312.0041) · [Logit Prisms](https://neuralblog.github.io/logit-prisms/index.pdf) · [LoopCD](https://arxiv.org/abs/2610.02185) · [Late Entry](https://arxiv.org/html/2611.24576v1) | 用状态快照辨识线性递推、将残差支路投到词表方向、对比跨轮分数与进入连续晚轮已有先例。E163 固定锚点候选，取实际两层 Coda 的四个支路读数，在真实循环与不同晚入预算上比较同维错配、终点直接拟合和四步复合，并度量全词表与等质量矩阵成本。 |
 | [AggreVaTe](https://arxiv.org/abs/1406.5979) · [OPT-Tree](https://aclanthology.org/2025.tacl-1.8/) | 从专家后续代价学习动作、最大化单步接受长度建立草稿树均已有。E162 固定冻结模型的因果候选、原生验证轨迹及跨块准备费用，给实际到达的改选次数定价，得到按动作对后续扫描贡献训练时必须越过的门槛。 |
 | [目标导向非线性降阶](https://www.sciencedirect.com/science/article/pii/S0045782521005375) · [Koopman 不变观测子空间](https://doi.org/10.1371/journal.pone.0150171) · [Ho–Kalman 实现](https://ntrs.nasa.gov/citations/19670049337) | 先选输出、再找能在时间演化下自洽的少量观测，是有明确前提的降阶方法。将目标设为冻结模型的有限轮候选分差，需要检验读数可及性、跨轮闭合以及被跳过的历史写入。固定候选内的排序只由输出行之差决定，这个恒等式本身不能充当训练或系统贡献。 |

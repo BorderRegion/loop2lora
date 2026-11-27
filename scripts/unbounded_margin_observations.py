@@ -97,9 +97,10 @@ def decimal_entropy(values):
         return float(-sum(v * v.ln() for v in p))
 
 
-def bounds(source, mass, coef, proposal, pivots, long_check):
+def bounds(source, mass, coef, proposal, pivots, long_check, logits=None):
     p, r, mixture = feasible(source, mass, proposal, pivots)
-    logits = source[:, 1:] @ coef
+    if logits is None:
+        logits = source[:, 1:] @ coef
     lp = logits - logsumexp(logits)
     hp, hr = entropy(p), entropy(r)
     if long_check and max(abs(decimal_entropy(p) - hp), abs(decimal_entropy(r) - hr)) > 1e-13:
