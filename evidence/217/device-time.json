@@ -1,0 +1,142 @@
+{
+  "parent": "evidence/216/device-time.json",
+  "parent_sha256": "8b2d96329d97ea8109a5e7508c301917203d4d129172326d572168c996ebb61c",
+  "processes": [
+    {
+      "job": "long",
+      "charge": "semantics",
+      "elapsed_ns": 85366440159,
+      "hard_limit_s": 154,
+      "returncode": 0,
+      "timeout": false,
+      "revision": "3ee0074",
+      "command": [
+        "/usr/bin/python",
+        "-u",
+        "scripts/elastic_arrival_gold.py",
+        "assets/ouro",
+        "evidence/207/trace-prompts.json",
+        "scratch/207-inputs/request-token-ids.json",
+        "evidence/217/long.jsonl",
+        "14121",
+        "14122"
+      ],
+      "clock_sha256": "2524f0defc782880fc0cd2ffe506bbb8b75f83746b16f385dc9054c7f6fc9c02",
+      "output_sha256": "b601a6c6123413f4540b4740300c94a5dae63c7ab72909434cb8f527dde3280e",
+      "runner_sha256": "a676659051248c1549cacc9a81b9d23e81dd92908ac6ccc9c510edc489ade65b",
+      "peak_reserved_bytes": 7501512704
+    },
+    {
+      "job": "snapshot",
+      "charge": "semantics",
+      "elapsed_ns": 50875384088,
+      "hard_limit_s": 68,
+      "returncode": 0,
+      "timeout": false,
+      "revision": "a4f287b",
+      "command": [
+        "/usr/bin/python",
+        "-u",
+        "scripts/elastic_arrival_gold.py",
+        "assets/ouro",
+        "evidence/207/trace-prompts.json",
+        "scratch/207-inputs/request-token-ids.json",
+        "evidence/217/snapshot.jsonl",
+        "14119",
+        "14123",
+        "--snapshot",
+        "scratch/216/open.pt",
+        "--snapshot-sha",
+        "72787811fffbc86371e2df92c29f29ac3b0ef7c460458e2973f7893e0f0e325e"
+      ],
+      "clock_sha256": "6e35287ba6572ae06db7f191e619ee92a44d3a9437bf670cdae012327a357f0f",
+      "output_sha256": "ca001141a4b0ed6bfd09a5a33117cc025cbbb5511a7adc608db90eb905123f7b",
+      "runner_sha256": "b8bc7372169ebd4df3034039eeafb9f05dcfddf256b9361708b2e076f324055f",
+      "peak_reserved_bytes": 3674210304
+    },
+    {
+      "job": "frontier",
+      "charge": "semantics",
+      "elapsed_ns": 146488652078,
+      "hard_limit_s": 150,
+      "returncode": 0,
+      "timeout": false,
+      "revision": "a4f287b",
+      "command": [
+        "/usr/bin/python",
+        "-u",
+        "scripts/elastic_arrival_gold.py",
+        "assets/ouro",
+        "evidence/207/trace-prompts.json",
+        "scratch/207-inputs/request-token-ids.json",
+        "evidence/217/frontier.jsonl",
+        "14124",
+        "14126",
+        "14127",
+        "14130",
+        "14129",
+        "14120"
+      ],
+      "clock_sha256": "09e9aa51ed5c6e01a8e46bd8b3883f73d625665501aad1c9e6ce2e2a32f526a2",
+      "output_sha256": "b08ce6dc9079f9a44b99c733e8455be967161bcbd8add2dcdfdd53c9d9b03485",
+      "runner_sha256": "b8bc7372169ebd4df3034039eeafb9f05dcfddf256b9361708b2e076f324055f",
+      "peak_reserved_bytes": 8849981440
+    },
+    {
+      "job": "eight",
+      "charge": "semantics",
+      "elapsed_ns": 138179620007,
+      "hard_limit_s": 150,
+      "returncode": 0,
+      "timeout": false,
+      "revision": "a4f287b",
+      "command": [
+        "/usr/bin/python",
+        "-u",
+        "scripts/elastic_arrival_gold.py",
+        "assets/ouro",
+        "evidence/207/trace-prompts.json",
+        "scratch/207-inputs/request-token-ids.json",
+        "evidence/217/eight.jsonl",
+        "14125/289",
+        "14128/207"
+      ],
+      "clock_sha256": "f405c5dc31526a7280de3315041d1a8376206ec6f7303c45c7f912c42f3cb1cf",
+      "output_sha256": "e8b23ae90c73a6f8bbbdbe7e9e0026a1e27c01b4731b8ea6428835db4f7dea00",
+      "runner_sha256": "b8bc7372169ebd4df3034039eeafb9f05dcfddf256b9361708b2e076f324055f",
+      "peak_reserved_bytes": 5502926848
+    }
+  ],
+  "this_stage_charged_ns": {
+    "semantics": 420910096332,
+    "curves": 0,
+    "concurrency": 0,
+    "trace": 0
+  },
+  "this_stage_ns": 420910096332,
+  "combined_ns": 7063802242653,
+  "total_cap_seconds": 7200,
+  "remaining_sections_ns": {
+    "semantics": 123541083490,
+    "curves": 256554724,
+    "concurrency": 765925854,
+    "trace": 11634193279
+  },
+  "model_safetensors_sha256": "58872a72616c736595b8b7662079c5b12c5a162ec16eae94f21c348dfa9885af",
+  "dataset_revisions": {
+    "Azure LLM Inference Trace": "790921015d50dd6aae7f7e47f39ba0e235ad6b08",
+    "ShareGPT": "192ab2185289094fc556ec8ce5ce1e8e587154ca"
+  },
+  "environment_overrides": {
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "PYTHONPATH": "scratch/ouro-hf:../looped-rope-quant/hf4"
+  },
+  "remote_snapshot": {
+    "path": "scratch/216/open.pt",
+    "bytes": 519977315,
+    "sha256": "72787811fffbc86371e2df92c29f29ac3b0ef7c460458e2973f7893e0f0e325e"
+  },
+  "scope": "Four numerical jobs including startup, export and exit. No device service timings collected in E217."
+}

@@ -1,0 +1,202 @@
+{
+  "sources": {
+    "evidence/217/envelope.json": "29667dae5b476ea16c0e47c8078868cae33f15d4d8c90dda0c27369e27764e96",
+    "evidence/217/dual.json": "e66616e71e7aeff6e66634aa9a38b15eab1a3724e32458be2fb64535f6e937a2",
+    "evidence/217/schedules.json": "e84d5693df4e5b96ad05098b6948524bcd91b81aba47451de421d47be36b8e07",
+    "evidence/217/acquisition.json": "1e48cc11899857b69c9f39160bc9826184909245ef48cd3a3c51f4e4fa5f57ae",
+    "evidence/217/long.jsonl": "b601a6c6123413f4540b4740300c94a5dae63c7ab72909434cb8f527dde3280e",
+    "evidence/217/snapshot.jsonl": "ca001141a4b0ed6bfd09a5a33117cc025cbbb5511a7adc608db90eb905123f7b",
+    "evidence/217/frontier.jsonl": "b08ce6dc9079f9a44b99c733e8455be967161bcbd8add2dcdfdd53c9d9b03485",
+    "evidence/217/eight.jsonl": "e8b23ae90c73a6f8bbbdbe7e9e0026a1e27c01b4731b8ea6428835db4f7dea00"
+  },
+  "certificates": {
+    "work_and_span": 642,
+    "weighted": 1468,
+    "small_slot_enumerations": 32
+  },
+  "bounded_delivery_enumerations": 420,
+  "fixed_dispatch": {
+    "cdb": {
+      "rows": [
+        14119,
+        14123,
+        14124
+      ],
+      "buffers": {
+        "14119": {
+          "minimum_held": 2,
+          "minimum_worst_holding_ns": 324735284,
+          "earliest_feasible_first_ns": 392191087,
+          "bounded_32": true
+        },
+        "14123": {
+          "minimum_held": 0,
+          "minimum_worst_holding_ns": 0,
+          "earliest_feasible_first_ns": 7688947549,
+          "bounded_32": true
+        },
+        "14124": {
+          "minimum_held": 0,
+          "minimum_worst_holding_ns": 0,
+          "earliest_feasible_first_ns": 12400601726,
+          "bounded_32": true
+        }
+      },
+      "per_core_tick": {
+        "maximum_extra_ns": 283416,
+        "first_excluded_ns": 283417,
+        "binding_row": 14123,
+        "output_index": 0,
+        "over_ns": 20
+      },
+      "guest_increment": {
+        "maximum_extra_ns": 87859250,
+        "first_excluded_ns": 87859251,
+        "binding_row": 14123,
+        "output_index": 0,
+        "over_ns": 1
+      },
+      "maximum_guest_prefill_ns": 524408689
+    },
+    "static": {
+      "rows": [
+        14119,
+        14123,
+        14124
+      ],
+      "buffers": {
+        "14119": {
+          "minimum_held": 2,
+          "minimum_worst_holding_ns": 318212399,
+          "earliest_feasible_first_ns": 392191087,
+          "bounded_32": true
+        },
+        "14123": {
+          "minimum_held": 1,
+          "minimum_worst_holding_ns": 12441692,
+          "earliest_feasible_first_ns": 7702466410,
+          "bounded_32": true
+        },
+        "14124": {
+          "minimum_held": 0,
+          "minimum_worst_holding_ns": 0,
+          "earliest_feasible_first_ns": 12389851895,
+          "bounded_32": true
+        }
+      },
+      "per_core_tick": {
+        "maximum_extra_ns": 264556,
+        "first_excluded_ns": 264557,
+        "binding_row": 14123,
+        "output_index": 1,
+        "over_ns": 128
+      },
+      "guest_increment": {
+        "maximum_extra_ns": 74340389,
+        "first_excluded_ns": 74340390,
+        "binding_row": 14123,
+        "output_index": 1,
+        "over_ns": 1
+      },
+      "maximum_guest_prefill_ns": 510889828
+    },
+    "deadline": {
+      "rows": [
+        14119,
+        14122,
+        14123,
+        14124
+      ],
+      "buffers": {
+        "14119": {
+          "minimum_held": 10,
+          "minimum_worst_holding_ns": 2009276185,
+          "earliest_feasible_first_ns": 392191087,
+          "bounded_32": true
+        },
+        "14122": {
+          "minimum_held": 5,
+          "minimum_worst_holding_ns": 641909367,
+          "earliest_feasible_first_ns": 7015903479,
+          "bounded_32": true
+        },
+        "14123": {
+          "minimum_held": 1,
+          "minimum_worst_holding_ns": 179851386,
+          "earliest_feasible_first_ns": 7761786938,
+          "bounded_32": true
+        },
+        "14124": {
+          "minimum_held": 0,
+          "minimum_worst_holding_ns": 0,
+          "earliest_feasible_first_ns": 12399055391,
+          "bounded_32": true
+        }
+      },
+      "per_core_tick": {
+        "maximum_extra_ns": 79051,
+        "first_excluded_ns": 79052,
+        "binding_row": 14123,
+        "output_index": 1,
+        "over_ns": 19
+      },
+      "guest_increment": {
+        "maximum_extra_ns": 15019861,
+        "first_excluded_ns": 15019862,
+        "binding_row": 14123,
+        "output_index": 1,
+        "over_ns": 1
+      },
+      "maximum_guest_prefill_ns": 451569300
+    },
+    "margin": {
+      "rows": [
+        14119,
+        14122,
+        14123,
+        14124
+      ],
+      "buffers": {
+        "14119": {
+          "minimum_held": 10,
+          "minimum_worst_holding_ns": 2009276185,
+          "earliest_feasible_first_ns": 392191087,
+          "bounded_32": true
+        },
+        "14122": {
+          "minimum_held": 4,
+          "minimum_worst_holding_ns": 536801085,
+          "earliest_feasible_first_ns": 7060981513,
+          "bounded_32": true
+        },
+        "14123": {
+          "minimum_held": 1,
+          "minimum_worst_holding_ns": 179851386,
+          "earliest_feasible_first_ns": 7768167964,
+          "bounded_32": true
+        },
+        "14124": {
+          "minimum_held": 0,
+          "minimum_worst_holding_ns": 0,
+          "earliest_feasible_first_ns": 12418262378,
+          "bounded_32": true
+        }
+      },
+      "per_core_tick": {
+        "maximum_extra_ns": 41532,
+        "first_excluded_ns": 41533,
+        "binding_row": 14123,
+        "output_index": 4,
+        "over_ns": 29
+      },
+      "guest_increment": {
+        "maximum_extra_ns": 8638835,
+        "first_excluded_ns": 8638836,
+        "binding_row": 14123,
+        "output_index": 4,
+        "over_ns": 1
+      },
+      "maximum_guest_prefill_ns": 445188274
+    }
+  }
+}

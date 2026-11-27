@@ -54,6 +54,8 @@ E216 进一步核对普通服务可以交付已经算好的词，并在此期间
 
 批量归约的确定性也有直接先例。Thinking Machines Lab 对矩阵乘、归一化及 attention 实现了不随批宽改变输出的内核。E207 的数值参照另有一个约束，必须复现指定版本 S4000 发布路径在 B=1 时的结果。替换首尾两侧的内核可以建立新的共同参照，须单独证明它与指定单行逐位等价。设备图已在两模型上区分单行 GEMV 与四行 GEMM 的派发。[原作者的实现与定义](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) · [设备节点与原生见证](experiments/207-elastic-core-slots/review.md)
 
+E217 于 11 月 28 日重查了 PackLoop 的开放到达设计。图 7 使用自然生成到终止的混合任务，给出各到达率的逐词时间和端到端延迟。图 8 用低、高、低三个负载阶段观察攒行。D-Cut 已根据草稿及其前缀的通过概率分配整批验证预算。E217 采用更窄的可判问题，在固定原生目标和单个真实到达段，分别允许候选在进 Core 前已知、或必须等实际浅轮读出，再求所有词均守限的请求人数。给普通比较臂相同的准入、缓冲和期限信息后，双位置时只看期限已经到达该窗口的浅轮人数上界。对其他引擎或真实线上负载仍需同后端实测，当前没有系统新颖性或实速结论。[PackLoop 图 7、8 与附录 E](https://arxiv.org/html/2611.30205) · [D-Cut §3](https://arxiv.org/html/2607.14647) · [E217](experiments/217-arrival-frontiers/review.md)
+
 ### 到达前的前缀补算与缓存淘汰
 
 HCache 已使用中间隐藏态恢复 KV 并调度计算和传输。ShadowPrefill 已在代理应用的逐步模型路由中提前填充下一个模型，用空闲计算减轻切换时的冷预填。PPD 已将首次长预填与有历史的后续轮预填分开，Fairway 则随负载在前缀复用和队龄之间取舍。E208 给普通对照每个浅块的完整循环边界，也给积极对照提前补深的权利。可归因于共享循环权重的额外收益，须超过这些普通能力。[HCache](https://arxiv.org/abs/2410.05004) · [ShadowPrefill](https://arxiv.org/abs/2611.13176) · [PPD](https://arxiv.org/abs/2603.13358) · [Fairway](https://arxiv.org/abs/2611.02082)

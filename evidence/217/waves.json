@@ -1,0 +1,3067 @@
+{
+  "sources": {
+    "evidence/217/dual.json": "e66616e71e7aeff6e66634aa9a38b15eab1a3724e32458be2fb64535f6e937a2",
+    "scratch/207-inputs/request-token-ids.json": "7da201ef4e813cb468f818d7fca685788b1065750199c1d874fbc939b4620f54",
+    "evidence/210/hold-b2.jsonl": "3b0c9100bbd303fcef613ba09d667f32034e328691e2e06749808fbf6797ff0a",
+    "evidence/217/long.jsonl": "b601a6c6123413f4540b4740300c94a5dae63c7ab72909434cb8f527dde3280e",
+    "evidence/217/snapshot.jsonl": "ca001141a4b0ed6bfd09a5a33117cc025cbbb5511a7adc608db90eb905123f7b",
+    "evidence/217/frontier.jsonl": "b08ce6dc9079f9a44b99c733e8455be967161bcbd8add2dcdfdd53c9d9b03485",
+    "evidence/217/eight.jsonl": "e8b23ae90c73a6f8bbbdbe7e9e0026a1e27c01b4731b8ea6428835db4f7dea00"
+  },
+  "panels": {
+    "free": {
+      "3": [
+        {
+          "rows": [
+            14119,
+            14122,
+            14123,
+            14124,
+            14126,
+            14130
+          ],
+          "passing": 0,
+          "trials": 40,
+          "best": {
+            "probe": "half",
+            "extra": [
+              64,
+              "deadline"
+            ],
+            "layout": "all",
+            "excess_ns": 3797277027,
+            "end_ns": 32114893615,
+            "counts": {
+              "ticks": 672,
+              "cells": 3026,
+              "early_heads": 702,
+              "terminal_heads": 626,
+              "unobserved_wrong_prefix_reads": 82,
+              "rolled_back_cells": 214
+            },
+            "tick_digest": "5ae3db8df2ea3dec1c72e3c65b29c693372cfb55e74c78aa943bd017cd49dc42",
+            "clients": {
+              "14123": 14,
+              "14119": 221,
+              "14122": 155,
+              "14124": 80,
+              "14130": 97,
+              "14126": 65
+            }
+          }
+        },
+        {
+          "rows": [
+            14119,
+            14122,
+            14123,
+            14124,
+            14127,
+            14130
+          ],
+          "passing": 0,
+          "trials": 40,
+          "best": {
+            "probe": "half",
+            "extra": [
+              64,
+              "deadline"
+            ],
+            "layout": "all",
+            "excess_ns": 4453121614,
+            "end_ns": 32770738202,
+            "counts": {
+              "ticks": 720,
+              "cells": 2988,
+              "early_heads": 781,
+              "terminal_heads": 676,
+              "unobserved_wrong_prefix_reads": 111,
+              "rolled_back_cells": 232
+            },
+            "tick_digest": "c9a5d56c02888d1dae1c7f825d41dcc8f4318197f8e8919eeec22fccb35fb92b",
+            "clients": {
+              "14123": 14,
+              "14119": 221,
+              "14122": 155,
+              "14124": 80,
+              "14130": 97,
+              "14127": 115
+            }
+          }
+        }
+      ],
+      "4": [
+        {
+          "rows": [
+            14119,
+            14122,
+            14123,
+            14124,
+            14126,
+            14127
+          ],
+          "passing": 0,
+          "trials": 40,
+          "best": {
+            "probe": "half",
+            "extra": [
+              64,
+              "deadline"
+            ],
+            "layout": "all",
+            "excess_ns": 5304116764,
+            "end_ns": 33621733352,
+            "counts": {
+              "ticks": 710,
+              "cells": 3152,
+              "early_heads": 746,
+              "terminal_heads": 644,
+              "unobserved_wrong_prefix_reads": 108,
+              "rolled_back_cells": 268
+            },
+            "tick_digest": "df67152e9d305290ff16a47332547bf6914162097581d4ad1e82a87e5b8009e1",
+            "clients": {
+              "14123": 14,
+              "14119": 221,
+              "14122": 155,
+              "14124": 80,
+              "14126": 65,
+              "14127": 115
+            }
+          }
+        },
+        {
+          "rows": [
+            14119,
+            14122,
+            14123,
+            14124,
+            14126,
+            14130
+          ],
+          "passing": 0,
+          "trials": 40,
+          "best": {
+            "probe": "half",
+            "extra": [
+              64,
+              "deadline"
+            ],
+            "layout": "all",
+            "excess_ns": 3797277027,
+            "end_ns": 32114893615,
+            "counts": {
+              "ticks": 672,
+              "cells": 3026,
+              "early_heads": 702,
+              "terminal_heads": 626,
+              "unobserved_wrong_prefix_reads": 82,
+              "rolled_back_cells": 214
+            },
+            "tick_digest": "5ae3db8df2ea3dec1c72e3c65b29c693372cfb55e74c78aa943bd017cd49dc42",
+            "clients": {
+              "14123": 14,
+              "14119": 221,
+              "14122": 155,
+              "14124": 80,
+              "14130": 97,
+              "14126": 65
+            }
+          }
+        },
+        {
+          "rows": [
+            14119,
+            14122,
+            14123,
+            14124,
+            14127,
+            14130
+          ],
+          "passing": 0,
+          "trials": 40,
+          "best": {
+            "probe": "half",
+            "extra": [
+              64,
+              "deadline"
+            ],
+            "layout": "all",
+            "excess_ns": 4453121614,
+            "end_ns": 32770738202,
+            "counts": {
+              "ticks": 720,
+              "cells": 2988,
+              "early_heads": 781,
+              "terminal_heads": 676,
+              "unobserved_wrong_prefix_reads": 111,
+              "rolled_back_cells": 232
+            },
+            "tick_digest": "c9a5d56c02888d1dae1c7f825d41dcc8f4318197f8e8919eeec22fccb35fb92b",
+            "clients": {
+              "14123": 14,
+              "14119": 221,
+              "14122": 155,
+              "14124": 80,
+              "14130": 97,
+              "14127": 115
+            }
+          }
+        }
+      ]
+    },
+    "dev": {
+      "3": [
+        {
+          "rows": [
+            14119,
+            14122,
+            14123,
+            14124,
+            14127
+          ],
+          "passing": 0,
+          "trials": 40,
+          "best": {
+            "probe": "half",
+            "extra": [
+              64,
+              "deadline"
+            ],
+            "layout": "all",
+            "excess_ns": 3567373005,
+            "end_ns": 31884989593,
+            "counts": {
+              "ticks": 652,
+              "cells": 2560,
+              "early_heads": 664,
+              "terminal_heads": 580,
+              "unobserved_wrong_prefix_reads": 89,
+              "rolled_back_cells": 188
+            },
+            "tick_digest": "8225ebb1328140a05d059dfb0d21a904c5de211d8bed9472791059f6d3df0d30",
+            "clients": {
+              "14123": 14,
+              "14124": 80,
+              "14119": 221,
+              "14122": 155,
+              "14127": 115
+            }
+          }
+        },
+        {
+          "rows": [
+            14119,
+            14122,
+            14123,
+            14124,
+            14130
+          ],
+          "passing": 0,
+          "trials": 40,
+          "best": {
+            "probe": "half",
+            "extra": [
+              64,
+              "deadline"
+            ],
+            "layout": "all",
+            "excess_ns": 1958618273,
+            "end_ns": 30276234861,
+            "counts": {
+              "ticks": 605,
+              "cells": 2434,
+              "early_heads": 620,
+              "terminal_heads": 562,
+              "unobserved_wrong_prefix_reads": 63,
+              "rolled_back_cells": 134
+            },
+            "tick_digest": "b33145cb6ffcad7d05642a0a1b103480b16e5ef8b2084bdc07d51854c62155cf",
+            "clients": {
+              "14123": 14,
+              "14124": 80,
+              "14119": 221,
+              "14122": 155,
+              "14130": 97
+            }
+          }
+        },
+        {
+          "rows": [
+            14119,
+            14123,
+            14124,
+            14127,
+            14130
+          ],
+          "passing": 0,
+          "trials": 40,
+          "best": {
+            "probe": "half",
+            "extra": [
+              64,
+              "deadline"
+            ],
+            "layout": "all",
+            "excess_ns": 2780825810,
+            "end_ns": 31098442398,
+            "counts": {
+              "ticks": 791,
+              "cells": 2358,
+              "early_heads": 621,
+              "terminal_heads": 522,
+              "unobserved_wrong_prefix_reads": 104,
+              "rolled_back_cells": 218
+            },
+            "tick_digest": "eb55048ad71a741f99b25ccd32568ed197cd85e7f62c53bcb63d7d65e8d2d780",
+            "clients": {
+              "14123": 14,
+              "14119": 221,
+              "14124": 80,
+              "14130": 97,
+              "14127": 115
+            }
+          }
+        }
+      ],
+      "4": [
+        {
+          "rows": [
+            14119,
+            14122,
+            14123,
+            14124,
+            14127
+          ],
+          "passing": 0,
+          "trials": 40,
+          "best": {
+            "probe": "half",
+            "extra": [
+              64,
+              "deadline"
+            ],
+            "layout": "all",
+            "excess_ns": 3567373005,
+            "end_ns": 31884989593,
+            "counts": {
+              "ticks": 652,
+              "cells": 2560,
+              "early_heads": 664,
+              "terminal_heads": 580,
+              "unobserved_wrong_prefix_reads": 89,
+              "rolled_back_cells": 188
+            },
+            "tick_digest": "8225ebb1328140a05d059dfb0d21a904c5de211d8bed9472791059f6d3df0d30",
+            "clients": {
+              "14123": 14,
+              "14124": 80,
+              "14119": 221,
+              "14122": 155,
+              "14127": 115
+            }
+          }
+        },
+        {
+          "rows": [
+            14119,
+            14122,
+            14123,
+            14124,
+            14130
+          ],
+          "passing": 0,
+          "trials": 40,
+          "best": {
+            "probe": "half",
+            "extra": [
+              64,
+              "deadline"
+            ],
+            "layout": "all",
+            "excess_ns": 1958618273,
+            "end_ns": 30276234861,
+            "counts": {
+              "ticks": 605,
+              "cells": 2434,
+              "early_heads": 620,
+              "terminal_heads": 562,
+              "unobserved_wrong_prefix_reads": 63,
+              "rolled_back_cells": 134
+            },
+            "tick_digest": "b33145cb6ffcad7d05642a0a1b103480b16e5ef8b2084bdc07d51854c62155cf",
+            "clients": {
+              "14123": 14,
+              "14124": 80,
+              "14119": 221,
+              "14122": 155,
+              "14130": 97
+            }
+          }
+        },
+        {
+          "rows": [
+            14119,
+            14122,
+            14123,
+            14127,
+            14130
+          ],
+          "passing": 0,
+          "trials": 40,
+          "best": {
+            "probe": "half",
+            "extra": [
+              64,
+              "deadline"
+            ],
+            "layout": "all",
+            "excess_ns": 4518699969,
+            "end_ns": 32836316557,
+            "counts": {
+              "ticks": 680,
+              "cells": 2626,
+              "early_heads": 680,
+              "terminal_heads": 597,
+              "unobserved_wrong_prefix_reads": 88,
+              "rolled_back_cells": 186
+            },
+            "tick_digest": "4417d38a8d96ab87ec3c30864ebc25bba2b2297d5a8c4e692d7dc600635cd58b",
+            "clients": {
+              "14123": 14,
+              "14119": 221,
+              "14122": 155,
+              "14130": 97,
+              "14127": 115
+            }
+          }
+        },
+        {
+          "rows": [
+            14119,
+            14123,
+            14124,
+            14127,
+            14130
+          ],
+          "passing": 0,
+          "trials": 40,
+          "best": {
+            "probe": "half",
+            "extra": [
+              64,
+              "deadline"
+            ],
+            "layout": "all",
+            "excess_ns": 2780825810,
+            "end_ns": 31098442398,
+            "counts": {
+              "ticks": 791,
+              "cells": 2358,
+              "early_heads": 621,
+              "terminal_heads": 522,
+              "unobserved_wrong_prefix_reads": 104,
+              "rolled_back_cells": 218
+            },
+            "tick_digest": "eb55048ad71a741f99b25ccd32568ed197cd85e7f62c53bcb63d7d65e8d2d780",
+            "clients": {
+              "14123": 14,
+              "14119": 221,
+              "14124": 80,
+              "14130": 97,
+              "14127": 115
+            }
+          }
+        }
+      ]
+    },
+    "paid_guest": {
+      "3": [
+        {
+          "rows": [
+            14119,
+            14122,
+            14124,
+            14127
+          ],
+          "passing": 0,
+          "trials": 40,
+          "best": {
+            "probe": 2,
+            "extra": [
+              64,
+              "deadline"
+            ],
+            "layout": "all",
+            "excess_ns": 2776845428,
+            "end_ns": 31094462016,
+            "counts": {
+              "ticks": 680,
+              "cells": 2440,
+              "early_heads": 648,
+              "terminal_heads": 567,
+              "unobserved_wrong_prefix_reads": 85,
+              "rolled_back_cells": 172
+            },
+            "tick_digest": "5bacfd24316f342be1d817e7afadaa00891e9b1435ef7cfa5a6f46543a8fafbe",
+            "clients": {
+              "14119": 221,
+              "14122": 155,
+              "14124": 80,
+              "14127": 115
+            }
+          }
+        },
+        {
+          "rows": [
+            14119,
+            14122,
+            14124,
+            14130
+          ],
+          "passing": 0,
+          "trials": 40,
+          "best": {
+            "probe": 2,
+            "extra": [
+              64,
+              "deadline"
+            ],
+            "layout": "all",
+            "excess_ns": 1194886593,
+            "end_ns": 29512503181,
+            "counts": {
+              "ticks": 634,
+              "cells": 2314,
+              "early_heads": 604,
+              "terminal_heads": 549,
+              "unobserved_wrong_prefix_reads": 59,
+              "rolled_back_cells": 118
+            },
+            "tick_digest": "5fc0613ccd24b87dbeefcd664f2ade8511b76bf5b7321035e9ff531a16b34525",
+            "clients": {
+              "14119": 221,
+              "14122": 155,
+              "14124": 80,
+              "14130": 97
+            }
+          }
+        },
+        {
+          "rows": [
+            14119,
+            14122,
+            14127,
+            14130
+          ],
+          "passing": 0,
+          "trials": 40,
+          "best": {
+            "probe": 2,
+            "extra": [
+              64,
+              "deadline"
+            ],
+            "layout": "all",
+            "excess_ns": 3766241970,
+            "end_ns": 32083858558,
+            "counts": {
+              "ticks": 709,
+              "cells": 2506,
+              "early_heads": 664,
+              "terminal_heads": 584,
+              "unobserved_wrong_prefix_reads": 84,
+              "rolled_back_cells": 170
+            },
+            "tick_digest": "86cec854d80ebf0e1b9150234d6f1ce366816e2f5dca7c8474e6997973c45613",
+            "clients": {
+              "14119": 221,
+              "14122": 155,
+              "14130": 97,
+              "14127": 115
+            }
+          }
+        },
+        {
+          "rows": [
+            14119,
+            14124,
+            14127,
+            14130
+          ],
+          "passing": 0,
+          "trials": 40,
+          "best": {
+            "probe": 2,
+            "extra": [
+              64,
+              "deadline"
+            ],
+            "layout": "all",
+            "excess_ns": 2566886184,
+            "end_ns": 30884502772,
+            "counts": {
+              "ticks": 850,
+              "cells": 2238,
+              "early_heads": 605,
+              "terminal_heads": 509,
+              "unobserved_wrong_prefix_reads": 100,
+              "rolled_back_cells": 202
+            },
+            "tick_digest": "431552984a4f0de8ad3c95d1419738d8f0701b365c5dc8e1fa9b9048784d105c",
+            "clients": {
+              "14119": 221,
+              "14124": 80,
+              "14130": 97,
+              "14127": 115
+            }
+          }
+        }
+      ],
+      "4": [
+        {
+          "rows": [
+            14119,
+            14122,
+            14124,
+            14127
+          ],
+          "passing": 0,
+          "trials": 40,
+          "best": {
+            "probe": 2,
+            "extra": [
+              64,
+              "deadline"
+            ],
+            "layout": "all",
+            "excess_ns": 2776845428,
+            "end_ns": 31094462016,
+            "counts": {
+              "ticks": 680,
+              "cells": 2440,
+              "early_heads": 648,
+              "terminal_heads": 567,
+              "unobserved_wrong_prefix_reads": 85,
+              "rolled_back_cells": 172
+            },
+            "tick_digest": "5bacfd24316f342be1d817e7afadaa00891e9b1435ef7cfa5a6f46543a8fafbe",
+            "clients": {
+              "14119": 221,
+              "14122": 155,
+              "14124": 80,
+              "14127": 115
+            }
+          }
+        },
+        {
+          "rows": [
+            14119,
+            14122,
+            14124,
+            14130
+          ],
+          "passing": 0,
+          "trials": 40,
+          "best": {
+            "probe": 2,
+            "extra": [
+              64,
+              "deadline"
+            ],
+            "layout": "all",
+            "excess_ns": 1194886593,
+            "end_ns": 29512503181,
+            "counts": {
+              "ticks": 634,
+              "cells": 2314,
+              "early_heads": 604,
+              "terminal_heads": 549,
+              "unobserved_wrong_prefix_reads": 59,
+              "rolled_back_cells": 118
+            },
+            "tick_digest": "5fc0613ccd24b87dbeefcd664f2ade8511b76bf5b7321035e9ff531a16b34525",
+            "clients": {
+              "14119": 221,
+              "14122": 155,
+              "14124": 80,
+              "14130": 97
+            }
+          }
+        },
+        {
+          "rows": [
+            14119,
+            14122,
+            14127,
+            14130
+          ],
+          "passing": 0,
+          "trials": 40,
+          "best": {
+            "probe": 2,
+            "extra": [
+              64,
+              "deadline"
+            ],
+            "layout": "all",
+            "excess_ns": 3766241970,
+            "end_ns": 32083858558,
+            "counts": {
+              "ticks": 709,
+              "cells": 2506,
+              "early_heads": 664,
+              "terminal_heads": 584,
+              "unobserved_wrong_prefix_reads": 84,
+              "rolled_back_cells": 170
+            },
+            "tick_digest": "86cec854d80ebf0e1b9150234d6f1ce366816e2f5dca7c8474e6997973c45613",
+            "clients": {
+              "14119": 221,
+              "14122": 155,
+              "14130": 97,
+              "14127": 115
+            }
+          }
+        },
+        {
+          "rows": [
+            14119,
+            14124,
+            14127,
+            14130
+          ],
+          "passing": 0,
+          "trials": 40,
+          "best": {
+            "probe": 2,
+            "extra": [
+              64,
+              "deadline"
+            ],
+            "layout": "all",
+            "excess_ns": 2566886184,
+            "end_ns": 30884502772,
+            "counts": {
+              "ticks": 850,
+              "cells": 2238,
+              "early_heads": 605,
+              "terminal_heads": 509,
+              "unobserved_wrong_prefix_reads": 100,
+              "rolled_back_cells": 202
+            },
+            "tick_digest": "431552984a4f0de8ad3c95d1419738d8f0701b365c5dc8e1fa9b9048784d105c",
+            "clients": {
+              "14119": 221,
+              "14124": 80,
+              "14130": 97,
+              "14127": 115
+            }
+          }
+        }
+      ]
+    }
+  },
+  "perfect_blocks": {
+    "free": {
+      "2": [
+        {
+          "rows": [
+            14119,
+            14122,
+            14123,
+            14124,
+            14126
+          ],
+          "best": {
+            "width": 2,
+            "small_first": false,
+            "layout": "all",
+            "excess_ns": -280064372,
+            "end_ns": 26464651373,
+            "ticks": 587
+          },
+          "passing": 2
+        },
+        {
+          "rows": [
+            14119,
+            14122,
+            14123,
+            14124,
+            14127
+          ],
+          "best": {
+            "width": 2,
+            "small_first": false,
+            "layout": "all",
+            "excess_ns": 583676,
+            "end_ns": 26704779324,
+            "ticks": 618
+          },
+          "passing": 0
+        },
+        {
+          "rows": [
+            14119,
+            14122,
+            14123,
+            14124,
+            14130
+          ],
+          "best": {
+            "width": 2,
+            "small_first": false,
+            "layout": "all",
+            "excess_ns": -81424700,
+            "end_ns": 26366312938,
+            "ticks": 624
+          },
+          "passing": 1
+        },
+        {
+          "rows": [
+            14119,
+            14122,
+            14123,
+            14126,
+            14127
+          ],
+          "best": {
+            "width": 2,
+            "small_first": false,
+            "layout": "all",
+            "excess_ns": -49364115,
+            "end_ns": 28098919126,
+            "ticks": 627
+          },
+          "passing": 1
+        },
+        {
+          "rows": [
+            14119,
+            14122,
+            14123,
+            14126,
+            14130
+          ],
+          "best": {
+            "width": 2,
+            "small_first": false,
+            "layout": "all",
+            "excess_ns": -145228068,
+            "end_ns": 27774398589,
+            "ticks": 634
+          },
+          "passing": 2
+        },
+        {
+          "rows": [
+            14119,
+            14122,
+            14123,
+            14127,
+            14130
+          ],
+          "best": {
+            "width": 2,
+            "small_first": false,
+            "layout": "all",
+            "excess_ns": -178055092,
+            "end_ns": 27914960573,
+            "ticks": 664
+          },
+          "passing": 2
+        },
+        {
+          "rows": [
+            14119,
+            14123,
+            14124,
+            14126,
+            14127
+          ],
+          "best": {
+            "width": 2,
+            "small_first": false,
+            "layout": "all",
+            "excess_ns": -183970740,
+            "end_ns": 27467935508,
+            "ticks": 703
+          },
+          "passing": 2
+        },
+        {
+          "rows": [
+            14119,
+            14123,
+            14124,
+            14126,
+            14130
+          ],
+          "best": {
+            "width": 2,
+            "small_first": false,
+            "layout": "all",
+            "excess_ns": -211233886,
+            "end_ns": 27356826480,
+            "ticks": 725
+          },
+          "passing": 2
+        },
+        {
+          "rows": [
+            14119,
+            14123,
+            14124,
+            14127,
+            14130
+          ],
+          "best": {
+            "width": 2,
+            "small_first": false,
+            "layout": "all",
+            "excess_ns": -228887094,
+            "end_ns": 27709506676,
+            "ticks": 765
+          },
+          "passing": 2
+        }
+      ],
+      "4": [
+        {
+          "rows": [
+            14119,
+            14122,
+            14123,
+            14124,
+            14126,
+            14127,
+            14130
+          ],
+          "best": {
+            "width": 4,
+            "small_first": false,
+            "layout": "all",
+            "excess_ns": 57013764,
+            "end_ns": 28106503488,
+            "ticks": 374
+          },
+          "passing": 0
+        }
+      ]
+    },
+    "dev": {
+      "2": [
+        {
+          "rows": [
+            14119,
+            14122,
+            14123,
+            14124,
+            14130
+          ],
+          "best": {
+            "width": 2,
+            "small_first": false,
+            "layout": "all",
+            "excess_ns": 187481467,
+            "end_ns": 28367173259,
+            "ticks": 555
+          },
+          "passing": 0
+        },
+        {
+          "rows": [
+            14119,
+            14123,
+            14124,
+            14127,
+            14130
+          ],
+          "best": {
+            "width": 2,
+            "small_first": false,
+            "layout": "all",
+            "excess_ns": -2553692,
+            "end_ns": 28117903747,
+            "ticks": 713
+          },
+          "passing": 1
+        }
+      ],
+      "4": [
+        {
+          "rows": [
+            14119,
+            14122,
+            14123,
+            14124,
+            14127,
+            14130
+          ],
+          "best": {
+            "width": 4,
+            "small_first": false,
+            "layout": "all",
+            "excess_ns": 437041677,
+            "end_ns": 27356802405,
+            "ticks": 326
+          },
+          "passing": 0
+        }
+      ]
+    },
+    "paid_guest": {
+      "2": [
+        {
+          "rows": [
+            14119,
+            14122,
+            14124,
+            14127
+          ],
+          "best": {
+            "width": 2,
+            "small_first": false,
+            "layout": "all",
+            "excess_ns": 267340089,
+            "end_ns": 28009839401,
+            "ticks": 575
+          },
+          "passing": 0
+        },
+        {
+          "rows": [
+            14119,
+            14122,
+            14124,
+            14130
+          ],
+          "best": {
+            "width": 2,
+            "small_first": false,
+            "layout": "all",
+            "excess_ns": 182507477,
+            "end_ns": 27668548779,
+            "ticks": 581
+          },
+          "passing": 0
+        },
+        {
+          "rows": [
+            14119,
+            14124,
+            14127,
+            14130
+          ],
+          "best": {
+            "width": 2,
+            "small_first": false,
+            "layout": "all",
+            "excess_ns": 9111444,
+            "end_ns": 28044859965,
+            "ticks": 771
+          },
+          "passing": 0
+        }
+      ],
+      "4": [
+        {
+          "rows": [
+            14119,
+            14122,
+            14124,
+            14127,
+            14130
+          ],
+          "best": {
+            "width": 4,
+            "small_first": false,
+            "layout": "all",
+            "excess_ns": 206040701,
+            "end_ns": 26613830603,
+            "ticks": 347
+          },
+          "passing": 0
+        }
+      ]
+    }
+  },
+  "dev_copy_substitutions": [
+    {
+      "rows": [
+        14119,
+        14122,
+        14123,
+        14124,
+        14130
+      ],
+      "copy": {
+        "14119": {
+          "offered": 114,
+          "accepted": 88
+        },
+        "14122": {
+          "offered": 83,
+          "accepted": 71
+        },
+        "14123": {
+          "offered": 5,
+          "accepted": 1
+        },
+        "14124": {
+          "offered": 33,
+          "accepted": 16
+        },
+        "14130": {
+          "offered": 51,
+          "accepted": 12
+        }
+      },
+      "minimum_given_in_tested_schedules": null,
+      "oracle_tolerance": null,
+      "minimal_gifts": [],
+      "substitutions": [
+        {
+          "given": [],
+          "best": {
+            "layout": "all",
+            "excess_ns": 5376538423,
+            "end_ns": 33694155011,
+            "ticks": 717
+          }
+        },
+        {
+          "given": [
+            14119
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 4522500421,
+            "end_ns": 32840117009,
+            "ticks": 703
+          }
+        },
+        {
+          "given": [
+            14122
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 5061601953,
+            "end_ns": 33379218541,
+            "ticks": 717
+          }
+        },
+        {
+          "given": [
+            14123
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 5241143021,
+            "end_ns": 33558759609,
+            "ticks": 722
+          }
+        },
+        {
+          "given": [
+            14124
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 4767982592,
+            "end_ns": 33085599180,
+            "ticks": 708
+          }
+        },
+        {
+          "given": [
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 1966608877,
+            "end_ns": 30234337809,
+            "ticks": 573
+          }
+        },
+        {
+          "given": [
+            14119,
+            14122
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 4196136250,
+            "end_ns": 32513752838,
+            "ticks": 703
+          }
+        },
+        {
+          "given": [
+            14119,
+            14123
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 4388095788,
+            "end_ns": 32705712376,
+            "ticks": 708
+          }
+        },
+        {
+          "given": [
+            14119,
+            14124
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 3899620309,
+            "end_ns": 32217236897,
+            "ticks": 694
+          }
+        },
+        {
+          "given": [
+            14119,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 2000541703,
+            "end_ns": 29419541949,
+            "ticks": 559
+          }
+        },
+        {
+          "given": [
+            14122,
+            14123
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 4929688983,
+            "end_ns": 33247305571,
+            "ticks": 722
+          }
+        },
+        {
+          "given": [
+            14122,
+            14124
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 4449369930,
+            "end_ns": 32766986518,
+            "ticks": 708
+          }
+        },
+        {
+          "given": [
+            14122,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 1966608877,
+            "end_ns": 29929946295,
+            "ticks": 573
+          }
+        },
+        {
+          "given": [
+            14123,
+            14124
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 4633287960,
+            "end_ns": 32950904548,
+            "ticks": 713
+          }
+        },
+        {
+          "given": [
+            14123,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 1787133124,
+            "end_ns": 30104749712,
+            "ticks": 578
+          }
+        },
+        {
+          "given": [
+            14124,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 2017163151,
+            "end_ns": 29632622173,
+            "ticks": 564
+          }
+        },
+        {
+          "given": [
+            14119,
+            14122,
+            14123
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 4061263362,
+            "end_ns": 32378879950,
+            "ticks": 708
+          }
+        },
+        {
+          "given": [
+            14119,
+            14122,
+            14124
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 3543113031,
+            "end_ns": 31860729619,
+            "ticks": 694
+          }
+        },
+        {
+          "given": [
+            14119,
+            14122,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 2000541703,
+            "end_ns": 29091398409,
+            "ticks": 559
+          }
+        },
+        {
+          "given": [
+            14119,
+            14123,
+            14124
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 3768890437,
+            "end_ns": 32086507025,
+            "ticks": 699
+          }
+        },
+        {
+          "given": [
+            14119,
+            14123,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 967939282,
+            "end_ns": 29285555870,
+            "ticks": 564
+          }
+        },
+        {
+          "given": [
+            14119,
+            14124,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 2051095977,
+            "end_ns": 28805749782,
+            "ticks": 550
+          }
+        },
+        {
+          "given": [
+            14122,
+            14123,
+            14124
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 4312444982,
+            "end_ns": 32630061570,
+            "ticks": 713
+          }
+        },
+        {
+          "given": [
+            14122,
+            14123,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 1482741610,
+            "end_ns": 29800358198,
+            "ticks": 578
+          }
+        },
+        {
+          "given": [
+            14122,
+            14124,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 2017163151,
+            "end_ns": 29306073151,
+            "ticks": 564
+          }
+        },
+        {
+          "given": [
+            14123,
+            14124,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 1185997215,
+            "end_ns": 29503613803,
+            "ticks": 569
+          }
+        },
+        {
+          "given": [
+            14119,
+            14122,
+            14123,
+            14124
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 3412226257,
+            "end_ns": 31729842845,
+            "ticks": 699
+          }
+        },
+        {
+          "given": [
+            14119,
+            14122,
+            14123,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 639795742,
+            "end_ns": 28957412330,
+            "ticks": 564
+          }
+        },
+        {
+          "given": [
+            14119,
+            14122,
+            14124,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 2051095977,
+            "end_ns": 28494541974,
+            "ticks": 550
+          }
+        },
+        {
+          "given": [
+            14119,
+            14123,
+            14124,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 361705891,
+            "end_ns": 28679322479,
+            "ticks": 555
+          }
+        },
+        {
+          "given": [
+            14122,
+            14123,
+            14124,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 859448193,
+            "end_ns": 29177064781,
+            "ticks": 569
+          }
+        },
+        {
+          "given": [
+            14119,
+            14122,
+            14123,
+            14124,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 187481467,
+            "end_ns": 28367173259,
+            "ticks": 555
+          }
+        }
+      ]
+    },
+    {
+      "rows": [
+        14119,
+        14123,
+        14124,
+        14127,
+        14130
+      ],
+      "copy": {
+        "14119": {
+          "offered": 114,
+          "accepted": 88
+        },
+        "14123": {
+          "offered": 5,
+          "accepted": 1
+        },
+        "14124": {
+          "offered": 33,
+          "accepted": 16
+        },
+        "14127": {
+          "offered": 43,
+          "accepted": 5
+        },
+        "14130": {
+          "offered": 51,
+          "accepted": 12
+        }
+      },
+      "minimum_given_in_tested_schedules": 5,
+      "oracle_tolerance": {
+        "single_errors": {
+          "14119": {
+            "tested": 110,
+            "breaks": 110,
+            "output_index_and_excess_ns": [
+              [
+                1,
+                651918
+              ],
+              [
+                3,
+                651918
+              ],
+              [
+                5,
+                651918
+              ],
+              [
+                7,
+                651918
+              ],
+              [
+                9,
+                651918
+              ],
+              [
+                11,
+                651918
+              ],
+              [
+                13,
+                651918
+              ],
+              [
+                15,
+                651918
+              ],
+              [
+                17,
+                651918
+              ],
+              [
+                19,
+                651918
+              ],
+              [
+                21,
+                651918
+              ],
+              [
+                23,
+                651918
+              ],
+              [
+                25,
+                651918
+              ],
+              [
+                27,
+                651918
+              ],
+              [
+                29,
+                651918
+              ],
+              [
+                31,
+                651918
+              ],
+              [
+                33,
+                651918
+              ],
+              [
+                35,
+                651918
+              ],
+              [
+                37,
+                651918
+              ],
+              [
+                39,
+                651918
+              ],
+              [
+                41,
+                651918
+              ],
+              [
+                43,
+                651918
+              ],
+              [
+                45,
+                651918
+              ],
+              [
+                47,
+                651918
+              ],
+              [
+                49,
+                651918
+              ],
+              [
+                51,
+                651918
+              ],
+              [
+                53,
+                651918
+              ],
+              [
+                55,
+                651918
+              ],
+              [
+                57,
+                651918
+              ],
+              [
+                59,
+                651918
+              ],
+              [
+                61,
+                651918
+              ],
+              [
+                63,
+                651918
+              ],
+              [
+                65,
+                651918
+              ],
+              [
+                67,
+                651918
+              ],
+              [
+                69,
+                651918
+              ],
+              [
+                71,
+                651918
+              ],
+              [
+                73,
+                651918
+              ],
+              [
+                75,
+                651918
+              ],
+              [
+                77,
+                651918
+              ],
+              [
+                79,
+                651918
+              ],
+              [
+                81,
+                651918
+              ],
+              [
+                83,
+                651918
+              ],
+              [
+                85,
+                651918
+              ],
+              [
+                87,
+                651918
+              ],
+              [
+                89,
+                651918
+              ],
+              [
+                91,
+                651918
+              ],
+              [
+                93,
+                651918
+              ],
+              [
+                95,
+                651918
+              ],
+              [
+                97,
+                651918
+              ],
+              [
+                99,
+                651918
+              ],
+              [
+                101,
+                651918
+              ],
+              [
+                103,
+                651918
+              ],
+              [
+                105,
+                651918
+              ],
+              [
+                107,
+                651918
+              ],
+              [
+                109,
+                651918
+              ],
+              [
+                111,
+                651918
+              ],
+              [
+                113,
+                651918
+              ],
+              [
+                115,
+                651918
+              ],
+              [
+                117,
+                651918
+              ],
+              [
+                119,
+                651918
+              ],
+              [
+                121,
+                651918
+              ],
+              [
+                123,
+                651918
+              ],
+              [
+                125,
+                651918
+              ],
+              [
+                127,
+                651918
+              ],
+              [
+                129,
+                651918
+              ],
+              [
+                131,
+                651918
+              ],
+              [
+                133,
+                651918
+              ],
+              [
+                135,
+                651918
+              ],
+              [
+                137,
+                651918
+              ],
+              [
+                139,
+                651918
+              ],
+              [
+                141,
+                651918
+              ],
+              [
+                143,
+                651918
+              ],
+              [
+                145,
+                651918
+              ],
+              [
+                147,
+                651918
+              ],
+              [
+                149,
+                651918
+              ],
+              [
+                151,
+                651918
+              ],
+              [
+                153,
+                651918
+              ],
+              [
+                155,
+                651918
+              ],
+              [
+                157,
+                651918
+              ],
+              [
+                159,
+                651918
+              ],
+              [
+                161,
+                651918
+              ],
+              [
+                163,
+                651918
+              ],
+              [
+                165,
+                651918
+              ],
+              [
+                167,
+                651918
+              ],
+              [
+                169,
+                651918
+              ],
+              [
+                171,
+                651918
+              ],
+              [
+                173,
+                651918
+              ],
+              [
+                175,
+                651918
+              ],
+              [
+                177,
+                651918
+              ],
+              [
+                179,
+                651918
+              ],
+              [
+                181,
+                651918
+              ],
+              [
+                183,
+                651918
+              ],
+              [
+                185,
+                651918
+              ],
+              [
+                187,
+                651918
+              ],
+              [
+                189,
+                651918
+              ],
+              [
+                191,
+                651918
+              ],
+              [
+                193,
+                651918
+              ],
+              [
+                195,
+                651918
+              ],
+              [
+                197,
+                651918
+              ],
+              [
+                199,
+                651918
+              ],
+              [
+                201,
+                651918
+              ],
+              [
+                203,
+                651918
+              ],
+              [
+                205,
+                651918
+              ],
+              [
+                207,
+                651918
+              ],
+              [
+                209,
+                651918
+              ],
+              [
+                211,
+                651918
+              ],
+              [
+                213,
+                651918
+              ],
+              [
+                215,
+                651918
+              ],
+              [
+                217,
+                651918
+              ],
+              [
+                219,
+                651918
+              ]
+            ]
+          },
+          "14123": {
+            "tested": 6,
+            "breaks": 6,
+            "output_index_and_excess_ns": [
+              [
+                1,
+                71682845
+              ],
+              [
+                3,
+                8144520
+              ],
+              [
+                5,
+                8144520
+              ],
+              [
+                7,
+                8144520
+              ],
+              [
+                9,
+                8144520
+              ],
+              [
+                11,
+                8144520
+              ]
+            ]
+          },
+          "14124": {
+            "tested": 39,
+            "breaks": 0,
+            "output_index_and_excess_ns": [
+              [
+                1,
+                -2553692
+              ],
+              [
+                3,
+                -2553692
+              ],
+              [
+                5,
+                -2553692
+              ],
+              [
+                7,
+                -2553692
+              ],
+              [
+                9,
+                -2553692
+              ],
+              [
+                11,
+                -2553692
+              ],
+              [
+                13,
+                -2553692
+              ],
+              [
+                15,
+                -2553692
+              ],
+              [
+                17,
+                -2553692
+              ],
+              [
+                19,
+                -2553692
+              ],
+              [
+                21,
+                -2553692
+              ],
+              [
+                23,
+                -2553692
+              ],
+              [
+                25,
+                -2553692
+              ],
+              [
+                27,
+                -2553692
+              ],
+              [
+                29,
+                -2553692
+              ],
+              [
+                31,
+                -2553692
+              ],
+              [
+                33,
+                -2553692
+              ],
+              [
+                35,
+                -2553692
+              ],
+              [
+                37,
+                -2553692
+              ],
+              [
+                39,
+                -2553692
+              ],
+              [
+                41,
+                -2553692
+              ],
+              [
+                43,
+                -2553692
+              ],
+              [
+                45,
+                -2553692
+              ],
+              [
+                47,
+                -2553692
+              ],
+              [
+                49,
+                -2553692
+              ],
+              [
+                51,
+                -2553692
+              ],
+              [
+                53,
+                -2553692
+              ],
+              [
+                55,
+                -2553692
+              ],
+              [
+                57,
+                -2553692
+              ],
+              [
+                59,
+                -2553692
+              ],
+              [
+                61,
+                -2553692
+              ],
+              [
+                63,
+                -2553692
+              ],
+              [
+                65,
+                -2553692
+              ],
+              [
+                67,
+                -2553692
+              ],
+              [
+                69,
+                -2553692
+              ],
+              [
+                71,
+                -2553692
+              ],
+              [
+                73,
+                -2553692
+              ],
+              [
+                75,
+                -2553692
+              ],
+              [
+                77,
+                -2553692
+              ]
+            ]
+          },
+          "14127": {
+            "tested": 57,
+            "breaks": 1,
+            "output_index_and_excess_ns": [
+              [
+                1,
+                36640069
+              ],
+              [
+                3,
+                -2553692
+              ],
+              [
+                5,
+                -2553692
+              ],
+              [
+                7,
+                -2553692
+              ],
+              [
+                9,
+                -2553692
+              ],
+              [
+                11,
+                -2553692
+              ],
+              [
+                13,
+                -2553692
+              ],
+              [
+                15,
+                -2553692
+              ],
+              [
+                17,
+                -2553692
+              ],
+              [
+                19,
+                -2553692
+              ],
+              [
+                21,
+                -2553692
+              ],
+              [
+                23,
+                -2553692
+              ],
+              [
+                25,
+                -2553692
+              ],
+              [
+                27,
+                -2553692
+              ],
+              [
+                29,
+                -2553692
+              ],
+              [
+                31,
+                -2553692
+              ],
+              [
+                33,
+                -2553692
+              ],
+              [
+                35,
+                -2553692
+              ],
+              [
+                37,
+                -2553692
+              ],
+              [
+                39,
+                -2553692
+              ],
+              [
+                41,
+                -2553692
+              ],
+              [
+                43,
+                -2553692
+              ],
+              [
+                45,
+                -2553692
+              ],
+              [
+                47,
+                -2553692
+              ],
+              [
+                49,
+                -2553692
+              ],
+              [
+                51,
+                -2553692
+              ],
+              [
+                53,
+                -2553692
+              ],
+              [
+                55,
+                -2553692
+              ],
+              [
+                57,
+                -2553692
+              ],
+              [
+                59,
+                -2553692
+              ],
+              [
+                61,
+                -2553692
+              ],
+              [
+                63,
+                -2553692
+              ],
+              [
+                65,
+                -2553692
+              ],
+              [
+                67,
+                -2553692
+              ],
+              [
+                69,
+                -2553692
+              ],
+              [
+                71,
+                -2553692
+              ],
+              [
+                73,
+                -2553692
+              ],
+              [
+                75,
+                -2553692
+              ],
+              [
+                77,
+                -2553692
+              ],
+              [
+                79,
+                -2553692
+              ],
+              [
+                81,
+                -2553692
+              ],
+              [
+                83,
+                -2553692
+              ],
+              [
+                85,
+                -2553692
+              ],
+              [
+                87,
+                -2553692
+              ],
+              [
+                89,
+                -2553692
+              ],
+              [
+                91,
+                -2553692
+              ],
+              [
+                93,
+                -2553692
+              ],
+              [
+                95,
+                -2553692
+              ],
+              [
+                97,
+                -2553692
+              ],
+              [
+                99,
+                -2553692
+              ],
+              [
+                101,
+                -2553692
+              ],
+              [
+                103,
+                -2553692
+              ],
+              [
+                105,
+                -2553692
+              ],
+              [
+                107,
+                -2553692
+              ],
+              [
+                109,
+                -2553692
+              ],
+              [
+                111,
+                -2553692
+              ],
+              [
+                113,
+                -2553692
+              ]
+            ]
+          },
+          "14130": {
+            "tested": 48,
+            "breaks": 1,
+            "output_index_and_excess_ns": [
+              [
+                1,
+                30270512
+              ],
+              [
+                3,
+                -2553692
+              ],
+              [
+                5,
+                -2553692
+              ],
+              [
+                7,
+                -2553692
+              ],
+              [
+                9,
+                -2553692
+              ],
+              [
+                11,
+                -2553692
+              ],
+              [
+                13,
+                -2553692
+              ],
+              [
+                15,
+                -2553692
+              ],
+              [
+                17,
+                -2553692
+              ],
+              [
+                19,
+                -2553692
+              ],
+              [
+                21,
+                -2553692
+              ],
+              [
+                23,
+                -2553692
+              ],
+              [
+                25,
+                -2553692
+              ],
+              [
+                27,
+                -2553692
+              ],
+              [
+                29,
+                -2553692
+              ],
+              [
+                31,
+                -2553692
+              ],
+              [
+                33,
+                -2553692
+              ],
+              [
+                35,
+                -2553692
+              ],
+              [
+                37,
+                -2553692
+              ],
+              [
+                39,
+                -2553692
+              ],
+              [
+                41,
+                -2553692
+              ],
+              [
+                43,
+                -2553692
+              ],
+              [
+                45,
+                -2553692
+              ],
+              [
+                47,
+                -2553692
+              ],
+              [
+                49,
+                -2553692
+              ],
+              [
+                51,
+                -2553692
+              ],
+              [
+                53,
+                -2553692
+              ],
+              [
+                55,
+                -2553692
+              ],
+              [
+                57,
+                -2553692
+              ],
+              [
+                59,
+                -2553692
+              ],
+              [
+                61,
+                -2553692
+              ],
+              [
+                63,
+                -2553692
+              ],
+              [
+                65,
+                -2553692
+              ],
+              [
+                67,
+                -2553692
+              ],
+              [
+                69,
+                -2553692
+              ],
+              [
+                71,
+                -2553692
+              ],
+              [
+                73,
+                -2553692
+              ],
+              [
+                75,
+                -2553692
+              ],
+              [
+                77,
+                -2553692
+              ],
+              [
+                79,
+                -2553692
+              ],
+              [
+                81,
+                -2553692
+              ],
+              [
+                83,
+                -2553692
+              ],
+              [
+                85,
+                -2553692
+              ],
+              [
+                87,
+                -2553692
+              ],
+              [
+                89,
+                -2553692
+              ],
+              [
+                91,
+                -2553692
+              ],
+              [
+                93,
+                -2553692
+              ],
+              [
+                95,
+                -2553692
+              ]
+            ]
+          }
+        },
+        "extra_per_proposal": {
+          "maximum_extra_ns": 17254,
+          "first_excluded_ns": 17255,
+          "binding_row": 14127,
+          "output_index": 1,
+          "over_ns": 48
+        },
+        "extra_per_tick_with_new_proposals": {
+          "maximum_extra_ns": 17372,
+          "first_excluded_ns": 17373,
+          "binding_row": 14127,
+          "output_index": 1,
+          "over_ns": 139
+        }
+      },
+      "minimal_gifts": [
+        {
+          "given": [
+            14119,
+            14123,
+            14124,
+            14127,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": -2553692,
+            "end_ns": 28117903747,
+            "ticks": 713
+          }
+        }
+      ],
+      "substitutions": [
+        {
+          "given": [],
+          "best": {
+            "layout": "all",
+            "excess_ns": 6628333027,
+            "end_ns": 34945949615,
+            "ticks": 916
+          }
+        },
+        {
+          "given": [
+            14119
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 5919966292,
+            "end_ns": 34237582880,
+            "ticks": 911
+          }
+        },
+        {
+          "given": [
+            14123
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 6522487059,
+            "end_ns": 34840103647,
+            "ticks": 922
+          }
+        },
+        {
+          "given": [
+            14124
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 5947060844,
+            "end_ns": 34264677432,
+            "ticks": 904
+          }
+        },
+        {
+          "given": [
+            14127
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 4561305189,
+            "end_ns": 32878921777,
+            "ticks": 856
+          }
+        },
+        {
+          "given": [
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 5464824807,
+            "end_ns": 33782441395,
+            "ticks": 916
+          }
+        },
+        {
+          "given": [
+            14119,
+            14123
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 5884860624,
+            "end_ns": 34202477212,
+            "ticks": 921
+          }
+        },
+        {
+          "given": [
+            14119,
+            14124
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 5146181784,
+            "end_ns": 33463798372,
+            "ticks": 893
+          }
+        },
+        {
+          "given": [
+            14119,
+            14127
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 4061606173,
+            "end_ns": 32379222761,
+            "ticks": 866
+          }
+        },
+        {
+          "given": [
+            14119,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 4756864181,
+            "end_ns": 33074480769,
+            "ticks": 911
+          }
+        },
+        {
+          "given": [
+            14123,
+            14124
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 5882080663,
+            "end_ns": 34199697251,
+            "ticks": 912
+          }
+        },
+        {
+          "given": [
+            14123,
+            14127
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 4479328969,
+            "end_ns": 32796945557,
+            "ticks": 863
+          }
+        },
+        {
+          "given": [
+            14123,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 5361580096,
+            "end_ns": 33679196684,
+            "ticks": 922
+          }
+        },
+        {
+          "given": [
+            14124,
+            14127
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 3853307690,
+            "end_ns": 32170924278,
+            "ticks": 843
+          }
+        },
+        {
+          "given": [
+            14124,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 4776518845,
+            "end_ns": 33094135433,
+            "ticks": 904
+          }
+        },
+        {
+          "given": [
+            14127,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 1077106063,
+            "end_ns": 29394722651,
+            "ticks": 712
+          }
+        },
+        {
+          "given": [
+            14119,
+            14123,
+            14124
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 5102782098,
+            "end_ns": 33420398686,
+            "ticks": 902
+          }
+        },
+        {
+          "given": [
+            14119,
+            14123,
+            14127
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 4027108705,
+            "end_ns": 32344725293,
+            "ticks": 876
+          }
+        },
+        {
+          "given": [
+            14119,
+            14123,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 4721758513,
+            "end_ns": 33039375101,
+            "ticks": 921
+          }
+        },
+        {
+          "given": [
+            14119,
+            14124,
+            14127
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 3292003490,
+            "end_ns": 31609620078,
+            "ticks": 847
+          }
+        },
+        {
+          "given": [
+            14119,
+            14124,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 3973540605,
+            "end_ns": 32291157193,
+            "ticks": 893
+          }
+        },
+        {
+          "given": [
+            14119,
+            14127,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 603173756,
+            "end_ns": 28920790344,
+            "ticks": 722
+          }
+        },
+        {
+          "given": [
+            14123,
+            14124,
+            14127
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 3761991244,
+            "end_ns": 32079607832,
+            "ticks": 850
+          }
+        },
+        {
+          "given": [
+            14123,
+            14124,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 4707344153,
+            "end_ns": 33024960741,
+            "ticks": 912
+          }
+        },
+        {
+          "given": [
+            14123,
+            14127,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 1001509429,
+            "end_ns": 29319126017,
+            "ticks": 719
+          }
+        },
+        {
+          "given": [
+            14124,
+            14127,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 366522123,
+            "end_ns": 28684138711,
+            "ticks": 699
+          }
+        },
+        {
+          "given": [
+            14119,
+            14123,
+            14124,
+            14127
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 3262812870,
+            "end_ns": 31580429458,
+            "ticks": 857
+          }
+        },
+        {
+          "given": [
+            14119,
+            14123,
+            14124,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 3921565011,
+            "end_ns": 32239181599,
+            "ticks": 902
+          }
+        },
+        {
+          "given": [
+            14119,
+            14123,
+            14127,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 566456014,
+            "end_ns": 28884072602,
+            "ticks": 732
+          }
+        },
+        {
+          "given": [
+            14119,
+            14124,
+            14127,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 332356071,
+            "end_ns": 28144868619,
+            "ticks": 703
+          }
+        },
+        {
+          "given": [
+            14123,
+            14124,
+            14127,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": 275018375,
+            "end_ns": 28592634963,
+            "ticks": 706
+          }
+        },
+        {
+          "given": [
+            14119,
+            14123,
+            14124,
+            14127,
+            14130
+          ],
+          "best": {
+            "layout": "all",
+            "excess_ns": -2553692,
+            "end_ns": 28117903747,
+            "ticks": 713
+          }
+        }
+      ]
+    }
+  ],
+  "scope": "Only maximum cohorts left open by each priced bound. one fixed shallow probe, width-only native prices, greedy or request-position sampling draws. Wrong-branch proposals only affect work later discarded. Proposal identity never changes dispatch. These schedules have not been timed or audited on mixed-depth hardware."
+}

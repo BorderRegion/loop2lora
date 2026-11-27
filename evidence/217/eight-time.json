@@ -1,0 +1,20 @@
+{
+  "job": "eight",
+  "charge": "semantics",
+  "elapsed_ns": 138179620007,
+  "hard_limit_s": 150,
+  "returncode": 0,
+  "timeout": false,
+  "revision": "a4f287b",
+  "command": [
+    "/usr/bin/python",
+    "-u",
+    "scripts/elastic_arrival_gold.py",
+    "assets/ouro",
+    "evidence/207/trace-prompts.json",
+    "scratch/207-inputs/request-token-ids.json",
+    "evidence/217/eight.jsonl",
+    "14125/289",
+    "14128/207"
+  ]
+}

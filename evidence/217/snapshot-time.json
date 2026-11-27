@@ -1,0 +1,24 @@
+{
+  "job": "snapshot",
+  "charge": "semantics",
+  "elapsed_ns": 50875384088,
+  "hard_limit_s": 68,
+  "returncode": 0,
+  "timeout": false,
+  "revision": "a4f287b",
+  "command": [
+    "/usr/bin/python",
+    "-u",
+    "scripts/elastic_arrival_gold.py",
+    "assets/ouro",
+    "evidence/207/trace-prompts.json",
+    "scratch/207-inputs/request-token-ids.json",
+    "evidence/217/snapshot.jsonl",
+    "14119",
+    "14123",
+    "--snapshot",
+    "scratch/216/open.pt",
+    "--snapshot-sha",
+    "72787811fffbc86371e2df92c29f29ac3b0ef7c460458e2973f7893e0f0e325e"
+  ]
+}

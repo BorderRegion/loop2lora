@@ -1,0 +1,20 @@
+{
+  "job": "long",
+  "charge": "semantics",
+  "elapsed_ns": 85366440159,
+  "hard_limit_s": 154,
+  "returncode": 0,
+  "timeout": false,
+  "revision": "3ee0074",
+  "command": [
+    "/usr/bin/python",
+    "-u",
+    "scripts/elastic_arrival_gold.py",
+    "assets/ouro",
+    "evidence/207/trace-prompts.json",
+    "scratch/207-inputs/request-token-ids.json",
+    "evidence/217/long.jsonl",
+    "14121",
+    "14122"
+  ]
+}
