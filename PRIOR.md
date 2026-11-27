@@ -4,6 +4,7 @@
 
 | 工作 | 已覆盖的机制及本实验的对照 |
 |---|---|
+| [Token Recycling](https://aclanthology.org/2025.acl-long.338/) · [RECAP](https://arxiv.org/abs/2611.05894) · [Tuned Lens](https://arxiv.org/abs/2303.08112) · [Understanding Target Probability Reuse](https://arxiv.org/abs/2610.29210) | 按既有目标分布提议后继、按上下文检索旧候选、从中间隐态预测输出，以及按当前语境分布重排草稿首层均已有。E161 测量循环之前按父词真实 Prelude 收窄进入 Core 的行，并用同一名单的实际付费组数区分排序方向与强度。 |
 | [Speculative Speculative Decoding](https://arxiv.org/abs/2603.03251) · [SwiftSpec](https://arxiv.org/abs/2506.11309) · [Late Entry](https://arxiv.org/html/2611.24576v1) | 预判草稿验证的终止位置与纠正词、为不同结果准备下一份草稿、树与流水重叠都已有。E160 用同一循环 Core 可延续的真前四轮作为预付内容，对真实八轮自由生成轨迹逐块计价。有限组数天花板来自预定的块内后缀猜测。 |
 | [CALM](https://arxiv.org/abs/2207.07061) · [Late Entry 的 Wake verification](https://arxiv.org/html/2611.24576v1) | 逐词从置信度选择更多计算及按真实晚轮结果回退均已有。E159 在相同的可补齐原生历史下按一、三、四次补算和二次输出的真实矩阵价求逐词最优预算，检验先前词已有的深浅分歧是否给当前恢复决策提供额外收益。 |
 | [Csiszár 的 I 投影](https://web.mit.edu/course/6/6.291/www/handouts/csiszar_Idiv.pdf) · [Calibrate Before Use](https://proceedings.mlr.press/v139/zhao21c.html) · [DoLa](https://arxiv.org/abs/2309.03883) | 给定边际的矩阵缩放、上下文校准输出概率、按深浅层分数差修正输出已有成熟方法。E158 在两个上下文上求冻结模型共享任意全词表偏置的确切最优，使用错词配对和独立训练文区分表示空间与可迁移修正，再给固定方向任意强度的条件上界。 |
