@@ -6,7 +6,7 @@ import hashlib
 import json
 from pathlib import Path
 from threading import Condition, Thread
-from time import perf_counter_ns
+from time import perf_counter_ns, sleep
 
 import torch
 
@@ -180,7 +180,7 @@ def verify(model, rows, tokens, states, emit):
             raise ValueError("native continuation after actual prefill differed")
 
 
-def open_arrivals(model, rows, tokens, table, anchor, after_last, emit):
+def open_arrivals(model, rows, tokens, table, anchor, after_last, busy_ns, emit):
     selected=[r for r in rows.values() if anchor<=r["row"]<after_last]
     if [r["row"] for r in selected]!=list(range(anchor,after_last)):
         raise ValueError("missing arrival inside cohort")
@@ -204,6 +204,11 @@ def open_arrivals(model, rows, tokens, table, anchor, after_last, emit):
     receive(True)
     if anchor not in offers:
         raise ValueError("incumbent did not arrive first")
+    # The preceding native request was still using the card at this external arrival.
+    remaining=epoch+busy_ns-perf_counter_ns()
+    if remaining>0:
+        sleep(remaining/1e9)
+    emit(kind="incumbent_start",prior_busy_ns=busy_ns,actual_ns=perf_counter_ns()-epoch)
     _,_,cell=predictor[anchor]
     receiver=Receiver(cell["itl_ns"])
     ru=table[anchor_row["ouro_depth"],cell["upper"],"relaxed"]["itl_ns"]//2
@@ -297,10 +302,17 @@ def main(args):
         elif args.mode=="open":
             if args.snapshot is None or args.snapshot.exists():
                 raise ValueError("need an unused output snapshot")
+            source=Path("evidence/207/ouro-edf-stretch2.jsonl")
+            base=[json.loads(line) for line in source.read_bytes().splitlines()]
+            if (base[0]["manifest_sha256"]!=manifest_sha or base[0]["time_scale"]!=20
+                    or base[-1]["kind"]!="complete"):
+                raise ValueError("ordinary clock does not match this arrival window")
+            original=next(r for r in base if r["kind"]=="served" and r["row"]==14119)
+            busy=original["start_ns"]-original["external_ns"]
             warm=next(r for r in rows.values() if r["split"]=="development")
             generate(model,"ouro",warm,tokens[str(warm["row"])]["ouro"][:64],2)
-            emit(kind="warmup",row=warm["row"])
-            results=open_arrivals(model,rows,tokens,table,14119,14131,emit)
+            emit(kind="warmup",row=warm["row"],ordinary_clock_sha256=file_sha(source))
+            results=open_arrivals(model,rows,tokens,table,14119,14131,busy,emit)
             states=[snapshot(r) for r in results]
             args.snapshot.parent.mkdir(parents=True,exist_ok=True)
             tmp=args.snapshot.with_suffix(".partial")
