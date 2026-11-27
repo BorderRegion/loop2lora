@@ -50,6 +50,8 @@ E214 又核对了第一轮开算前的准入边界。SuffixDecoding 已用历史
 
 E215 复核了选择哪些循环读出词表和何时启动下一个位置。LoopSkim 允许指定中间检查深度，按位置固定 Gumbel 噪声并只在足深时提交。LoopSpec 从第一提议深度立即计算后继，较深状态还可触发第二条候选。PackLoop 已在并发开放到达下把额外词放进同一 KV 读行。上述能力均应给强对照。E215 量出的是同一原生双流中买一次读出和让其后继入场各占多少真实循环位置，并核算在共同计价下首次双交付的期限。对新请求预填与在途解码的相遇，Sarathi-Serve 已用分块预填构造持续解码的批次，VelServe 已为迭代尾延迟预留预算。循环模型的新增收益须来自这两类普通调度也享有相同权限后的额外全程达标请求。[LoopSkim §3](https://arxiv.org/html/2611.19896) · [LoopSpec §4](https://arxiv.org/html/2609.17184) · [PackLoop §§4–5](https://arxiv.org/html/2611.30205) · [Sarathi-Serve](https://www.usenix.org/conference/osdi24/presentation/agrawal) · [VelServe](https://arxiv.org/html/2611.18392) · [E215](experiments/215-paid-frontier-read/review.md)
 
+E216 进一步核对普通服务可以交付已经算好的词，并在此期间完整运行另一条请求。已有 SLO 研究讨论了输出缓冲如何改变请求达标计数，QoServe 已按请求类别定义期限并实行选择性抢占，其中抢占对象限于预填阶段。Sarathi-Serve 和 SLOWeave 已把新预填安排进仍在出词的请求之间。E216 在同一次原生执行中分别保存词的就绪与客户端交付时钟，算出守住一次 3.740 秒就绪空窗至少需要留存多少词、某个词最少要等多久，并把另一请求首词中的等候与独占服务拆开。端到端比较应给普通臂相同的输出缓冲、采样预热和可抢占边界。[SLO 指标与输出延迟](https://arxiv.org/html/2410.14257) · [QoServe](https://www.microsoft.com/en-us/research/wp-content/uploads/2025/10/QoServe_CC_final_v2.pdf) · [Sarathi-Serve](https://www.usenix.org/conference/osdi24/presentation/agrawal) · [SLOWeave](https://arxiv.org/abs/2609.07883) · [E216](experiments/216-buffered-ingress/review.md)
+
 批量归约的确定性也有直接先例。Thinking Machines Lab 对矩阵乘、归一化及 attention 实现了不随批宽改变输出的内核。E207 的数值参照另有一个约束，必须复现指定版本 S4000 发布路径在 B=1 时的结果。替换首尾两侧的内核可以建立新的共同参照，须单独证明它与指定单行逐位等价。设备图已在两模型上区分单行 GEMV 与四行 GEMM 的派发。[原作者的实现与定义](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) · [设备节点与原生见证](experiments/207-elastic-core-slots/review.md)
 
 ### 到达前的前缀补算与缓存淘汰

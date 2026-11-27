@@ -1,0 +1,5 @@
+{"kind":"setup","mode":"audit","manifest_sha256":"a3ecfce5a5a6d03c36d3b5a8b71ae6ca33da88b9bf45fefa9fad45dbfb940a31","tokens_sha256":"7da201ef4e813cb468f818d7fca685788b1065750199c1d874fbc939b4620f54","model_revision":"574fa66cb8bf5abdc979642d01cf2b79b16bfab1","bounds_sha256":"71bb5e57a9d8234810b661221cc38a391f5931c70fe86a14aeaf39301947974d","gpu":"MTT S4000","torch":"2.11.0.post1","torch_musa":"2.11.0.post1+b431668","transformers":"4.55.0"}
+{"kind":"restored","sha256":"72787811fffbc86371e2df92c29f29ac3b0ef7c460458e2973f7893e0f0e325e"}
+{"kind":"audit","row":14119,"words":221,"first_logits_sha":"186589fc96cc6f8a7bed2e93084ab6f1e9c0393fc5a6eaa76a37908d0dcb0212","word_match":true,"all_suffix_logits_match":true,"kv_sha":"71713296be584f670beac231ea0a93da7765704a3cc997a85036b8a5f56883dc","all_suffix_kv_match":true}
+{"kind":"audit","row":14123,"words":14,"first_logits_sha":"f4e43c8c17fd0eaf7622cd1fdd64d281340f6efe5d06fa45046f7d0d944d7163","word_match":true,"all_suffix_logits_match":true,"kv_sha":"4d0ecbc1d0f50cf8c73fa97e98afa86f6fa256ea82912178af9846a501e0389f","all_suffix_kv_match":true}
+{"kind":"complete","peak_reserved_bytes":3672113152}

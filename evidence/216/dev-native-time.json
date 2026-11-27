@@ -1,0 +1,21 @@
+{
+  "job": "dev-native",
+  "charge": "semantics",
+  "elapsed_ns": 28498331179,
+  "hard_limit_s": 95,
+  "returncode": 0,
+  "timeout": false,
+  "revision": "14929eb",
+  "command": [
+    "/usr/bin/python",
+    "-u",
+    "scripts/elastic_buffered_ingress.py",
+    "assets/ouro",
+    "evidence/207/trace-prompts.json",
+    "scratch/207-inputs/request-token-ids.json",
+    "evidence/207/ouro-prefill-deadline-bound.json",
+    "evidence/216/dev-native.jsonl",
+    "--mode",
+    "dev"
+  ]
+}

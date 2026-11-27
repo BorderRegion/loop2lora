@@ -1,0 +1,143 @@
+{
+  "parent": "evidence/215/device-time.json",
+  "parent_sha256": "75f1bfc86921e54444945f4f336595796cd7424f5b465b461c9ee74526d2bfc5",
+  "processes": [
+    {
+      "job": "dev",
+      "charge": "semantics",
+      "elapsed_ns": 6772101938,
+      "hard_limit_s": 95,
+      "returncode": 1,
+      "timeout": false,
+      "revision": "15197cc",
+      "command": [
+        "/usr/bin/python",
+        "-u",
+        "scripts/elastic_buffered_ingress.py",
+        "assets/ouro",
+        "evidence/207/trace-prompts.json",
+        "scratch/207-inputs/request-token-ids.json",
+        "evidence/207/ouro-prefill-deadline-bound.json",
+        "evidence/216/dev.jsonl",
+        "--mode",
+        "dev"
+      ],
+      "clock_sha256": "d030f7ecc7709d935e7dd2786033ef7e3998af81c32d93665f2020d1521d7437",
+      "error_sha256": "2a950c9f1dc518fc246df367b4f27f364e25ea0b788e6dc04cbc52c9e9c23412"
+    },
+    {
+      "job": "dev-native",
+      "charge": "semantics",
+      "elapsed_ns": 28498331179,
+      "hard_limit_s": 95,
+      "returncode": 0,
+      "timeout": false,
+      "revision": "14929eb",
+      "command": [
+        "/usr/bin/python",
+        "-u",
+        "scripts/elastic_buffered_ingress.py",
+        "assets/ouro",
+        "evidence/207/trace-prompts.json",
+        "scratch/207-inputs/request-token-ids.json",
+        "evidence/207/ouro-prefill-deadline-bound.json",
+        "evidence/216/dev-native.jsonl",
+        "--mode",
+        "dev"
+      ],
+      "clock_sha256": "7e1308bac1d91cf227e9bc5d76620fb03ec9f7fb210ef4027df6cbe11a7a61f5",
+      "raw_sha256": "253915778c1b021dfed886f8de5b75badc3c40bd9f7464eaba4db5a61158ff0c",
+      "peak_reserved_bytes": 4750049280
+    },
+    {
+      "job": "open",
+      "charge": "trace",
+      "elapsed_ns": 51074806721,
+      "hard_limit_s": 61,
+      "returncode": 0,
+      "timeout": false,
+      "revision": "719ceab",
+      "command": [
+        "/usr/bin/python",
+        "-u",
+        "scripts/elastic_buffered_ingress.py",
+        "assets/ouro",
+        "evidence/207/trace-prompts.json",
+        "scratch/207-inputs/request-token-ids.json",
+        "evidence/207/ouro-prefill-deadline-bound.json",
+        "evidence/216/open.jsonl",
+        "--mode",
+        "open",
+        "--snapshot",
+        "scratch/216/open.pt"
+      ],
+      "clock_sha256": "4a1c30d8895b67dbcf2eca1b9a6c27ec1bbab4efb72d68c7707360e48481b34a",
+      "raw_sha256": "05c76a417795e12a4c6ce4152f439e44bc5b0a3b3e311e270311e54a3feb3d35",
+      "peak_reserved_bytes": 4013948928
+    },
+    {
+      "job": "audit",
+      "charge": "semantics",
+      "elapsed_ns": 49122367863,
+      "hard_limit_s": 95,
+      "returncode": 0,
+      "timeout": false,
+      "revision": "719ceab",
+      "command": [
+        "/usr/bin/python",
+        "-u",
+        "scripts/elastic_buffered_ingress.py",
+        "assets/ouro",
+        "evidence/207/trace-prompts.json",
+        "scratch/207-inputs/request-token-ids.json",
+        "evidence/207/ouro-prefill-deadline-bound.json",
+        "evidence/216/audit.jsonl",
+        "--mode",
+        "audit",
+        "--snapshot",
+        "scratch/216/open.pt",
+        "--snapshot-sha",
+        "72787811fffbc86371e2df92c29f29ac3b0ef7c460458e2973f7893e0f0e325e"
+      ],
+      "clock_sha256": "51509948499faff44bfc5ab611c06d7b1f0cc129b9f0cbd2dde8f5140e5be843",
+      "raw_sha256": "c9c1190675abab95ae0d8eab84fee4e1d335ed7634c3885be2f5dbd6b8fbc461",
+      "peak_reserved_bytes": 3672113152
+    }
+  ],
+  "this_stage_charged_ns": {
+    "semantics": 84392800980,
+    "curves": 0,
+    "concurrency": 0,
+    "trace": 51074806721
+  },
+  "this_stage_ns": 135467607701,
+  "combined_ns": 6642892146321,
+  "total_cap_seconds": 7200,
+  "remaining_sections_ns": {
+    "semantics": 544451179822,
+    "curves": 256554724,
+    "concurrency": 765925854,
+    "trace": 11634193279
+  },
+  "model_safetensors_sha256": "58872a72616c736595b8b7662079c5b12c5a162ec16eae94f21c348dfa9885af",
+  "dataset_revisions": {
+    "Azure LLM Inference Trace": "790921015d50dd6aae7f7e47f39ba0e235ad6b08",
+    "ShareGPT": "192ab2185289094fc556ec8ce5ce1e8e587154ca"
+  },
+  "environment_overrides": {
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "PYTHONPATH": "scratch/ouro-hf:../looped-rope-quant/hf4"
+  },
+  "remote_snapshot": {
+    "path": "scratch/216/open.pt",
+    "bytes": 519977315,
+    "sha256": "72787811fffbc86371e2df92c29f29ac3b0ef7c460458e2973f7893e0f0e325e"
+  },
+  "deployed_sources_sha256": {
+    "scripts/elastic_buffered_ingress.py": "9ece2825500ade51118d8930cea801ffb34a4e152aa7a3fa7b446cd864ec48c9",
+    "scripts/elastic_ingress_credit.py": "2c4bf2dd931dc6acd23a4bb3a4e2099b6f175ab8176be6def7e1100487642193"
+  },
+  "scope": "Whole watchdog wall time including import, warmup, admission clock, state export, exits and the failed import. Only the open process is used for paid service claims."
+}

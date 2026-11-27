@@ -1,0 +1,402 @@
+{
+  "originally_served": [
+    14119
+  ],
+  "old_pass": 1,
+  "now_served": [
+    14119,
+    14123
+  ],
+  "new_pass": 1,
+  "paid_handoff_ns": 3630159477,
+  "queued_at_handoff": 28,
+  "published_during_handoff": 19,
+  "end_to_next_original_start_ns": 360943547,
+  "anchor_words_match_original": true,
+  "original_anchor_ttft_ns": 345508278,
+  "original_anchor_service_to_first_ns": 176132418,
+  "original_anchor_ttl_ns": 23478144984,
+  "both_would_pass_if_only_prefix_ns_at_most": 476776912,
+  "guest_entry_wait_ns": 68909887,
+  "guest_compute_to_first_ns": 832682751,
+  "saving_at_actual_entry_ns": 355905839,
+  "saving_even_at_arrival_ns": 286995952,
+  "later_guest_intervals_all_pass": true,
+  "clients": [
+    {
+      "row": 14119,
+      "count": 221,
+      "first_delay_ns": 347736573,
+      "first_limit_ns": 448170306,
+      "itl_limit_ns": 217572628,
+      "late_itls": [],
+      "passed": true,
+      "ready_gaps": {
+        "min_ns": 107363109,
+        "p50_ns": 108915812.0,
+        "p95_ns": 110277970,
+        "max_ns": 3739936626
+      },
+      "delivered_gaps": {
+        "min_ns": 417,
+        "p50_ns": 109665978.5,
+        "p95_ns": 190450708,
+        "max_ns": 191545921
+      },
+      "queue_delay": {
+        "min_ns": 211953,
+        "p50_ns": 3484234797,
+        "p95_ns": 4339600623,
+        "max_ns": 5238668832
+      },
+      "maximum_ready_minus_delivered": 33,
+      "words_deferred_by_more_than_one_itl": 216,
+      "earliest_itl_schedule": {
+        "first_within_ttft": true,
+        "first_can_be_immediate": true,
+        "delay": {
+          "min_ns": 0,
+          "p50_ns": 0,
+          "p95_ns": 2325977336,
+          "max_ns": 3522363998
+        },
+        "number_necessarily_held": 33,
+        "least_ready_stock": 17
+      },
+      "elapsed_to_last_ns": 27956629103
+    },
+    {
+      "row": 14123,
+      "count": 14,
+      "first_delay_ns": 901592638,
+      "first_limit_ns": 545686799,
+      "itl_limit_ns": 261649317,
+      "late_itls": [],
+      "passed": false,
+      "ready_gaps": {
+        "min_ns": 212722977,
+        "p50_ns": 214116523,
+        "p95_ns": 226073905,
+        "max_ns": 226073905
+      },
+      "delivered_gaps": {
+        "min_ns": 212722977,
+        "p50_ns": 214116523,
+        "p95_ns": 226073905,
+        "max_ns": 226073905
+      },
+      "queue_delay": {
+        "min_ns": 0,
+        "p50_ns": 0.0,
+        "p95_ns": 0,
+        "max_ns": 0
+      },
+      "maximum_ready_minus_delivered": 0,
+      "words_deferred_by_more_than_one_itl": 0,
+      "earliest_itl_schedule": {
+        "first_within_ttft": false,
+        "first_can_be_immediate": true,
+        "delay": {
+          "min_ns": 0,
+          "p50_ns": 0.0,
+          "p95_ns": 0,
+          "max_ns": 0
+        },
+        "number_necessarily_held": 0,
+        "least_ready_stock": 0
+      },
+      "elapsed_to_last_ns": 3698440539
+    }
+  ],
+  "sampling_history": {
+    "matched_row": 16116,
+    "depth": 4,
+    "first_sampling": {
+      "min_ns": 668388639,
+      "p50_ns": 673827290,
+      "p95_ns": 675976051,
+      "max_ns": 675976051
+    },
+    "previously_sampled": {
+      "min_ns": 225373506,
+      "p50_ns": 225647590.0,
+      "p95_ns": 225921674,
+      "max_ns": 225921674
+    },
+    "observed_delta_ns_range": [
+      442466965,
+      450602545
+    ],
+    "controls": [
+      {
+        "file": "evidence/210/hold-b2.jsonl",
+        "sha256": "3b0c9100bbd303fcef613ba09d667f32034e328691e2e06749808fbf6797ff0a",
+        "prior_target_sampling_requests": [
+          14099
+        ],
+        "prefill_ns": 225921674
+      },
+      {
+        "file": "evidence/211/two-clients.jsonl",
+        "sha256": "bef69eb04dd7c4dc4cf764b978264455b6e94040a6731aee3fd5446b81b7ad1c",
+        "prior_target_sampling_requests": [
+          14099
+        ],
+        "prefill_ns": 225373506
+      },
+      {
+        "file": "evidence/212/hold3-service.jsonl",
+        "sha256": "a664fe5f88447c0ff583db65b1cc29364d3268f872d8673ee22ce2682c5b8d21",
+        "prior_target_sampling_requests": [],
+        "prefill_ns": 673827290
+      },
+      {
+        "file": "evidence/213/hold3-service.jsonl",
+        "sha256": "0b79907eaf59f5a35b20196a2d00e609d6883da966e991c6d4d29866f1ed6599",
+        "prior_target_sampling_requests": [],
+        "prefill_ns": 668388639
+      },
+      {
+        "file": "evidence/213/hold3-priced-tail.jsonl",
+        "sha256": "7411930c9e3c15fe9edd411c7e25f123ffd0a587a9d34998b16b54151ea3d756",
+        "prior_target_sampling_requests": [],
+        "prefill_ns": 675976051
+      }
+    ],
+    "ordinary_warm_depth8_sampling_same_bin": [
+      {
+        "row": 14111,
+        "length": 223,
+        "service_to_first_ns": 354864070
+      },
+      {
+        "row": 14131,
+        "length": 386,
+        "service_to_first_ns": 437779933
+      },
+      {
+        "row": 14143,
+        "length": 371,
+        "service_to_first_ns": 427646899
+      }
+    ],
+    "scope": "Identical row 16116, seed, first eight words and seven logit/KV hashes; independent process histories. No warmed measurement of guest 14123."
+  },
+  "fixed_dispatch_unlimited_pacing": [
+    {
+      "file": "evidence/207/ouro-cdb-hold2.jsonl",
+      "sha256": "66c09fb31df819b351633532ed9c14b22ae3c284bb2a687030e39a37a09c1195",
+      "offered": 48,
+      "served": 3,
+      "paid": 0,
+      "upper": 0,
+      "clients": [
+        {
+          "row": 14102,
+          "paid": false,
+          "unlimited_buffer": false,
+          "largest_absolute_deadline_deficit_ns": 5464760721
+        },
+        {
+          "row": 14100,
+          "paid": false,
+          "unlimited_buffer": false,
+          "largest_absolute_deadline_deficit_ns": 5815564695
+        },
+        {
+          "row": 14099,
+          "paid": false,
+          "unlimited_buffer": false,
+          "largest_absolute_deadline_deficit_ns": 12393819960
+        }
+      ]
+    },
+    {
+      "file": "evidence/207/ouro-cdb-hold3.jsonl",
+      "sha256": "245ee68bf917c06a856eab65b3b5da4dcc5fba2c5cff69dc37d2740f4ed9ae12",
+      "offered": 48,
+      "served": 3,
+      "paid": 0,
+      "upper": 0,
+      "clients": [
+        {
+          "row": 16108,
+          "paid": false,
+          "unlimited_buffer": false,
+          "largest_absolute_deadline_deficit_ns": 33133572135
+        },
+        {
+          "row": 16121,
+          "paid": false,
+          "unlimited_buffer": false,
+          "largest_absolute_deadline_deficit_ns": 32573002034
+        },
+        {
+          "row": 16150,
+          "paid": false,
+          "unlimited_buffer": false,
+          "largest_absolute_deadline_deficit_ns": 36533644790
+        }
+      ]
+    },
+    {
+      "file": "evidence/207/ouro-layered-cdb-hold2.jsonl",
+      "sha256": "a40aa917a6fc7bce74c2981a09f708b8e8442a01475bb22b5577bb5fcbd1eb80",
+      "offered": 48,
+      "served": 3,
+      "paid": 0,
+      "upper": 0,
+      "clients": [
+        {
+          "row": 14100,
+          "paid": false,
+          "unlimited_buffer": false,
+          "largest_absolute_deadline_deficit_ns": 4490178206
+        },
+        {
+          "row": 14123,
+          "paid": false,
+          "unlimited_buffer": false,
+          "largest_absolute_deadline_deficit_ns": 13753258017
+        },
+        {
+          "row": 14099,
+          "paid": false,
+          "unlimited_buffer": false,
+          "largest_absolute_deadline_deficit_ns": 8521851182
+        }
+      ]
+    },
+    {
+      "file": "evidence/207/ouro-uniform-open-hold2.jsonl",
+      "sha256": "e11ab383007ef48e1b2be49a143ad293feaf9d09cbda2a7cb619d4aac36e6c14",
+      "offered": 48,
+      "served": 3,
+      "paid": 0,
+      "upper": 0,
+      "clients": [
+        {
+          "row": 14102,
+          "paid": false,
+          "unlimited_buffer": false,
+          "largest_absolute_deadline_deficit_ns": 5206975451
+        },
+        {
+          "row": 14100,
+          "paid": false,
+          "unlimited_buffer": false,
+          "largest_absolute_deadline_deficit_ns": 5780180476
+        },
+        {
+          "row": 14099,
+          "paid": false,
+          "unlimited_buffer": false,
+          "largest_absolute_deadline_deficit_ns": 14526571172
+        }
+      ]
+    },
+    {
+      "file": "evidence/207/ouro-margin-open-hold2.jsonl",
+      "sha256": "d26409eb7355c079182c3aceddbd9167ddf3d24f785b7fd68981c4dd4dfd6c3d",
+      "offered": 48,
+      "served": 3,
+      "paid": 0,
+      "upper": 0,
+      "clients": [
+        {
+          "row": 14102,
+          "paid": false,
+          "unlimited_buffer": false,
+          "largest_absolute_deadline_deficit_ns": 1589492823
+        },
+        {
+          "row": 14100,
+          "paid": false,
+          "unlimited_buffer": false,
+          "largest_absolute_deadline_deficit_ns": 5095246644
+        },
+        {
+          "row": 14099,
+          "paid": false,
+          "unlimited_buffer": false,
+          "largest_absolute_deadline_deficit_ns": 13907898749
+        }
+      ]
+    },
+    {
+      "file": "evidence/207/ouro-edf-stretch2.jsonl",
+      "sha256": "b9d5be7e07b8b3a6d8d19761db63284742b28bd92e663f38238887768b5be35b",
+      "offered": 48,
+      "served": 10,
+      "paid": 9,
+      "upper": 9,
+      "clients": [
+        {
+          "row": 14099,
+          "paid": false,
+          "unlimited_buffer": false,
+          "largest_absolute_deadline_deficit_ns": 395069874
+        },
+        {
+          "row": 14100,
+          "paid": true,
+          "unlimited_buffer": true,
+          "largest_absolute_deadline_deficit_ns": 0
+        },
+        {
+          "row": 14102,
+          "paid": true,
+          "unlimited_buffer": true,
+          "largest_absolute_deadline_deficit_ns": 0
+        },
+        {
+          "row": 14105,
+          "paid": true,
+          "unlimited_buffer": true,
+          "largest_absolute_deadline_deficit_ns": 0
+        },
+        {
+          "row": 14108,
+          "paid": true,
+          "unlimited_buffer": true,
+          "largest_absolute_deadline_deficit_ns": 0
+        },
+        {
+          "row": 14111,
+          "paid": true,
+          "unlimited_buffer": true,
+          "largest_absolute_deadline_deficit_ns": 0
+        },
+        {
+          "row": 14119,
+          "paid": true,
+          "unlimited_buffer": true,
+          "largest_absolute_deadline_deficit_ns": 0
+        },
+        {
+          "row": 14131,
+          "paid": true,
+          "unlimited_buffer": true,
+          "largest_absolute_deadline_deficit_ns": 0
+        },
+        {
+          "row": 14138,
+          "paid": true,
+          "unlimited_buffer": true,
+          "largest_absolute_deadline_deficit_ns": 0
+        },
+        {
+          "row": 14143,
+          "paid": true,
+          "unlimited_buffer": true,
+          "largest_absolute_deadline_deficit_ns": 0
+        }
+      ]
+    }
+  ],
+  "sources": {
+    "evidence/216/open.jsonl": "05c76a417795e12a4c6ce4152f439e44bc5b0a3b3e311e270311e54a3feb3d35",
+    "evidence/216/audit.jsonl": "c9c1190675abab95ae0d8eab84fee4e1d335ed7634c3885be2f5dbd6b8fbc461",
+    "evidence/207/ouro-edf-stretch2.jsonl": "b9d5be7e07b8b3a6d8d19761db63284742b28bd92e663f38238887768b5be35b"
+  }
+}

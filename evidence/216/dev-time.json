@@ -1,0 +1,21 @@
+{
+  "job": "dev",
+  "charge": "semantics",
+  "elapsed_ns": 6772101938,
+  "hard_limit_s": 95,
+  "returncode": 1,
+  "timeout": false,
+  "revision": "15197cc",
+  "command": [
+    "/usr/bin/python",
+    "-u",
+    "scripts/elastic_buffered_ingress.py",
+    "assets/ouro",
+    "evidence/207/trace-prompts.json",
+    "scratch/207-inputs/request-token-ids.json",
+    "evidence/207/ouro-prefill-deadline-bound.json",
+    "evidence/216/dev.jsonl",
+    "--mode",
+    "dev"
+  ]
+}

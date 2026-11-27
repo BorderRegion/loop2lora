@@ -1,0 +1,23 @@
+{
+  "job": "open",
+  "charge": "trace",
+  "elapsed_ns": 51074806721,
+  "hard_limit_s": 61,
+  "returncode": 0,
+  "timeout": false,
+  "revision": "719ceab",
+  "command": [
+    "/usr/bin/python",
+    "-u",
+    "scripts/elastic_buffered_ingress.py",
+    "assets/ouro",
+    "evidence/207/trace-prompts.json",
+    "scratch/207-inputs/request-token-ids.json",
+    "evidence/207/ouro-prefill-deadline-bound.json",
+    "evidence/216/open.jsonl",
+    "--mode",
+    "open",
+    "--snapshot",
+    "scratch/216/open.pt"
+  ]
+}
