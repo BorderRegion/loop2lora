@@ -56,6 +56,10 @@ E216 进一步核对普通服务可以交付已经算好的词，并在此期间
 
 E217 于 11 月 28 日重查了 PackLoop 的开放到达设计。图 7 使用自然生成到终止的混合任务，给出各到达率的逐词时间和端到端延迟。图 8 用低、高、低三个负载阶段观察攒行。D-Cut 已根据草稿及其前缀的通过概率分配整批验证预算。E217 采用更窄的可判问题，在固定原生目标和单个真实到达段，分别允许候选在进 Core 前已知、或必须等实际浅轮读出，再求所有词均守限的请求人数。给普通比较臂相同的准入、缓冲和期限信息后，双位置时只看期限已经到达该窗口的浅轮人数上界。对其他引擎或真实线上负载仍需同后端实测，当前没有系统新颖性或实速结论。[PackLoop 图 7、8 与附录 E](https://arxiv.org/html/2611.30205) · [D-Cut §3](https://arxiv.org/html/2607.14647) · [E217](experiments/217-arrival-frontiers/review.md)
 
+**同一草稿器能给调度留下多少收益。** PackLoop 附录 E 表 8 已让 PackLoop 和 LoopSkim 型调度共用一个 1680 万参数草稿头。作者在 Ouro-1.4B 上报告，跨各自 11 个负载点，PackLoop 相对逐点择优的 LoopSkim 型调度，速度比中位数在 RTX 3090、4090 上分别为 1.00、1.01。3090 读量较大的子组仍有 1.05–1.18 倍，负载组成会改变判断。LoopFill 图 5 的另一组数字（单请求快 19.5%、16 请求吞吐降 43%）比较的是同一方法把每请求草稿预算从 16 调到 64。E207 的 1.5 倍交叉另以同一后端的 CDB 和已调静态波前作对照。新的 LoRA 或其他轻量草稿器应同时交给两种调度，并给出保留负载上的实际到达和交付时钟。[PackLoop 附录 E 表 8](https://arxiv.org/html/2611.30205) · [LoopSkim](https://arxiv.org/abs/2611.19896) · [LoopFill 图 5](https://arxiv.org/html/2611.19649)
+
+草稿的可用时刻也有直接对照。SuffixDecoding 从既有序列检索后缀，Token Recycling 保存模型已算出的后继候选，RECAP 将当前请求内的多词键与跨请求的单词键结合，实测对象为贪心生成的视觉语言模型。对于 E218，同一请求里的历史后继、已经付过的终端预测、需要额外投影的预填隐态，是三种成本不同的来源。比较时记录第一次可查时刻、每次读出与建表的费用，以及使用该输入的原生验证行。[SuffixDecoding](https://arxiv.org/abs/2411.04975) · [Token Recycling](https://aclanthology.org/2025.acl-long.338/) · [RECAP](https://arxiv.org/abs/2611.05894) · [E218 来源定义](experiments/218-entry-sources/protocol.md)
+
 ### 到达前的前缀补算与缓存淘汰
 
 HCache 已使用中间隐藏态恢复 KV 并调度计算和传输。ShadowPrefill 已在代理应用的逐步模型路由中提前填充下一个模型，用空闲计算减轻切换时的冷预填。PPD 已将首次长预填与有历史的后续轮预填分开，Fairway 则随负载在前缀复用和队龄之间取舍。E208 给普通对照每个浅块的完整循环边界，也给积极对照提前补深的权利。可归因于共享循环权重的额外收益，须超过这些普通能力。[HCache](https://arxiv.org/abs/2410.05004) · [ShadowPrefill](https://arxiv.org/abs/2611.13176) · [PPD](https://arxiv.org/abs/2603.13358) · [Fairway](https://arxiv.org/abs/2611.02082)
