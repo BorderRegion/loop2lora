@@ -97,7 +97,8 @@ class PackedRequest:
         return rejected, dropped
 
 
-def execute_tick(model, source, store, programs, tasks, policy, layout, slots, fixed, epoch):
+def execute_tick(model, source, store, programs, tasks, policy, layout, slots, fixed, epoch,
+                 *, bucket_factory=OuroBucket, max_physical_width=16):
     if not tasks:
         raise ValueError("live hypothesis has no executable cell")
     for lane, visit, index, cell in tasks:
@@ -106,12 +107,12 @@ def execute_tick(model, source, store, programs, tasks, policy, layout, slots, f
         if cell.hidden is None:
             raise ValueError("uninitialized hidden state in a deep backlog")
     widths = []
-    for begin in range(0, len(tasks), 16):
-        chunk = tasks[begin:begin+16]
+    for begin in range(0, len(tasks), max_physical_width):
+        chunk = tasks[begin:begin+max_physical_width]
         width = len(chunk)
         widths.append(width)
         if width not in programs:
-            programs[width] = OuroBucket(model,source,store,width)
+            programs[width] = bucket_factory(model,source,store,width)
         jobs = [(lane.slot,visit,len(lane.ids)+i,cell.hidden) for lane,visit,i,cell in chunk]
         hidden = programs[width].run(jobs,attention_layout=layout)
         for (lane,visit,i,cell),state in zip(chunk,hidden,strict=True):
@@ -151,7 +152,8 @@ def execute_tick(model, source, store, programs, tasks, policy, layout, slots, f
                 readouts=decisions,discarded_visits=dropped,shallow_margins=margins)
 
 
-def run_arm(model, source, store, programs, cohort, stops, policy, layout, emit, *, prices=None):
+def run_arm(model, source, store, programs, cohort, stops, policy, layout, emit, *, prices=None,
+            pack_plan=None, bucket_factory=OuroBucket, max_physical_width=16):
     lanes = [PackedRequest(slot, ids, info, store.depth, stops) for slot,(ids,info) in enumerate(cohort)]
     for lane in lanes:
         poison_tail(store,lane.slot,len(lane.ids))
@@ -164,8 +166,13 @@ def run_arm(model, source, store, programs, cohort, stops, policy, layout, emit,
         raise ValueError("missing physical price menu")
     while active := [lane for lane in lanes if not lane.done()]:
         slots = None
+        if pack_plan is not None:
+            pass_start = perf_counter_ns()
         fixed = policy=="static" or (policy=="binary2" and len(active)<=2)
-        if allocator is not None:
+        if pack_plan is not None:
+            tasks, issued, view = pack_plan.choose(active)
+            first_deep, admit = sum(view["backlog"]), view["admit"]
+        elif allocator is not None:
             tasks,slots = allocator.choose(active,perf_counter_ns()-start,Cell)
             issued = slots["starts"]
             first_deep = sum(lane.backlog(1) for lane in active)
@@ -188,7 +195,13 @@ def run_arm(model, source, store, programs, cohort, stops, policy, layout, emit,
                         continue
                     end = lane.front[visit] + min(8, lane.backlog(visit))
                     tasks.extend((lane, visit, i, lane.cells[i]) for i in range(lane.front[visit],end))
-        tick = execute_tick(model,source,store,programs,tasks,policy,layout,slots,fixed,start)
+        tick = execute_tick(model,source,store,programs,tasks,policy,layout,slots,fixed,start,
+                            bucket_factory=bucket_factory,max_physical_width=max_physical_width)
+        if pack_plan is not None:
+            # Screening each advanced live row materializes its sampled/greedy word on the host.
+            duration = perf_counter_ns()-pass_start
+            tick["pass_ns"], tick["eoq"] = duration, view
+            pack_plan.observe(tick,len(active),duration)
         readouts += len(tick["readouts"])
         tick.update(starts=issued,first_deep_backlog=first_deep,first_deep_admitted=admit)
         if slots is not None:

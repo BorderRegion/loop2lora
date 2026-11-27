@@ -77,7 +77,7 @@ class OuroBucket:
         self.model, self.source, self.bank = model, source, bank
         self.width, self.max_attention_graphs = width, max_attention_graphs
         self.attention_layout=attention_layout
-        if attention_layout not in ("native","batched","shared_gather","causal_block"):
+        if attention_layout not in ("native","batched","shared_gather","causal_block","width_groups","separate_groups"):
             raise ValueError("unknown attention layout")
         tr, cfg = model.model, model.config
         if cfg._attn_implementation != "eager" or any(layer.attention_type!="full_attention" for layer in tr.layers):
@@ -179,6 +179,10 @@ class OuroBucket:
         rope = [self.model.model.rotary_emb(self.hidden[i:i+1],ends[i:i+1,None]) for i in range(self.width)]
         masks = [self.hidden.new_zeros(1,1,1,l) for l in lengths]
         block_masks = {}
+        plans = None
+        if layout in ("width_groups", "separate_groups"):
+            from elastic_eoq_read import make_plans, read_rows
+            plans = make_plans(groups, lengths, self.hidden, layout == "width_groups")
         if layout == "causal_block":
             for group, span in zip(groups,spans):
                 if len(group)>1:
@@ -198,6 +202,11 @@ class OuroBucket:
             dest = (base+ends)[:actual]
             bank.keys.index_copy_(0,dest,torch.cat(keys[:actual]))
             bank.values.index_copy_(0,dest,torch.cat(values[:actual]))
+            if plans is not None:
+                out = read_rows(self.source.eager_attention_forward, module, plans, queries,
+                                bank.keys, bank.values, base)
+                torch.cat(out, out=self.context)
+                return
             indices = base.index_select(0,owners) + columns
             histories = [x.index_select(0,indices).split(spans) for x in (bank.keys,bank.values)]
             outputs = [None]*self.width
@@ -234,7 +243,7 @@ class OuroBucket:
         filled = [*jobs, *([jobs[0]]*(self.width-len(jobs)))]
         lengths = [p+1 for _,_,p,_ in filled]
         layout = self.attention_layout if attention_layout is None else attention_layout
-        if layout in ("shared_gather","causal_block"):
+        if layout in ("shared_gather","causal_block","width_groups","separate_groups"):
             groups = history_groups(jobs,self.width)
         elif layout in ("native","batched"):
             groups = tuple((i,) for i in range(self.width))
