@@ -4,6 +4,8 @@
 
 | 工作 | 已覆盖的机制及本实验的对照 |
 |---|---|
+| [AggreVaTe](https://arxiv.org/abs/1406.5979) · [OPT-Tree](https://aclanthology.org/2025.tacl-1.8/) | 从专家后续代价学习动作、最大化单步接受长度建立草稿树均已有。E162 固定冻结模型的因果候选、原生验证轨迹及跨块准备费用，给实际到达的改选次数定价，得到按动作对后续扫描贡献训练时必须越过的门槛。 |
+| [目标导向非线性降阶](https://www.sciencedirect.com/science/article/pii/S0045782521005375) · [Koopman 不变观测子空间](https://doi.org/10.1371/journal.pone.0150171) · [Ho–Kalman 实现](https://ntrs.nasa.gov/citations/19670049337) | 先选输出、再找能在时间演化下自洽的少量观测，是有明确前提的降阶方法。将目标设为冻结模型的有限轮候选分差，需要检验读数可及性、跨轮闭合以及被跳过的历史写入。固定候选内的排序只由输出行之差决定，这个恒等式本身不能充当训练或系统贡献。 |
 | [Token Recycling](https://aclanthology.org/2025.acl-long.338/) · [RECAP](https://arxiv.org/abs/2611.05894) · [Tuned Lens](https://arxiv.org/abs/2303.08112) · [Understanding Target Probability Reuse](https://arxiv.org/abs/2610.29210) | 按既有目标分布提议后继、按上下文检索旧候选、从中间隐态预测输出，以及按当前语境分布重排草稿首层均已有。E161 测量循环之前按父词真实 Prelude 收窄进入 Core 的行，并用同一名单的实际付费组数区分排序方向与强度。 |
 | [Speculative Speculative Decoding](https://arxiv.org/abs/2603.03251) · [SwiftSpec](https://arxiv.org/abs/2506.11309) · [Late Entry](https://arxiv.org/html/2611.24576v1) | 预判草稿验证的终止位置与纠正词、为不同结果准备下一份草稿、树与流水重叠都已有。E160 用同一循环 Core 可延续的真前四轮作为预付内容，对真实八轮自由生成轨迹逐块计价。有限组数天花板来自预定的块内后缀猜测。 |
 | [CALM](https://arxiv.org/abs/2207.07061) · [Late Entry 的 Wake verification](https://arxiv.org/html/2611.24576v1) | 逐词从置信度选择更多计算及按真实晚轮结果回退均已有。E159 在相同的可补齐原生历史下按一、三、四次补算和二次输出的真实矩阵价求逐词最优预算，检验先前词已有的深浅分歧是否给当前恢复决策提供额外收益。 |
