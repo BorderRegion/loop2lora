@@ -37,6 +37,12 @@
 
 批量归约的确定性也有直接先例。Thinking Machines Lab 对矩阵乘、归一化及 attention 实现了不随批宽改变输出的内核。E207 的数值参照另有一个约束，必须复现指定版本 S4000 发布路径在 B=1 时的结果。替换首尾两侧的内核可以建立新的共同参照，须单独证明它与指定单行逐位等价。设备图已在两模型上区分单行 GEMV 与四行 GEMM 的派发。[原作者的实现与定义](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) · [设备节点与原生见证](experiments/207-elastic-core-slots/review.md)
 
+### 到达前的前缀补算与缓存淘汰
+
+HCache 已使用中间隐藏态恢复 KV 并调度计算和传输。ShadowPrefill 已在代理应用的逐步模型路由中提前填充下一个模型，用空闲计算减轻切换时的冷预填。PPD 已将首次长预填与有历史的后续轮预填分开，Fairway 则随负载在前缀复用和队龄之间取舍。E208 给普通对照每个浅块的完整循环边界，也给积极对照提前补深的权利。可归因于共享循环权重的额外收益，须超过这些普通能力。[HCache](https://arxiv.org/abs/2410.05004) · [ShadowPrefill](https://arxiv.org/abs/2611.13176) · [PPD](https://arxiv.org/abs/2603.13358) · [Fairway](https://arxiv.org/abs/2611.02082)
+
+生产前缀缓存已有 LRU、频次、先知最优、随容量改变淘汰粒度及按注意力位置计价等系统比较。E208 的普通臂可以单独保留浅、深份额并按过去频次选择，先知还可将整份深 KV 按浅份额免费供给。两条 Mooncake 轨迹属于作者的 512 词块发布版。其他作者另有 16 词块、记录到达与完成的轨迹，可用于核对粗块内不可见的机会。[生产缓存研究](https://arxiv.org/abs/2609.28870) · [Mooncake 数据说明](https://github.com/kvcache-ai/Mooncake/blob/da2d74d84b67acff423d0633115fa7b3d051e8d8/FAST25-release/README.md) · [PrefixSim 数据卡](https://huggingface.co/datasets/harvardMadsys/2026_prefixcache) · [E208 复盘](experiments/208-prefix-depth-promotion/review.md)
+
 ## 第一阶段查重记录　E001–E206
 
 2026-11-27 补查多保真模型管理、对比解码、循环内对比和词表树。部署比较采用相同冻结模型、因果历史和同质量下的原生低位推理。

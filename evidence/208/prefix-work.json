@@ -1,0 +1,315 @@
+{
+  "revision": "da2d74d84b67acff423d0633115fa7b3d051e8d8",
+  "sources": {
+    "conversation": "b8cbb061a85206d729d91cdc2981f43c9e0d99209dce588d3af5f7934408b9df",
+    "toolagent": "48a2db1a13d3bc05e6330140c64f604ba366df20d3c9e128b5c35a01c1fa5f71"
+  },
+  "geometry_sha256": "f3841cebf08b7e9638d7ac22676c9245511ae21709211caa73ef65d73a1ef613",
+  "bytes_per_named_block": {
+    "4": 404750336,
+    "8": 805306368
+  },
+  "panels": [
+    {
+      "trace": "conversation",
+      "scope": "capacity4096",
+      "offered": 12031,
+      "included": 3873,
+      "distinct_clocks": 1132,
+      "span_ms": 3536999,
+      "finite": {
+        "cap_bytes": 8589934592,
+        "requests": 3873,
+        "visits": {
+          "lazy_foreground": 26463092,
+          "promotable_same_or_earlier_clock": 14336,
+          "promotable_strictly_earlier_clock": 14336,
+          "deep_offers_with_past_promotion": 4,
+          "deep_offers": 1917,
+          "no_boundary_recompute": 26477428,
+          "eager_foreground": 26489716,
+          "eager_early_work": 6549504,
+          "eager_all_work": 33039220
+        },
+        "strict_lead_work_ceiling": 1.000542029273513,
+        "waive_even_same_clock": 1.000542029273513,
+        "lead_ms_by_block": {
+          "1s_to_10s": 6,
+          "10s_or_more": 1
+        },
+        "lazy_peak_bytes": 8495562752,
+        "eager_peak_bytes": 8053063680,
+        "lazy_evictions": 6372,
+        "eager_evictions": 6387
+      },
+      "unlimited": {
+        "cap_bytes": null,
+        "requests": 3873,
+        "visits": {
+          "lazy_foreground": 20753268,
+          "promotable_same_or_earlier_clock": 849920,
+          "promotable_strictly_earlier_clock": 849920,
+          "deep_offers_with_past_promotion": 228,
+          "deep_offers": 1917,
+          "no_boundary_recompute": 21603188,
+          "eager_foreground": 19903348,
+          "eager_early_work": 4444160,
+          "eager_all_work": 24347508
+        },
+        "strict_lead_work_ceiling": 1.0427023634415677,
+        "waive_even_same_clock": 1.0427023634415677,
+        "lead_ms_by_block": {
+          "1s_to_10s": 3,
+          "10s_or_more": 412
+        },
+        "lazy_peak_bytes": 2739708887040,
+        "eager_peak_bytes": 3442684723200,
+        "lazy_evictions": 0,
+        "eager_evictions": 0
+      },
+      "unlimited_anonymous_bounds": {
+        "unpublished_block_tails": {
+          "optimistic_unavoidable": 10509400,
+          "optimistic_removable": 3747016,
+          "upper": 1.3565394789426608
+        },
+        "also_unpublished_outputs": {
+          "optimistic_unavoidable": 2732136,
+          "optimistic_removable": 6084388,
+          "upper": 3.22697113174454
+        }
+      }
+    },
+    {
+      "trace": "conversation",
+      "scope": "full_trace",
+      "offered": 12031,
+      "included": 12031,
+      "distinct_clocks": 1180,
+      "span_ms": 3536999,
+      "finite": {
+        "cap_bytes": 8589934592,
+        "requests": 12031,
+        "visits": {
+          "lazy_foreground": 829139880,
+          "promotable_same_or_earlier_clock": 2048,
+          "promotable_strictly_earlier_clock": 0,
+          "deep_offers_with_past_promotion": 0,
+          "deep_offers": 5974,
+          "no_boundary_recompute": 829141928,
+          "eager_foreground": 829137832,
+          "eager_early_work": 273438720,
+          "eager_all_work": 1102576552
+        },
+        "strict_lead_work_ceiling": 1.0,
+        "waive_even_same_clock": 1.0000024700356454,
+        "lead_ms_by_block": {
+          "same": 1
+        },
+        "lazy_peak_bytes": 8495562752,
+        "eager_peak_bytes": 8053063680,
+        "lazy_evictions": 264451,
+        "eager_evictions": 264451
+      },
+      "unlimited": {
+        "cap_bytes": null,
+        "requests": 12031,
+        "visits": {
+          "lazy_foreground": 569869224,
+          "promotable_same_or_earlier_clock": 27031552,
+          "promotable_strictly_earlier_clock": 27029504,
+          "deep_offers_with_past_promotion": 1029,
+          "deep_offers": 5974,
+          "no_boundary_recompute": 596900776,
+          "eager_foreground": 542837672,
+          "eager_early_work": 176508928,
+          "eager_all_work": 719346600
+        },
+        "strict_lead_work_ceiling": 1.0497927896654282,
+        "waive_even_same_clock": 1.0497967502889152,
+        "lead_ms_by_block": {
+          "same": 1,
+          "10s_or_more": 13129,
+          "1s_to_10s": 69
+        },
+        "lazy_peak_bytes": 108390669877248,
+        "eager_peak_bytes": 137626052984832,
+        "lazy_evictions": 0,
+        "eager_evictions": 0
+      },
+      "unlimited_anonymous_bounds": {
+        "unpublished_block_tails": {
+          "optimistic_unavoidable": 512984212,
+          "optimistic_removable": 35631816,
+          "upper": 1.0694598686791554
+        },
+        "also_unpublished_outputs": {
+          "optimistic_unavoidable": 467499540,
+          "optimistic_removable": 47595728,
+          "upper": 1.1018091440261095
+        }
+      }
+    },
+    {
+      "trace": "toolagent",
+      "scope": "capacity4096",
+      "offered": 23608,
+      "included": 6703,
+      "distinct_clocks": 1175,
+      "span_ms": 3536999,
+      "finite": {
+        "cap_bytes": 8589934592,
+        "requests": 6703,
+        "visits": {
+          "lazy_foreground": 40020816,
+          "promotable_same_or_earlier_clock": 811008,
+          "promotable_strictly_earlier_clock": 374784,
+          "deep_offers_with_past_promotion": 74,
+          "deep_offers": 3387,
+          "no_boundary_recompute": 40831824,
+          "eager_foreground": 41497424,
+          "eager_early_work": 10627072,
+          "eager_all_work": 52124496
+        },
+        "strict_lead_work_ceiling": 1.0094532537329335,
+        "waive_even_same_clock": 1.0206838044195472,
+        "lead_ms_by_block": {
+          "same": 213,
+          "1s_to_10s": 181,
+          "10s_or_more": 2
+        },
+        "lazy_peak_bytes": 8495562752,
+        "eager_peak_bytes": 8053063680,
+        "lazy_evictions": 9701,
+        "eager_evictions": 10446
+      },
+      "unlimited": {
+        "cap_bytes": null,
+        "requests": 6703,
+        "visits": {
+          "lazy_foreground": 30735184,
+          "promotable_same_or_earlier_clock": 813056,
+          "promotable_strictly_earlier_clock": 802816,
+          "deep_offers_with_past_promotion": 229,
+          "deep_offers": 3387,
+          "no_boundary_recompute": 31548240,
+          "eager_foreground": 29922128,
+          "eager_early_work": 6916096,
+          "eager_all_work": 36838224
+        },
+        "strict_lead_work_ceiling": 1.0268209985925605,
+        "waive_even_same_clock": 1.0271723989684156,
+        "lead_ms_by_block": {
+          "same": 5,
+          "10s_or_more": 382,
+          "1s_to_10s": 10
+        },
+        "lazy_peak_bytes": 4221223043072,
+        "eager_peak_bytes": 5414880018432,
+        "lazy_evictions": 0,
+        "eager_evictions": 0
+      },
+      "unlimited_anonymous_bounds": {
+        "unpublished_block_tails": {
+          "optimistic_unavoidable": 11828740,
+          "optimistic_removable": 6682908,
+          "upper": 1.564972093392872
+        },
+        "also_unpublished_outputs": {
+          "optimistic_unavoidable": 4436332,
+          "optimistic_removable": 8726836,
+          "upper": 2.9671287000161395
+        }
+      }
+    },
+    {
+      "trace": "toolagent",
+      "scope": "full_trace",
+      "offered": 23608,
+      "included": 23608,
+      "distinct_clocks": 1180,
+      "span_ms": 3536999,
+      "finite": {
+        "cap_bytes": 8589934592,
+        "requests": 23608,
+        "visits": {
+          "lazy_foreground": 1035711780,
+          "promotable_same_or_earlier_clock": 23613440,
+          "promotable_strictly_earlier_clock": 2093056,
+          "deep_offers_with_past_promotion": 223,
+          "deep_offers": 11786,
+          "no_boundary_recompute": 1059325220,
+          "eager_foreground": 1044409636,
+          "eager_early_work": 345217024,
+          "eager_all_work": 1389626660
+        },
+        "strict_lead_work_ceiling": 1.002024978796727,
+        "waive_even_same_clock": 1.0233311715539422,
+        "lead_ms_by_block": {
+          "same": 10508,
+          "1s_to_10s": 1022
+        },
+        "lazy_peak_bytes": 8499757056,
+        "eager_peak_bytes": 8053063680,
+        "lazy_evictions": 320948,
+        "eager_evictions": 331523
+      },
+      "unlimited": {
+        "cap_bytes": null,
+        "requests": 23608,
+        "visits": {
+          "lazy_foreground": 545041700,
+          "promotable_same_or_earlier_clock": 24745984,
+          "promotable_strictly_earlier_clock": 24735744,
+          "deep_offers_with_past_promotion": 1067,
+          "deep_offers": 11786,
+          "no_boundary_recompute": 569787684,
+          "eager_foreground": 520295716,
+          "eager_early_work": 166662144,
+          "eager_all_work": 686957860
+        },
+        "strict_lead_work_ceiling": 1.0475407665715823,
+        "waive_even_same_clock": 1.0475613833422377,
+        "lead_ms_by_block": {
+          "same": 5,
+          "10s_or_more": 12060,
+          "1s_to_10s": 18
+        },
+        "lazy_peak_bytes": 101078798434304,
+        "eager_peak_bytes": 128835328671744,
+        "lazy_evictions": 0,
+        "eager_evictions": 0
+      },
+      "unlimited_anonymous_bounds": {
+        "unpublished_block_tails": {
+          "optimistic_unavoidable": 465214868,
+          "optimistic_removable": 41927948,
+          "upper": 1.0901259845375364
+        },
+        "also_unpublished_outputs": {
+          "optimistic_unavoidable": 423140680,
+          "optimistic_removable": 51582644,
+          "upper": 1.121904242343232
+        }
+      }
+    }
+  ],
+  "witness_columns": [
+    "trace",
+    "source_row",
+    "arrival_ms",
+    "input",
+    "output",
+    "depth",
+    "lazy_shallow_hit_blocks",
+    "lazy_deep_hit_blocks",
+    "promotion_blocks",
+    "earlier_clock_promotion_blocks",
+    "lazy_foreground",
+    "eager_shallow_hits",
+    "eager_deep_hits",
+    "eager_foreground",
+    "eager_extra"
+  ],
+  "witness_sha256": "05c17f0818949f2aa7848d46e901e5fd571c9eeab514b0a39b89646dc521ca29"
+}

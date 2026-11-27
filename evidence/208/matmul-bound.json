@@ -1,0 +1,120 @@
+{
+  "source_sha256": "dc9128b8200ef002a3762ad66830d09b9b4a8446ceb564338f56a511fffcad0a",
+  "pricing": {
+    "name": "dense_projections_and_causal_QK_AV",
+    "config_sha256": "ce9cc13da41591b8b4deca053d7dfee06424c0228628ee862ea86d725bc163f3",
+    "linear_term": 12544,
+    "flops_per_unit": 196608
+  },
+  "interval_weight_unit": 1024,
+  "capacity_bytes": 8589934592,
+  "plane_bytes": 402653184,
+  "slots": 21,
+  "panels": [
+    {
+      "trace": "conversation",
+      "same_timestamp_grouped": false,
+      "ticks": 3873,
+      "requests": 3873,
+      "work": {
+        "cold": 521214655556,
+        "cold_after_same_time_sharing": 521214655556,
+        "online_frequency": 366587702340,
+        "peak_online_planes": 21,
+        "ordinary_sequential_lru": 368830689348,
+        "best_ordinary": 366587702340
+      },
+      "bounds": {
+        "planes": {
+          "optimal_hit_units": 176227973,
+          "work_floor": 340757211204,
+          "ordinary_over_floor": 1.0758032120427707
+        },
+        "free_depth": {
+          "optimal_hit_units": 191140004,
+          "work_floor": 325487291460,
+          "ordinary_over_floor": 1.1262734735222402
+        }
+      }
+    },
+    {
+      "trace": "conversation",
+      "same_timestamp_grouped": true,
+      "ticks": 1132,
+      "requests": 3873,
+      "work": {
+        "cold": 521214655556,
+        "cold_after_same_time_sharing": 424112725060,
+        "online_frequency": 366587702340,
+        "peak_online_planes": 21,
+        "ordinary_sequential_lru": 368830689348,
+        "best_ordinary": 366587702340
+      },
+      "bounds": {
+        "planes": {
+          "optimal_hit_units": 81805340,
+          "work_floor": 340344056900,
+          "ordinary_over_floor": 1.0771091632362804
+        },
+        "free_depth": {
+          "optimal_hit_units": 96677433,
+          "work_floor": 325115033668,
+          "ordinary_over_floor": 1.1275630603854232
+        }
+      }
+    },
+    {
+      "trace": "toolagent",
+      "same_timestamp_grouped": false,
+      "ticks": 6703,
+      "requests": 6703,
+      "work": {
+        "cold": 1336922133532,
+        "cold_after_same_time_sharing": 1336922133532,
+        "online_frequency": 522513626140,
+        "peak_online_planes": 21,
+        "ordinary_sequential_lru": 576301192220,
+        "best_ordinary": 522513626140
+      },
+      "bounds": {
+        "planes": {
+          "optimal_hit_units": 810073070,
+          "work_floor": 507407309852,
+          "ordinary_over_floor": 1.0297715779703809
+        },
+        "free_depth": {
+          "optimal_hit_units": 829717174,
+          "work_floor": 487291747356,
+          "ordinary_over_floor": 1.0722808850654884
+        }
+      }
+    },
+    {
+      "trace": "toolagent",
+      "same_timestamp_grouped": true,
+      "ticks": 1175,
+      "requests": 6703,
+      "work": {
+        "cold": 1336922133532,
+        "cold_after_same_time_sharing": 848068557852,
+        "online_frequency": 522513626140,
+        "peak_online_planes": 21,
+        "ordinary_sequential_lru": 576301192220,
+        "best_ordinary": 522513626140
+      },
+      "bounds": {
+        "planes": {
+          "optimal_hit_units": 332915601,
+          "work_floor": 507162982428,
+          "ordinary_over_floor": 1.030267673792969
+        },
+        "free_depth": {
+          "optimal_hit_units": 352576089,
+          "work_floor": 487030642716,
+          "ordinary_over_floor": 1.0728557513878876
+        }
+      }
+    }
+  ],
+  "certificates_sha256": "9ea023c5e1b7e0e469d9def6c73aa9297650a6aadef05b672d31433c47f51d41"
+}

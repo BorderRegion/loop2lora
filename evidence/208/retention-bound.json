@@ -1,0 +1,117 @@
+{
+  "source_sha256": "dc9128b8200ef002a3762ad66830d09b9b4a8446ceb564338f56a511fffcad0a",
+  "pricing": {
+    "name": "position_visits"
+  },
+  "interval_weight_unit": 2048,
+  "capacity_bytes": 8589934592,
+  "plane_bytes": 402653184,
+  "slots": 21,
+  "panels": [
+    {
+      "trace": "conversation",
+      "same_timestamp_grouped": false,
+      "ticks": 3873,
+      "requests": 3873,
+      "work": {
+        "cold": 38364020,
+        "cold_after_same_time_sharing": 38364020,
+        "online_frequency": 26297204,
+        "peak_online_planes": 21,
+        "ordinary_sequential_lru": 26463092,
+        "best_ordinary": 26297204
+      },
+      "bounds": {
+        "planes": {
+          "optimal_hit_units": 6789,
+          "work_floor": 24460148,
+          "ordinary_over_floor": 1.0751040427065282
+        },
+        "free_depth": {
+          "optimal_hit_units": 7332,
+          "work_floor": 23348084,
+          "ordinary_over_floor": 1.1263110069331599
+        }
+      }
+    },
+    {
+      "trace": "conversation",
+      "same_timestamp_grouped": true,
+      "ticks": 1132,
+      "requests": 3873,
+      "work": {
+        "cold": 38364020,
+        "cold_after_same_time_sharing": 30778228,
+        "online_frequency": 26297204,
+        "peak_online_planes": 21,
+        "ordinary_sequential_lru": 26463092,
+        "best_ordinary": 26297204
+      },
+      "bounds": {
+        "planes": {
+          "optimal_hit_units": 3100,
+          "work_floor": 24429428,
+          "ordinary_over_floor": 1.0764559857889426
+        },
+        "free_depth": {
+          "optimal_hit_units": 3641,
+          "work_floor": 23321460,
+          "ordinary_over_floor": 1.12759681426463
+        }
+      }
+    },
+    {
+      "trace": "toolagent",
+      "same_timestamp_grouped": false,
+      "ticks": 6703,
+      "requests": 6703,
+      "work": {
+        "cold": 95923024,
+        "cold_after_same_time_sharing": 95923024,
+        "online_frequency": 36203344,
+        "peak_online_planes": 21,
+        "ordinary_sequential_lru": 40020816,
+        "best_ordinary": 36203344
+      },
+      "bounds": {
+        "planes": {
+          "optimal_hit_units": 29678,
+          "work_floor": 35142480,
+          "ordinary_over_floor": 1.0301875109554022
+        },
+        "free_depth": {
+          "optimal_hit_units": 30390,
+          "work_floor": 33684304,
+          "ordinary_over_floor": 1.074783792474976
+        }
+      }
+    },
+    {
+      "trace": "toolagent",
+      "same_timestamp_grouped": true,
+      "ticks": 1175,
+      "requests": 6703,
+      "work": {
+        "cold": 95923024,
+        "cold_after_same_time_sharing": 60062544,
+        "online_frequency": 36203344,
+        "peak_online_planes": 21,
+        "ordinary_sequential_lru": 40020816,
+        "best_ordinary": 36203344
+      },
+      "bounds": {
+        "planes": {
+          "optimal_hit_units": 12177,
+          "work_floor": 35124048,
+          "ordinary_over_floor": 1.0307281210867267
+        },
+        "free_depth": {
+          "optimal_hit_units": 12889,
+          "work_floor": 33665872,
+          "ordinary_over_floor": 1.0753722345287833
+        }
+      }
+    }
+  ],
+  "certificates_sha256": "b50fd6a9e1066f4246aaa0f6f8079401bf72768d63cf32881560ca06defd036d"
+}
