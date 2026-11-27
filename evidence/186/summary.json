@@ -1,0 +1,342 @@
+{
+  "revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+  "wiki_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "domains": {
+    "wiki_test": {
+      "metrics": {
+        "lens_unit": {
+          "kl": 0.3417016865497353,
+          "nll": 3.6155939103468406,
+          "matches": 275
+        },
+        "lens_oracle": {
+          "kl": 0.2296780248363857,
+          "nll": 3.513854765196174,
+          "matches": 311
+        },
+        "lens_global_logit": {
+          "kl": 0.264548037407234,
+          "nll": 3.5369274715187036,
+          "matches": 292
+        },
+        "lens_global_hidden": {
+          "kl": 0.26415848459013547,
+          "nll": 3.535714342077309,
+          "matches": 292
+        },
+        "lens_binary": {
+          "kl": 0.19796869676618337,
+          "nll": 3.4628565451070963,
+          "matches": 324
+        },
+        "last_unit": {
+          "kl": 0.32167480455814484,
+          "nll": 3.601518477987946,
+          "matches": 277
+        },
+        "last_oracle": {
+          "kl": 0.23862820678886795,
+          "nll": 3.519746637773022,
+          "matches": 306
+        },
+        "last_global_logit": {
+          "kl": 0.26464620029760927,
+          "nll": 3.5383881635977588,
+          "matches": 292
+        },
+        "last_global_hidden": {
+          "kl": 0.2639848542763618,
+          "nll": 3.5366873915132278,
+          "matches": 292
+        },
+        "last_binary": {
+          "kl": 0.2026414461789021,
+          "nll": 3.4673710592202185,
+          "matches": 321
+        },
+        "temporal_unit": {
+          "kl": 0.3192896973951899,
+          "nll": 3.614198103382392,
+          "matches": 265
+        },
+        "temporal_oracle": {
+          "kl": 0.2330709328886824,
+          "nll": 3.5234526429216615,
+          "matches": 298
+        },
+        "temporal_global_logit": {
+          "kl": 0.2640131442807579,
+          "nll": 3.540727538825518,
+          "matches": 293
+        },
+        "temporal_global_hidden": {
+          "kl": 0.26392536797800914,
+          "nll": 3.541772894229798,
+          "matches": 291
+        },
+        "temporal_binary": {
+          "kl": 0.19650085060622313,
+          "nll": 3.474555218576357,
+          "matches": 318
+        },
+        "shifted_unit": {
+          "kl": 0.3309915241403036,
+          "nll": 3.6287502646867402,
+          "matches": 275
+        },
+        "shifted_oracle": {
+          "kl": 0.2404706538938175,
+          "nll": 3.5140549324663177,
+          "matches": 299
+        },
+        "shifted_global_logit": {
+          "kl": 0.266453344694756,
+          "nll": 3.5437498911594165,
+          "matches": 289
+        },
+        "shifted_global_hidden": {
+          "kl": 0.2661495240339788,
+          "nll": 3.545267967654514,
+          "matches": 288
+        },
+        "shifted_binary": {
+          "kl": 0.20425913136256227,
+          "nll": 3.4821966272149485,
+          "matches": 321
+        }
+      },
+      "diagnostic": {
+        "lens": {
+          "globally_selected_ratio": 1.007456796638102,
+          "oracle_scalar_price_bound": 1.0736637506003546,
+          "oracle_binary_ratio": 1.1345497722742812,
+          "random_binary_kl": 0.21098895043231367,
+          "step_quantiles": [
+            -0.45412282848464625,
+            0.19658021891272998,
+            0.8629992915694303
+          ]
+        },
+        "last": {
+          "globally_selected_ratio": 0.9991078791281873,
+          "oracle_scalar_price_bound": 1.0473764733136024,
+          "oracle_binary_ratio": 1.1158804165607128,
+          "random_binary_kl": 0.21145741133062837,
+          "step_quantiles": [
+            -0.4811690798966239,
+            0.17986766490691192,
+            0.9371710454443567
+          ]
+        },
+        "temporal": {
+          "globally_selected_ratio": 0.9992211164949485,
+          "oracle_scalar_price_bound": 1.0579552297710864,
+          "oracle_binary_ratio": 1.1275695767917426,
+          "random_binary_kl": 0.20961734157195563,
+          "step_quantiles": [
+            -0.5458800837271124,
+            0.1647488679458699,
+            0.9640461328702171
+          ]
+        },
+        "shifted": {
+          "globally_selected_ratio": 0.9949872410981192,
+          "oracle_scalar_price_bound": 1.0438692142583306,
+          "oracle_binary_ratio": 1.1128010114620774,
+          "random_binary_kl": 0.20854778622900705,
+          "step_quantiles": [
+            -0.4901597900927111,
+            0.14674266538246303,
+            0.8999707396006015
+          ]
+        }
+      }
+    },
+    "pg19": {
+      "metrics": {
+        "lens_unit": {
+          "kl": 0.44838709924876097,
+          "nll": 3.5525260341128666,
+          "matches": 309
+        },
+        "lens_oracle": {
+          "kl": 0.29311278881080544,
+          "nll": 3.4271510085478623,
+          "matches": 370
+        },
+        "lens_global_logit": {
+          "kl": 0.33227653863792805,
+          "nll": 3.4577379671898685,
+          "matches": 343
+        },
+        "lens_global_hidden": {
+          "kl": 0.33248478797073844,
+          "nll": 3.457291027001318,
+          "matches": 341
+        },
+        "lens_binary": {
+          "kl": 0.25148577153478857,
+          "nll": 3.407497340450705,
+          "matches": 402
+        },
+        "last_unit": {
+          "kl": 0.4229884323333644,
+          "nll": 3.5306391277984424,
+          "matches": 320
+        },
+        "last_oracle": {
+          "kl": 0.2955887500127822,
+          "nll": 3.4328932737452114,
+          "matches": 363
+        },
+        "last_global_logit": {
+          "kl": 0.3306647846908487,
+          "nll": 3.4559412163745846,
+          "matches": 343
+        },
+        "last_global_hidden": {
+          "kl": 0.33097753645104616,
+          "nll": 3.458805569877697,
+          "matches": 343
+        },
+        "last_binary": {
+          "kl": 0.25704119407688497,
+          "nll": 3.3972769092425272,
+          "matches": 395
+        },
+        "temporal_unit": {
+          "kl": 0.42122666643943607,
+          "nll": 3.534173805317133,
+          "matches": 315
+        },
+        "temporal_oracle": {
+          "kl": 0.3002671200718098,
+          "nll": 3.439736316868719,
+          "matches": 369
+        },
+        "temporal_global_logit": {
+          "kl": 0.33077452500137716,
+          "nll": 3.457434241194748,
+          "matches": 342
+        },
+        "temporal_global_hidden": {
+          "kl": 0.3313603444736821,
+          "nll": 3.4581213024272395,
+          "matches": 340
+        },
+        "temporal_binary": {
+          "kl": 0.2614145748619472,
+          "nll": 3.3911787711470023,
+          "matches": 381
+        },
+        "shifted_unit": {
+          "kl": 0.4222977915532402,
+          "nll": 3.5659047894498928,
+          "matches": 311
+        },
+        "shifted_oracle": {
+          "kl": 0.2960711926915871,
+          "nll": 3.446591967240308,
+          "matches": 369
+        },
+        "shifted_global_logit": {
+          "kl": 0.33070113381900756,
+          "nll": 3.463622815203072,
+          "matches": 341
+        },
+        "shifted_global_hidden": {
+          "kl": 0.33131590766376834,
+          "nll": 3.4652888819155763,
+          "matches": 343
+        },
+        "shifted_binary": {
+          "kl": 0.255085890528409,
+          "nll": 3.398816167304755,
+          "matches": 388
+        }
+      },
+      "diagnostic": {
+        "lens": {
+          "globally_selected_ratio": 0.9972610769661789,
+          "oracle_scalar_price_bound": 1.0339008054084367,
+          "oracle_binary_ratio": 1.0740832234319755,
+          "random_binary_kl": 0.2596332629200362,
+          "step_quantiles": [
+            -0.8749029299019836,
+            0.02890286588496267,
+            0.649676363151797
+          ]
+        },
+        "last": {
+          "globally_selected_ratio": 0.9896319115466151,
+          "oracle_scalar_price_bound": 1.0226241008187227,
+          "oracle_binary_ratio": 1.0595133553559544,
+          "random_binary_kl": 0.2601054207900221,
+          "step_quantiles": [
+            -0.5646575482179437,
+            0.11131561438359797,
+            0.8802518319796478
+          ]
+        },
+        "temporal": {
+          "globally_selected_ratio": 0.9893874748221678,
+          "oracle_scalar_price_bound": 1.0181469924814548,
+          "oracle_binary_ratio": 1.0553281157687153,
+          "random_binary_kl": 0.25703668319621154,
+          "step_quantiles": [
+            -0.6095739688254146,
+            0.08213581522024635,
+            0.7633265791424463
+          ]
+        },
+        "shifted": {
+          "globally_selected_ratio": 0.9894158493274497,
+          "oracle_scalar_price_bound": 1.0221624126426492,
+          "oracle_binary_ratio": 1.061384542480593,
+          "random_binary_kl": 0.254019092830594,
+          "step_quantiles": [
+            -0.6507707569429966,
+            0.046628734660295684,
+            0.7749914981152088
+          ]
+        }
+      }
+    }
+  },
+  "common_validation_steps": {
+    "lens": {
+      "selected": 0.1811717739943797,
+      "validation_max_error": 3.0000298130432e-11
+    },
+    "last": {
+      "selected": 0.21762466986460616,
+      "validation_max_error": 3.000007639275594e-11
+    },
+    "temporal": {
+      "selected": 0.20423985598962546,
+      "validation_max_error": 3.0000585970993266e-11
+    },
+    "shifted": {
+      "selected": 0.20423985598962546,
+      "source": "temporal"
+    }
+  },
+  "scalar_max_certificate_width": 3.43175194458082e-11,
+  "head_sha256": "318f03b406272f3ab1b3238851021e05db5e0f50d1900eef4c90d65572663443",
+  "cpu_baseline_mean_kl_diff": 2.6579387913650286e-05,
+  "cpu_baseline_max_kl_diff": 0.00414847244968336,
+  "cpu_baseline_argmax_differences": 0,
+  "seconds": 71.0820722929202,
+  "peak_bytes": 3603505152,
+  "hashes": {
+    "evidence/185/capture.jsonl": "360ef186350237c6e86a897db1406aa58d180537888f76a2d8527a55142ad9a7",
+    "evidence/185/fit.jsonl": "b287728774d386580375d967e1df19afd76bbdbd482039c04b567831081fe24e",
+    "evidence/185/summary.json": "1b5d3f578114ac323a85b7ff79c22bc70934c8028996e4557933c1c358b30e13",
+    "evidence/183/summary.json": "a4d53b464b08e5898ddeefc6f4b4bdb32a34f498834eb2def4750471c9b105d4",
+    "evidence/183/metrics.npz": "6df49ad9d80684de22b859653b7308608f1fc6c3519ee481ee805a76368b2ced",
+    "evidence/140/capture.jsonl": "65c304e89619ff057a5dca885e38651a3a193ca5f38b2ec6b237cb06b6ec3be6",
+    "experiments/186-terminal-direction-scaling/protocol.md": "c0085e61c007eb7daaeb105fa9fbc998dd0a8f21c53d70ab7fd680e89230677a",
+    "evidence/186/positions.npz": "a3c18511e173a8ad0a9d2dd32ec22d30db08fac643b92e9ca9e52d38793ef3f5",
+    "/root/autodl-tmp/loop2lora/scripts/terminal_direction_scaling.py": "a089884f63da3409f19f49c8f0ddbdb4911fdba87b0475dfa50fc6ee04450464"
+  }
+}

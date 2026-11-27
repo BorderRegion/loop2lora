@@ -1,0 +1,129 @@
+{
+  "domains": {
+    "wiki_test": {
+      "documents": 16,
+      "modes": {
+        "global_hidden": {
+          "same_information_control_bytes": 7567641506.8852005,
+          "equivalent_price_ratio": 0.9918377452820322,
+          "comparisons": {
+            "lens": {
+              "mean_temporal_minus_control_kl": -0.00023311661212630885,
+              "documents_favoring_temporal": 9
+            },
+            "last": {
+              "mean_temporal_minus_control_kl": -5.948629835263912e-05,
+              "documents_favoring_temporal": 8
+            },
+            "shifted": {
+              "mean_temporal_minus_control_kl": -0.002224156055969617,
+              "documents_favoring_temporal": 10
+            }
+          }
+        },
+        "oracle": {
+          "same_information_control_bytes": 7554286945.497521,
+          "equivalent_price_ratio": 0.9900874564973514,
+          "comparisons": {
+            "lens": {
+              "mean_temporal_minus_control_kl": 0.0033929080522966883,
+              "documents_favoring_temporal": 6
+            },
+            "last": {
+              "mean_temporal_minus_control_kl": -0.005557273900185542,
+              "documents_favoring_temporal": 13
+            },
+            "shifted": {
+              "mean_temporal_minus_control_kl": -0.007399721005135064,
+              "documents_favoring_temporal": 11
+            }
+          }
+        },
+        "binary": {
+          "same_information_control_bytes": 7597804383.7362995,
+          "equivalent_price_ratio": 0.9957909821973902,
+          "comparisons": {
+            "lens": {
+              "mean_temporal_minus_control_kl": -0.0014678461599602203,
+              "documents_favoring_temporal": 6
+            },
+            "last": {
+              "mean_temporal_minus_control_kl": -0.006140595572678933,
+              "documents_favoring_temporal": 11
+            },
+            "shifted": {
+              "mean_temporal_minus_control_kl": -0.007758280756339133,
+              "documents_favoring_temporal": 12
+            }
+          }
+        }
+      }
+    },
+    "pg19": {
+      "documents": 8,
+      "modes": {
+        "global_hidden": {
+          "same_information_control_bytes": 7548946142.120784,
+          "equivalent_price_ratio": 0.9893874748221678,
+          "comparisons": {
+            "lens": {
+              "mean_temporal_minus_control_kl": -0.0011244434970563604,
+              "documents_favoring_temporal": 4
+            },
+            "last": {
+              "mean_temporal_minus_control_kl": 0.00038280802263589977,
+              "documents_favoring_temporal": 3
+            },
+            "shifted": {
+              "mean_temporal_minus_control_kl": 4.4436809913752295e-05,
+              "documents_favoring_temporal": 4
+            }
+          }
+        },
+        "oracle": {
+          "same_information_control_bytes": 7536085027.384676,
+          "equivalent_price_ratio": 0.9877018586324912,
+          "comparisons": {
+            "lens": {
+              "mean_temporal_minus_control_kl": 0.007154331261004306,
+              "documents_favoring_temporal": 4
+            },
+            "last": {
+              "mean_temporal_minus_control_kl": 0.00467837005902757,
+              "documents_favoring_temporal": 1
+            },
+            "shifted": {
+              "mean_temporal_minus_control_kl": 0.004195927380222612,
+              "documents_favoring_temporal": 3
+            }
+          }
+        },
+        "binary": {
+          "same_information_control_bytes": 7531869583.667716,
+          "equivalent_price_ratio": 0.9871493699624361,
+          "comparisons": {
+            "lens": {
+              "mean_temporal_minus_control_kl": 0.009928803327158604,
+              "documents_favoring_temporal": 1
+            },
+            "last": {
+              "mean_temporal_minus_control_kl": 0.004373380785062249,
+              "documents_favoring_temporal": 3
+            },
+            "shifted": {
+              "mean_temporal_minus_control_kl": 0.00632868433353813,
+              "documents_favoring_temporal": 3
+            }
+          }
+        }
+      }
+    }
+  },
+  "hashes": {
+    "evidence/183/summary.json": "a4d53b464b08e5898ddeefc6f4b4bdb32a34f498834eb2def4750471c9b105d4",
+    "evidence/185/summary.json": "1b5d3f578114ac323a85b7ff79c22bc70934c8028996e4557933c1c358b30e13",
+    "evidence/186/summary.json": "7cbb78252c67c581bc6f04e1b952299c2a908155a1b164ffb8b2d7acf39e6baa",
+    "evidence/186/positions.npz": "a3c18511e173a8ad0a9d2dd32ec22d30db08fac643b92e9ca9e52d38793ef3f5",
+    "/home/jiu/loop2lora/scripts/terminal_direction_controls.py": "fd264becc89d966f3f17cb0d08a62a25f75d87662b3a8f4f2f4de9adcd55cbad"
+  }
+}
