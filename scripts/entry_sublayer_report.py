@@ -175,7 +175,9 @@ def run(args):
         incremental=price_frontier(both,conditioned)
         # KL=0 is exactly certified for native eight, up to rounding in the sparse LP.
         oracle[domain]=dict(actions_vs_static=alone,check_actions=verify_price(alone,al,gb),
-                            all_vs_ordinary_oracle=incremental,check_increment=verify_price(incremental,ol|al,gb))
+                            all_vs_ordinary_oracle=incremental,check_increment=verify_price(incremental,ol|al,gb),
+                            check_reference=verify_price(dict(candidate_GB=incremental["baseline_GB"],
+                                                              kl=incremental["kl"]),ol,gb))
     z.close()
     fixed=max(actions,key=lambda n:econ["train"][n])
     matched={n:common_policy(stats,prices,old_names,n) for n in actions}

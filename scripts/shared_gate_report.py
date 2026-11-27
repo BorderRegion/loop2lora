@@ -88,7 +88,9 @@ def run(args):
         static=price_frontier(frontier(al,gb),np.array(curve).T)
         increment=price_frontier(frontier(ol|al,gb),frontier(ol,gb))
         oracles[domain]=dict(versus_static=static,check_static=verify_price(static,al,gb),
-                            versus_ordinary_oracle=increment,check_increment=verify_price(increment,ol|al,gb))
+                            versus_ordinary_oracle=increment,check_increment=verify_price(increment,ol|al,gb),
+                            check_reference=verify_price(dict(candidate_GB=increment["baseline_GB"],
+                                                              kl=increment["kl"]),ol,gb))
     selected=max(real,key=lambda k:rates["train"][k])
     common={n:common_policy(stats,prices,ordinary,n) for n in names}
     return dict(revision=h["revision"],wiki_revision=h["wiki_revision"],
