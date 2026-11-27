@@ -1,0 +1,618 @@
+{
+  "trace_sha256": "2f1e5b666d4e3055fdbba98598ce2ec307767b9064e03e2fa46676dbcc7d0bf8",
+  "duration_s": 3501.721937,
+  "requests": 19366,
+  "prompt_token_count_capped_at_2048": 18246354,
+  "no_prefix_reuse": true,
+  "precision": "BF16",
+  "traffic_scope": "full resident dense history incl. nonloop blocks",
+  "compute_scope": "core projections only, inputs capped at 2048, ignores all generated tokens",
+  "hardware_spec": "https://docs.mthreads.com/s4000/s4000-doc-online/product_specifications/",
+  "peak_bf16_tflops": 100,
+  "memory_cap_bytes": 45097156608,
+  "models": {
+    "huginn": [
+      {
+        "depth": 16,
+        "core_only_flop_floor_per_position": 52387048960,
+        "bf16_known_resident_weight_bytes": 7129436160,
+        "full_kv_bytes_per_position": 1436160,
+        "max_resident_distinct_requests": {
+          "128": 206,
+          "512": 51,
+          "2048": 12
+        },
+        "raw_prompt_core_seconds_at_100_tflops": 9558.726403394918,
+        "raw_prompt_core_demand_in_device_equivalents": 2.7297217127365867
+      },
+      {
+        "depth": 32,
+        "core_only_flop_floor_per_position": 104774097920,
+        "bf16_known_resident_weight_bytes": 7129436160,
+        "full_kv_bytes_per_position": 2787840,
+        "max_resident_distinct_requests": {
+          "128": 106,
+          "512": 26,
+          "2048": 6
+        },
+        "raw_prompt_core_seconds_at_100_tflops": 19117.452806789835,
+        "raw_prompt_core_demand_in_device_equivalents": 5.459443425473173
+      }
+    ],
+    "ouro": [
+      {
+        "depth": 4,
+        "core_only_flop_floor_per_position": 9862938624,
+        "bf16_known_resident_weight_bytes": 2667577344,
+        "full_kv_bytes_per_position": 786432,
+        "max_resident_distinct_requests": {
+          "128": 421,
+          "512": 105,
+          "2048": 26
+        },
+        "raw_prompt_core_seconds_at_100_tflops": 1799.626696137769,
+        "raw_prompt_core_demand_in_device_equivalents": 0.5139262135929467
+      },
+      {
+        "depth": 8,
+        "core_only_flop_floor_per_position": 19725877248,
+        "bf16_known_resident_weight_bytes": 2667577344,
+        "full_kv_bytes_per_position": 1572864,
+        "max_resident_distinct_requests": {
+          "128": 210,
+          "512": 52,
+          "2048": 13
+        },
+        "raw_prompt_core_seconds_at_100_tflops": 3599.253392275538,
+        "raw_prompt_core_demand_in_device_equivalents": 1.0278524271858933
+      }
+    ]
+  },
+  "cohorts": {
+    "manifest_sha256": "a3ecfce5a5a6d03c36d3b5a8b71ae6ca33da88b9bf45fefa9fad45dbfb940a31",
+    "token_ids_sha256": "7da201ef4e813cb468f818d7fca685788b1065750199c1d874fbc939b4620f54",
+    "scope": "simultaneous dense BF16 resident prompt KV, native weights; all equal token prefixes may share even with different seeds; no output KV, workspaces or graph pools charged",
+    "panels": [
+      {
+        "model": "huginn",
+        "depth": 16,
+        "concurrency": 1,
+        "rows": [
+          6661
+        ],
+        "prefix_positions": 237,
+        "granted_shared_positions": 0,
+        "unshared_bytes": 7469806080,
+        "prefix_shared_floor_bytes": 7469806080,
+        "exceeds_cap_after_sharing": false
+      },
+      {
+        "model": "huginn",
+        "depth": 16,
+        "concurrency": 2,
+        "rows": [
+          6661,
+          2731
+        ],
+        "prefix_positions": 543,
+        "granted_shared_positions": 0,
+        "unshared_bytes": 7909271040,
+        "prefix_shared_floor_bytes": 7909271040,
+        "exceeds_cap_after_sharing": false
+      },
+      {
+        "model": "huginn",
+        "depth": 16,
+        "concurrency": 4,
+        "rows": [
+          6661,
+          2731,
+          2691,
+          6622
+        ],
+        "prefix_positions": 1297,
+        "granted_shared_positions": 0,
+        "unshared_bytes": 8992135680,
+        "prefix_shared_floor_bytes": 8992135680,
+        "exceeds_cap_after_sharing": false
+      },
+      {
+        "model": "huginn",
+        "depth": 16,
+        "concurrency": 8,
+        "rows": [
+          6661,
+          2731,
+          2691,
+          6622,
+          6632,
+          2719,
+          6638,
+          6624
+        ],
+        "prefix_positions": 2894,
+        "granted_shared_positions": 18,
+        "unshared_bytes": 11285683200,
+        "prefix_shared_floor_bytes": 11259832320,
+        "exceeds_cap_after_sharing": false
+      },
+      {
+        "model": "huginn",
+        "depth": 16,
+        "concurrency": 16,
+        "rows": [
+          6661,
+          2731,
+          2691,
+          6622,
+          6632,
+          2719,
+          6638,
+          6624,
+          6618,
+          2693,
+          6626,
+          2724,
+          6651,
+          6629,
+          6630,
+          6645
+        ],
+        "prefix_positions": 9061,
+        "granted_shared_positions": 28,
+        "unshared_bytes": 20142481920,
+        "prefix_shared_floor_bytes": 20102269440,
+        "exceeds_cap_after_sharing": false
+      },
+      {
+        "model": "huginn",
+        "depth": 16,
+        "concurrency": 32,
+        "rows": [
+          6661,
+          2731,
+          2691,
+          6622,
+          6632,
+          2719,
+          6638,
+          6624,
+          6618,
+          2693,
+          6626,
+          2724,
+          6651,
+          6629,
+          6630,
+          6645,
+          2727,
+          6619,
+          2702,
+          6639,
+          2716,
+          6623,
+          2697,
+          2705,
+          2722,
+          2730,
+          2710,
+          6636,
+          2698,
+          2689,
+          2725,
+          2701
+        ],
+        "prefix_positions": 26649,
+        "granted_shared_positions": 114,
+        "unshared_bytes": 45401664000,
+        "prefix_shared_floor_bytes": 45237941760,
+        "exceeds_cap_after_sharing": true
+      },
+      {
+        "model": "huginn",
+        "depth": 32,
+        "concurrency": 1,
+        "rows": [
+          2694
+        ],
+        "prefix_positions": 120,
+        "granted_shared_positions": 0,
+        "unshared_bytes": 7463976960,
+        "prefix_shared_floor_bytes": 7463976960,
+        "exceeds_cap_after_sharing": false
+      },
+      {
+        "model": "huginn",
+        "depth": 32,
+        "concurrency": 2,
+        "rows": [
+          2694,
+          6656
+        ],
+        "prefix_positions": 321,
+        "granted_shared_positions": 0,
+        "unshared_bytes": 8024332800,
+        "prefix_shared_floor_bytes": 8024332800,
+        "exceeds_cap_after_sharing": false
+      },
+      {
+        "model": "huginn",
+        "depth": 32,
+        "concurrency": 4,
+        "rows": [
+          2694,
+          6656,
+          6659,
+          6664
+        ],
+        "prefix_positions": 742,
+        "granted_shared_positions": 1,
+        "unshared_bytes": 9198013440,
+        "prefix_shared_floor_bytes": 9195225600,
+        "exceeds_cap_after_sharing": false
+      },
+      {
+        "model": "huginn",
+        "depth": 32,
+        "concurrency": 8,
+        "rows": [
+          2694,
+          6656,
+          6659,
+          6664,
+          2699,
+          6627,
+          2717,
+          6653
+        ],
+        "prefix_positions": 2271,
+        "granted_shared_positions": 10,
+        "unshared_bytes": 13460620800,
+        "prefix_shared_floor_bytes": 13432742400,
+        "exceeds_cap_after_sharing": false
+      },
+      {
+        "model": "huginn",
+        "depth": 32,
+        "concurrency": 16,
+        "rows": [
+          2694,
+          6656,
+          6659,
+          6664,
+          2699,
+          6627,
+          2717,
+          6653,
+          6646,
+          6657,
+          2714,
+          2692,
+          2733,
+          2729,
+          6642,
+          2706
+        ],
+        "prefix_positions": 8318,
+        "granted_shared_positions": 28,
+        "unshared_bytes": 30318689280,
+        "prefix_shared_floor_bytes": 30240629760,
+        "exceeds_cap_after_sharing": false
+      },
+      {
+        "model": "huginn",
+        "depth": 32,
+        "concurrency": 32,
+        "rows": [
+          2694,
+          6656,
+          6659,
+          6664,
+          2699,
+          6627,
+          2717,
+          6653,
+          6646,
+          6657,
+          2714,
+          2692,
+          2733,
+          2729,
+          6642,
+          2706,
+          6633,
+          6634,
+          2688,
+          2720,
+          6644,
+          6663,
+          2707,
+          6641,
+          6640,
+          2734,
+          2713,
+          6648,
+          6649,
+          2709,
+          2728,
+          2712
+        ],
+        "prefix_positions": 25358,
+        "granted_shared_positions": 70,
+        "unshared_bytes": 77823482880,
+        "prefix_shared_floor_bytes": 77628334080,
+        "exceeds_cap_after_sharing": true
+      },
+      {
+        "model": "ouro",
+        "depth": 4,
+        "concurrency": 1,
+        "rows": [
+          6661
+        ],
+        "prefix_positions": 237,
+        "granted_shared_positions": 0,
+        "unshared_bytes": 2853961728,
+        "prefix_shared_floor_bytes": 2853961728,
+        "exceeds_cap_after_sharing": false
+      },
+      {
+        "model": "ouro",
+        "depth": 4,
+        "concurrency": 2,
+        "rows": [
+          6661,
+          2731
+        ],
+        "prefix_positions": 543,
+        "granted_shared_positions": 0,
+        "unshared_bytes": 3094609920,
+        "prefix_shared_floor_bytes": 3094609920,
+        "exceeds_cap_after_sharing": false
+      },
+      {
+        "model": "ouro",
+        "depth": 4,
+        "concurrency": 4,
+        "rows": [
+          6661,
+          2731,
+          2691,
+          6622
+        ],
+        "prefix_positions": 1295,
+        "granted_shared_positions": 0,
+        "unshared_bytes": 3686006784,
+        "prefix_shared_floor_bytes": 3686006784,
+        "exceeds_cap_after_sharing": false
+      },
+      {
+        "model": "ouro",
+        "depth": 4,
+        "concurrency": 8,
+        "rows": [
+          6661,
+          2731,
+          2691,
+          6622,
+          6632,
+          2719,
+          6638,
+          6618
+        ],
+        "prefix_positions": 2884,
+        "granted_shared_positions": 10,
+        "unshared_bytes": 4935647232,
+        "prefix_shared_floor_bytes": 4927782912,
+        "exceeds_cap_after_sharing": false
+      },
+      {
+        "model": "ouro",
+        "depth": 4,
+        "concurrency": 16,
+        "rows": [
+          6661,
+          2731,
+          2691,
+          6622,
+          6632,
+          2719,
+          6638,
+          6618,
+          6624,
+          2693,
+          6626,
+          2724,
+          6651,
+          6630,
+          6629,
+          2727
+        ],
+        "prefix_positions": 9087,
+        "granted_shared_positions": 24,
+        "unshared_bytes": 9813884928,
+        "prefix_shared_floor_bytes": 9795010560,
+        "exceeds_cap_after_sharing": false
+      },
+      {
+        "model": "ouro",
+        "depth": 4,
+        "concurrency": 32,
+        "rows": [
+          6661,
+          2731,
+          2691,
+          6622,
+          6632,
+          2719,
+          6638,
+          6618,
+          6624,
+          2693,
+          6626,
+          2724,
+          6651,
+          6630,
+          6629,
+          2727,
+          2702,
+          6645,
+          6619,
+          6639,
+          2705,
+          2697,
+          6623,
+          2716,
+          2722,
+          2730,
+          2710,
+          6636,
+          2698,
+          2689,
+          2725,
+          2701
+        ],
+        "prefix_positions": 26668,
+        "granted_shared_positions": 122,
+        "unshared_bytes": 23640145920,
+        "prefix_shared_floor_bytes": 23544201216,
+        "exceeds_cap_after_sharing": false
+      },
+      {
+        "model": "ouro",
+        "depth": 8,
+        "concurrency": 1,
+        "rows": [
+          2694
+        ],
+        "prefix_positions": 120,
+        "granted_shared_positions": 0,
+        "unshared_bytes": 2856321024,
+        "prefix_shared_floor_bytes": 2856321024,
+        "exceeds_cap_after_sharing": false
+      },
+      {
+        "model": "ouro",
+        "depth": 8,
+        "concurrency": 2,
+        "rows": [
+          2694,
+          6656
+        ],
+        "prefix_positions": 321,
+        "granted_shared_positions": 0,
+        "unshared_bytes": 3172466688,
+        "prefix_shared_floor_bytes": 3172466688,
+        "exceeds_cap_after_sharing": false
+      },
+      {
+        "model": "ouro",
+        "depth": 8,
+        "concurrency": 4,
+        "rows": [
+          2694,
+          6656,
+          6659,
+          6664
+        ],
+        "prefix_positions": 742,
+        "granted_shared_positions": 1,
+        "unshared_bytes": 3834642432,
+        "prefix_shared_floor_bytes": 3833069568,
+        "exceeds_cap_after_sharing": false
+      },
+      {
+        "model": "ouro",
+        "depth": 8,
+        "concurrency": 8,
+        "rows": [
+          2694,
+          6656,
+          6659,
+          6664,
+          2699,
+          6627,
+          6653,
+          2717
+        ],
+        "prefix_positions": 2266,
+        "granted_shared_positions": 11,
+        "unshared_bytes": 6231687168,
+        "prefix_shared_floor_bytes": 6214385664,
+        "exceeds_cap_after_sharing": false
+      },
+      {
+        "model": "ouro",
+        "depth": 8,
+        "concurrency": 16,
+        "rows": [
+          2694,
+          6656,
+          6659,
+          6664,
+          2699,
+          6627,
+          6653,
+          2717,
+          6646,
+          6657,
+          2714,
+          2692,
+          2733,
+          2729,
+          6642,
+          2706
+        ],
+        "prefix_positions": 8320,
+        "granted_shared_positions": 32,
+        "unshared_bytes": 15753805824,
+        "prefix_shared_floor_bytes": 15703474176,
+        "exceeds_cap_after_sharing": false
+      },
+      {
+        "model": "ouro",
+        "depth": 8,
+        "concurrency": 32,
+        "rows": [
+          2694,
+          6656,
+          6659,
+          6664,
+          2699,
+          6627,
+          6653,
+          2717,
+          6646,
+          6657,
+          2714,
+          2692,
+          2733,
+          2729,
+          6642,
+          2706,
+          6633,
+          2688,
+          6634,
+          6644,
+          2720,
+          2707,
+          6641,
+          6640,
+          6663,
+          2734,
+          2713,
+          6648,
+          6649,
+          2709,
+          2728,
+          2712
+        ],
+        "prefix_positions": 25468,
+        "granted_shared_positions": 79,
+        "unshared_bytes": 42725277696,
+        "prefix_shared_floor_bytes": 42601021440,
+        "exceeds_cap_after_sharing": false
+      }
+    ]
+  }
+}

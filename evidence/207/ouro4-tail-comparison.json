@@ -1,0 +1,635 @@
+{
+  "quantile": "nearest rank p95 of pooled delivered intervals; per-request clocks",
+  "uncertainty": "paired whole-cohort resampling within three interleaved time blocks; also report all 27 draws of whole blocks and across-arm Bonferroni intervals",
+  "draws": 2000,
+  "panels": [
+    {
+      "source": "ouro4-tail-b1.jsonl.gz",
+      "sha256": "672b7bb6678a80947aeb41f128a71116eaea011e03acc307d43cc8834a15e609",
+      "concurrency": 1,
+      "complete_process": true,
+      "planned_groups": 12,
+      "complete_groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5,
+        6,
+        7,
+        8,
+        9,
+        10,
+        11
+      ],
+      "distinct_requests": 12,
+      "timing_blocks": [
+        [
+          0,
+          3,
+          6,
+          9
+        ],
+        [
+          1,
+          4,
+          7,
+          10
+        ],
+        [
+          2,
+          5,
+          8,
+          11
+        ]
+      ],
+      "target_p95_ms": 83.90564733333333,
+      "max_intervals_over_target_for_95pct": 17,
+      "arms": [
+        {
+          "proposal": 1,
+          "window": 0,
+          "intervals": 340,
+          "p50_ms": 120.92237999999986,
+          "p95_ms": 125.85847100000001,
+          "max_ms": 126.69288099999994,
+          "tok_s": 8.293089373162154,
+          "p95_cdb_over_arm": 1.0,
+          "paired_group_95": [
+            1.0,
+            1.0
+          ],
+          "bonferroni_group_interval": [
+            1.0,
+            1.0
+          ],
+          "paired_three_block_95": [
+            1.0,
+            1.0
+          ],
+          "measured_core_rows": 1360,
+          "head_reads": 340,
+          "discarded_core_rows": 0,
+          "issued_by_margin": {},
+          "gaps_by_preceding_event": {
+            "first": {
+              "count": 12,
+              "above_gate_ms": 12,
+              "p95_ms": 125.956811
+            },
+            "other": {
+              "count": 328,
+              "above_gate_ms": 328,
+              "p95_ms": 125.85847100000001
+            }
+          }
+        },
+        {
+          "proposal": 1,
+          "window": 1,
+          "intervals": 340,
+          "p50_ms": 152.0292905,
+          "p95_ms": 186.3605520000001,
+          "max_ms": 193.95230800000036,
+          "tok_s": 8.439891467279224,
+          "p95_cdb_over_arm": 0.6753493142690409,
+          "paired_group_95": [
+            0.6521281054451404,
+            0.6764526581314141
+          ],
+          "bonferroni_group_interval": [
+            0.6516936151589755,
+            0.6767247106836329
+          ],
+          "paired_three_block_95": [
+            0.6516360077104346,
+            0.6756034992612626
+          ],
+          "measured_core_rows": 1534,
+          "head_reads": 730,
+          "discarded_core_rows": 174,
+          "issued_by_margin": {
+            "low": {
+              "accepted": 22,
+              "rejected": 50,
+              "discarded": 23
+            },
+            "middle": {
+              "accepted": 71,
+              "rejected": 23,
+              "discarded": 17
+            },
+            "high": {
+              "accepted": 171,
+              "rejected": 3,
+              "discarded": 10
+            }
+          },
+          "gaps_by_preceding_event": {
+            "first": {
+              "count": 12,
+              "above_gate_ms": 12,
+              "p95_ms": 193.333783
+            },
+            "after_rejection": {
+              "count": 76,
+              "above_gate_ms": 76,
+              "p95_ms": 193.38640600000008
+            },
+            "other": {
+              "count": 252,
+              "above_gate_ms": 111,
+              "p95_ms": 155.026478
+            }
+          }
+        },
+        {
+          "proposal": 1,
+          "window": 2,
+          "intervals": 340,
+          "p50_ms": 96.12727099999984,
+          "p95_ms": 272.71133299999997,
+          "max_ms": 284.7982320000001,
+          "tok_s": 6.6001211451653825,
+          "p95_cdb_over_arm": 0.46150803347802205,
+          "paired_group_95": [
+            0.44548730721153523,
+            0.46344866237152627
+          ],
+          "bonferroni_group_interval": [
+            0.44548730721153523,
+            0.4637404579730727
+          ],
+          "paired_three_block_95": [
+            0.44552461730283793,
+            0.46274592662854486
+          ],
+          "measured_core_rows": 1675,
+          "head_reads": 792,
+          "discarded_core_rows": 315,
+          "issued_by_margin": {
+            "low": {
+              "accepted": 22,
+              "rejected": 50,
+              "discarded": 54
+            },
+            "middle": {
+              "accepted": 71,
+              "rejected": 23,
+              "discarded": 37
+            },
+            "high": {
+              "accepted": 171,
+              "rejected": 3,
+              "discarded": 21
+            }
+          },
+          "gaps_by_preceding_event": {
+            "first": {
+              "count": 12,
+              "above_gate_ms": 12,
+              "p95_ms": 284.095251
+            },
+            "after_rejection": {
+              "count": 76,
+              "above_gate_ms": 76,
+              "p95_ms": 283.752982
+            },
+            "other": {
+              "count": 252,
+              "above_gate_ms": 233,
+              "p95_ms": 186.41505599999994
+            }
+          }
+        },
+        {
+          "proposal": 1,
+          "window": 4,
+          "intervals": 340,
+          "p50_ms": 95.50046999999995,
+          "p95_ms": 277.3807909999998,
+          "max_ms": 290.72832000000017,
+          "tok_s": 7.299948969030414,
+          "p95_cdb_over_arm": 0.45373895772039996,
+          "paired_group_95": [
+            0.43652756723275044,
+            0.4551935534860883
+          ],
+          "bonferroni_group_interval": [
+            0.43652756723275044,
+            0.4554444209358096
+          ],
+          "paired_three_block_95": [
+            0.43652756723275044,
+            0.4546473221928691
+          ],
+          "measured_core_rows": 1795,
+          "head_reads": 826,
+          "discarded_core_rows": 435,
+          "issued_by_margin": {
+            "low": {
+              "accepted": 22,
+              "rejected": 50,
+              "discarded": 64
+            },
+            "middle": {
+              "accepted": 71,
+              "rejected": 23,
+              "discarded": 49
+            },
+            "high": {
+              "accepted": 171,
+              "rejected": 3,
+              "discarded": 33
+            }
+          },
+          "gaps_by_preceding_event": {
+            "first": {
+              "count": 12,
+              "above_gate_ms": 12,
+              "p95_ms": 289.599971
+            },
+            "after_rejection": {
+              "count": 76,
+              "above_gate_ms": 76,
+              "p95_ms": 289.8473009999998
+            },
+            "other": {
+              "count": 252,
+              "above_gate_ms": 232,
+              "p95_ms": 100.26880000000006
+            }
+          }
+        },
+        {
+          "proposal": 2,
+          "window": 2,
+          "intervals": 340,
+          "p50_ms": 103.61651200000006,
+          "p95_ms": 164.66587600000003,
+          "max_ms": 172.469285,
+          "tok_s": 9.10891480580042,
+          "p95_cdb_over_arm": 0.7643263683849105,
+          "paired_group_95": [
+            0.7377244205291739,
+            0.7668321363299585
+          ],
+          "bonferroni_group_interval": [
+            0.7367579634756912,
+            0.7687705401693233
+          ],
+          "paired_three_block_95": [
+            0.7367382079044984,
+            0.7667734197752744
+          ],
+          "measured_core_rows": 1422,
+          "head_reads": 680,
+          "discarded_core_rows": 62,
+          "issued_by_margin": {
+            "low": {
+              "accepted": 34,
+              "rejected": 21,
+              "discarded": 0
+            },
+            "middle": {
+              "accepted": 66,
+              "rejected": 9,
+              "discarded": 0
+            },
+            "high": {
+              "accepted": 208,
+              "rejected": 2,
+              "discarded": 0
+            }
+          },
+          "gaps_by_preceding_event": {
+            "first": {
+              "count": 12,
+              "above_gate_ms": 12,
+              "p95_ms": 172.153367
+            },
+            "after_rejection": {
+              "count": 32,
+              "above_gate_ms": 32,
+              "p95_ms": 172.43764299999975
+            },
+            "other": {
+              "count": 296,
+              "above_gate_ms": 285,
+              "p95_ms": 107.23771399999987
+            }
+          }
+        }
+      ]
+    },
+    {
+      "source": "ouro4-tail-b2.jsonl.gz",
+      "sha256": "177915349b12c10c180454b0c170f419c180f3a1cd60b87f991131ee5383e9da",
+      "concurrency": 2,
+      "complete_process": true,
+      "planned_groups": 6,
+      "complete_groups": [
+        0,
+        1,
+        2,
+        3,
+        4,
+        5
+      ],
+      "distinct_requests": 12,
+      "timing_blocks": [
+        [
+          0,
+          3
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "target_p95_ms": 136.3579773333331,
+      "max_intervals_over_target_for_95pct": 17,
+      "arms": [
+        {
+          "proposal": 1,
+          "window": 0,
+          "intervals": 340,
+          "p50_ms": 201.6788180000001,
+          "p95_ms": 204.53696599999967,
+          "max_ms": 207.24029700000006,
+          "tok_s": 9.679940927652577,
+          "p95_cdb_over_arm": 1.0,
+          "paired_group_95": [
+            1.0,
+            1.0
+          ],
+          "bonferroni_group_interval": [
+            1.0,
+            1.0
+          ],
+          "paired_three_block_95": [
+            1.0,
+            1.0
+          ],
+          "measured_core_rows": 1360,
+          "head_reads": 340,
+          "discarded_core_rows": 0,
+          "issued_by_margin": {},
+          "gaps_by_preceding_event": {
+            "first": {
+              "count": 12,
+              "above_gate_ms": 12,
+              "p95_ms": 206.506253
+            },
+            "other": {
+              "count": 328,
+              "above_gate_ms": 296,
+              "p95_ms": 204.49749599999996
+            }
+          }
+        },
+        {
+          "proposal": 1,
+          "window": 1,
+          "intervals": 340,
+          "p50_ms": 260.0607024999998,
+          "p95_ms": 380.87263900000016,
+          "max_ms": 386.21857400000044,
+          "tok_s": 8.841143264096493,
+          "p95_cdb_over_arm": 0.5370219465935424,
+          "paired_group_95": [
+            0.5326205806316592,
+            0.5504699762347048
+          ],
+          "bonferroni_group_interval": [
+            0.5326158876599402,
+            0.5512536421080156
+          ],
+          "paired_three_block_95": [
+            0.5336862869657817,
+            0.5425666077572951
+          ],
+          "measured_core_rows": 1534,
+          "head_reads": 730,
+          "discarded_core_rows": 174,
+          "issued_by_margin": {
+            "low": {
+              "accepted": 22,
+              "rejected": 50,
+              "discarded": 23
+            },
+            "middle": {
+              "accepted": 71,
+              "rejected": 23,
+              "discarded": 17
+            },
+            "high": {
+              "accepted": 171,
+              "rejected": 3,
+              "discarded": 10
+            }
+          },
+          "gaps_by_preceding_event": {
+            "first": {
+              "count": 12,
+              "above_gate_ms": 12,
+              "p95_ms": 336.226683
+            },
+            "after_rejection": {
+              "count": 76,
+              "above_gate_ms": 75,
+              "p95_ms": 385.17990199999986
+            },
+            "other": {
+              "count": 252,
+              "above_gate_ms": 108,
+              "p95_ms": 288.071586
+            }
+          }
+        },
+        {
+          "proposal": 1,
+          "window": 2,
+          "intervals": 340,
+          "p50_ms": 180.8687329999998,
+          "p95_ms": 627.8076470000005,
+          "max_ms": 641.6444629999996,
+          "tok_s": 6.811046427128712,
+          "p95_cdb_over_arm": 0.3257955951594191,
+          "paired_group_95": [
+            0.32460173993898156,
+            0.3320604760650466
+          ],
+          "bonferroni_group_interval": [
+            0.32460173993898156,
+            0.3323382261925025
+          ],
+          "paired_three_block_95": [
+            0.32493950290783324,
+            0.3292812712769155
+          ],
+          "measured_core_rows": 1675,
+          "head_reads": 792,
+          "discarded_core_rows": 315,
+          "issued_by_margin": {
+            "low": {
+              "accepted": 22,
+              "rejected": 50,
+              "discarded": 54
+            },
+            "middle": {
+              "accepted": 71,
+              "rejected": 23,
+              "discarded": 37
+            },
+            "high": {
+              "accepted": 171,
+              "rejected": 3,
+              "discarded": 21
+            }
+          },
+          "gaps_by_preceding_event": {
+            "first": {
+              "count": 12,
+              "above_gate_ms": 12,
+              "p95_ms": 506.349256
+            },
+            "after_rejection": {
+              "count": 76,
+              "above_gate_ms": 75,
+              "p95_ms": 637.1843070000004
+            },
+            "other": {
+              "count": 252,
+              "above_gate_ms": 191,
+              "p95_ms": 360.21029
+            }
+          }
+        },
+        {
+          "proposal": 1,
+          "window": 4,
+          "intervals": 340,
+          "p50_ms": 180.41752299999996,
+          "p95_ms": 713.4543559999993,
+          "max_ms": 723.3260129999999,
+          "tok_s": 7.089408720588646,
+          "p95_cdb_over_arm": 0.28668542602604824,
+          "paired_group_95": [
+            0.2849527917085157,
+            0.3224255830211316
+          ],
+          "bonferroni_group_interval": [
+            0.2849527917085157,
+            0.3248650138250262
+          ],
+          "paired_three_block_95": [
+            0.28627155932593445,
+            0.31923093094311134
+          ],
+          "measured_core_rows": 1795,
+          "head_reads": 826,
+          "discarded_core_rows": 435,
+          "issued_by_margin": {
+            "low": {
+              "accepted": 22,
+              "rejected": 50,
+              "discarded": 64
+            },
+            "middle": {
+              "accepted": 71,
+              "rejected": 23,
+              "discarded": 49
+            },
+            "high": {
+              "accepted": 171,
+              "rejected": 3,
+              "discarded": 33
+            }
+          },
+          "gaps_by_preceding_event": {
+            "first": {
+              "count": 12,
+              "above_gate_ms": 12,
+              "p95_ms": 516.73502
+            },
+            "after_rejection": {
+              "count": 76,
+              "above_gate_ms": 75,
+              "p95_ms": 720.0033020000001
+            },
+            "other": {
+              "count": 252,
+              "above_gate_ms": 199,
+              "p95_ms": 181.64230399999997
+            }
+          }
+        },
+        {
+          "proposal": 2,
+          "window": 2,
+          "intervals": 340,
+          "p50_ms": 186.2877440000002,
+          "p95_ms": 367.259286,
+          "max_ms": 375.51313999999996,
+          "tok_s": 9.721034045010008,
+          "p95_cdb_over_arm": 0.5569279628779752,
+          "paired_group_95": [
+            0.5501936856237707,
+            0.7040809745529363
+          ],
+          "bonferroni_group_interval": [
+            0.5501888378137151,
+            0.7119080336440649
+          ],
+          "paired_three_block_95": [
+            0.5509047067377063,
+            0.7051600347062318
+          ],
+          "measured_core_rows": 1422,
+          "head_reads": 680,
+          "discarded_core_rows": 62,
+          "issued_by_margin": {
+            "low": {
+              "accepted": 34,
+              "rejected": 21,
+              "discarded": 0
+            },
+            "middle": {
+              "accepted": 66,
+              "rejected": 9,
+              "discarded": 0
+            },
+            "high": {
+              "accepted": 208,
+              "rejected": 2,
+              "discarded": 0
+            }
+          },
+          "gaps_by_preceding_event": {
+            "first": {
+              "count": 12,
+              "above_gate_ms": 12,
+              "p95_ms": 295.112952
+            },
+            "after_rejection": {
+              "count": 32,
+              "above_gate_ms": 31,
+              "p95_ms": 375.4512810000001
+            },
+            "other": {
+              "count": 296,
+              "above_gate_ms": 262,
+              "p95_ms": 188.39449400000012
+            }
+          }
+        }
+      ]
+    }
+  ]
+}

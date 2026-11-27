@@ -27,6 +27,43 @@ def calculate(d, intermediate, vocab, pre, core, post, inject, depth, lengths, s
                 raw_prompt_core_demand_in_device_equivalents=sum(lengths)*per_input/(seconds*1e14))
 
 
+def resident_cohorts(models, manifest_path, token_path, cap):
+    manifest = json.loads(manifest_path.read_bytes())
+    if digest(token_path) != manifest["token_cache_sha256"]:
+        raise ValueError("capacity inputs differ from the service manifest")
+    tokens = json.loads(token_path.read_bytes())
+    panels = []
+    for family, configs in models.items():
+        for config in configs:
+            depth = config["depth"]
+            weight = config["bf16_known_resident_weight_bytes"]
+            per_token = config["full_kv_bytes_per_position"]
+            eligible = [r for r in manifest["requests"]
+                        if r["split"] == "development" and r[family + "_depth"] == depth]
+            eligible.sort(key=lambda r: (abs(r["models"][family]["tokens"] - 128), r["row"]))
+            for width in (1, 2, 4, 8, 16, 32):
+                chosen = eligible[:width]
+                if len(chosen) != width:
+                    raise ValueError("not enough eligible requests for the registered cohort")
+                sequences = sorted(tokens[str(r["row"])][family] for r in chosen)
+                positions = sum(map(len, sequences))
+                if positions != sum(r["models"][family]["tokens"] for r in chosen):
+                    raise ValueError("manifest length disagrees with the native input")
+                # In lexicographic order, each sequence adds precisely its suffix
+                # after its longest common prefix with the previous sequence.
+                shared = sum(next((i for i, (x, y) in enumerate(zip(a, b)) if x != y),
+                                  min(len(a), len(b))) for a, b in zip(sequences, sequences[1:]))
+                floor = weight + per_token * (positions - shared)
+                panels.append(dict(model=family, depth=depth, concurrency=width,
+                                   rows=[r["row"] for r in chosen], prefix_positions=positions,
+                                   granted_shared_positions=shared, unshared_bytes=weight+per_token*positions,
+                                   prefix_shared_floor_bytes=floor, exceeds_cap_after_sharing=floor>cap))
+    return dict(manifest_sha256=digest(manifest_path), token_ids_sha256=manifest["token_cache_sha256"],
+                scope="simultaneous dense BF16 resident prompt KV, native weights; all equal token prefixes "
+                      "may share even with different seeds; no output KV, workspaces or graph pools charged",
+                panels=panels)
+
+
 def main(args):
     assert digest(args.azure) == AZURE_SHA
     with args.azure.open() as f:
@@ -45,6 +82,9 @@ def main(args):
         ("ouro", (2048,5632,49152,0,24,0,False), (4,8)),
     ]:
         result["models"][model]=[calculate(*dimensions, depth,lengths,seconds) for depth in depths]
+    if args.manifest:
+        result["cohorts"] = resident_cohorts(result["models"], args.manifest, args.token_ids,
+                                              result["memory_cap_bytes"])
     with args.output.open("x") as out:
         json.dump(result,out,indent=2,allow_nan=False)
         out.write("\n")
@@ -54,4 +94,9 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("azure",type=Path)
     p.add_argument("output",type=Path)
-    main(p.parse_args())
+    p.add_argument("--manifest", type=Path)
+    p.add_argument("--token-ids", type=Path)
+    args = p.parse_args()
+    if bool(args.manifest) != bool(args.token_ids):
+        p.error("cohort capacity requires both --manifest and --token-ids")
+    main(args)

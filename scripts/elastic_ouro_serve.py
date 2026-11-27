@@ -118,7 +118,7 @@ def prepare(model, row, ids, mode, budget):
                 prefix=prefix,words=words,logits=logits,kv=gold_kv,prefill_ttft_ms=ttft)
 
 
-def serve(model, source, store, programs, cohort, proposal_depth, window, audit, emit):
+def serve(model, source, store, programs, cohort, proposal_depth, window, audit, emit, observe_margins=False):
     depth = model.config.total_ut_steps
     eos = model.config.eos_token_id
     eos = {eos} if isinstance(eos,int) else set(eos or [])
@@ -130,6 +130,9 @@ def serve(model, source, store, programs, cohort, proposal_depth, window, audit,
     initial_capture_ms = sum(p.cold_ms for p in programs.values())
     ticks, rows, head_reads = [], 0, 0
     failures = []
+    observations = {}
+    if observe_margins and not audit:
+        raise ValueError("diagnostic readout requires a separate audit arm")
     while any(len(l.words)<l.info["limit"] and l.words[-1] not in eos for l in lanes):
         jobs, nodes = [], []
         for lane in lanes:
@@ -166,10 +169,19 @@ def serve(model, source, store, programs, cohort, proposal_depth, window, audit,
             head_reads+=1
             if not terminal:
                 node.guess,node.after_guess=draw(scores,lane.info["mode"],node.rng)
+                if observe_margins:
+                    top = scores.float().topk(2).values[0].tolist()
+                    observations[lane.slot,lane.epoch,node.pos] = dict(
+                        slot=lane.slot, epoch=lane.epoch, position=node.pos, guess=node.guess,
+                        margin=top[0]-top[1], unverified_ancestors=node.pos-lane.info["length"]-lane.head,
+                        outcome="discarded")
                 continue
             word,after=draw(scores,lane.info["mode"],lane.rng)
             clock=(perf_counter_ns()-start)/1e6
             out_index=len(lane.words)
+            if observe_margins and node.guess is not None:
+                observations[lane.slot,lane.epoch,node.pos]["outcome"] = (
+                    "accepted" if word==node.guess else "rejected")
             lane.commit(node,word,after,clock)
             decisions.append((lane.slot,node.pos,word,node.guess))
             if audit:
@@ -180,7 +192,9 @@ def serve(model, source, store, programs, cohort, proposal_depth, window, audit,
                 if not valid:
                     failures.append(dict(slot=lane.slot,position=node.pos,output_index=out_index,
                                          word=word,expected=origin["words"][out_index] if out_index<len(origin["words"]) else None,
-                                         logits_sha=tensor_sha(scores.float()),kv_sha=tensor_sha(store.position(lane.slot,node.pos))))
+                                         logits_sha=tensor_sha(scores.float()),kv_sha=tensor_sha(store.position(lane.slot,node.pos)),
+                                         expected_logits_sha=origin["logits"][out_index-1] if out_index<=len(origin["logits"]) else None,
+                                         expected_kv_sha=origin["kv"][out_index-1] if out_index<=len(origin["kv"]) else None))
                     break
         rows+=len(jobs)
         ticks.append(dict(rows=[[s,d,p] for s,d,p,_ in jobs],physical_widths=widths,commits=decisions))
@@ -195,7 +209,8 @@ def serve(model, source, store, programs, cohort, proposal_depth, window, audit,
                             words_match=lane.words==lane.info["words"],committed_ms=clocks,
                             itl_ms=[b-a for a,b in zip(clocks,clocks[1:])], rejected=lane.rejected,
                             accepted=lane.accepted,rollback_epochs=lane.epoch,discarded_core_rows=lane.waste))
-    emit(kind="arm",proposal_depth=proposal_depth,window=window,audit=audit,
+    diagnostics = {"issued_proposals":list(observations.values())} if observe_margins else {}
+    emit(kind="arm",proposal_depth=proposal_depth,window=window,audit=audit,**diagnostics,
          elapsed_ms=elapsed,core_rows=rows,head_reads=head_reads,ticks=ticks,lanes=summary,failures=failures,
          capture_ms_in_arm=sum(p.cold_ms for p in programs.values())-initial_capture_ms,
          captures={w:dict(total_ms=p.cold_ms,attention=p.attention_captures,evictions=p.evictions)
