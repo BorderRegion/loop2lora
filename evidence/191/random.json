@@ -1,0 +1,196 @@
+{
+  "domains": {
+    "wiki_test": {
+      "positions": 384,
+      "outcomes": {
+        "q4_6__positive": {
+          "actual": 339,
+          "tie_matched_random_expected": 297.85424044478043,
+          "free_hash_expected": 299.025,
+          "real_minus_sham": 41.14575955521957,
+          "equal_information_price_ratio": 1.118169859845856
+        },
+        "q4_6__both": {
+          "actual": 342,
+          "tie_matched_random_expected": 331.699957222947,
+          "free_hash_expected": 334.05,
+          "real_minus_sham": 10.300042777053022,
+          "equal_information_price_ratio": 1.0125567028772342
+        },
+        "q4_8__positive": {
+          "actual": 350,
+          "tie_matched_random_expected": 298.1720345137609,
+          "free_hash_expected": 299.025,
+          "real_minus_sham": 51.82796548623912,
+          "equal_information_price_ratio": 1.0476569173825654
+        },
+        "q4_8__both": {
+          "actual": 352,
+          "tie_matched_random_expected": 332.5244584168465,
+          "free_hash_expected": 334.05,
+          "real_minus_sham": 19.475541583153472,
+          "equal_information_price_ratio": 1.1428312319663159
+        },
+        "anchor_6__positive": {
+          "actual": 314,
+          "tie_matched_random_expected": 296.9888021434828,
+          "free_hash_expected": 299.025,
+          "real_minus_sham": 17.011197856517185,
+          "equal_information_price_ratio": 1.053539017238656
+        },
+        "anchor_6__both": {
+          "actual": 331,
+          "tie_matched_random_expected": 330.2200009138162,
+          "free_hash_expected": 334.05,
+          "real_minus_sham": 0.7799990861838069,
+          "equal_information_price_ratio": 0.9130086822940814
+        },
+        "anchor_8__positive": {
+          "actual": 316,
+          "tie_matched_random_expected": 297.4575641416616,
+          "free_hash_expected": 299.025,
+          "real_minus_sham": 18.542435858338422,
+          "equal_information_price_ratio": 0.9909413673916099
+        },
+        "anchor_8__both": {
+          "actual": 333,
+          "tie_matched_random_expected": 330.6586883724285,
+          "free_hash_expected": 334.05,
+          "real_minus_sham": 2.3413116275714856,
+          "equal_information_price_ratio": 0.8476675151696477
+        },
+        "absolute_6__positive": {
+          "actual": 300,
+          "tie_matched_random_expected": 298.45521435241466,
+          "free_hash_expected": 299.025,
+          "real_minus_sham": 1.5447856475853428,
+          "equal_information_price_ratio": 0.92759139774521
+        },
+        "absolute_6__both": {
+          "actual": 332,
+          "tie_matched_random_expected": 333.2486132201034,
+          "free_hash_expected": 334.05,
+          "real_minus_sham": -1.2486132201033797,
+          "equal_information_price_ratio": 0.9150790543762238
+        },
+        "absolute_8__positive": {
+          "actual": 299,
+          "tie_matched_random_expected": 298.62587993157837,
+          "free_hash_expected": 299.025,
+          "real_minus_sham": 0.37412006842163237,
+          "equal_information_price_ratio": 0.8497430376202203
+        },
+        "absolute_8__both": {
+          "actual": 337,
+          "tie_matched_random_expected": 333.40861038847083,
+          "free_hash_expected": 334.05,
+          "real_minus_sham": 3.5913896115291664,
+          "equal_information_price_ratio": 0.9320397995065498
+        }
+      }
+    },
+    "pg19": {
+      "positions": 512,
+      "outcomes": {
+        "q4_6__positive": {
+          "actual": 452,
+          "tie_matched_random_expected": 377.5518167877848,
+          "free_hash_expected": 378.42907647907646,
+          "real_minus_sham": 74.44818321221521,
+          "equal_information_price_ratio": 1.1539801217072476
+        },
+        "q4_6__both": {
+          "actual": 456,
+          "tie_matched_random_expected": 435.003713553023,
+          "free_hash_expected": 436.8581529581529,
+          "real_minus_sham": 20.996286446977024,
+          "equal_information_price_ratio": 1.1153427878856679
+        },
+        "q4_8__positive": {
+          "actual": 463,
+          "tie_matched_random_expected": 377.1235470690325,
+          "free_hash_expected": 378.42907647907646,
+          "real_minus_sham": 85.8764529309675,
+          "equal_information_price_ratio": 1.0653184417767194
+        },
+        "q4_8__both": {
+          "actual": 465,
+          "tie_matched_random_expected": 434.05976329821806,
+          "free_hash_expected": 436.8581529581529,
+          "real_minus_sham": 30.94023670178194,
+          "equal_information_price_ratio": 1.1306368835534388
+        },
+        "anchor_6__positive": {
+          "actual": 412,
+          "tie_matched_random_expected": 375.40727202832477,
+          "free_hash_expected": 378.42907647907646,
+          "real_minus_sham": 36.59272797167523,
+          "equal_information_price_ratio": 1.1016696159746016
+        },
+        "anchor_6__both": {
+          "actual": 440,
+          "tie_matched_random_expected": 430.89553500301383,
+          "free_hash_expected": 436.8581529581529,
+          "real_minus_sham": 9.104464996986167,
+          "equal_information_price_ratio": 0.977160472629283
+        },
+        "anchor_8__positive": {
+          "actual": 412,
+          "tie_matched_random_expected": 375.3206604387108,
+          "free_hash_expected": 378.42907647907646,
+          "real_minus_sham": 36.679339561289225,
+          "equal_information_price_ratio": 1.0187775065833011
+        },
+        "anchor_8__both": {
+          "actual": 441,
+          "tie_matched_random_expected": 430.63303356695894,
+          "free_hash_expected": 436.8581529581529,
+          "real_minus_sham": 10.366966433041057,
+          "equal_information_price_ratio": 0.9208900893625043
+        },
+        "absolute_6__positive": {
+          "actual": 381,
+          "tie_matched_random_expected": 377.8300004266813,
+          "free_hash_expected": 378.42907647907646,
+          "real_minus_sham": 3.169999573318705,
+          "equal_information_price_ratio": 0.9328276545129031
+        },
+        "absolute_6__both": {
+          "actual": 437,
+          "tie_matched_random_expected": 435.5039149375652,
+          "free_hash_expected": 436.8581529581529,
+          "real_minus_sham": 1.4960850624348154,
+          "equal_information_price_ratio": 0.9214467191844562
+        },
+        "absolute_8__positive": {
+          "actual": 375,
+          "tie_matched_random_expected": 378.0738868361685,
+          "free_hash_expected": 378.42907647907646,
+          "real_minus_sham": -3.0738868361685263,
+          "equal_information_price_ratio": 0.8435600616922423
+        },
+        "absolute_8__both": {
+          "actual": 435,
+          "tie_matched_random_expected": 436.27296527539664,
+          "free_hash_expected": 436.8581529581529,
+          "real_minus_sham": -1.2729652753966434,
+          "equal_information_price_ratio": 0.8473066107670141
+        }
+      }
+    }
+  },
+  "permutation_error": 0.0,
+  "seconds": 5.091787391807884,
+  "peak_bytes": 285106176,
+  "hashes": {
+    "evidence/191/summary.json": "f9dbdbb6c6d6db11aaae20eb26a19a9476322387ff2a79c4681d5c1397a6491f",
+    "evidence/191/positions.npz": "c4a125e21713a5dd1365193813d39b4af87cacd8263dddb84468da8c4c57f9c0",
+    "evidence/183/capture.jsonl": "7d9b070c78190c1dd5cd57e4058e1836c5c73fcabfecc7bfd8aa7a25bf8845ab",
+    "evidence/183/metrics.npz": "6df49ad9d80684de22b859653b7308608f1fc6c3519ee481ee805a76368b2ced",
+    "evidence/183/summary.json": "a4d53b464b08e5898ddeefc6f4b4bdb32a34f498834eb2def4750471c9b105d4",
+    "evidence/189/summary.json": "4834c1261a6443326dad6b13fa3dcd25fb6da0ce93cb211cd0af759086b1c8f6",
+    "experiments/191-ordinal-greedy-lookahead/random-order.md": "e1225b41829e0619cb5ff456689734ca548c66e4d010e02c30f191b30b678484",
+    "evidence/191/random.npz": "5453dba13290881ff0788f3308f4fc4ebd219e6ecde93e903835eed383948704",
+    "/root/autodl-tmp/loop2lora/scripts/record_order_control.py": "bdd16a3ae134a243b869edc7d64d0156ee1aaf715d7283f58fea83296c19f5ee"
+  }
+}

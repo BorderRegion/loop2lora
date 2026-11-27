@@ -4,6 +4,7 @@
 
 | 工作 | 已覆盖的机制及本实验的对照 |
 |---|---|
+| [Hammersley 与 Morton 的对偶变量](https://doi.org/10.1017/S0305004100031455) · [LoopFold](https://arxiv.org/abs/2610.35556) · [Huginn 原始实现](https://huggingface.co/tomg-group-umd/huginn-0125/blob/bb6621b65e90b6a4b9b29ef88dc83866d450470c/raven_modeling_minimal.py) | 对称采样的方差缩减和多路循环合批均非新方法。E190 对冻结模型自身的随机初态取反，分清四到八轮候选误差中的奇偶分量，给独立双路和反号双路相同的完整词表凸混合权限，检查同种子与独立种子八轮目标。 |
 | [FFN 在词表上推进候选](https://aclanthology.org/2022.emnlp-main.3/) · [非线性词表读出](https://arxiv.org/abs/1711.03953) · [二阶 Volterra 时序辨识](https://www.sciencedirect.com/science/article/pii/S0165168411003677) | 从真支路投影到词表、用非线性分数与二阶时序交互均已有。E188 实测候选点积内部的通道分量及错配二次模型。E189 面向冻结循环 Core 的 32 次实际写入，在相同候选词、训练集、贪心目标及读取门槛上，交叉核对时间、候选、当前与前词的对齐，并与简单提名第二名同获逐处取舍权比较。 |
 | [Tsitsiklis 的最优似然比量化](https://www.mit.edu/~jnt/Papers/J041-93-jnt-extrem.pdf) | 观测量化后的极点结构和似然比阈值已有理论。E187 将浅轮前 $K$ 项及词表尾部化作 $K+1$ 个质量点，求跨域固定增益的整词表 KL 极限；另用教师名次与分差给出同一动作的贪心命中极限。两种目标在同一批前缀上的可达范围不同。 |
 | [BiLLM](https://proceedings.mlr.press/v235/huang24q.html) · [Delta Networks](https://proceedings.mlr.press/v70/neil17a.html) · [LoopQuant](https://arxiv.org/abs/2610.16368) · [单调分数校准](https://arxiv.org/abs/1304.2331) | 一位后训练量化、只计算激活变化、循环权重量化和单调校准均有先例。E183–184 在同一冻结模型上把锚定的低位后续计算作为词表似然比观测，并对任意二分和任意单调调分给出付费后上界。同时加入普通 2/3/4 位深度，修正了旧 BF16 家族的价格解释。 |
