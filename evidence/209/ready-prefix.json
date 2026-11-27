@@ -1,0 +1,337 @@
+{
+  "revision": "ba89a343a048073dda72617bb6087910da6214d0",
+  "source_ranges": {
+    "freeinference": [
+      "a2513c87483eaa9d30f54cf778f2c72e5092cc4be7ead1b170ed5a374fac4659",
+      "39f75bbba1ce912546517802719ef7742d0db7fa53dcbc66681bba090aa5d1f7",
+      75971550
+    ],
+    "chutes": [
+      "a3f2dc68fc9fadbc3d60022ed6ac6fde10b70f1ab4a6f3990e63572a6a3ff99b",
+      "da57f89c74db817c121d24d3d6e4bc415eb7dd54aa72548c6971a991bd99970b",
+      232300659
+    ]
+  },
+  "geometry_sha256": "f3841cebf08b7e9638d7ac22676c9245511ae21709211caa73ef65d73a1ef613",
+  "bytes_per_block": {
+    "4": 12648448,
+    "8": 25165824
+  },
+  "witness_sha256": "b2299cb86b145ba890b427d1bb49eff03a4f1a2a7cfee8fa7efa79c077e75965",
+  "witness_columns": [
+    "trace",
+    "file_row",
+    "arrival_us",
+    "publication_us",
+    "input_length",
+    "output_length",
+    "depth",
+    "low_hit_blocks",
+    "high_hit_blocks",
+    "infinite_low",
+    "infinite_high",
+    "all_arrived_low",
+    "all_arrived_high",
+    "same_session_promotion",
+    "cross_session_promotion",
+    "unknown_session_promotion",
+    "lazy_work",
+    "free_promotion_credit",
+    "eager_low",
+    "eager_high",
+    "frequency_low",
+    "frequency_high",
+    "optimistic_ready_positions",
+    "optimistic_arrived_positions"
+  ],
+  "matrix_flops_per_unit": 196608,
+  "geometry": {
+    "name": "dense_projections_and_causal_QK_AV",
+    "config_sha256": "ce9cc13da41591b8b4deca053d7dfee06424c0228628ee862ea86d725bc163f3",
+    "linear_term": 12544,
+    "flops_per_unit": 196608
+  },
+  "pricing_sha256": "64891b68912c3cbd7ee8150d19fb5250a6dad4e7f128aef9f6b8f45eaade3724",
+  "panels": [
+    {
+      "trace": "freeinference",
+      "coverage": {
+        "decoded_sha256": "7ed94eabdec6d8cf04498ec215c29272a5807980613d7291a07a1b50c9828b21",
+        "complete_records": 4096,
+        "excluded": {
+          "warm_over_context": 888,
+          "score_over_context": 2469
+        },
+        "warm_eligible": 136,
+        "score_eligible": 603
+      },
+      "depth_policy": "request",
+      "counts": {
+        "scored": 603,
+        "deep": 322,
+        "directly_helped": 32,
+        "lazy_work": 3436088,
+        "free_promotion_credit": 73216,
+        "eager_foreground": 3430264,
+        "eager_early_work": 1045184,
+        "unlimited_work": 2929720,
+        "same_session_blocks": 123,
+        "other_session_blocks": 1021,
+        "missing_session_blocks": 0,
+        "unlimited_promotion_credit": 42240,
+        "in_flight_only_any_positions": 608,
+        "in_flight_only_deep_positions": 80
+      },
+      "fixed_residency_upper": 1.0217718664284576,
+      "unlimited_upper": 1.0146286727527116,
+      "unlimited_anonymous": {
+        "input_tails": {
+          "floor": 2837684,
+          "credit": 57724,
+          "upper": 1.0203419408221635
+        },
+        "also_outputs": {
+          "floor": 2834728,
+          "credit": 58736,
+          "upper": 1.020720153750201
+        }
+      },
+      "total_work": {
+        "positions": {
+          "lru": 3436088,
+          "frequency": 3329400,
+          "eager": 4475448,
+          "common_decode": 1172660,
+          "ready_floor": 2834728,
+          "all_arrivals_floor": 2832040,
+          "ready_total_upper": 1.1234400063083485,
+          "all_arrivals_total_upper": 1.1241940719654406
+        },
+        "matrix_units": {
+          "lru": 47072965744,
+          "frequency": 45736320528,
+          "eager": 61331996272,
+          "common_decode": 16826442940,
+          "ready_floor": 39122662316,
+          "all_arrivals_floor": 39087765760,
+          "ready_total_upper": 1.1182084714623877,
+          "all_arrivals_total_upper": 1.1189063553357592
+        }
+      },
+      "peak_cache_bytes": 8589934592,
+      "eager_peak_bytes": 8581545984,
+      "frequency_peak_bytes": 8589934592
+    },
+    {
+      "trace": "freeinference",
+      "coverage": {
+        "decoded_sha256": "7ed94eabdec6d8cf04498ec215c29272a5807980613d7291a07a1b50c9828b21",
+        "complete_records": 4096,
+        "excluded": {
+          "warm_over_context": 888,
+          "score_over_context": 2469
+        },
+        "warm_eligible": 136,
+        "score_eligible": 603
+      },
+      "depth_policy": "session",
+      "counts": {
+        "scored": 603,
+        "deep": 293,
+        "directly_helped": 25,
+        "lazy_work": 3286400,
+        "free_promotion_credit": 65216,
+        "eager_foreground": 3314048,
+        "eager_early_work": 1160960,
+        "unlimited_work": 2797696,
+        "same_session_blocks": 0,
+        "other_session_blocks": 1019,
+        "missing_session_blocks": 0,
+        "unlimited_promotion_credit": 48960,
+        "in_flight_only_any_positions": 608,
+        "in_flight_only_deep_positions": 320
+      },
+      "fixed_residency_upper": 1.0202459716675607,
+      "unlimited_upper": 1.0178118233253393,
+      "unlimited_anonymous": {
+        "input_tails": {
+          "floor": 2700376,
+          "credit": 63048,
+          "upper": 1.0233478597054633
+        },
+        "also_outputs": {
+          "floor": 2697492,
+          "credit": 63352,
+          "upper": 1.023485519141484
+        }
+      },
+      "total_work": {
+        "positions": {
+          "lru": 3286400,
+          "frequency": 3232064,
+          "eager": 4475008,
+          "common_decode": 1195400,
+          "ready_floor": 2697492,
+          "all_arrivals_floor": 2693564,
+          "ready_total_upper": 1.1373200181253422,
+          "all_arrivals_total_upper": 1.1384687541463485
+        },
+        "matrix_units": {
+          "lru": 45012059116,
+          "frequency": 44370588620,
+          "eager": 61326196076,
+          "common_decode": 17159193276,
+          "ready_floor": 37181733048,
+          "all_arrivals_floor": 37130664168,
+          "ready_total_upper": 1.1322917377068156,
+          "all_arrivals_total_upper": 1.133356851405771
+        }
+      },
+      "peak_cache_bytes": 8589934592,
+      "eager_peak_bytes": 8581545984,
+      "frequency_peak_bytes": 8589934592
+    },
+    {
+      "trace": "chutes",
+      "coverage": {
+        "decoded_sha256": "bf936a601461efc57d728b8e3f415b885655d322582770ba9ef8779c3f7a8696",
+        "complete_records": 4096,
+        "excluded": {
+          "warm_unknown_output": 67,
+          "warm_over_context": 928,
+          "score_over_context": 2436,
+          "score_unknown_output": 89
+        },
+        "warm_eligible": 29,
+        "score_eligible": 547
+      },
+      "depth_policy": "request",
+      "counts": {
+        "scored": 547,
+        "deep": 267,
+        "directly_helped": 13,
+        "lazy_work": 975852,
+        "free_promotion_credit": 66240,
+        "eager_foreground": 909740,
+        "eager_early_work": 300288,
+        "unlimited_work": 858732,
+        "same_session_blocks": 563,
+        "other_session_blocks": 472,
+        "missing_session_blocks": 0,
+        "unlimited_promotion_credit": 64192,
+        "in_flight_only_any_positions": 3792,
+        "in_flight_only_deep_positions": 1728
+      },
+      "fixed_residency_upper": 1.072822258281553,
+      "unlimited_upper": 1.080791401313968,
+      "unlimited_anonymous": {
+        "input_tails": {
+          "floor": 748396,
+          "credit": 78432,
+          "upper": 1.1048001325501473
+        },
+        "also_outputs": {
+          "floor": 656868,
+          "credit": 102264,
+          "upper": 1.1556842470633368
+        }
+      },
+      "total_work": {
+        "positions": {
+          "lru": 975852,
+          "frequency": 1311596,
+          "eager": 1210028,
+          "common_decode": 4421692,
+          "ready_floor": 656868,
+          "all_arrivals_floor": 633240,
+          "ready_total_upper": 1.0628099303739642,
+          "all_arrivals_total_upper": 1.0677777663477965
+        },
+        "matrix_units": {
+          "lru": 13413874048,
+          "frequency": 18113219904,
+          "eager": 16614827232,
+          "common_decode": 60960645056,
+          "ready_floor": 9059386124,
+          "all_arrivals_floor": 8753338856,
+          "ready_total_upper": 1.062189174306506,
+          "all_arrivals_total_upper": 1.0668522286415736
+        }
+      },
+      "peak_cache_bytes": 8589934592,
+      "eager_peak_bytes": 8581545984,
+      "frequency_peak_bytes": 8589279232
+    },
+    {
+      "trace": "chutes",
+      "coverage": {
+        "decoded_sha256": "bf936a601461efc57d728b8e3f415b885655d322582770ba9ef8779c3f7a8696",
+        "complete_records": 4096,
+        "excluded": {
+          "warm_unknown_output": 67,
+          "warm_over_context": 928,
+          "score_over_context": 2436,
+          "score_unknown_output": 89
+        },
+        "warm_eligible": 29,
+        "score_eligible": 547
+      },
+      "depth_policy": "session",
+      "counts": {
+        "scored": 547,
+        "deep": 266,
+        "directly_helped": 10,
+        "lazy_work": 944048,
+        "free_promotion_credit": 29760,
+        "eager_foreground": 914416,
+        "eager_early_work": 295488,
+        "unlimited_work": 842928,
+        "same_session_blocks": 0,
+        "other_session_blocks": 465,
+        "missing_session_blocks": 0,
+        "unlimited_promotion_credit": 39936,
+        "in_flight_only_any_positions": 3792,
+        "in_flight_only_deep_positions": 752
+      },
+      "fixed_residency_upper": 1.0325499186252034,
+      "unlimited_upper": 1.0497339948592266,
+      "unlimited_anonymous": {
+        "input_tails": {
+          "floor": 756920,
+          "credit": 53944,
+          "upper": 1.0712677693811763
+        },
+        "also_outputs": {
+          "floor": 661216,
+          "credit": 68516,
+          "upper": 1.1036212069883367
+        }
+      },
+      "total_work": {
+        "positions": {
+          "lru": 944048,
+          "frequency": 1366320,
+          "eager": 1209904,
+          "common_decode": 4476892,
+          "ready_floor": 661216,
+          "all_arrivals_floor": 639320,
+          "ready_total_upper": 1.0550459429813464,
+          "all_arrivals_total_upper": 1.0595612535211598
+        },
+        "matrix_units": {
+          "lru": 12965846392,
+          "frequency": 18893599288,
+          "eager": 16613068984,
+          "common_decode": 61762141620,
+          "ready_floor": 9115581032,
+          "all_arrivals_floor": 8831744048,
+          "ready_total_upper": 1.0543226449148808,
+          "all_arrivals_total_upper": 1.0585617621821033
+        }
+      },
+      "peak_cache_bytes": 8589934592,
+      "eager_peak_bytes": 8581545984,
+      "frequency_peak_bytes": 8589869056
+    }
+  ]
+}

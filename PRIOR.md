@@ -43,6 +43,8 @@ HCache 已使用中间隐藏态恢复 KV 并调度计算和传输。ShadowPrefil
 
 生产前缀缓存已有 LRU、频次、先知最优、随容量改变淘汰粒度及按注意力位置计价等系统比较。E208 的普通臂可以单独保留浅、深份额并按过去频次选择，先知还可将整份深 KV 按浅份额免费供给。两条 Mooncake 轨迹属于作者的 512 词块发布版。其他作者另有 16 词块、记录到达与完成的轨迹，可用于核对粗块内不可见的机会。[生产缓存研究](https://arxiv.org/abs/2609.28870) · [Mooncake 数据说明](https://github.com/kvcache-ai/Mooncake/blob/da2d74d84b67acff423d0633115fa7b3d051e8d8/FAST25-release/README.md) · [PrefixSim 数据卡](https://huggingface.co/datasets/harvardMadsys/2026_prefixcache) · [E208 复盘](experiments/208-prefix-depth-promotion/review.md)
 
+E209 已核对 PrefixSim 的 LCP v1 记录。请求按完成排序，开始和结束分列为微秒，源作者在请求完成时登记缓存。在线调度忽略文件携带的下一次访问位置。分析将这两个生产片段的 16 词前缀与 Ouro 的目标深度和字节成本结合，深度路由与源服务的真实工作分别记录。[格式规范](https://github.com/cacheMon/PrefixSim/blob/160d5f81724dd9ec28b10d6abb64615e6adbb332/doc/lcp_format.md) · [E209 复盘](experiments/209-fine-prefix-clock/review.md)
+
 ## 第一阶段查重记录　E001–E206
 
 2026-11-27 补查多保真模型管理、对比解码、循环内对比和词表树。部署比较采用相同冻结模型、因果历史和同质量下的原生低位推理。

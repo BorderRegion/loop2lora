@@ -78,6 +78,11 @@ class PrefixCache:
                 promotion_leads.append(req.clock - first_ms)
         return shallow, deep, promotion_leads
 
+    def touch(self, path):
+        for node in reversed(path):
+            if node in self.entries:
+                self.entries.move_to_end(node)
+
     def retain(self, req, target):
         for node in reversed(req.path):
             previous = self.entries.pop(node, None)
@@ -150,7 +155,8 @@ def named_panel(rows, cap, weights, witnesses=None):
 
 
 class EarlierPrompts:
-    def __init__(self):
+    def __init__(self, block_size=BLOCK):
+        self.block_size = block_size
         self.longest_input = {}
         self.terminal_extent = {}
 
@@ -162,7 +168,8 @@ class EarlierPrompts:
             matching = i
         # A differing full block shares at most BLOCK-1 tokens. An earlier
         # source ending inside this prefix could extend through its own output.
-        tail = min(req.length, self.longest_input.get(path[matching], 0), BLOCK * matching + BLOCK - 1)
+        tail = min(req.length, self.longest_input.get(path[matching], 0),
+                   self.block_size * matching + self.block_size - 1)
         extent = max(self.terminal_extent.get(node, 0) for node in path)
         return tail, min(req.length, max(tail, extent))
 
