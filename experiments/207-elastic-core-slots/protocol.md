@@ -89,3 +89,11 @@ CPU 从固定 Azure 文件按时间分四等份，各份以 48 个连续请求�
 两模型的 W=1 哨点已逐位通过。Huginn 原上游的 padding 判断会同步读设备标量，首次捕获失败。派发前依据已知输入 ID 取得同一原生掩码后，真实前段得以入图。Huginn-16 与 Ouro-4 的 W=4 均用「单行投影＋原生批量注意力」核对了全轮新写 KV 和整轮输出。首个正式分段在 L=128 的两模型上量全部十档有效宽，按预算分开计算诊断性的普通矩阵及计费的单行投影。先启动 Huginn-16，单进程硬限 330 秒，余额按外部实耗扣除。若测得高宽成本过高，优先覆盖另一模型和深度以及实际能驻留的格子，明确标记未测项。
 
 一次单独的底层判别利用已安装 SDK 的公开约定。muDNN `BatchMatMul` 可直接把常驻权重描述为 batch=1 并向多组向量广播，也可显式指定 SCALAR。已测 PyTorch 零步幅路径先物化了权重副本，图节点并未试到这条约定。用相同真实输入比较原生、普通图、直接库的 TENSOR/SCALAR 两种模式和两种向量布局。W=1 作归约阳性对照，W=4 要同时逐位恢复、消掉复制并胜过最快精确实付臂 1.15× 才追踪。先做 Huginn，一次限 100 秒。若没有满足条件的共享路径，结束此模型的该接口，继续整轮和服务门控。编译用主机 C++ 编译器，计入 CPU 工作。
+
+下列主机编译与链接已核对。探针通过 `elastic_batched_gemv.py --mudnn-lib scratch/elastic_mudnn_207.so` 选择此接口，执行结果待测。
+
+```sh
+g++ -std=c++17 -O2 -shared -fPIC -I/usr/local/musa/include scripts/elastic_mudnn.cpp \
+  -L/usr/local/musa/lib -Wl,-rpath,/usr/local/musa/lib -Wl,--no-undefined \
+  -lmudnncxx -lmusart -o scratch/elastic_mudnn_207.so
+```
