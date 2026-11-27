@@ -1,0 +1,1853 @@
+{
+  "sources": {
+    "evidence/207/trace-prompts.json": "a3ecfce5a5a6d03c36d3b5a8b71ae6ca33da88b9bf45fefa9fad45dbfb940a31",
+    "evidence/207/ouro-prefill-deadline-bound.json": "71bb5e57a9d8234810b661221cc38a391f5931c70fe86a14aeaf39301947974d",
+    "evidence/207/ouro-edf-stretch2.jsonl": "b9d5be7e07b8b3a6d8d19761db63284742b28bd92e663f38238887768b5be35b",
+    "evidence/215/arrival-opportunities.json": "4f9c388454f4a508d327d2b36fa2cceb72a84bebcd2511c7aacebe32c146c8a1"
+  },
+  "summary": {
+    "uncut_immediate": {
+      "offers": 30,
+      "fit_physical_floor": 21,
+      "fit_development_prefill": 0
+    },
+    "uncut_buffered": {
+      "offers": 30,
+      "fit_physical_floor": 30,
+      "fit_development_prefill": 21
+    },
+    "split": {
+      "offers": 30,
+      "fit_physical_floor": 30,
+      "fit_development_prefill": 7
+    },
+    "uncut_immediate_drain": {
+      "offers": 28,
+      "fit_physical_floor": 13,
+      "fit_development_prefill": 0
+    },
+    "uncut_buffered_drain": {
+      "offers": 28,
+      "fit_physical_floor": 20,
+      "fit_development_prefill": 15
+    },
+    "split_drain": {
+      "offers": 28,
+      "fit_physical_floor": 20,
+      "fit_development_prefill": 7
+    },
+    "uncut_immediate_whole": {
+      "offers": 30,
+      "fit_development_whole": 0
+    },
+    "uncut_buffered_whole": {
+      "offers": 30,
+      "fit_development_whole": 3
+    },
+    "uncut_buffered_whole_drain": {
+      "offers": 28,
+      "fit_development_whole": 1
+    }
+  },
+  "offers": [
+    {
+      "incumbent": 14100,
+      "row": 14101,
+      "arrival": 18067620000,
+      "due": 18613306799,
+      "prefill": 436549439,
+      "whole": 27857397782,
+      "floor": "21035798784/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 106242035,
+          "at_word": 28,
+          "boundary_ns": 18258442778
+        },
+        "uncut_immediate_drain": {
+          "ns": 1076795,
+          "at_word": 27,
+          "boundary_ns": 18147998882
+        },
+        "uncut_immediate_whole": {
+          "ns": 106156624,
+          "at_word": 27,
+          "boundary_ns": 18147998882
+        },
+        "uncut_immediate_whole_drain": {
+          "ns": 1076795,
+          "at_word": 27,
+          "boundary_ns": 18147998882
+        },
+        "uncut_buffered": {
+          "ns": 465307917,
+          "at_word": 27,
+          "boundary_ns": 18147998882
+        },
+        "uncut_buffered_drain": {
+          "ns": 1076795,
+          "at_word": 27,
+          "boundary_ns": 18147998882
+        },
+        "uncut_buffered_whole": {
+          "ns": 2897563951,
+          "at_word": 27,
+          "boundary_ns": 18147998882
+        },
+        "uncut_buffered_whole_drain": {
+          "ns": 1076795,
+          "at_word": 27,
+          "boundary_ns": 18147998882
+        },
+        "split": {
+          "ns": 244505536,
+          "at_word": 27,
+          "boundary_ns": 18147998882
+        },
+        "split_drain": {
+          "ns": 1076795,
+          "at_word": 27,
+          "boundary_ns": 18147998882
+        }
+      },
+      "next_start": 22305509004
+    },
+    {
+      "incumbent": 14102,
+      "row": 14103,
+      "arrival": 24345740000,
+      "due": 26289943684,
+      "prefill": 972101842,
+      "whole": 79280206704,
+      "floor": "572820982272/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 109992652,
+          "at_word": 20,
+          "boundary_ns": 24937795670
+        },
+        "uncut_immediate_drain": {
+          "ns": 109992652,
+          "at_word": 20,
+          "boundary_ns": 24937795670
+        },
+        "uncut_immediate_whole": {
+          "ns": 109992652,
+          "at_word": 20,
+          "boundary_ns": 24937795670
+        },
+        "uncut_immediate_whole_drain": {
+          "ns": 109992652,
+          "at_word": 20,
+          "boundary_ns": 24937795670
+        },
+        "uncut_buffered": {
+          "ns": 1746109585,
+          "at_word": 16,
+          "boundary_ns": 24506660032
+        },
+        "uncut_buffered_drain": {
+          "ns": 1746109585,
+          "at_word": 16,
+          "boundary_ns": 24506660032
+        },
+        "uncut_buffered_whole": {
+          "ns": 2511414102,
+          "at_word": 23,
+          "boundary_ns": 25258548885
+        },
+        "uncut_buffered_whole_drain": {
+          "ns": 2511414102,
+          "at_word": 23,
+          "boundary_ns": 25258548885
+        },
+        "split": {
+          "ns": 983111953,
+          "at_word": 15,
+          "boundary_ns": 24399880284
+        },
+        "split_drain": {
+          "ns": 983111953,
+          "at_word": 15,
+          "boundary_ns": 24399880284
+        }
+      },
+      "next_start": 35521666947
+    },
+    {
+      "incumbent": 14102,
+      "row": 14104,
+      "arrival": 27201480000,
+      "due": 28416607303,
+      "prefill": 972101842,
+      "whole": 81149630958,
+      "floor": "580372294656/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 109876033,
+          "at_word": 50,
+          "boundary_ns": 28153663471
+        },
+        "uncut_immediate_drain": {
+          "ns": 109876033,
+          "at_word": 50,
+          "boundary_ns": 28153663471
+        },
+        "uncut_immediate_whole": {
+          "ns": 109515924,
+          "at_word": 42,
+          "boundary_ns": 27296791985
+        },
+        "uncut_immediate_whole_drain": {
+          "ns": 109515924,
+          "at_word": 42,
+          "boundary_ns": 27296791985
+        },
+        "uncut_buffered": {
+          "ns": 1119815318,
+          "at_word": 42,
+          "boundary_ns": 27296791985
+        },
+        "uncut_buffered_drain": {
+          "ns": 1119815318,
+          "at_word": 42,
+          "boundary_ns": 27296791985
+        },
+        "uncut_buffered_whole": {
+          "ns": 4698365668,
+          "at_word": 43,
+          "boundary_ns": 27403876581
+        },
+        "uncut_buffered_whole_drain": {
+          "ns": 4698365668,
+          "at_word": 43,
+          "boundary_ns": 27403876581
+        },
+        "split": {
+          "ns": 584175817,
+          "at_word": 42,
+          "boundary_ns": 27296791985
+        },
+        "split_drain": {
+          "ns": 584175817,
+          "at_word": 42,
+          "boundary_ns": 27296791985
+        }
+      },
+      "next_start": 35521666947
+    },
+    {
+      "incumbent": 14105,
+      "row": 14106,
+      "arrival": 36452600000,
+      "due": 37325698878,
+      "prefill": 436549439,
+      "whole": 41881801133,
+      "floor": "96009543168/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 109997158,
+          "at_word": 8,
+          "boundary_ns": 36709966918
+        },
+        "uncut_immediate_drain": {
+          "ns": 109997158,
+          "at_word": 8,
+          "boundary_ns": 36709966918
+        },
+        "uncut_immediate_whole": {
+          "ns": 109997158,
+          "at_word": 8,
+          "boundary_ns": 36709966918
+        },
+        "uncut_immediate_whole_drain": {
+          "ns": 109997158,
+          "at_word": 8,
+          "boundary_ns": 36709966918
+        },
+        "uncut_buffered": {
+          "ns": 721548970,
+          "at_word": 7,
+          "boundary_ns": 36604149908
+        },
+        "uncut_buffered_drain": {
+          "ns": 721548970,
+          "at_word": 7,
+          "boundary_ns": 36604149908
+        },
+        "uncut_buffered_whole": {
+          "ns": 977665714,
+          "at_word": 9,
+          "boundary_ns": 36814889350
+        },
+        "uncut_buffered_whole_drain": {
+          "ns": 977665714,
+          "at_word": 9,
+          "boundary_ns": 36814889350
+        },
+        "split": {
+          "ns": 437201025,
+          "at_word": 6,
+          "boundary_ns": 36498818712
+        },
+        "split_drain": {
+          "ns": 437201025,
+          "at_word": 6,
+          "boundary_ns": 36498818712
+        }
+      },
+      "next_start": 50873999189
+    },
+    {
+      "incumbent": 14108,
+      "row": 14109,
+      "arrival": 51394120000,
+      "due": 52025217343,
+      "prefill": 504877874,
+      "whole": 42417078494,
+      "floor": "236710526976/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 214097228,
+          "at_word": 3,
+          "boundary_ns": 51645665588
+        },
+        "uncut_immediate_drain": {
+          "ns": 214097228,
+          "at_word": 3,
+          "boundary_ns": 51645665588
+        },
+        "uncut_immediate_whole": {
+          "ns": 212989876,
+          "at_word": 2,
+          "boundary_ns": 51440016558
+        },
+        "uncut_immediate_whole_drain": {
+          "ns": 212989876,
+          "at_word": 2,
+          "boundary_ns": 51440016558
+        },
+        "uncut_buffered": {
+          "ns": 415777962,
+          "at_word": 2,
+          "boundary_ns": 51440016558
+        },
+        "uncut_buffered_drain": {
+          "ns": 415777962,
+          "at_word": 2,
+          "boundary_ns": 51440016558
+        },
+        "uncut_buffered_whole": {
+          "ns": 415777962,
+          "at_word": 2,
+          "boundary_ns": 51440016558
+        },
+        "uncut_buffered_whole_drain": {
+          "ns": 415777962,
+          "at_word": 2,
+          "boundary_ns": 51440016558
+        },
+        "split": {
+          "ns": 379551755,
+          "at_word": 2,
+          "boundary_ns": 51440016558
+        },
+        "split_drain": {
+          "ns": 379551755,
+          "at_word": 2,
+          "boundary_ns": 51440016558
+        }
+      },
+      "next_start": 65927663059
+    },
+    {
+      "incumbent": 14108,
+      "row": 14110,
+      "arrival": 60148320000,
+      "due": 60596490306,
+      "prefill": 224085153,
+      "whole": 6751263993,
+      "floor": "46926012672/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 213930966,
+          "at_word": 45,
+          "boundary_ns": 60239731762
+        },
+        "uncut_immediate_drain": {
+          "ns": 213930966,
+          "at_word": 45,
+          "boundary_ns": 60239731762
+        },
+        "uncut_immediate_whole": {
+          "ns": 213930966,
+          "at_word": 45,
+          "boundary_ns": 60239731762
+        },
+        "uncut_immediate_whole_drain": {
+          "ns": 213930966,
+          "at_word": 45,
+          "boundary_ns": 60239731762
+        },
+        "uncut_buffered": {
+          "ns": 356758544,
+          "at_word": 45,
+          "boundary_ns": 60239731762
+        },
+        "uncut_buffered_drain": {
+          "ns": 356758544,
+          "at_word": 45,
+          "boundary_ns": 60239731762
+        },
+        "uncut_buffered_whole": {
+          "ns": 9618476806,
+          "at_word": 45,
+          "boundary_ns": 60239731762
+        },
+        "uncut_buffered_whole_drain": {
+          "ns": 3231383667,
+          "at_word": 45,
+          "boundary_ns": 60239731762
+        },
+        "split": {
+          "ns": 213930966,
+          "at_word": 45,
+          "boundary_ns": 60239731762
+        },
+        "split_drain": {
+          "ns": 213930966,
+          "at_word": 45,
+          "boundary_ns": 60239731762
+        }
+      },
+      "next_start": 65927663059
+    },
+    {
+      "incumbent": 14111,
+      "row": 14112,
+      "arrival": 68703980000,
+      "due": 69249666799,
+      "prefill": 436549439,
+      "whole": 25136244893,
+      "floor": "103560855552/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 55885266,
+          "at_word": 13,
+          "boundary_ns": 68773480430
+        },
+        "uncut_immediate_drain": {
+          "ns": 1385427,
+          "at_word": 13,
+          "boundary_ns": 68773480430
+        },
+        "uncut_immediate_whole": {
+          "ns": 55885266,
+          "at_word": 13,
+          "boundary_ns": 68773480430
+        },
+        "uncut_immediate_whole_drain": {
+          "ns": 1385427,
+          "at_word": 13,
+          "boundary_ns": 68773480430
+        },
+        "uncut_buffered": {
+          "ns": 476186369,
+          "at_word": 13,
+          "boundary_ns": 68773480430
+        },
+        "uncut_buffered_drain": {
+          "ns": 1385427,
+          "at_word": 13,
+          "boundary_ns": 68773480430
+        },
+        "uncut_buffered_whole": {
+          "ns": 710348523,
+          "at_word": 13,
+          "boundary_ns": 68773480430
+        },
+        "uncut_buffered_whole_drain": {
+          "ns": 1385427,
+          "at_word": 13,
+          "boundary_ns": 68773480430
+        },
+        "split": {
+          "ns": 110934588,
+          "at_word": 13,
+          "boundary_ns": 68773480430
+        },
+        "split_drain": {
+          "ns": 1385427,
+          "at_word": 13,
+          "boundary_ns": 68773480430
+        }
+      },
+      "next_start": 81529925934
+    },
+    {
+      "incumbent": 14111,
+      "row": 14116,
+      "arrival": 78272180000,
+      "due": 78817866799,
+      "prefill": 436549439,
+      "whole": 32462425748,
+      "floor": "9708830208/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 58381428,
+          "at_word": 60,
+          "boundary_ns": 78448748751
+        },
+        "uncut_immediate_drain": {
+          "ns": 1385427,
+          "at_word": 60,
+          "boundary_ns": 78448748751
+        },
+        "uncut_buffered": {
+          "ns": 369118048,
+          "at_word": 60,
+          "boundary_ns": 78448748751
+        },
+        "uncut_buffered_drain": {
+          "ns": 1385427,
+          "at_word": 60,
+          "boundary_ns": 78448748751
+        },
+        "split": {
+          "ns": 114957479,
+          "at_word": 60,
+          "boundary_ns": 78448748751
+        },
+        "split_drain": {
+          "ns": 1385427,
+          "at_word": 60,
+          "boundary_ns": 78448748751
+        }
+      },
+      "next_start": 81529925934
+    },
+    {
+      "incumbent": 14111,
+      "row": 14117,
+      "arrival": 79314620000,
+      "due": 81258823684,
+      "prefill": 972101842,
+      "whole": 82811341406,
+      "floor": "645097829376/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 57363666,
+          "at_word": 66,
+          "boundary_ns": 79678477438
+        },
+        "uncut_immediate_drain": {
+          "ns": 1385427,
+          "at_word": 65,
+          "boundary_ns": 79473094729
+        },
+        "uncut_immediate_whole": {
+          "ns": 57363666,
+          "at_word": 66,
+          "boundary_ns": 79678477438
+        },
+        "uncut_immediate_whole_drain": {
+          "ns": 1385427,
+          "at_word": 65,
+          "boundary_ns": 79473094729
+        },
+        "uncut_buffered": {
+          "ns": 1785728955,
+          "at_word": 65,
+          "boundary_ns": 79473094729
+        },
+        "uncut_buffered_drain": {
+          "ns": 1385427,
+          "at_word": 65,
+          "boundary_ns": 79473094729
+        },
+        "uncut_buffered_whole": {
+          "ns": 3787816254,
+          "at_word": 68,
+          "boundary_ns": 80087360451
+        },
+        "uncut_buffered_whole_drain": {
+          "ns": 1385427,
+          "at_word": 65,
+          "boundary_ns": 79473094729
+        },
+        "split": {
+          "ns": 394709186,
+          "at_word": 65,
+          "boundary_ns": 79473094729
+        },
+        "split_drain": {
+          "ns": 1385427,
+          "at_word": 65,
+          "boundary_ns": 79473094729
+        }
+      },
+      "next_start": 81529925934
+    },
+    {
+      "incumbent": 14111,
+      "row": 14113,
+      "arrival": 68952820000,
+      "due": 70167947303,
+      "prefill": 972101842,
+      "whole": 16550637292,
+      "floor": "639704034816/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 56242491,
+          "at_word": 17,
+          "boundary_ns": 69597678770
+        },
+        "uncut_immediate_drain": {
+          "ns": 1385427,
+          "at_word": 14,
+          "boundary_ns": 68979244481
+        },
+        "uncut_immediate_whole": {
+          "ns": 55816604,
+          "at_word": 15,
+          "boundary_ns": 69185844476
+        },
+        "uncut_immediate_whole_drain": {
+          "ns": 1385427,
+          "at_word": 14,
+          "boundary_ns": 68979244481
+        },
+        "uncut_buffered": {
+          "ns": 821214449,
+          "at_word": 15,
+          "boundary_ns": 69185844476
+        },
+        "uncut_buffered_drain": {
+          "ns": 1385427,
+          "at_word": 14,
+          "boundary_ns": 68979244481
+        },
+        "uncut_buffered_whole": {
+          "ns": 821214449,
+          "at_word": 15,
+          "boundary_ns": 69185844476
+        },
+        "uncut_buffered_whole_drain": {
+          "ns": 1385427,
+          "at_word": 14,
+          "boundary_ns": 68979244481
+        },
+        "split": {
+          "ns": 278784542,
+          "at_word": 14,
+          "boundary_ns": 68979244481
+        },
+        "split_drain": {
+          "ns": 1385427,
+          "at_word": 14,
+          "boundary_ns": 68979244481
+        }
+      },
+      "next_start": 81529925934
+    },
+    {
+      "incumbent": 14111,
+      "row": 14114,
+      "arrival": 70717260000,
+      "due": 71165430306,
+      "prefill": 224085153,
+      "whole": 12299366007,
+      "floor": "91078073856/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 56494297,
+          "at_word": 24,
+          "boundary_ns": 71037520166
+        },
+        "uncut_immediate_drain": {
+          "ns": 1385427,
+          "at_word": 23,
+          "boundary_ns": 70832004128
+        },
+        "uncut_immediate_whole": {
+          "ns": 56133279,
+          "at_word": 23,
+          "boundary_ns": 70832004128
+        },
+        "uncut_immediate_whole_drain": {
+          "ns": 1385427,
+          "at_word": 23,
+          "boundary_ns": 70832004128
+        },
+        "uncut_buffered": {
+          "ns": 333426178,
+          "at_word": 23,
+          "boundary_ns": 70832004128
+        },
+        "uncut_buffered_drain": {
+          "ns": 1385427,
+          "at_word": 23,
+          "boundary_ns": 70832004128
+        },
+        "uncut_buffered_whole": {
+          "ns": 1268566008,
+          "at_word": 23,
+          "boundary_ns": 70832004128
+        },
+        "uncut_buffered_whole_drain": {
+          "ns": 1385427,
+          "at_word": 23,
+          "boundary_ns": 70832004128
+        },
+        "split": {
+          "ns": 112627576,
+          "at_word": 23,
+          "boundary_ns": 70832004128
+        },
+        "split_drain": {
+          "ns": 1385427,
+          "at_word": 23,
+          "boundary_ns": 70832004128
+        }
+      },
+      "next_start": 81529925934
+    },
+    {
+      "incumbent": 14111,
+      "row": 14115,
+      "arrival": 72336320000,
+      "due": 72616426442,
+      "prefill": 224085153,
+      "whole": 23721928977,
+      "floor": "9477667584/625",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 54462762,
+          "at_word": 31,
+          "boundary_ns": 72478841855
+        },
+        "uncut_immediate_drain": {
+          "ns": 1385427,
+          "at_word": 31,
+          "boundary_ns": 72478841855
+        },
+        "uncut_buffered": {
+          "ns": 137584587,
+          "at_word": 31,
+          "boundary_ns": 72478841855
+        },
+        "uncut_buffered_drain": {
+          "ns": 1385427,
+          "at_word": 31,
+          "boundary_ns": 72478841855
+        },
+        "split": {
+          "ns": 54462762,
+          "at_word": 31,
+          "boundary_ns": 72478841855
+        },
+        "split_drain": {
+          "ns": 1385427,
+          "at_word": 31,
+          "boundary_ns": 72478841855
+        }
+      },
+      "next_start": 81529925934
+    },
+    {
+      "incumbent": 14111,
+      "row": 14118,
+      "arrival": 80193760000,
+      "due": 80641930306,
+      "prefill": 224085153,
+      "whole": 10558784983,
+      "floor": "91771561728/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 56656084,
+          "at_word": 69,
+          "boundary_ns": 80292489185
+        },
+        "uncut_immediate_drain": {
+          "ns": 1385427,
+          "at_word": 69,
+          "boundary_ns": 80292489185
+        },
+        "uncut_immediate_whole": {
+          "ns": 56656084,
+          "at_word": 69,
+          "boundary_ns": 80292489185
+        },
+        "uncut_immediate_whole_drain": {
+          "ns": 1385427,
+          "at_word": 69,
+          "boundary_ns": 80292489185
+        },
+        "uncut_buffered": {
+          "ns": 349441121,
+          "at_word": 69,
+          "boundary_ns": 80292489185
+        },
+        "uncut_buffered_drain": {
+          "ns": 1385427,
+          "at_word": 69,
+          "boundary_ns": 80292489185
+        },
+        "uncut_buffered_whole": {
+          "ns": 3844472338,
+          "at_word": 69,
+          "boundary_ns": 80292489185
+        },
+        "uncut_buffered_whole_drain": {
+          "ns": 1385427,
+          "at_word": 69,
+          "boundary_ns": 80292489185
+        },
+        "split": {
+          "ns": 112729950,
+          "at_word": 69,
+          "boundary_ns": 80292489185
+        },
+        "split_drain": {
+          "ns": 1385427,
+          "at_word": 69,
+          "boundary_ns": 80292489185
+        }
+      },
+      "next_start": 81529925934
+    },
+    {
+      "incumbent": 14119,
+      "row": 14121,
+      "arrival": 84452480000,
+      "due": 85667607303,
+      "prefill": 972101842,
+      "whole": 88627327974,
+      "floor": "708744605184/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 112550138,
+          "at_word": 32,
+          "boundary_ns": 84983673249
+        },
+        "uncut_immediate_drain": {
+          "ns": 112550138,
+          "at_word": 32,
+          "boundary_ns": 84983673249
+        },
+        "uncut_immediate_whole": {
+          "ns": 112177378,
+          "at_word": 28,
+          "boundary_ns": 84560322575
+        },
+        "uncut_immediate_whole_drain": {
+          "ns": 112177378,
+          "at_word": 28,
+          "boundary_ns": 84560322575
+        },
+        "uncut_buffered": {
+          "ns": 1213074507,
+          "at_word": 27,
+          "boundary_ns": 84454532796
+        },
+        "uncut_buffered_drain": {
+          "ns": 1213074507,
+          "at_word": 27,
+          "boundary_ns": 84454532796
+        },
+        "uncut_buffered_whole": {
+          "ns": 3245240051,
+          "at_word": 29,
+          "boundary_ns": 84665717825
+        },
+        "uncut_buffered_whole_drain": {
+          "ns": 3245240051,
+          "at_word": 29,
+          "boundary_ns": 84665717825
+        },
+        "split": {
+          "ns": 671272825,
+          "at_word": 27,
+          "boundary_ns": 84454532796
+        },
+        "split_drain": {
+          "ns": 671272825,
+          "at_word": 27,
+          "boundary_ns": 84454532796
+        }
+      },
+      "next_start": 109679436588
+    },
+    {
+      "incumbent": 14119,
+      "row": 14125,
+      "arrival": 94256220000,
+      "due": 96200423684,
+      "prefill": 972101842,
+      "whole": 88419614168,
+      "floor": "565809049344/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 113550306,
+          "at_word": 121,
+          "boundary_ns": 94346829501
+        },
+        "uncut_immediate_drain": {
+          "ns": 113550306,
+          "at_word": 121,
+          "boundary_ns": 94346829501
+        },
+        "uncut_immediate_whole": {
+          "ns": 113550306,
+          "at_word": 121,
+          "boundary_ns": 94346829501
+        },
+        "uncut_immediate_whole_drain": {
+          "ns": 113550306,
+          "at_word": 121,
+          "boundary_ns": 94346829501
+        },
+        "uncut_buffered": {
+          "ns": 1853594183,
+          "at_word": 121,
+          "boundary_ns": 94346829501
+        },
+        "uncut_buffered_drain": {
+          "ns": 1853594183,
+          "at_word": 121,
+          "boundary_ns": 94346829501
+        },
+        "uncut_buffered_whole": {
+          "ns": 14484812436,
+          "at_word": 129,
+          "boundary_ns": 95184417370
+        },
+        "uncut_buffered_whole_drain": {
+          "ns": 4839471604,
+          "at_word": 121,
+          "boundary_ns": 94346829501
+        },
+        "split": {
+          "ns": 1015598299,
+          "at_word": 121,
+          "boundary_ns": 94346829501
+        },
+        "split_drain": {
+          "ns": 1015598299,
+          "at_word": 121,
+          "boundary_ns": 94346829501
+        }
+      },
+      "next_start": 109679436588
+    },
+    {
+      "incumbent": 14119,
+      "row": 14128,
+      "arrival": 98672060000,
+      "due": 100616263684,
+      "prefill": 972101842,
+      "whole": 82811341406,
+      "floor": "586305468672/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 113220408,
+          "at_word": 174,
+          "boundary_ns": 99904506057
+        },
+        "uncut_immediate_drain": {
+          "ns": 113220408,
+          "at_word": 174,
+          "boundary_ns": 99904506057
+        },
+        "uncut_immediate_whole": {
+          "ns": 113186531,
+          "at_word": 168,
+          "boundary_ns": 99274672193
+        },
+        "uncut_immediate_whole_drain": {
+          "ns": 113186531,
+          "at_word": 168,
+          "boundary_ns": 99274672193
+        },
+        "uncut_buffered": {
+          "ns": 1868877718,
+          "at_word": 163,
+          "boundary_ns": 98747385966
+        },
+        "uncut_buffered_drain": {
+          "ns": 1868877718,
+          "at_word": 163,
+          "boundary_ns": 98747385966
+        },
+        "uncut_buffered_whole": {
+          "ns": 19218074634,
+          "at_word": 171,
+          "boundary_ns": 99589538880
+        },
+        "uncut_buffered_whole_drain": {
+          "ns": 4839471604,
+          "at_word": 163,
+          "boundary_ns": 98747385966
+        },
+        "split": {
+          "ns": 1011366586,
+          "at_word": 163,
+          "boundary_ns": 98747385966
+        },
+        "split_drain": {
+          "ns": 1011366586,
+          "at_word": 163,
+          "boundary_ns": 98747385966
+        }
+      },
+      "next_start": 109679436588
+    },
+    {
+      "incumbent": 14119,
+      "row": 14122,
+      "arrival": 85877360000,
+      "due": 88489771539,
+      "prefill": 2089929231,
+      "whole": 19775652517,
+      "floor": "696492986112/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 113018448,
+          "at_word": 57,
+          "boundary_ns": 87631148378
+        },
+        "uncut_immediate_drain": {
+          "ns": 113018448,
+          "at_word": 57,
+          "boundary_ns": 87631148378
+        },
+        "uncut_immediate_whole": {
+          "ns": 111910747,
+          "at_word": 45,
+          "boundary_ns": 86361378671
+        },
+        "uncut_immediate_whole_drain": {
+          "ns": 111910747,
+          "at_word": 45,
+          "boundary_ns": 86361378671
+        },
+        "uncut_buffered": {
+          "ns": 2554721830,
+          "at_word": 41,
+          "boundary_ns": 85935049709
+        },
+        "uncut_buffered_drain": {
+          "ns": 2554721830,
+          "at_word": 41,
+          "boundary_ns": 85935049709
+        },
+        "uncut_buffered_whole": {
+          "ns": 5031055986,
+          "at_word": 45,
+          "boundary_ns": 86361378671
+        },
+        "uncut_buffered_whole_drain": {
+          "ns": 4839471604,
+          "at_word": 44,
+          "boundary_ns": 86253955972
+        },
+        "split": {
+          "ns": 1337676475,
+          "at_word": 41,
+          "boundary_ns": 85935049709
+        },
+        "split_drain": {
+          "ns": 1337676475,
+          "at_word": 41,
+          "boundary_ns": 85935049709
+        }
+      },
+      "next_start": 109679436588
+    },
+    {
+      "incumbent": 14119,
+      "row": 14123,
+      "arrival": 88592940000,
+      "due": 89138626799,
+      "prefill": 436549439,
+      "whole": 3157702328,
+      "floor": "128911689984/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 112866179,
+          "at_word": 68,
+          "boundary_ns": 88790114099
+        },
+        "uncut_immediate_drain": {
+          "ns": 112866179,
+          "at_word": 68,
+          "boundary_ns": 88790114099
+        },
+        "uncut_immediate_whole": {
+          "ns": 110927553,
+          "at_word": 67,
+          "boundary_ns": 88683469024
+        },
+        "uncut_immediate_whole_drain": {
+          "ns": 110927553,
+          "at_word": 67,
+          "boundary_ns": 88683469024
+        },
+        "uncut_buffered": {
+          "ns": 455157775,
+          "at_word": 67,
+          "boundary_ns": 88683469024
+        },
+        "uncut_buffered_drain": {
+          "ns": 455157775,
+          "at_word": 67,
+          "boundary_ns": 88683469024
+        },
+        "uncut_buffered_whole": {
+          "ns": 7494580255,
+          "at_word": 67,
+          "boundary_ns": 88683469024
+        },
+        "uncut_buffered_whole_drain": {
+          "ns": 4839471604,
+          "at_word": 67,
+          "boundary_ns": 88683469024
+        },
+        "split": {
+          "ns": 243806251,
+          "at_word": 67,
+          "boundary_ns": 88683469024
+        },
+        "split_drain": {
+          "ns": 243806251,
+          "at_word": 67,
+          "boundary_ns": 88683469024
+        }
+      },
+      "next_start": 109679436588
+    },
+    {
+      "incumbent": 14119,
+      "row": 14124,
+      "arrival": 93526380000,
+      "due": 93974550306,
+      "prefill": 224085153,
+      "whole": 8818203959,
+      "floor": "1849300992/125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 112811194,
+          "at_word": 116,
+          "boundary_ns": 93824272346
+        },
+        "uncut_immediate_drain": {
+          "ns": 112811194,
+          "at_word": 116,
+          "boundary_ns": 93824272346
+        },
+        "uncut_immediate_whole": {
+          "ns": 112468234,
+          "at_word": 114,
+          "boundary_ns": 93613963600
+        },
+        "uncut_immediate_whole_drain": {
+          "ns": 112468234,
+          "at_word": 114,
+          "boundary_ns": 93613963600
+        },
+        "uncut_buffered": {
+          "ns": 360586706,
+          "at_word": 114,
+          "boundary_ns": 93613963600
+        },
+        "uncut_buffered_drain": {
+          "ns": 360586706,
+          "at_word": 114,
+          "boundary_ns": 93613963600
+        },
+        "uncut_buffered_whole": {
+          "ns": 12903908152,
+          "at_word": 115,
+          "boundary_ns": 93719067994
+        },
+        "uncut_buffered_whole_drain": {
+          "ns": 4839471604,
+          "at_word": 114,
+          "boundary_ns": 93613963600
+        },
+        "split": {
+          "ns": 224836510,
+          "at_word": 114,
+          "boundary_ns": 93613963600
+        },
+        "split_drain": {
+          "ns": 224836510,
+          "at_word": 114,
+          "boundary_ns": 93613963600
+        }
+      },
+      "next_start": 109679436588
+    },
+    {
+      "incumbent": 14119,
+      "row": 14127,
+      "arrival": 98659940000,
+      "due": 98940046442,
+      "prefill": 224085153,
+      "whole": 12625724949,
+      "floor": "51318102528/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 111800169,
+          "at_word": 163,
+          "boundary_ns": 98747385966
+        },
+        "uncut_immediate_drain": {
+          "ns": 111800169,
+          "at_word": 163,
+          "boundary_ns": 98747385966
+        },
+        "uncut_buffered": {
+          "ns": 192660476,
+          "at_word": 163,
+          "boundary_ns": 98747385966
+        },
+        "uncut_buffered_drain": {
+          "ns": 192660476,
+          "at_word": 163,
+          "boundary_ns": 98747385966
+        },
+        "split": {
+          "ns": 111800169,
+          "at_word": 163,
+          "boundary_ns": 98747385966
+        },
+        "split_drain": {
+          "ns": 111800169,
+          "at_word": 163,
+          "boundary_ns": 98747385966
+        }
+      },
+      "next_start": 109679436588
+    },
+    {
+      "incumbent": 14119,
+      "row": 14129,
+      "arrival": 99751840000,
+      "due": 100200010306,
+      "prefill": 224085153,
+      "whole": 23721928977,
+      "floor": "9015342336/625",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 113220408,
+          "at_word": 174,
+          "boundary_ns": 99904506057
+        },
+        "uncut_immediate_drain": {
+          "ns": 113220408,
+          "at_word": 174,
+          "boundary_ns": 99904506057
+        },
+        "uncut_immediate_whole": {
+          "ns": 113220408,
+          "at_word": 174,
+          "boundary_ns": 99904506057
+        },
+        "uncut_immediate_whole_drain": {
+          "ns": 113220408,
+          "at_word": 174,
+          "boundary_ns": 99904506057
+        },
+        "uncut_buffered": {
+          "ns": 400403465,
+          "at_word": 173,
+          "boundary_ns": 99799606841
+        },
+        "uncut_buffered_drain": {
+          "ns": 400403465,
+          "at_word": 173,
+          "boundary_ns": 99799606841
+        },
+        "uncut_buffered_whole": {
+          "ns": 19556107273,
+          "at_word": 174,
+          "boundary_ns": 99904506057
+        },
+        "uncut_buffered_whole_drain": {
+          "ns": 4839471604,
+          "at_word": 173,
+          "boundary_ns": 99799606841
+        },
+        "split": {
+          "ns": 225893820,
+          "at_word": 173,
+          "boundary_ns": 99799606841
+        },
+        "split_drain": {
+          "ns": 225893820,
+          "at_word": 173,
+          "boundary_ns": 99799606841
+        }
+      },
+      "next_start": 109679436588
+    },
+    {
+      "incumbent": 14119,
+      "row": 14130,
+      "arrival": 101078580000,
+      "due": 101358686442,
+      "prefill": 224085153,
+      "whole": 10667571297,
+      "floor": "90846911232/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 112747381,
+          "at_word": 186,
+          "boundary_ns": 101165039752
+        },
+        "uncut_immediate_drain": {
+          "ns": 112747381,
+          "at_word": 186,
+          "boundary_ns": 101165039752
+        },
+        "uncut_buffered": {
+          "ns": 193646690,
+          "at_word": 186,
+          "boundary_ns": 101165039752
+        },
+        "uncut_buffered_drain": {
+          "ns": 193646690,
+          "at_word": 186,
+          "boundary_ns": 101165039752
+        },
+        "split": {
+          "ns": 112747381,
+          "at_word": 186,
+          "boundary_ns": 101165039752
+        },
+        "split_drain": {
+          "ns": 112747381,
+          "at_word": 186,
+          "boundary_ns": 101165039752
+        }
+      },
+      "next_start": 109679436588
+    },
+    {
+      "incumbent": 14131,
+      "row": 14132,
+      "arrival": 114231400000,
+      "due": 115446527303,
+      "prefill": 972101842,
+      "whole": 89873610810,
+      "floor": "632692101888/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 214421914,
+          "at_word": 22,
+          "boundary_ns": 114449311921
+        },
+        "uncut_immediate_drain": {
+          "ns": 214421914,
+          "at_word": 22,
+          "boundary_ns": 114449311921
+        },
+        "uncut_immediate_whole": {
+          "ns": 214421914,
+          "at_word": 22,
+          "boundary_ns": 114449311921
+        },
+        "uncut_immediate_whole_drain": {
+          "ns": 214421914,
+          "at_word": 22,
+          "boundary_ns": 114449311921
+        },
+        "uncut_buffered": {
+          "ns": 1202878831,
+          "at_word": 21,
+          "boundary_ns": 114243648472
+        },
+        "uncut_buffered_drain": {
+          "ns": 1202878831,
+          "at_word": 21,
+          "boundary_ns": 114243648472
+        },
+        "uncut_buffered_whole": {
+          "ns": 4679374020,
+          "at_word": 22,
+          "boundary_ns": 114449311921
+        },
+        "uncut_buffered_whole_drain": {
+          "ns": 3312593404,
+          "at_word": 21,
+          "boundary_ns": 114243648472
+        },
+        "split": {
+          "ns": 638978541,
+          "at_word": 21,
+          "boundary_ns": 114243648472
+        },
+        "split_drain": {
+          "ns": 638978541,
+          "at_word": 21,
+          "boundary_ns": 114243648472
+        }
+      },
+      "next_start": 132929721922
+    },
+    {
+      "incumbent": 14131,
+      "row": 14134,
+      "arrival": 118832800000,
+      "due": 119463897343,
+      "prefill": 504877874,
+      "whole": 41009175114,
+      "floor": "255665862144/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 214397593,
+          "at_word": 45,
+          "boundary_ns": 119154412924
+        },
+        "uncut_immediate_drain": {
+          "ns": 214397593,
+          "at_word": 45,
+          "boundary_ns": 119154412924
+        },
+        "uncut_immediate_whole": {
+          "ns": 213975685,
+          "at_word": 44,
+          "boundary_ns": 118949749703
+        },
+        "uncut_immediate_whole_drain": {
+          "ns": 213975685,
+          "at_word": 44,
+          "boundary_ns": 118949749703
+        },
+        "uncut_buffered": {
+          "ns": 514147640,
+          "at_word": 44,
+          "boundary_ns": 118949749703
+        },
+        "uncut_buffered_drain": {
+          "ns": 514147640,
+          "at_word": 44,
+          "boundary_ns": 118949749703
+        },
+        "uncut_buffered_whole": {
+          "ns": 9388545941,
+          "at_word": 44,
+          "boundary_ns": 118949749703
+        },
+        "uncut_buffered_whole_drain": {
+          "ns": 3312593404,
+          "at_word": 44,
+          "boundary_ns": 118949749703
+        },
+        "split": {
+          "ns": 309484419,
+          "at_word": 44,
+          "boundary_ns": 118949749703
+        },
+        "split_drain": {
+          "ns": 309484419,
+          "at_word": 44,
+          "boundary_ns": 118949749703
+        }
+      },
+      "next_start": 132929721922
+    },
+    {
+      "incumbent": 14131,
+      "row": 14137,
+      "arrival": 126561300000,
+      "due": 127106986799,
+      "prefill": 436549439,
+      "whole": 25554883799,
+      "floor": "217369920768/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 212951147,
+          "at_word": 82,
+          "boundary_ns": 126741825823
+        },
+        "uncut_immediate_drain": {
+          "ns": 212951147,
+          "at_word": 82,
+          "boundary_ns": 126741825823
+        },
+        "uncut_buffered": {
+          "ns": 365160976,
+          "at_word": 82,
+          "boundary_ns": 126741825823
+        },
+        "uncut_buffered_drain": {
+          "ns": 365160976,
+          "at_word": 82,
+          "boundary_ns": 126741825823
+        },
+        "split": {
+          "ns": 212951147,
+          "at_word": 82,
+          "boundary_ns": 126741825823
+        },
+        "split_drain": {
+          "ns": 212951147,
+          "at_word": 82,
+          "boundary_ns": 126741825823
+        }
+      },
+      "next_start": 132929721922
+    },
+    {
+      "incumbent": 14131,
+      "row": 14133,
+      "arrival": 118442080000,
+      "due": 120279810390,
+      "prefill": 918865195,
+      "whole": 17209426261,
+      "floor": "456315019776/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 215196824,
+          "at_word": 48,
+          "boundary_ns": 119766808137
+        },
+        "uncut_immediate_drain": {
+          "ns": 215196824,
+          "at_word": 48,
+          "boundary_ns": 119766808137
+        },
+        "uncut_immediate_whole": {
+          "ns": 214397593,
+          "at_word": 45,
+          "boundary_ns": 119154412924
+        },
+        "uncut_immediate_whole_drain": {
+          "ns": 214397593,
+          "at_word": 45,
+          "boundary_ns": 119154412924
+        },
+        "uncut_buffered": {
+          "ns": 1740364029,
+          "at_word": 42,
+          "boundary_ns": 118539446361
+        },
+        "uncut_buffered_drain": {
+          "ns": 1740364029,
+          "at_word": 42,
+          "boundary_ns": 118539446361
+        },
+        "uncut_buffered_whole": {
+          "ns": 9817103166,
+          "at_word": 46,
+          "boundary_ns": 119358654237
+        },
+        "uncut_buffered_whole_drain": {
+          "ns": 3312593404,
+          "at_word": 42,
+          "boundary_ns": 118539446361
+        },
+        "split": {
+          "ns": 921156153,
+          "at_word": 42,
+          "boundary_ns": 118539446361
+        },
+        "split_drain": {
+          "ns": 921156153,
+          "at_word": 42,
+          "boundary_ns": 118539446361
+        }
+      },
+      "next_start": 132929721922
+    },
+    {
+      "incumbent": 14131,
+      "row": 14135,
+      "arrival": 123108120000,
+      "due": 123653806799,
+      "prefill": 436549439,
+      "whole": 20531216927,
+      "floor": "42071597568/625",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 213328670,
+          "at_word": 65,
+          "boundary_ns": 123250407474
+        },
+        "uncut_immediate_drain": {
+          "ns": 213328670,
+          "at_word": 65,
+          "boundary_ns": 123250407474
+        },
+        "uncut_buffered": {
+          "ns": 403399325,
+          "at_word": 65,
+          "boundary_ns": 123250407474
+        },
+        "uncut_buffered_drain": {
+          "ns": 403399325,
+          "at_word": 65,
+          "boundary_ns": 123250407474
+        },
+        "split": {
+          "ns": 213328670,
+          "at_word": 65,
+          "boundary_ns": 123250407474
+        },
+        "split_drain": {
+          "ns": 213328670,
+          "at_word": 65,
+          "boundary_ns": 123250407474
+        }
+      },
+      "next_start": 132929721922
+    },
+    {
+      "incumbent": 14131,
+      "row": 14136,
+      "arrival": 126342920000,
+      "due": 128287123684,
+      "prefill": 972101842,
+      "whole": 19250916770,
+      "floor": "775088278272/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 213714635,
+          "at_word": 88,
+          "boundary_ns": 127975410098
+        },
+        "uncut_immediate_drain": {
+          "ns": 213714635,
+          "at_word": 88,
+          "boundary_ns": 127975410098
+        },
+        "uncut_immediate_whole": {
+          "ns": 213421128,
+          "at_word": 81,
+          "boundary_ns": 126536608045
+        },
+        "uncut_immediate_whole_drain": {
+          "ns": 213421128,
+          "at_word": 81,
+          "boundary_ns": 126536608045
+        },
+        "uncut_buffered": {
+          "ns": 1750515639,
+          "at_word": 81,
+          "boundary_ns": 126536608045
+        },
+        "uncut_buffered_drain": {
+          "ns": 1750515639,
+          "at_word": 81,
+          "boundary_ns": 126536608045
+        },
+        "uncut_buffered_whole": {
+          "ns": 17930041199,
+          "at_word": 84,
+          "boundary_ns": 127152919522
+        },
+        "uncut_buffered_whole_drain": {
+          "ns": 3312593404,
+          "at_word": 81,
+          "boundary_ns": 126536608045
+        },
+        "split": {
+          "ns": 928649778,
+          "at_word": 81,
+          "boundary_ns": 126536608045
+        },
+        "split_drain": {
+          "ns": 928649778,
+          "at_word": 81,
+          "boundary_ns": 126536608045
+        }
+      },
+      "next_start": 132929721922
+    },
+    {
+      "incumbent": 14143,
+      "row": 14145,
+      "arrival": 152297380000,
+      "due": 152928477343,
+      "prefill": 504877874,
+      "whole": 47290590194,
+      "floor": "242489592576/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 215896299,
+          "at_word": 53,
+          "boundary_ns": 152322303898
+        },
+        "uncut_immediate_whole": {
+          "ns": 215896299,
+          "at_word": 53,
+          "boundary_ns": 152322303898
+        },
+        "uncut_buffered": {
+          "ns": 606173445,
+          "at_word": 53,
+          "boundary_ns": 152322303898
+        },
+        "uncut_buffered_whole": {
+          "ns": 11330206539,
+          "at_word": 53,
+          "boundary_ns": 152322303898
+        },
+        "split": {
+          "ns": 403430838,
+          "at_word": 53,
+          "boundary_ns": 152322303898
+        }
+      },
+      "next_start": null
+    },
+    {
+      "incumbent": 14143,
+      "row": 14144,
+      "arrival": 149586840000,
+      "due": 149866946442,
+      "prefill": 224085153,
+      "whole": 9035776587,
+      "floor": "44845549056/3125",
+      "caps": {
+        "uncut_immediate": {
+          "ns": 206812394,
+          "at_word": 40,
+          "boundary_ns": 149660134048
+        },
+        "uncut_buffered": {
+          "ns": 206812394,
+          "at_word": 40,
+          "boundary_ns": 149660134048
+        },
+        "split": {
+          "ns": 206812394,
+          "at_word": 40,
+          "boundary_ns": 149660134048
+        }
+      },
+      "next_start": null
+    }
+  ],
+  "online": [
+    {
+      "incumbent": 14100,
+      "pool": [
+        14101
+      ],
+      "next_start": 22305509004,
+      "selected": null
+    },
+    {
+      "incumbent": 14102,
+      "pool": [
+        14103,
+        14104
+      ],
+      "next_start": 35521666947,
+      "selected": null
+    },
+    {
+      "incumbent": 14105,
+      "pool": [
+        14106,
+        14107
+      ],
+      "next_start": 50873999189,
+      "selected": null
+    },
+    {
+      "incumbent": 14108,
+      "pool": [
+        14109,
+        14110
+      ],
+      "next_start": 65927663059,
+      "selected": {
+        "row": 14110,
+        "word": 45,
+        "now": 60239731762,
+        "queued": 20,
+        "reserve_ns": 7259021413,
+        "projected_work_ns": 6751263993,
+        "projected_ttft_slack_ns": 132673391
+      }
+    },
+    {
+      "incumbent": 14111,
+      "pool": [
+        14112,
+        14113,
+        14114,
+        14115,
+        14116,
+        14117,
+        14118
+      ],
+      "next_start": 81529925934,
+      "selected": null
+    },
+    {
+      "incumbent": 14119,
+      "pool": [
+        14120,
+        14121,
+        14122,
+        14123,
+        14124,
+        14125,
+        14126,
+        14127,
+        14128,
+        14129,
+        14130
+      ],
+      "next_start": 109679436588,
+      "selected": {
+        "row": 14123,
+        "word": 67,
+        "now": 88683469024,
+        "queued": 30,
+        "reserve_ns": 5670268223,
+        "projected_work_ns": 3157702328,
+        "projected_ttft_slack_ns": 18608336
+      }
+    },
+    {
+      "incumbent": 14131,
+      "pool": [
+        14132,
+        14133,
+        14134,
+        14135,
+        14136,
+        14137
+      ],
+      "next_start": 132929721922,
+      "selected": null
+    },
+    {
+      "incumbent": 14138,
+      "pool": [
+        14139,
+        14140,
+        14141,
+        14142
+      ],
+      "next_start": 141238061433,
+      "selected": null
+    },
+    {
+      "incumbent": 14143,
+      "pool": [
+        14144,
+        14145,
+        14146
+      ],
+      "next_start": null,
+      "selected": null
+    }
+  ]
+}
