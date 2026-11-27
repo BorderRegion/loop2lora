@@ -1,0 +1,1043 @@
+{
+  "scope": "fully busy closed cohort, additive serial measured stage host medians, productive throughput",
+  "eligibility": "whole stage output and new KV match the native fixture in that measured mode",
+  "oracle": "free drafts, correct identities, no rejection, independently best layout and width per stage",
+  "omissions": "no arrival, queue, prefill, delivery, EOS, allocator, extra verification or unmeasured kernel",
+  "measurements": [
+    {
+      "model": "huginn",
+      "depth": 16,
+      "length": 128,
+      "source": "huginn16-l128-curves.jsonl",
+      "sha256": "1fd0f50b9106c536b3143c5747f32f98d0ef74ee3eb2f83935bebb12a41542c1",
+      "charges_per_position": {
+        "core": 16,
+        "prelude": 1,
+        "coda": 1
+      },
+      "rows": [
+        {
+          "concurrent_requests": 1,
+          "max_tentative_per_request": 4,
+          "cdb_ms_per_committed_position": 136.87908556312323,
+          "cdb_per_stage": {
+            "core": 7.978715933859348,
+            "prelude": 4.0053618140518665,
+            "coda": 5.214268807321787
+          },
+          "oracle_min_ms_per_committed_position": 104.06374221201986,
+          "oracle_per_stage": {
+            "core": {
+              "ms_per_target": 6.061750929802656,
+              "batch": {
+                "w": 4,
+                "q": 4,
+                "physical": 4,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 24.247003719210625
+              }
+            },
+            "prelude": {
+              "ms_per_target": 2.9930960154160857,
+              "batch": {
+                "w": 4,
+                "q": 1,
+                "physical": 4,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 11.972384061664343
+              }
+            },
+            "coda": {
+              "ms_per_target": 4.082631319761276,
+              "batch": {
+                "w": 4,
+                "q": 1,
+                "physical": 4,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 16.330525279045105
+              }
+            }
+          },
+          "max_productive_throughput_ratio_in_price_model": 1.3153388745548402,
+          "ratio_with_cdb_5pct_slower_and_oracle_5pct_faster": 1.453795598192192
+        },
+        {
+          "concurrent_requests": 1,
+          "max_tentative_per_request": null,
+          "cdb_ms_per_committed_position": 136.87908556312323,
+          "cdb_per_stage": {
+            "core": 7.978715933859348,
+            "prelude": 4.0053618140518665,
+            "coda": 5.214268807321787
+          },
+          "oracle_min_ms_per_committed_position": 91.67502129275817,
+          "oracle_per_stage": {
+            "core": {
+              "ms_per_target": 5.335995374480262,
+              "batch": {
+                "w": 64,
+                "q": 4,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 341.5037039667368
+              }
+            },
+            "prelude": {
+              "ms_per_target": 2.6244772598147392,
+              "batch": {
+                "w": 64,
+                "q": 1,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 167.9665446281433
+              }
+            },
+            "coda": {
+              "ms_per_target": 3.6746180412592366,
+              "batch": {
+                "w": 64,
+                "q": 1,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 235.17555464059114
+              }
+            }
+          },
+          "max_productive_throughput_ratio_in_price_model": 1.4930903056570757,
+          "ratio_with_cdb_5pct_slower_and_oracle_5pct_faster": 1.6502577062525576
+        },
+        {
+          "concurrent_requests": 2,
+          "max_tentative_per_request": 4,
+          "cdb_ms_per_committed_position": 117.04440088942647,
+          "cdb_per_stage": {
+            "core": 6.822698982432485,
+            "prelude": 3.372559091076255,
+            "coda": 4.508658079430461
+          },
+          "oracle_min_ms_per_committed_position": 97.52731316257268,
+          "oracle_per_stage": {
+            "core": {
+              "ms_per_target": 5.679255002178252,
+              "batch": {
+                "w": 8,
+                "q": 4,
+                "physical": 8,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 45.434040017426014
+              }
+            },
+            "prelude": {
+              "ms_per_target": 2.7969233924522996,
+              "batch": {
+                "w": 8,
+                "q": 1,
+                "physical": 8,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 22.375387139618397
+              }
+            },
+            "coda": {
+              "ms_per_target": 3.8623097352683544,
+              "batch": {
+                "w": 8,
+                "q": 1,
+                "physical": 8,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 30.898477882146835
+              }
+            }
+          },
+          "max_productive_throughput_ratio_in_price_model": 1.2001191983451842,
+          "ratio_with_cdb_5pct_slower_and_oracle_5pct_faster": 1.3264475350130984
+        },
+        {
+          "concurrent_requests": 2,
+          "max_tentative_per_request": null,
+          "cdb_ms_per_committed_position": 117.04440088942647,
+          "cdb_per_stage": {
+            "core": 6.822698982432485,
+            "prelude": 3.372559091076255,
+            "coda": 4.508658079430461
+          },
+          "oracle_min_ms_per_committed_position": 91.67502129275817,
+          "oracle_per_stage": {
+            "core": {
+              "ms_per_target": 5.335995374480262,
+              "batch": {
+                "w": 64,
+                "q": 4,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 341.5037039667368
+              }
+            },
+            "prelude": {
+              "ms_per_target": 2.6244772598147392,
+              "batch": {
+                "w": 64,
+                "q": 1,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 167.9665446281433
+              }
+            },
+            "coda": {
+              "ms_per_target": 3.6746180412592366,
+              "batch": {
+                "w": 64,
+                "q": 1,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 235.17555464059114
+              }
+            }
+          },
+          "max_productive_throughput_ratio_in_price_model": 1.2767316466243608,
+          "ratio_with_cdb_5pct_slower_and_oracle_5pct_faster": 1.4111244515321884
+        },
+        {
+          "concurrent_requests": 4,
+          "max_tentative_per_request": 4,
+          "cdb_ms_per_committed_position": 104.9337520962581,
+          "cdb_per_stage": {
+            "core": 6.116126547567546,
+            "prelude": 2.9930960154160857,
+            "coda": 4.082631319761276
+          },
+          "oracle_min_ms_per_committed_position": 94.20649780076928,
+          "oracle_per_stage": {
+            "core": {
+              "ms_per_target": 5.484566820086911,
+              "batch": {
+                "w": 16,
+                "q": 4,
+                "physical": 16,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 87.75306912139058
+              }
+            },
+            "prelude": {
+              "ms_per_target": 2.698140306165442,
+              "batch": {
+                "w": 16,
+                "q": 1,
+                "physical": 16,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 43.17024489864707
+              }
+            },
+            "coda": {
+              "ms_per_target": 3.7552883732132614,
+              "batch": {
+                "w": 16,
+                "q": 1,
+                "physical": 16,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 60.08461397141218
+              }
+            }
+          },
+          "max_productive_throughput_ratio_in_price_model": 1.113869579550395,
+          "ratio_with_cdb_5pct_slower_and_oracle_5pct_faster": 1.2311190089767525
+        },
+        {
+          "concurrent_requests": 4,
+          "max_tentative_per_request": null,
+          "cdb_ms_per_committed_position": 104.9337520962581,
+          "cdb_per_stage": {
+            "core": 6.116126547567546,
+            "prelude": 2.9930960154160857,
+            "coda": 4.082631319761276
+          },
+          "oracle_min_ms_per_committed_position": 91.67502129275817,
+          "oracle_per_stage": {
+            "core": {
+              "ms_per_target": 5.335995374480262,
+              "batch": {
+                "w": 64,
+                "q": 4,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 341.5037039667368
+              }
+            },
+            "prelude": {
+              "ms_per_target": 2.6244772598147392,
+              "batch": {
+                "w": 64,
+                "q": 1,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 167.9665446281433
+              }
+            },
+            "coda": {
+              "ms_per_target": 3.6746180412592366,
+              "batch": {
+                "w": 64,
+                "q": 1,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 235.17555464059114
+              }
+            }
+          },
+          "max_productive_throughput_ratio_in_price_model": 1.1446275181236014,
+          "ratio_with_cdb_5pct_slower_and_oracle_5pct_faster": 1.2651146252945071
+        },
+        {
+          "concurrent_requests": 8,
+          "max_tentative_per_request": 4,
+          "cdb_ms_per_committed_position": 98.6650335835293,
+          "cdb_per_stage": {
+            "core": 5.75036252848804,
+            "prelude": 2.7969233924522996,
+            "coda": 3.8623097352683544
+          },
+          "oracle_min_ms_per_committed_position": 92.48753261636011,
+          "oracle_per_stage": {
+            "core": {
+              "ms_per_target": 5.383671872550622,
+              "batch": {
+                "w": 32,
+                "q": 4,
+                "physical": 32,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 172.2774999216199
+              }
+            },
+            "prelude": {
+              "ms_per_target": 2.647955305292271,
+              "batch": {
+                "w": 32,
+                "q": 1,
+                "physical": 32,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 84.73456976935267
+              }
+            },
+            "coda": {
+              "ms_per_target": 3.700827350257896,
+              "batch": {
+                "w": 32,
+                "q": 1,
+                "physical": 32,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 118.42647520825267
+              }
+            }
+          },
+          "max_productive_throughput_ratio_in_price_model": 1.0667927967415194,
+          "ratio_with_cdb_5pct_slower_and_oracle_5pct_faster": 1.17908677534589
+        },
+        {
+          "concurrent_requests": 8,
+          "max_tentative_per_request": null,
+          "cdb_ms_per_committed_position": 98.6650335835293,
+          "cdb_per_stage": {
+            "core": 5.75036252848804,
+            "prelude": 2.7969233924522996,
+            "coda": 3.8623097352683544
+          },
+          "oracle_min_ms_per_committed_position": 91.67502129275817,
+          "oracle_per_stage": {
+            "core": {
+              "ms_per_target": 5.335995374480262,
+              "batch": {
+                "w": 64,
+                "q": 4,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 341.5037039667368
+              }
+            },
+            "prelude": {
+              "ms_per_target": 2.6244772598147392,
+              "batch": {
+                "w": 64,
+                "q": 1,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 167.9665446281433
+              }
+            },
+            "coda": {
+              "ms_per_target": 3.6746180412592366,
+              "batch": {
+                "w": 64,
+                "q": 1,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 235.17555464059114
+              }
+            }
+          },
+          "max_productive_throughput_ratio_in_price_model": 1.0762477302126712,
+          "ratio_with_cdb_5pct_slower_and_oracle_5pct_faster": 1.1895369649718999
+        },
+        {
+          "concurrent_requests": 16,
+          "max_tentative_per_request": 4,
+          "cdb_ms_per_committed_position": 95.48603164148517,
+          "cdb_per_stage": {
+            "core": 5.564537685131654,
+            "prelude": 2.698140306165442,
+            "coda": 3.7552883732132614
+          },
+          "oracle_min_ms_per_committed_position": 91.67502129275817,
+          "oracle_per_stage": {
+            "core": {
+              "ms_per_target": 5.335995374480262,
+              "batch": {
+                "w": 64,
+                "q": 4,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 341.5037039667368
+              }
+            },
+            "prelude": {
+              "ms_per_target": 2.6244772598147392,
+              "batch": {
+                "w": 64,
+                "q": 1,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 167.9665446281433
+              }
+            },
+            "coda": {
+              "ms_per_target": 3.6746180412592366,
+              "batch": {
+                "w": 64,
+                "q": 1,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 235.17555464059114
+              }
+            }
+          },
+          "max_productive_throughput_ratio_in_price_model": 1.0415708695235182,
+          "ratio_with_cdb_5pct_slower_and_oracle_5pct_faster": 1.1512099084207308
+        },
+        {
+          "concurrent_requests": 16,
+          "max_tentative_per_request": null,
+          "cdb_ms_per_committed_position": 95.48603164148517,
+          "cdb_per_stage": {
+            "core": 5.564537685131654,
+            "prelude": 2.698140306165442,
+            "coda": 3.7552883732132614
+          },
+          "oracle_min_ms_per_committed_position": 91.67502129275817,
+          "oracle_per_stage": {
+            "core": {
+              "ms_per_target": 5.335995374480262,
+              "batch": {
+                "w": 64,
+                "q": 4,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 341.5037039667368
+              }
+            },
+            "prelude": {
+              "ms_per_target": 2.6244772598147392,
+              "batch": {
+                "w": 64,
+                "q": 1,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 167.9665446281433
+              }
+            },
+            "coda": {
+              "ms_per_target": 3.6746180412592366,
+              "batch": {
+                "w": 64,
+                "q": 1,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 235.17555464059114
+              }
+            }
+          },
+          "max_productive_throughput_ratio_in_price_model": 1.0415708695235182,
+          "ratio_with_cdb_5pct_slower_and_oracle_5pct_faster": 1.1512099084207308
+        },
+        {
+          "concurrent_requests": 32,
+          "max_tentative_per_request": 4,
+          "cdb_ms_per_committed_position": 93.9183812297415,
+          "cdb_per_stage": {
+            "core": 5.473099910886958,
+            "prelude": 2.647955305292271,
+            "coda": 3.700827350257896
+          },
+          "oracle_min_ms_per_committed_position": 91.67502129275817,
+          "oracle_per_stage": {
+            "core": {
+              "ms_per_target": 5.335995374480262,
+              "batch": {
+                "w": 64,
+                "q": 4,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 341.5037039667368
+              }
+            },
+            "prelude": {
+              "ms_per_target": 2.6244772598147392,
+              "batch": {
+                "w": 64,
+                "q": 1,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 167.9665446281433
+              }
+            },
+            "coda": {
+              "ms_per_target": 3.6746180412592366,
+              "batch": {
+                "w": 64,
+                "q": 1,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 235.17555464059114
+              }
+            }
+          },
+          "max_productive_throughput_ratio_in_price_model": 1.0244707871931582,
+          "ratio_with_cdb_5pct_slower_and_oracle_5pct_faster": 1.1323098174240172
+        },
+        {
+          "concurrent_requests": 32,
+          "max_tentative_per_request": null,
+          "cdb_ms_per_committed_position": 93.9183812297415,
+          "cdb_per_stage": {
+            "core": 5.473099910886958,
+            "prelude": 2.647955305292271,
+            "coda": 3.700827350257896
+          },
+          "oracle_min_ms_per_committed_position": 91.67502129275817,
+          "oracle_per_stage": {
+            "core": {
+              "ms_per_target": 5.335995374480262,
+              "batch": {
+                "w": 64,
+                "q": 4,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 341.5037039667368
+              }
+            },
+            "prelude": {
+              "ms_per_target": 2.6244772598147392,
+              "batch": {
+                "w": 64,
+                "q": 1,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 167.9665446281433
+              }
+            },
+            "coda": {
+              "ms_per_target": 3.6746180412592366,
+              "batch": {
+                "w": 64,
+                "q": 1,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 235.17555464059114
+              }
+            }
+          },
+          "max_productive_throughput_ratio_in_price_model": 1.0244707871931582,
+          "ratio_with_cdb_5pct_slower_and_oracle_5pct_faster": 1.1323098174240172
+        }
+      ]
+    },
+    {
+      "model": "ouro",
+      "depth": 4,
+      "length": 128,
+      "source": "ouro4-l128-curves.jsonl",
+      "sha256": "b032d325229b2a97dc7d6cc4882c05259a9f2ddf9c1a00a20b2da08d6987f648",
+      "charges_per_position": {
+        "core": 4,
+        "head": 1
+      },
+      "rows": [
+        {
+          "concurrent_requests": 1,
+          "max_tentative_per_request": 4,
+          "cdb_ms_per_committed_position": 88.52172829210758,
+          "cdb_per_stage": {
+            "core": 22.01694482937455,
+            "head": 0.453948974609375
+          },
+          "oracle_min_ms_per_committed_position": 43.80257031880319,
+          "oracle_per_stage": {
+            "core": {
+              "ms_per_target": 10.86242008022964,
+              "batch": {
+                "w": 4,
+                "q": 1,
+                "physical": 4,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 43.44968032091856
+              }
+            },
+            "head": {
+              "ms_per_target": 0.35288999788463116,
+              "batch": {
+                "w": 4,
+                "q": 1,
+                "physical": 4,
+                "policy": "native_linear",
+                "mode": "eager",
+                "ms": 1.4115599915385246
+              }
+            }
+          },
+          "max_productive_throughput_ratio_in_price_model": 2.0209254308098843,
+          "ratio_with_cdb_5pct_slower_and_oracle_5pct_faster": 2.233654423526714
+        },
+        {
+          "concurrent_requests": 1,
+          "max_tentative_per_request": null,
+          "cdb_ms_per_committed_position": 88.52172829210758,
+          "cdb_per_stage": {
+            "core": 22.01694482937455,
+            "head": 0.453948974609375
+          },
+          "oracle_min_ms_per_committed_position": 27.078073493612465,
+          "oracle_per_stage": {
+            "core": {
+              "ms_per_target": 6.6952986308024265,
+              "batch": {
+                "w": 64,
+                "q": 4,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 428.4991123713553
+              }
+            },
+            "head": {
+              "ms_per_target": 0.29687897040275857,
+              "batch": {
+                "w": 64,
+                "q": 1,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 19.00025410577655
+              }
+            }
+          },
+          "max_productive_throughput_ratio_in_price_model": 3.269129478985618,
+          "ratio_with_cdb_5pct_slower_and_oracle_5pct_faster": 3.61324837151042
+        },
+        {
+          "concurrent_requests": 2,
+          "max_tentative_per_request": 4,
+          "cdb_ms_per_committed_position": 61.654342571273446,
+          "cdb_per_stage": {
+            "core": 15.317658428102732,
+            "head": 0.38370885886251926
+          },
+          "oracle_min_ms_per_committed_position": 34.93986098328605,
+          "oracle_per_stage": {
+            "core": {
+              "ms_per_target": 8.655289595481008,
+              "batch": {
+                "w": 8,
+                "q": 1,
+                "physical": 8,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 69.24231676384807
+              }
+            },
+            "head": {
+              "ms_per_target": 0.3187026013620198,
+              "batch": {
+                "w": 8,
+                "q": 1,
+                "physical": 8,
+                "policy": "native_linear",
+                "mode": "eager",
+                "ms": 2.549620810896158
+              }
+            }
+          },
+          "max_productive_throughput_ratio_in_price_model": 1.764584655925409,
+          "ratio_with_cdb_5pct_slower_and_oracle_5pct_faster": 1.9503304091807154
+        },
+        {
+          "concurrent_requests": 2,
+          "max_tentative_per_request": null,
+          "cdb_ms_per_committed_position": 61.654342571273446,
+          "cdb_per_stage": {
+            "core": 15.317658428102732,
+            "head": 0.38370885886251926
+          },
+          "oracle_min_ms_per_committed_position": 27.078073493612465,
+          "oracle_per_stage": {
+            "core": {
+              "ms_per_target": 6.6952986308024265,
+              "batch": {
+                "w": 64,
+                "q": 4,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 428.4991123713553
+              }
+            },
+            "head": {
+              "ms_per_target": 0.29687897040275857,
+              "batch": {
+                "w": 64,
+                "q": 1,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 19.00025410577655
+              }
+            }
+          },
+          "max_productive_throughput_ratio_in_price_model": 2.276910230922347,
+          "ratio_with_cdb_5pct_slower_and_oracle_5pct_faster": 2.516584992072068
+        },
+        {
+          "concurrent_requests": 4,
+          "max_tentative_per_request": 4,
+          "cdb_ms_per_committed_position": 43.80257031880319,
+          "cdb_per_stage": {
+            "core": 10.86242008022964,
+            "head": 0.35288999788463116
+          },
+          "oracle_min_ms_per_committed_position": 30.525018577463925,
+          "oracle_per_stage": {
+            "core": {
+              "ms_per_target": 7.554694748250768,
+              "batch": {
+                "w": 16,
+                "q": 1,
+                "physical": 16,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 120.87511597201228
+              }
+            },
+            "head": {
+              "ms_per_target": 0.30623958446085453,
+              "batch": {
+                "w": 16,
+                "q": 1,
+                "physical": 16,
+                "policy": "native_linear",
+                "mode": "eager",
+                "ms": 4.8998333513736725
+              }
+            }
+          },
+          "max_productive_throughput_ratio_in_price_model": 1.4349727652956072,
+          "ratio_with_cdb_5pct_slower_and_oracle_5pct_faster": 1.5860225300635662
+        },
+        {
+          "concurrent_requests": 4,
+          "max_tentative_per_request": null,
+          "cdb_ms_per_committed_position": 43.80257031880319,
+          "cdb_per_stage": {
+            "core": 10.86242008022964,
+            "head": 0.35288999788463116
+          },
+          "oracle_min_ms_per_committed_position": 27.078073493612465,
+          "oracle_per_stage": {
+            "core": {
+              "ms_per_target": 6.6952986308024265,
+              "batch": {
+                "w": 64,
+                "q": 4,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 428.4991123713553
+              }
+            },
+            "head": {
+              "ms_per_target": 0.29687897040275857,
+              "batch": {
+                "w": 64,
+                "q": 1,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 19.00025410577655
+              }
+            }
+          },
+          "max_productive_throughput_ratio_in_price_model": 1.6176398342790494,
+          "ratio_with_cdb_5pct_slower_and_oracle_5pct_faster": 1.787917711571581
+        },
+        {
+          "concurrent_requests": 8,
+          "max_tentative_per_request": 4,
+          "cdb_ms_per_committed_position": 34.93986098328605,
+          "cdb_per_stage": {
+            "core": 8.655289595481008,
+            "head": 0.3187026013620198
+          },
+          "oracle_min_ms_per_committed_position": 28.250614341231994,
+          "oracle_per_stage": {
+            "core": {
+              "ms_per_target": 6.9875091867288575,
+              "batch": {
+                "w": 32,
+                "q": 4,
+                "physical": 32,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 223.60029397532344
+              }
+            },
+            "head": {
+              "ms_per_target": 0.3005775943165645,
+              "batch": {
+                "w": 32,
+                "q": 1,
+                "physical": 32,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 9.618483018130064
+              }
+            }
+          },
+          "max_productive_throughput_ratio_in_price_model": 1.2367823425450628,
+          "ratio_with_cdb_5pct_slower_and_oracle_5pct_faster": 1.3669699575498064
+        },
+        {
+          "concurrent_requests": 8,
+          "max_tentative_per_request": null,
+          "cdb_ms_per_committed_position": 34.93986098328605,
+          "cdb_per_stage": {
+            "core": 8.655289595481008,
+            "head": 0.3187026013620198
+          },
+          "oracle_min_ms_per_committed_position": 27.078073493612465,
+          "oracle_per_stage": {
+            "core": {
+              "ms_per_target": 6.6952986308024265,
+              "batch": {
+                "w": 64,
+                "q": 4,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 428.4991123713553
+              }
+            },
+            "head": {
+              "ms_per_target": 0.29687897040275857,
+              "batch": {
+                "w": 64,
+                "q": 1,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 19.00025410577655
+              }
+            }
+          },
+          "max_productive_throughput_ratio_in_price_model": 1.2903377705776642,
+          "ratio_with_cdb_5pct_slower_and_oracle_5pct_faster": 1.4261627990595238
+        },
+        {
+          "concurrent_requests": 16,
+          "max_tentative_per_request": 4,
+          "cdb_ms_per_committed_position": 30.525018577463925,
+          "cdb_per_stage": {
+            "core": 7.554694748250768,
+            "head": 0.30623958446085453
+          },
+          "oracle_min_ms_per_committed_position": 27.078073493612465,
+          "oracle_per_stage": {
+            "core": {
+              "ms_per_target": 6.6952986308024265,
+              "batch": {
+                "w": 64,
+                "q": 4,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 428.4991123713553
+              }
+            },
+            "head": {
+              "ms_per_target": 0.29687897040275857,
+              "batch": {
+                "w": 64,
+                "q": 1,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 19.00025410577655
+              }
+            }
+          },
+          "max_productive_throughput_ratio_in_price_model": 1.1272965406739357,
+          "ratio_with_cdb_5pct_slower_and_oracle_5pct_faster": 1.2459593344290871
+        },
+        {
+          "concurrent_requests": 16,
+          "max_tentative_per_request": null,
+          "cdb_ms_per_committed_position": 30.525018577463925,
+          "cdb_per_stage": {
+            "core": 7.554694748250768,
+            "head": 0.30623958446085453
+          },
+          "oracle_min_ms_per_committed_position": 27.078073493612465,
+          "oracle_per_stage": {
+            "core": {
+              "ms_per_target": 6.6952986308024265,
+              "batch": {
+                "w": 64,
+                "q": 4,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 428.4991123713553
+              }
+            },
+            "head": {
+              "ms_per_target": 0.29687897040275857,
+              "batch": {
+                "w": 64,
+                "q": 1,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 19.00025410577655
+              }
+            }
+          },
+          "max_productive_throughput_ratio_in_price_model": 1.1272965406739357,
+          "ratio_with_cdb_5pct_slower_and_oracle_5pct_faster": 1.2459593344290871
+        },
+        {
+          "concurrent_requests": 32,
+          "max_tentative_per_request": 4,
+          "cdb_ms_per_committed_position": 28.320115510723554,
+          "cdb_per_stage": {
+            "core": 7.004884479101747,
+            "head": 0.3005775943165645
+          },
+          "oracle_min_ms_per_committed_position": 27.078073493612465,
+          "oracle_per_stage": {
+            "core": {
+              "ms_per_target": 6.6952986308024265,
+              "batch": {
+                "w": 64,
+                "q": 4,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 428.4991123713553
+              }
+            },
+            "head": {
+              "ms_per_target": 0.29687897040275857,
+              "batch": {
+                "w": 64,
+                "q": 1,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 19.00025410577655
+              }
+            }
+          },
+          "max_productive_throughput_ratio_in_price_model": 1.045868921118191,
+          "ratio_with_cdb_5pct_slower_and_oracle_5pct_faster": 1.1559603864990535
+        },
+        {
+          "concurrent_requests": 32,
+          "max_tentative_per_request": null,
+          "cdb_ms_per_committed_position": 28.320115510723554,
+          "cdb_per_stage": {
+            "core": 7.004884479101747,
+            "head": 0.3005775943165645
+          },
+          "oracle_min_ms_per_committed_position": 27.078073493612465,
+          "oracle_per_stage": {
+            "core": {
+              "ms_per_target": 6.6952986308024265,
+              "batch": {
+                "w": 64,
+                "q": 4,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 428.4991123713553
+              }
+            },
+            "head": {
+              "ms_per_target": 0.29687897040275857,
+              "batch": {
+                "w": 64,
+                "q": 1,
+                "physical": 64,
+                "policy": "native_linear",
+                "mode": "graph",
+                "ms": 19.00025410577655
+              }
+            }
+          },
+          "max_productive_throughput_ratio_in_price_model": 1.045868921118191,
+          "ratio_with_cdb_5pct_slower_and_oracle_5pct_faster": 1.1559603864990535
+        }
+      ]
+    }
+  ]
+}

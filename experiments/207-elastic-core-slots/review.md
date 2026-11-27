@@ -70,3 +70,41 @@ env PYTHONPATH=../looped-rope-quant/hf4 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1
   evidence/207/huginn16-l128-curves.jsonl --depth 16 --lengths 128 \
   --widths 1 2 4 8 12 16 24 32 48 64 --repeats 21 --policies packed native_linear --blocks --padded
 ```
+
+## 原厂广播接口与 Ouro-4 正式曲线
+
+按形状向 muDNN 传入一份共享权重，四种向量布局/计算模式在 W=1 全部复现原生输出。W=4 均改派到 z 网格为 4 的 GEMM，四个投影依次有 132、68、377、268 个 BF16 元素异于单行。消掉显式复制后，四个投影图的中位耗时之和为 4.36–4.54 ms，单行顺序图 5.36 ms、普通 GEMM 图 1.80 ms。该接口的数值门槛失败，关闭这条路线。实耗 33.777 秒，语义分项至此共 214.567 秒。[公开接口与节点、逐行比特差及原始计时](../../evidence/207/huginn-mudnn.jsonl)
+
+Ouro-4，L=128，十档 W 的正式曲线用时 264.209 秒。每格各有 21 次 eager 和图重放。独立 KV 历史的单行 Core 为 22.02 ms。W=4 的普通图为 24.27 ms，单行投影图为 43.45 ms。W=64 分别为 31.31、430.53 ms。普通图的 36 个多行组合全部出现输出差异，单行投影的 36 个组合在本输入上全部复现整阶段输出及有效新写 KV。[Ouro 完整曲线](../../evidence/207/ouro4-l128-curves.jsonl)
+
+### 从已经测过的执行价格估算空间
+
+假定各阶段串行派发、连续有 B 条同深请求就绪。普通 CDB 在每阶段可把 B 条独立历史切成已测、通过该输入检查的组，以动态规划取最便宜的组价之和。授予候选免费且全对的草稿、无回滚，以及每个阶段独立选择最省的已测模式与布局。若每请求至多四个未决位置，一次实付派发最多服务 `min(W,5B)` 个有用目标位置。按各阶段最低单位价分别乘以每个输出的必做次数，再求和。Huginn 付一次前段、R 个 Core 和一次含头 Coda，Ouro 付 R 个 Core 和一次头。所得是**给定价格表及串行执行约定下的稳态有效吞吐上界**。真实服务另有排队、预填、拒绝、EOS、内存压力和原生认证费用。新内核、阶段重叠或另一种历史长度需要重新估价。p95 和 SLO 达标率独立实测。[口径、所选格及价格敏感性](../../evidence/207/default-depth-price-bound.json)
+
+| 并发 B | 1 | 2 | 4 | 8 | 16 | 32 |
+|---|---:|---:|---:|---:|---:|---:|
+| Huginn-16 乐观倍率 | 1.315 | 1.200 | 1.114 | 1.067 | 1.042 | 1.024 |
+| Ouro-4 乐观倍率 | 2.021 | 1.765 | 1.435 | 1.237 | 1.127 | 1.046 |
+
+同一份记录另算没有在途位置上限以及普通臂价格增加 5%、候选价格降低 5% 的结果。此处的普通臂按一直有 B 条真行就绪来定价，端到端的二元开关、均分和 PackLoop 都有不同的提交时钟。不能把表中倍率代入其保留段净收益。
+
+```sh
+python3 scripts/elastic_stage_bound.py evidence/207/default-depth-price-bound.json \
+  evidence/207/huginn16-l128-curves.jsonl evidence/207/ouro4-l128-curves.jsonl
+```
+
+Huginn-32 和 Ouro-8 也已完成各自真实全深前缀的 L=128、512、全部十档散行曲线。两模型的普通投影在所有多行格均改变输出，单行投影在本批输入上均复现输出和有效新 KV。设备进程分别为 299.240、225.169 秒。曲线分项至此共 1118.807 秒。[Huginn-32](../../evidence/207/huginn32-main-curves.jsonl) · [Ouro-8](../../evidence/207/ouro8-main-curves.jsonl)
+
+## 真实到达、互异正文与单请求参照
+
+从固定 ShareGPT 文件的 38,482 条会话中保留首轮人类消息，去除重复标识与重复正文，开发和保留两个候选池分别有 16,732、16,640 条。冻结的四个窗口共 192 条互异消息。保留段相对目标的输入长度绝对误差中位数在 Huginn / Ouro 分别为 3 / 2 词，最大为 58 / 55 词。开发段有 10 个 Azure 输入长度在预留输出后超过共同的 4096 位置上限，保留段为零。最终 192 个消息用两种后端对应的 Tokenizers 0.22.2 / 0.21.4 从原始正文分别重新分词，全数逐词 ID 散列相同。清单包含行号、原始到达时刻、两模型长度与散列、真实输出预算、深度、SLO 档、种子和采样方式。[工作负载清单](../../evidence/207/trace-prompts.json) · [Huginn 分词复核](../../evidence/207/huginn-tokenizer-audit.json) · [Ouro 分词复核](../../evidence/207/ouro-tokenizer-audit.json)
+
+```sh
+python scripts/elastic_trace_prompts.py scratch/207-inputs/sharegpt.json evidence/207/input-audit.json \
+  scratch/207-inputs/huginn-tokenizer.json scratch/207-inputs/ouro-tokenizer.json \
+  scratch/207-inputs/request-token-ids.json evidence/207/trace-prompts.json
+python scripts/elastic_tokenizer_audit.py ouro scratch/207-inputs/sharegpt.json \
+  scratch/207-inputs/ouro-tokenizer.json evidence/207/trace-prompts.json evidence/207/ouro-tokenizer-audit.json
+```
+
+选取开发段四条消息，Ouro 的第一次正式单请求生成和同种子、读出各深度的第二次生成在前四词上全部相同。四轮逐元素核查 192 份有效 K/V，八轮核查 384 份。按步恢复实际的目标采样 RNG 状态，末轮手工读出均复现官方实际采样词。初筛含进程启动为 28.208 秒。放长至最多 32 个输出时，第六条的两次八轮贪心词序出现差异，进程于 63.659 秒结束。旧断言没有记录首差位置。此前已核完的两条四轮贪心共 50 词，在真实前缀的第一轮提议中命中 39 词；两条四轮采样同随机状态提议命中 26/46。两组的第二轮分别为 43/50、33/46。不同前缀的在途草稿还会受错误祖先影响。这些是开发段条件提议数，不属于服务接受率或吞吐。[四词筛选](../../evidence/207/ouro-reference-service-smoke.jsonl) · [五条已完的长回放](../../evidence/207/ouro-reference-service-dev.jsonl)
