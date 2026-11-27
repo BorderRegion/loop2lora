@@ -60,6 +60,8 @@ E217 于 11 月 28 日重查了 PackLoop 的开放到达设计。图 7 使用自
 
 草稿的可用时刻也有直接对照。SuffixDecoding 从既有序列检索后缀，Token Recycling 保存模型已算出的后继候选，RECAP 将当前请求内的多词键与跨请求的单词键结合，实测对象为贪心生成的视觉语言模型。对于 E218，同一请求里的历史后继、已经付过的终端预测、需要额外投影的预填隐态，是三种成本不同的来源。比较时记录第一次可查时刻、每次读出与建表的费用，以及使用该输入的原生验证行。[SuffixDecoding](https://arxiv.org/abs/2411.04975) · [Token Recycling](https://aclanthology.org/2025.acl-long.338/) · [RECAP](https://arxiv.org/abs/2611.05894) · [E218 来源定义](experiments/218-entry-sources/protocol.md)
 
+RECAP 的附录又明确了预填阶段已将合格提示词首次出现处的预测写入单词键表，验证阶段会刷新各级表。PackLoop 在复制匹配短于两词时已调用训练草稿头。E218 因此给普通臂同样的前缀来源、候选时间和浅层筛读。该窗新得到的证据是，即使免费扩大历史候选，原生目标到期前能够支付的额外词表投影仍然很少，且固定局部程序能交付的人数有跨请求任意混排的价格上界。可复用预测、阈值切换以及两种来源的组合都已有直接对照。[RECAP 方法与附录](https://arxiv.org/html/2611.05894) · [PackLoop 附录 E](https://arxiv.org/html/2611.30205) · [E218 的观测和价格条件](experiments/218-entry-sources/review.md)
+
 ### 到达前的前缀补算与缓存淘汰
 
 HCache 已使用中间隐藏态恢复 KV 并调度计算和传输。ShadowPrefill 已在代理应用的逐步模型路由中提前填充下一个模型，用空闲计算减轻切换时的冷预填。PPD 已将首次长预填与有历史的后续轮预填分开，Fairway 则随负载在前缀复用和队龄之间取舍。E208 给普通对照每个浅块的完整循环边界，也给积极对照提前补深的权利。可归因于共享循环权重的额外收益，须超过这些普通能力。[HCache](https://arxiv.org/abs/2410.05004) · [ShadowPrefill](https://arxiv.org/abs/2611.13176) · [PPD](https://arxiv.org/abs/2603.13358) · [Fairway](https://arxiv.org/abs/2611.02082)

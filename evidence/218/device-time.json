@@ -1,0 +1,58 @@
+{
+  "parent": "evidence/217/device-time.json",
+  "parent_sha256": "42590a5784b296788d7cc88eabcb89444fe857b5e161c9b5e6c32fe9f8365400",
+  "processes": [
+    {
+      "job": "sources",
+      "charge": "semantics",
+      "elapsed_ns": 50324787055,
+      "hard_limit_s": 82,
+      "returncode": 0,
+      "timeout": false,
+      "revision": "7b78355",
+      "command": [
+        "/usr/bin/python",
+        "-u",
+        "scripts/elastic_replay_sources.py",
+        "assets/ouro",
+        "evidence/207/trace-prompts.json",
+        "scratch/207-inputs/request-token-ids.json",
+        "evidence/217/frontier.jsonl",
+        "evidence/218/sources.jsonl",
+        "14130",
+        "14127"
+      ],
+      "clock_sha256": "739f487733da10729c5a37712c23045cc67112034c0119a3fc86794f6a7a3005",
+      "output_sha256": "bf2f2da3934db6ec4cd514056f0836aaafc8984ff6541afb1ea86b60ed404fe7",
+      "runner_sha256": "6fca7b46286def584177d5386992f46806e4a786413aba6a2a425f18690c9cab",
+      "peak_reserved_bytes": 3542089728
+    }
+  ],
+  "this_stage_charged_ns": {
+    "semantics": 50324787055,
+    "curves": 0,
+    "concurrency": 0,
+    "trace": 0
+  },
+  "this_stage_ns": 50324787055,
+  "combined_ns": 7114127029708,
+  "total_cap_seconds": 7200,
+  "remaining_sections_ns": {
+    "semantics": 73216296435,
+    "curves": 256554724,
+    "concurrency": 765925854,
+    "trace": 11634193279
+  },
+  "model_safetensors_sha256": "58872a72616c736595b8b7662079c5b12c5a162ec16eae94f21c348dfa9885af",
+  "dataset_revisions": {
+    "Azure LLM Inference Trace": "790921015d50dd6aae7f7e47f39ba0e235ad6b08",
+    "ShareGPT": "192ab2185289094fc556ec8ce5ce1e8e587154ca"
+  },
+  "environment_overrides": {
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "PYTHONPATH": "scratch/ouro-hf:../looped-rope-quant/hf4"
+  },
+  "scope": "Single numerical job; native model and prior reference hashes verified before acquisition; no new device performance replay."
+}

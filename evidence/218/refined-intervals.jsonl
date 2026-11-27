@@ -1,0 +1,6 @@
+{"label":"dev","source":"unlimited_dictionary","group":[14119,14123,14124,14127,14130],"control":false,"stride":6,"certificate":null,"problem":null,"base_sha256":"c688a1bae9dd1407261e6d3e6092df800f95d3832286fce7f41460f3dc7b7804"}
+{"label":"paid_guest","source":"shallow_only","group":[14119,14122,14124,14130],"control":false,"stride":6,"certificate":null,"problem":null,"base_sha256":"c688a1bae9dd1407261e6d3e6092df800f95d3832286fce7f41460f3dc7b7804"}
+{"label":"paid_guest","source":"copy_table_oracle","group":[14119,14122,14124,14130],"control":false,"stride":6,"certificate":null,"problem":null,"base_sha256":"c688a1bae9dd1407261e6d3e6092df800f95d3832286fce7f41460f3dc7b7804"}
+{"label":"paid_guest","source":"union1","group":[14119,14122,14124,14130],"control":false,"stride":6,"certificate":null,"problem":null,"base_sha256":"c688a1bae9dd1407261e6d3e6092df800f95d3832286fce7f41460f3dc7b7804"}
+{"label":"dev","source":"given","group":[14119,14123,14124,14127,14130],"control":true,"stride":6,"certificate":null,"problem":null,"base_sha256":"c688a1bae9dd1407261e6d3e6092df800f95d3832286fce7f41460f3dc7b7804"}
+{"label":"dev","source":"shallow_only","group":[14119,14122,14123,14124],"control":true,"stride":6,"certificate":null,"problem":null,"base_sha256":"c688a1bae9dd1407261e6d3e6092df800f95d3832286fce7f41460f3dc7b7804"}
