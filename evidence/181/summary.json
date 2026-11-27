@@ -1,0 +1,178 @@
+{
+  "revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+  "wiki_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "toy": {
+    "cases": 56,
+    "max_error": 1.1102230246251565e-15
+  },
+  "peak_bytes": 139149312,
+  "seconds": 39.29337447788566,
+  "max_direct_error": 1.0548750458208578e-13,
+  "hashes": {
+    "evidence/140/capture.jsonl": "65c304e89619ff057a5dca885e38651a3a193ca5f38b2ec6b237cb06b6ec3be6",
+    "evidence/180/positions.npz": "00a20fadcb7d5b3be5479e7e6dae76e74fd5ac357808988256f073ff5129faf0",
+    "evidence/180/summary.json": "b282f4ff56d3e8f5db6008968472a58afe0230ed34d0a9474eee249897dfd188",
+    "evidence/117/summary.json": "b29a491337212dd0781704947b960a24d0f176734b10f6e20f1f106d9b1b7d1e",
+    "experiments/181-binary-vocabulary-fold/protocol.md": "87588e83fc24a2f97a91bf1d6cdceefe93e81c55859e62ef2ce426223d27efd0",
+    "evidence/181/positions.jsonl": "3861d4bb0c9b19839a12557f21770b8668b1b53c87673e61a31f2c17d13e77d0",
+    "/root/autodl-tmp/loop2lora/scripts/binary_vocabulary_fold.py": "069046462126e05dfc021f0f575755fd5f9594926cd9234def85afa062c05b77"
+  },
+  "domains": {
+    "wiki_test": {
+      "positions": 384,
+      "scale_from_other": -0.03563718005177117,
+      "scores": {
+        "likelihood": {
+          "kl": 0.09774858050673645,
+          "nll": 3.454425605723491,
+          "matches": 335,
+          "cost": 16952770560,
+          "free_information_ratio": 1.4354606135558503,
+          "charged_ratio": 1.4354606135558503
+        },
+        "shallow": {
+          "kl": 0.26561126387207884,
+          "nll": 3.647007982056643,
+          "matches": 302,
+          "cost": 16952770560,
+          "free_information_ratio": 1.0,
+          "charged_ratio": 1.0
+        },
+        "drift": {
+          "kl": 0.2679900160218223,
+          "nll": 3.6320533197228007,
+          "matches": 305,
+          "cost": 19226296320,
+          "free_information_ratio": 1.0,
+          "charged_ratio": 0.8817491563554556
+        },
+        "permuted": {
+          "kl": 0.2878435985992086,
+          "nll": 3.6668548707582835,
+          "matches": 301,
+          "cost": 19226296320,
+          "free_information_ratio": 1.0,
+          "charged_ratio": 0.8817491563554556
+        },
+        "past_mask_oracle": {
+          "kl": 0.3177476564900535,
+          "nll": 3.6837581472478624,
+          "matches": 284,
+          "cost": 19226296320,
+          "free_information_ratio": 1.0,
+          "charged_ratio": 0.8817491563554556
+        },
+        "past_unscaled": {
+          "kl": 0.49886991644747436,
+          "nll": 3.8548654462521976,
+          "matches": 243,
+          "cost": 19226296320,
+          "free_information_ratio": 1.0,
+          "charged_ratio": 0.8817491563554556
+        },
+        "past_calibrated": {
+          "kl": 0.3677866712426691,
+          "nll": 3.744909825388399,
+          "matches": 268,
+          "cost": 19226296320,
+          "free_information_ratio": 1.0,
+          "charged_ratio": 0.8817491563554556
+        }
+      },
+      "controls": {
+        "native4": 0.36690654885971224,
+        "native5": 0.2101094248476064,
+        "native6": 0.11200121516297183,
+        "native8": 0.0,
+        "stock_unit": 0.36690654885971224,
+        "stock_constant": 0.3571794022041104,
+        "stock_trend": 0.3550754797456648,
+        "stock_phase": 0.3524408142309312,
+        "stock_reverse": 0.3644444570599414,
+        "merged_unit": 0.2576352232354111,
+        "merged_constant": 0.2522323152193546,
+        "merged_trend": 0.25056470191892305,
+        "merged_phase": 0.24404729697441022,
+        "merged_reverse": 0.28438170438516863
+      }
+    },
+    "pg19": {
+      "positions": 512,
+      "scale_from_other": 0.051976617037409564,
+      "scores": {
+        "likelihood": {
+          "kl": 0.12059904961618725,
+          "nll": 3.277142885070458,
+          "matches": 434,
+          "cost": 16952770560,
+          "free_information_ratio": 1.4199473845148725,
+          "charged_ratio": 1.4199473845148725
+        },
+        "shallow": {
+          "kl": 0.3167633174643929,
+          "nll": 3.503729052702207,
+          "matches": 376,
+          "cost": 16952770560,
+          "free_information_ratio": 1.0000009698761823,
+          "charged_ratio": 1.0000009698761823
+        },
+        "drift": {
+          "kl": 0.321969812848411,
+          "nll": 3.5358631093180097,
+          "matches": 384,
+          "cost": 19226296320,
+          "free_information_ratio": 1.0,
+          "charged_ratio": 0.8817491563554556
+        },
+        "permuted": {
+          "kl": 0.3397785089726085,
+          "nll": 3.52170476438026,
+          "matches": 381,
+          "cost": 19226296320,
+          "free_information_ratio": 1.0,
+          "charged_ratio": 0.8817491563554556
+        },
+        "past_mask_oracle": {
+          "kl": 0.37717696078723306,
+          "nll": 3.5747627507541466,
+          "matches": 349,
+          "cost": 19226296320,
+          "free_information_ratio": 1.0,
+          "charged_ratio": 0.8817491563554556
+        },
+        "past_unscaled": {
+          "kl": 0.6050679724305217,
+          "nll": 3.831054061386788,
+          "matches": 291,
+          "cost": 19226296320,
+          "free_information_ratio": 1.0,
+          "charged_ratio": 0.8817491563554556
+        },
+        "past_calibrated": {
+          "kl": 0.42206189190551713,
+          "nll": 3.617781196131557,
+          "matches": 326,
+          "cost": 19226296320,
+          "free_information_ratio": 1.0,
+          "charged_ratio": 0.8817491563554556
+        }
+      },
+      "controls": {
+        "native4": 0.42084111992801354,
+        "native5": 0.2512991034182761,
+        "native6": 0.13210485327894617,
+        "native8": 0.0,
+        "stock_unit": 0.42084111992801354,
+        "stock_constant": 0.40778430309603664,
+        "stock_trend": 0.40460675037957117,
+        "stock_phase": 0.40416111871729754,
+        "stock_reverse": 0.41155134523000925,
+        "merged_unit": 0.3190088051434259,
+        "merged_constant": 0.31320614008348,
+        "merged_trend": 0.3104045230201109,
+        "merged_phase": 0.30746922924299724,
+        "merged_reverse": 0.35053655979584164
+      }
+    }
+  }
+}

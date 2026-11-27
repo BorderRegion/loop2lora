@@ -4,6 +4,7 @@
 
 | 工作 | 已覆盖的机制及本实验的对照 |
 |---|---|
+| [分布式统计检测中的似然比量化](https://arxiv.org/abs/math/0608556) · [检索式语言模型](https://arxiv.org/abs/1911.00172) | 似然比阈值的最优性质和通过近邻取回预测信息都有先例。E181 在冻结模型同一给定前缀上对任意二值词表成员表及其单一分差求精确最优，再与两种浅轮可见顺序、固定跨域分差及合并 LoRA 的费用比较。E182 同时计算跨域词表成员检索的真实前 32 词路由、完整异域字典的精确上界和等形状的随机字典。 |
 | [受控机械系统的输入整形](https://doi.org/10.1115/1.2894142) · [Huginn](https://arxiv.org/html/2502.05171v2) · [循环模型的正交输入注入与已有方案对照](https://arxiv.org/html/2610.06833v1#S5.SS3) | 按时间调节外部驱动、在循环中持续输入和训练注入结构都有先例。E180 固定原始与已合并普通 LoRA 的两种权重，以完整输出 Fisher 校准四个注入标量，实际核对同一组系数的正序和倒序。它对简单时序的等质收益未到线。 |
 | [PABEE](https://arxiv.org/abs/2006.04152) · [CALM](https://research.google/pubs/confident-adaptive-language-modeling/) · [DeLTa](https://aclanthology.org/2025.uncertainlp-main.26/) · [Look Before You Leap](https://aclanthology.org/2026.eacl-long.367/) | 按预测历史早退、用跨层 logit 轨迹和候选前瞻检验都有先例。E178 在完全相同的浅轮分差内检查同一候选对的运动与随机细分，E179 让候选在不继续运行 Core 的条件下以自身的首层注意力读取真实或错配前文。两个部署读数都没有越过普通对照。 |
 | [自适应精度几何谓词](https://www.cs.cmu.edu/~quake/robust.html) · [CALM](https://research.google/pubs/confident-adaptive-language-modeling/) | 通过误差界判断符号、置信早退与为后继补历史已有先例。E177 对两种精度做有限样本上的精确可辨识性检验，求出任何只依赖浅轮第一、二名分差的确定性零分歧规则最多可以接受多少，以及该观测与理想逐词先知之间的差额。 |

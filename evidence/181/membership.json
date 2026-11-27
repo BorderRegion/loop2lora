@@ -1,0 +1,64 @@
+{
+  "domains": {
+    "wiki_test": {
+      "common_delta_from_other": -1.7300502753906224,
+      "kl_at_common_delta": 0.15125586957494414,
+      "mean_native_kl": 0.36690624718973686,
+      "mean_oracle_kl": 0.0977485805067363,
+      "fraction_of_oracle_gain": 0.8012046629486284,
+      "common_delta_same_kl_ratio": 1.271463654858149,
+      "extra_bytes_at_1_15_with_common_delta": 1790561280.1645508,
+      "extra_bytes_at_1_15_with_oracle_delta": 4208128943.938404,
+      "kl_minus_native6": 0.0392546544119723,
+      "boosted_group_word_count_quantiles": [
+        1658.1000000000004,
+        13262.5,
+        42636.4
+      ],
+      "boosted_shallow_mass_quantiles": [
+        0.04803036971655877,
+        0.30480394476643247,
+        0.7739379672222749
+      ],
+      "boosted_teacher_mass_quantiles": [
+        0.26386214945936365,
+        0.664072988813261,
+        0.9516645880769252
+      ],
+      "maximum_reconstruction_error": 1.3766765505351941e-14
+    },
+    "pg19": {
+      "common_delta_from_other": -1.6146324957317075,
+      "kl_at_common_delta": 0.1672105499382907,
+      "mean_native_kl": 0.42084080076413044,
+      "mean_oracle_kl": 0.12059904961618727,
+      "fraction_of_oracle_gain": 0.844753435710093,
+      "common_delta_same_kl_ratio": 1.3089703170474878,
+      "extra_bytes_at_1_15_with_common_delta": 2343467226.7447968,
+      "extra_bytes_at_1_15_with_oracle_delta": 3979440063.4371567,
+      "kl_minus_native6": 0.03510569665934454,
+      "boosted_group_word_count_quantiles": [
+        1165.1000000000001,
+        12203.5,
+        36048.00000000001
+      ],
+      "boosted_shallow_mass_quantiles": [
+        0.04777347243836233,
+        0.273246060458468,
+        0.7458511185794955
+      ],
+      "boosted_teacher_mass_quantiles": [
+        0.250720879147681,
+        0.6562016298056647,
+        0.9491465023069664
+      ],
+      "maximum_reconstruction_error": 2.220446049250313e-14
+    }
+  },
+  "hashes": {
+    "evidence/181/positions.jsonl": "3861d4bb0c9b19839a12557f21770b8668b1b53c87673e61a31f2c17d13e77d0",
+    "evidence/181/summary.json": "16a5bf172e5fdf04f04df4ae6c241ff5393a442315200fb48cdbafeba6b38c0d",
+    "evidence/180/summary.json": "b282f4ff56d3e8f5db6008968472a58afe0230ed34d0a9474eee249897dfd188",
+    "/home/jiu/loop2lora/scripts/binary_membership_price.py": "7130af6d20252c704bfc95b5ebaa6e5dff822f44e80780f451f2459c4e877bcf"
+  }
+}

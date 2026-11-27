@@ -1,0 +1,151 @@
+{
+  "revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+  "domains": {
+    "wiki_test": {
+      "rows": 384,
+      "donors": 512,
+      "dictionary_bytes": 4194304,
+      "paid_reader_bytes": 663552,
+      "scores": {
+        "real_best": {
+          "kl": 0.2042552111823196,
+          "nll": 3.5522372648505787,
+          "matches": 325,
+          "same_kl_ratio": 1.1164155946903085,
+          "extra_bytes_at_1_15": -495085841.3993416
+        },
+        "real_best_fixed": {
+          "kl": 0.24486403144005076,
+          "nll": 3.6133587778372203,
+          "matches": 307,
+          "same_kl_ratio": 1.0000046846129171,
+          "extra_bytes_at_1_15": -2211161884.201784
+        },
+        "real_near": {
+          "kl": 0.5936642437041805,
+          "nll": 3.9744034154371075,
+          "matches": 201,
+          "same_kl_ratio": 0.9999608603191769,
+          "extra_bytes_at_1_15": -2211230942.608694
+        },
+        "real_near_oracle": {
+          "kl": 0.3375209313094855,
+          "nll": 3.709637887332338,
+          "matches": 276,
+          "same_kl_ratio": 1.0,
+          "extra_bytes_at_1_15": -2211230942.608694
+        },
+        "permuted_best": {
+          "kl": 0.22472884288997333,
+          "nll": 3.6250764109818867,
+          "matches": 324,
+          "same_kl_ratio": 1.0565205698732314,
+          "extra_bytes_at_1_15": -1378030722.6249218
+        },
+        "permuted_best_fixed": {
+          "kl": 0.26075614595368785,
+          "nll": 3.6460958292651675,
+          "matches": 301,
+          "same_kl_ratio": 1.0,
+          "extra_bytes_at_1_15": -2211230942.608694
+        },
+        "permuted_near": {
+          "kl": 0.5632524927059191,
+          "nll": 3.9171927918425453,
+          "matches": 227,
+          "same_kl_ratio": 0.9999608603191769,
+          "extra_bytes_at_1_15": -2211230942.608694
+        },
+        "permuted_near_oracle": {
+          "kl": 0.34862207712481963,
+          "nll": 3.7471336944609823,
+          "matches": 280,
+          "same_kl_ratio": 1.0,
+          "extra_bytes_at_1_15": -2211230942.608694
+        }
+      },
+      "real_vs_permuted_oracle_ratio": 1.0701603107529585,
+      "zero_overlap": 0
+    },
+    "pg19": {
+      "rows": 512,
+      "donors": 384,
+      "dictionary_bytes": 3145728,
+      "paid_reader_bytes": 630784,
+      "scores": {
+        "real_best": {
+          "kl": 0.2555126245531568,
+          "nll": 3.4285468489263846,
+          "matches": 418,
+          "same_kl_ratio": 1.114456294744233,
+          "extra_bytes_at_1_15": -523968939.17676735
+        },
+        "real_best_fixed": {
+          "kl": 0.2933839336199775,
+          "nll": 3.45724829288563,
+          "matches": 384,
+          "same_kl_ratio": 1.0310324262948634,
+          "extra_bytes_at_1_15": -1753765200.9591904
+        },
+        "real_near": {
+          "kl": 0.5988528932831212,
+          "nll": 3.796395242258065,
+          "matches": 283,
+          "same_kl_ratio": 0.9999627930710068,
+          "extra_bytes_at_1_15": -2211230942.608694
+        },
+        "real_near_oracle": {
+          "kl": 0.38016905783540456,
+          "nll": 3.5596173731819296,
+          "matches": 351,
+          "same_kl_ratio": 1.0,
+          "extra_bytes_at_1_15": -2211230942.608694
+        },
+        "permuted_best": {
+          "kl": 0.2788800367337654,
+          "nll": 3.4603769984768737,
+          "matches": 411,
+          "same_kl_ratio": 1.0629819737399673,
+          "extra_bytes_at_1_15": -1282779681.5394688
+        },
+        "permuted_best_fixed": {
+          "kl": 0.31276222409204657,
+          "nll": 3.479763440178013,
+          "matches": 377,
+          "same_kl_ratio": 1.0000026980375973,
+          "extra_bytes_at_1_15": -2211191169.3805656
+        },
+        "permuted_near": {
+          "kl": 0.5788074713742541,
+          "nll": 3.745311917971952,
+          "matches": 283,
+          "same_kl_ratio": 0.9999627930710068,
+          "extra_bytes_at_1_15": -2211230942.608694
+        },
+        "permuted_near_oracle": {
+          "kl": 0.4038309007603641,
+          "nll": 3.6024328674394166,
+          "matches": 333,
+          "same_kl_ratio": 1.0,
+          "extra_bytes_at_1_15": -2211230942.608694
+        }
+      },
+      "real_vs_permuted_oracle_ratio": 1.061501395784132,
+      "zero_overlap": 0
+    }
+  },
+  "seconds": 22.622786140069366,
+  "peak_bytes": 462684160,
+  "max_independent_gain_error": 9.35015953551499e-15,
+  "hashes": {
+    "evidence/140/capture.jsonl": "65c304e89619ff057a5dca885e38651a3a193ca5f38b2ec6b237cb06b6ec3be6",
+    "evidence/181/positions.jsonl": "3861d4bb0c9b19839a12557f21770b8668b1b53c87673e61a31f2c17d13e77d0",
+    "evidence/181/summary.json": "16a5bf172e5fdf04f04df4ae6c241ff5393a442315200fb48cdbafeba6b38c0d",
+    "evidence/181/membership.json": "2fbe4a5851829dfa5b36adefedc1834138cbc69e1758095e877395c835da1b92",
+    "evidence/180/summary.json": "b282f4ff56d3e8f5db6008968472a58afe0230ed34d0a9474eee249897dfd188",
+    "evidence/180/positions.npz": "00a20fadcb7d5b3be5479e7e6dae76e74fd5ac357808988256f073ff5129faf0",
+    "experiments/182-transferred-vocabulary-groups/protocol.md": "3c43d6017a3cac1740111cb1917a0d54789c88ca258f1b18194e44cfa2003a97",
+    "/root/autodl-tmp/loop2lora/scripts/transferred_vocabulary_groups.py": "546f63b58e2a25c08b3c043e469c1c9c932df779efdf542a6664b37a9b529fc2",
+    "evidence/182/positions.jsonl": "d9c164301e3a9dab3b292c1dc94c069e6d21d9ad496573cf4c39ab58a5a35653"
+  }
+}
