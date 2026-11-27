@@ -46,6 +46,8 @@ E207 的三请求开发竞争已给通用置信度调度相同的分差、祖先
 
 E213 按 PackLoop 的附录 C 重建了直接对照，同时实测等行宽多请求共读、深读与整拍价格、0.4 流水切换、首深轮的 EOQ、等待上限及排空。两组短历史双请求在仍有竞争时从未走到攒批区，三格的单请求尾部也用完整价格复核。八格单请求尾部仍缺完整价格，高并发及原作者的开放负载尚待同口径实测。客户端缓冲对指标的影响也有先例。E213 额外计算固定真实就绪时钟要守住逐词时限所需的最小提前量，作为继续投资预填期预先计算的物理筛选。[PackLoop 算法与标定](https://arxiv.org/html/2611.30205) · [输出缓冲与逐间隔指标](https://arxiv.org/html/2410.14257) · [E213 短历史实测与适用范围](experiments/213-eoq-serving/review.md)
 
+E214 又核对了第一轮开算前的准入边界。SuffixDecoding 已用历史后缀频率给提议路径评分并动态缩短，对接 TurboSpec 与 AdaServe 的逐请求预算也见其附录 C。PackLoop 把上下文复制送入循环模型的第一行。D-Cut 已按置信度和实测成本跨请求剪枝。对额外复制做阈值筛选属于强普通臂的能力。E214 量化的是在同一原生双请求时钟下提前获知撤销能救回哪些间隔，以及两条必做段首四轮交错时还能付几次完整筛读。任何后续服务贡献仍须实际胜过上述同权限执行。[SuffixDecoding §§3.3–3.5、附录 C](https://arxiv.org/html/2411.04975) · [PackLoop](https://arxiv.org/html/2611.30205) · [D-Cut](https://arxiv.org/html/2607.14647) · [AdaServe](https://arxiv.org/abs/2501.12162) · [E214](experiments/214-preissue-copy-clock/review.md)
+
 批量归约的确定性也有直接先例。Thinking Machines Lab 对矩阵乘、归一化及 attention 实现了不随批宽改变输出的内核。E207 的数值参照另有一个约束，必须复现指定版本 S4000 发布路径在 B=1 时的结果。替换首尾两侧的内核可以建立新的共同参照，须单独证明它与指定单行逐位等价。设备图已在两模型上区分单行 GEMV 与四行 GEMM 的派发。[原作者的实现与定义](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) · [设备节点与原生见证](experiments/207-elastic-core-slots/review.md)
 
 ### 到达前的前缀补算与缓存淘汰
