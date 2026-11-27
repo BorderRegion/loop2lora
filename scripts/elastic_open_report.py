@@ -21,6 +21,7 @@ def panel(path,manifest,manifest_sha):
         raise ValueError("unexpected source for workload report")
     family=header["model"]
     observed=header.get("slots") is not None
+    default_eos=header.get("eos",next((r["eos"] for r in records if r["kind"]=="warmup" and "eos" in r),None))
     windows=[]
     for q in header["quarters"]:
         original={r["row"]:r for r in manifest["requests"] if r["quarter"]==q}
@@ -46,10 +47,12 @@ def panel(path,manifest,manifest_sha):
                 raise ValueError("invalid client deliveries")
             if len(clocks)>source["output_budget"] or (observed and not audits.get(rid,{}).get("matched")):
                 raise ValueError("missing canonical complete-request verification")
-            if len(clocks)<source["output_budget"] and not observed:
-                eos=r["eos"] if isinstance(r["eos"],list) else [r["eos"]]
-                if r["words"][-1] not in eos:
-                    raise ValueError("native request ended early without EOS")
+            eos=r.get("eos",default_eos)
+            stops=set(eos) if isinstance(eos,list) else {eos}
+            if any(word in stops for word in r["words"][:-1]):
+                raise ValueError("request delivered a token after EOS")
+            if len(clocks)<source["output_budget"] and r["words"][-1] not in stops:
+                raise ValueError("native request ended early without EOS")
             local=[b-a for a,b in zip(clocks,clocks[1:])]
             limit=r["itl_limit_ns"]
             ttft_ok=clocks[0]<=r["ttft_due_ns"]

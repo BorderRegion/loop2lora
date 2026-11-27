@@ -225,3 +225,17 @@ Ouro 的单槽原生 EDF 在两个原速保留窗分别达到 0/48、1/48。用�
 PackLoop 的行内复制值得作为直接对照。按已提交的真实前缀取最近同后缀来源，在 12 条已验证开发续写的 340 个位置中有 54 个能连续复制八词。两组真实三槽续写中分别为 86/220、39/303。给先知任取同末词的历史位置、允许周期性自复制、每次免费多给一个正确词，能覆盖这三组续写的入口拍数仍至少为 169、87、161。相邻起点有重叠，逐位置命中数不能直接折成边际吞吐。[逐位置复制长度与入口界](../../evidence/207/copy-frontier.json) · [PackLoop 算法 1](https://arxiv.org/html/2611.30205)
 
 设备命令沿用前文权重、环境和请求清单。自然宽度给 `elastic_stage_curve.py` 传 `--core-only --policies native_linear --repeats 21`。用 `elastic_cdb_open.py MODEL MANIFEST IDS SLO_TABLE OUT --quarters Q --slots 3 --attention-layout native` 重放保留窗，开发语义运行加 `--smoke`。普通单槽为 `elastic_native_open.py FAMILY MODEL MANIFEST IDS SLO_TABLE OUT --quarters Q --scale 1`；缺测使用 `--decline-unpriced`，开发规则使用 `--admission RULE`。CPU 汇总器 `elastic_open_report.py` 独立按外部到达与逐次实际交付复算。52 个设备进程累计 **4,921.385 / 7,200 秒**，包括捕获、准备、失败与独立核验。剩余曲线 3.901 秒，不再加设备曲线点。[设备账本](../../evidence/207/device-time.json)
+
+### 从可复制位置到实际验证工作
+
+用相同 12 条开发续写和两个原速三槽保留窗，按每次实际提交数前进到下次提议。每一块只用已经提交的前缀找来源，原生续写只参与之后的验证。表中 K 是非重叠的验证块数，V 是送入全深验证的输入位置数，U 是交付的新词数。所有数均扣除预填已交付的首词。每块的原始 [V, U]、发布配置 EOS 及文件散列均在[复制记录](../../evidence/207/copy-frontier.json)。
+
+| 已归档续写 | 深度 | K | V | U | 撤销的位置 | 达到 1.15× Core 加速所需的位置处理率倍率 |
+|---|---:|---:|---:|---:|---:|---:|
+| 12 条开发续写 | 4 | 199 | 969 | 340 | 629 | 3.28× |
+| 保留窗 2 已接入的 3 条 | 4 | 100 | 598 | 220 | 378 | 3.13× |
+| 保留窗 3 已接入的 3 条 | 8 | 185 | 1,052 | 303 | 749 | 3.99× |
+
+同一组请求的逐词全深验证要做 R·U 个循环位置，块内全部验证要做 R·V 个。达到表中目标所需的平均位置处理率比为 1.15·V/U。作为对逐浅轮筛除价值的估算，若保留相同的块入口，给先知在第一轮结束时免费杀掉每一个必废位置，工作量可以降至 R·U+(V−U)。上述三个面板对应的所需倍率降至 1.68、1.64、1.51。这是指定草稿与入口下的工作计数。PackLoop 的在线深轮准入、观察浅轮读出的费用、各拍并发以及真实可用的 KV 布局都要单独计时。两种倍率均不能推出整请求 SLO。[原作者的攒块与筛除算法](https://arxiv.org/html/2611.30205)
+
+复核命令为 `python3 scripts/elastic_copy_frontier.py evidence/207/trace-prompts.json scratch/207-inputs/request-token-ids.json OUT evidence/207/ouro4-tail-b1.jsonl.gz evidence/207/ouro-cdb-hold2.jsonl evidence/207/ouro-cdb-hold3.jsonl evidence/207/ouro-raw-native-open.jsonl evidence/207/ouro-admission-hold3.jsonl --native-eos-log evidence/207/ouro-native-slo.jsonl`。逐位置机会与原先的入口界完全相同，另用独立后缀枚举核对了 3,000 条含 EOS 和不同额度的小序列。正式 CDB 重放默认使用真实长度的原生注意力，有反例的填充布局仅供开发哨点。按原生 EOS 重新核算两种普通服务的所有保留窗，达标表逐字节一致。本次复核新增设备用时 0 秒。

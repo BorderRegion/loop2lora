@@ -230,6 +230,8 @@ def replay(model,source,store,programs,rows,tokens,table,args,emit):
 
 @torch.inference_mode()
 def main(args):
+    if args.attention_layout == "batched" and not args.smoke:
+        raise ValueError("the padded batched attention layout differed from native KV on development request 2693")
     import torch_musa
     raw=args.manifest.read_bytes()
     ids=args.tokens.read_bytes()
@@ -265,7 +267,7 @@ def main(args):
             out.write(json.dumps(r,allow_nan=False,separators=(",",":"))+"\n")
         emit(kind="setup",model="ouro",torch=str(torch.__version__),torch_musa=str(torch_musa.__version__),
              device=torch.musa.get_device_name(0),slots=args.slots,scale=args.scale,smoke=args.smoke,quarters=args.quarters,
-             attention_layout=args.attention_layout,
+             attention_layout=args.attention_layout,eos=model.generation_config.eos_token_id,
              manifest_sha256=hashlib.sha256(raw).hexdigest(),bounds_sha256=hashlib.sha256(args.bounds.read_bytes()).hexdigest(),
              policy="EDF monolithic native prefill, at most one admission per decode tick, all mandatory visits, exact live width")
         warm=next(r for r in manifest["requests"] if r["split"]=="development")
@@ -284,6 +286,6 @@ if __name__=="__main__":
     p.add_argument("--quarters",type=int,nargs="+",required=True)
     p.add_argument("--scale",type=int,choices=(1,20),default=1)
     p.add_argument("--slots",type=int,choices=(1,2,3),default=3)
-    p.add_argument("--attention-layout",choices=("native","batched"),default="batched")
+    p.add_argument("--attention-layout",choices=("native","batched"),default="native")
     p.add_argument("--smoke",action="store_true")
     main(p.parse_args())
