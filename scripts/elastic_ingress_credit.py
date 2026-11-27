@@ -6,7 +6,6 @@ import json
 from pathlib import Path
 
 from elastic_admission import cost
-from elastic_block_report import read_log, sha
 
 
 CAPACITY = 32
@@ -94,6 +93,8 @@ def replay(stream, offers, resume):
 
 
 def main(output):
+    from elastic_block_report import read_log, sha
+
     manifest=Path("evidence/207/trace-prompts.json")
     floor_file=Path("evidence/207/ouro-prefill-deadline-bound.json")
     base_file=Path("evidence/207/ouro-edf-stretch2.jsonl")
