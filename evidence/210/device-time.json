@@ -1,0 +1,112 @@
+{
+  "prior_sha256": "4cf7d8d93ab8110c08620297794f98d21f2333cbc2d4875fcd8c97863572dcc0",
+  "jobs": [
+    {
+      "job": "dev-b1",
+      "elapsed_ns": 54853581769,
+      "returncode": 0,
+      "hard_limit_s": 150,
+      "charge": "concurrency",
+      "command": [
+        "/usr/bin/python",
+        "-u",
+        "scripts/elastic_block_trial.py",
+        "assets/ouro",
+        "evidence/207/trace-prompts.json",
+        "scratch/207-inputs/request-token-ids.json",
+        "evidence/210/dev-b1.jsonl",
+        "--batch",
+        "1",
+        "--panels",
+        "dev",
+        "--layout",
+        "causal_block"
+      ],
+      "raw_sha256": "a7478d963ba37adab8c2d32152425a9629e3d7a9819f207615da06e8873eed0c"
+    },
+    {
+      "job": "dev-b2",
+      "elapsed_ns": 52741487942,
+      "returncode": 0,
+      "hard_limit_s": 150,
+      "charge": "concurrency",
+      "command": [
+        "/usr/bin/python",
+        "-u",
+        "scripts/elastic_block_trial.py",
+        "assets/ouro",
+        "evidence/207/trace-prompts.json",
+        "scratch/207-inputs/request-token-ids.json",
+        "evidence/210/dev-b2.jsonl",
+        "--batch",
+        "2",
+        "--panels",
+        "dev",
+        "--layout",
+        "causal_block"
+      ],
+      "raw_sha256": "ce39ba7399a58494b8a068d02ad2cd30b4221fb1553a92f635149ff8876c4b64"
+    },
+    {
+      "job": "hold-b2",
+      "elapsed_ns": 98956982165,
+      "returncode": 0,
+      "hard_limit_s": 180,
+      "charge": "concurrency",
+      "command": [
+        "/usr/bin/python",
+        "-u",
+        "scripts/elastic_block_trial.py",
+        "assets/ouro",
+        "evidence/207/trace-prompts.json",
+        "scratch/207-inputs/request-token-ids.json",
+        "evidence/210/hold-b2.jsonl",
+        "--batch",
+        "2",
+        "--panels",
+        "hold2",
+        "hold3",
+        "--layout",
+        "causal_block",
+        "--arms",
+        "cdb",
+        "copy4",
+        "oracle4"
+      ],
+      "raw_sha256": "3b0c9100bbd303fcef613ba09d667f32034e328691e2e06749808fbf6797ff0a"
+    },
+    {
+      "job": "tiny-dev-b2",
+      "elapsed_ns": 57091491353,
+      "returncode": 0,
+      "hard_limit_s": 105,
+      "charge": "concurrency",
+      "command": [
+        "/usr/bin/python",
+        "-u",
+        "scripts/elastic_block_trial.py",
+        "assets/ouro",
+        "evidence/207/trace-prompts.json",
+        "scratch/207-inputs/request-token-ids.json",
+        "evidence/210/tiny-dev-b2.jsonl",
+        "--batch",
+        "2",
+        "--panels",
+        "dev",
+        "--layout",
+        "causal_block",
+        "--arms",
+        "cdb",
+        "tiny4",
+        "tiny_free4",
+        "oracle4"
+      ],
+      "raw_sha256": "0bc58f8a19bc7b40c84d8d48a0b60b69ddf3be42a7c78a9fb1b75e4349502f6a"
+    }
+  ],
+  "new_time_ns": 263643543229,
+  "total_cap_seconds": 7200,
+  "combined_ns": 5832691543229,
+  "remaining_concurrency_ns": 536371456771,
+  "experiment_cap_seconds": 470
+}

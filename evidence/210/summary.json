@@ -1,0 +1,1533 @@
+{
+  "manifest_sha256": "a3ecfce5a5a6d03c36d3b5a8b71ae6ca33da88b9bf45fefa9fad45dbfb940a31",
+  "deadline_table_sha256": "71bb5e57a9d8234810b661221cc38a391f5931c70fe86a14aeaf39301947974d",
+  "runs": [
+    {
+      "file": "dev-b1.jsonl",
+      "sha256": "a7478d963ba37adab8c2d32152425a9629e3d7a9819f207615da06e8873eed0c",
+      "batch": 1,
+      "layout": "causal_block",
+      "raw_peak_bytes": 5593104384,
+      "rows": [
+        {
+          "panel": "dev",
+          "order": 0,
+          "arm": "cdb",
+          "elapsed_ns": 3717996470,
+          "outputs": 30,
+          "target_blocks": 30,
+          "target_positions": 30,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 141.01188722997904,
+          "tok_s": 8.068861883561713,
+          "p50_gap_ns": 120295180,
+          "p95_gap_ns": 122494963,
+          "clients_with_all_gaps_on_time": 1,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 222435489,
+              "p95_gap_ns": 222435489,
+              "max_gap_ns": 222435489,
+              "late_gaps": 1,
+              "gaps": 15
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 122247348,
+              "p95_gap_ns": 122494963,
+              "max_gap_ns": 122494963,
+              "late_gaps": 0,
+              "gaps": 15
+            }
+          ],
+          "throughput_over_paired_cdb": 1.0
+        },
+        {
+          "panel": "dev",
+          "order": 0,
+          "arm": "oracle2",
+          "elapsed_ns": 3069636987,
+          "outputs": 30,
+          "target_blocks": 16,
+          "target_positions": 30,
+          "discarded": 0,
+          "proposed_links": 14,
+          "committed_proposals": 14,
+          "draft_ns": 0,
+          "capture_ms": 86.53577184304595,
+          "tok_s": 9.773142598636534,
+          "p50_gap_ns": 115231288,
+          "p95_gap_ns": 192468560,
+          "clients_with_all_gaps_on_time": 1,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 341480351,
+              "p95_gap_ns": 341480351,
+              "max_gap_ns": 341480351,
+              "late_gaps": 7,
+              "gaps": 15
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 192404330,
+              "p95_gap_ns": 192468560,
+              "max_gap_ns": 192468560,
+              "late_gaps": 0,
+              "gaps": 15
+            }
+          ],
+          "throughput_over_paired_cdb": 1.2112169894179086
+        },
+        {
+          "panel": "dev",
+          "order": 0,
+          "arm": "copy4",
+          "elapsed_ns": 5317276868,
+          "outputs": 30,
+          "target_blocks": 22,
+          "target_positions": 58,
+          "discarded": 28,
+          "proposed_links": 36,
+          "committed_proposals": 8,
+          "draft_ns": 0,
+          "capture_ms": 227.81736124306917,
+          "tok_s": 5.6419856901835495,
+          "p50_gap_ns": 121169557,
+          "p95_gap_ns": 346099167,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 435691434,
+              "p95_gap_ns": 435691434,
+              "max_gap_ns": 435691434,
+              "late_gaps": 8,
+              "gaps": 15
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 324492963,
+              "p95_gap_ns": 327744372,
+              "max_gap_ns": 327744372,
+              "late_gaps": 5,
+              "gaps": 15
+            }
+          ],
+          "throughput_over_paired_cdb": 0.699229429329765
+        },
+        {
+          "panel": "dev",
+          "order": 0,
+          "arm": "oracle4",
+          "elapsed_ns": 2466581007,
+          "outputs": 30,
+          "target_blocks": 8,
+          "target_positions": 30,
+          "discarded": 0,
+          "proposed_links": 22,
+          "committed_proposals": 22,
+          "draft_ns": 0,
+          "capture_ms": 6.096282973885536,
+          "tok_s": 12.162584530920293,
+          "p50_gap_ns": 1713258,
+          "p95_gap_ns": 323396651,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 320846944,
+              "p95_gap_ns": 321290398,
+              "max_gap_ns": 321290398,
+              "late_gaps": 4,
+              "gaps": 15
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 319737044,
+              "p95_gap_ns": 324350666,
+              "max_gap_ns": 324350666,
+              "late_gaps": 4,
+              "gaps": 15
+            }
+          ],
+          "throughput_over_paired_cdb": 1.5073482117346086
+        },
+        {
+          "panel": "dev",
+          "order": 1,
+          "arm": "oracle4",
+          "elapsed_ns": 2455970957,
+          "outputs": 30,
+          "target_blocks": 8,
+          "target_positions": 30,
+          "discarded": 0,
+          "proposed_links": 22,
+          "committed_proposals": 22,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 12.215128161224424,
+          "p50_gap_ns": 1705138,
+          "p95_gap_ns": 321217109,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 321626233,
+              "p95_gap_ns": 321626233,
+              "max_gap_ns": 321626233,
+              "late_gaps": 4,
+              "gaps": 15
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 319874156,
+              "p95_gap_ns": 320027769,
+              "max_gap_ns": 320027769,
+              "late_gaps": 4,
+              "gaps": 15
+            }
+          ],
+          "throughput_over_paired_cdb": 1.4505396465891514
+        },
+        {
+          "panel": "dev",
+          "order": 1,
+          "arm": "copy4",
+          "elapsed_ns": 5058881928,
+          "outputs": 30,
+          "target_blocks": 22,
+          "target_positions": 58,
+          "discarded": 28,
+          "proposed_links": 36,
+          "committed_proposals": 8,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 5.930164100876797,
+          "p50_gap_ns": 121155731,
+          "p95_gap_ns": 323201114,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 321158716,
+              "p95_gap_ns": 321531184,
+              "max_gap_ns": 321531184,
+              "late_gaps": 8,
+              "gaps": 15
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 320586073,
+              "p95_gap_ns": 323662462,
+              "max_gap_ns": 323662462,
+              "late_gaps": 5,
+              "gaps": 15
+            }
+          ],
+          "throughput_over_paired_cdb": 0.7042036747847973
+        },
+        {
+          "panel": "dev",
+          "order": 1,
+          "arm": "oracle2",
+          "elapsed_ns": 2878907221,
+          "outputs": 30,
+          "target_blocks": 16,
+          "target_positions": 30,
+          "discarded": 0,
+          "proposed_links": 14,
+          "committed_proposals": 14,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 10.420620637291458,
+          "p50_gap_ns": 115298550,
+          "p95_gap_ns": 189373068,
+          "clients_with_all_gaps_on_time": 1,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 187374375,
+              "p95_gap_ns": 187374382,
+              "max_gap_ns": 187374382,
+              "late_gaps": 7,
+              "gaps": 15
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 189819121,
+              "p95_gap_ns": 189819121,
+              "max_gap_ns": 189819121,
+              "late_gaps": 0,
+              "gaps": 15
+            }
+          ],
+          "throughput_over_paired_cdb": 1.2374428804143807
+        },
+        {
+          "panel": "dev",
+          "order": 1,
+          "arm": "cdb",
+          "elapsed_ns": 3562483244,
+          "outputs": 30,
+          "target_blocks": 30,
+          "target_positions": 30,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 8.421092239669212,
+          "p50_gap_ns": 118442353,
+          "p95_gap_ns": 120877193,
+          "clients_with_all_gaps_on_time": 2,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 118556948,
+              "p95_gap_ns": 118556948,
+              "max_gap_ns": 118556948,
+              "late_gaps": 0,
+              "gaps": 15
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 120461887,
+              "p95_gap_ns": 120924141,
+              "max_gap_ns": 120924141,
+              "late_gaps": 0,
+              "gaps": 15
+            }
+          ],
+          "throughput_over_paired_cdb": 1.0
+        }
+      ]
+    },
+    {
+      "file": "dev-b2.jsonl",
+      "sha256": "ce39ba7399a58494b8a068d02ad2cd30b4221fb1553a92f635149ff8876c4b64",
+      "batch": 2,
+      "layout": "causal_block",
+      "raw_peak_bytes": 5349834752,
+      "rows": [
+        {
+          "panel": "dev",
+          "order": 0,
+          "arm": "cdb",
+          "elapsed_ns": 3175132710,
+          "outputs": 30,
+          "target_blocks": 15,
+          "target_positions": 30,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 152.58999727666378,
+          "tok_s": 9.448423968395325,
+          "p50_gap_ns": 203813175,
+          "p95_gap_ns": 329459194,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 329459194,
+              "p95_gap_ns": 329459194,
+              "max_gap_ns": 329459194,
+              "late_gaps": 15,
+              "gaps": 15
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 331198188,
+              "p95_gap_ns": 331198188,
+              "max_gap_ns": 331198188,
+              "late_gaps": 1,
+              "gaps": 15
+            }
+          ],
+          "throughput_over_paired_cdb": 1.0
+        },
+        {
+          "panel": "dev",
+          "order": 0,
+          "arm": "oracle2",
+          "elapsed_ns": 2813731582,
+          "outputs": 30,
+          "target_blocks": 8,
+          "target_positions": 30,
+          "discarded": 0,
+          "proposed_links": 14,
+          "committed_proposals": 14,
+          "draft_ns": 0,
+          "capture_ms": 124.73130598664284,
+          "tok_s": 10.66199782236371,
+          "p50_gap_ns": 198948515,
+          "p95_gap_ns": 546030193,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 546030193,
+              "p95_gap_ns": 546030193,
+              "max_gap_ns": 546030193,
+              "late_gaps": 8,
+              "gaps": 15
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 548307108,
+              "p95_gap_ns": 548307108,
+              "max_gap_ns": 548307108,
+              "late_gaps": 7,
+              "gaps": 15
+            }
+          ],
+          "throughput_over_paired_cdb": 1.1284419346578596
+        },
+        {
+          "panel": "dev",
+          "order": 0,
+          "arm": "copy4",
+          "elapsed_ns": 5321697699,
+          "outputs": 30,
+          "target_blocks": 12,
+          "target_positions": 58,
+          "discarded": 28,
+          "proposed_links": 36,
+          "committed_proposals": 8,
+          "draft_ns": 0,
+          "capture_ms": 585.5730311013758,
+          "tok_s": 5.637298790128064,
+          "p50_gap_ns": 410520176,
+          "p95_gap_ns": 812510826,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 812510826,
+              "p95_gap_ns": 812510826,
+              "max_gap_ns": 812510826,
+              "late_gaps": 12,
+              "gaps": 15
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 815243758,
+              "p95_gap_ns": 815243758,
+              "max_gap_ns": 815243758,
+              "late_gaps": 8,
+              "gaps": 15
+            }
+          ],
+          "throughput_over_paired_cdb": 0.596639059485968
+        },
+        {
+          "panel": "dev",
+          "order": 0,
+          "arm": "oracle4",
+          "elapsed_ns": 2488419710,
+          "outputs": 30,
+          "target_blocks": 4,
+          "target_positions": 30,
+          "discarded": 0,
+          "proposed_links": 22,
+          "committed_proposals": 22,
+          "draft_ns": 0,
+          "capture_ms": 163.34032360464334,
+          "tok_s": 12.055844068201823,
+          "p50_gap_ns": 1703582,
+          "p95_gap_ns": 634025535,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 604767812,
+              "p95_gap_ns": 638144265,
+              "max_gap_ns": 638144265,
+              "late_gaps": 4,
+              "gaps": 15
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 608044361,
+              "p95_gap_ns": 634025535,
+              "max_gap_ns": 634025535,
+              "late_gaps": 4,
+              "gaps": 15
+            }
+          ],
+          "throughput_over_paired_cdb": 1.2759634949202359
+        },
+        {
+          "panel": "dev",
+          "order": 1,
+          "arm": "oracle4",
+          "elapsed_ns": 2313720588,
+          "outputs": 30,
+          "target_blocks": 4,
+          "target_positions": 30,
+          "discarded": 0,
+          "proposed_links": 22,
+          "committed_proposals": 22,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 12.966129166846486,
+          "p50_gap_ns": 1694360,
+          "p95_gap_ns": 610562205,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 603413430,
+              "p95_gap_ns": 610840846,
+              "max_gap_ns": 610840846,
+              "late_gaps": 4,
+              "gaps": 15
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 606659717,
+              "p95_gap_ns": 607271691,
+              "max_gap_ns": 607271691,
+              "late_gaps": 4,
+              "gaps": 15
+            }
+          ],
+          "throughput_over_paired_cdb": 1.2996337728054137
+        },
+        {
+          "panel": "dev",
+          "order": 1,
+          "arm": "copy4",
+          "elapsed_ns": 4702771541,
+          "outputs": 30,
+          "target_blocks": 12,
+          "target_positions": 58,
+          "discarded": 28,
+          "proposed_links": 36,
+          "committed_proposals": 8,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 6.379216965666332,
+          "p50_gap_ns": 404919600,
+          "p95_gap_ns": 608497555,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 604228579,
+              "p95_gap_ns": 611752864,
+              "max_gap_ns": 611752864,
+              "late_gaps": 11,
+              "gaps": 15
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 606976740,
+              "p95_gap_ns": 608497555,
+              "max_gap_ns": 608497555,
+              "late_gaps": 8,
+              "gaps": 15
+            }
+          ],
+          "throughput_over_paired_cdb": 0.6394079301501837
+        },
+        {
+          "panel": "dev",
+          "order": 1,
+          "arm": "oracle2",
+          "elapsed_ns": 2574955038,
+          "outputs": 30,
+          "target_blocks": 8,
+          "target_positions": 30,
+          "discarded": 0,
+          "proposed_links": 14,
+          "committed_proposals": 14,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 11.650688869232209,
+          "p50_gap_ns": 199097472,
+          "p95_gap_ns": 339851056,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 336172169,
+              "p95_gap_ns": 339978530,
+              "max_gap_ns": 339978530,
+              "late_gaps": 8,
+              "gaps": 15
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 338379852,
+              "p95_gap_ns": 338815545,
+              "max_gap_ns": 338815545,
+              "late_gaps": 7,
+              "gaps": 15
+            }
+          ],
+          "throughput_over_paired_cdb": 1.1677832710180316
+        },
+        {
+          "panel": "dev",
+          "order": 1,
+          "arm": "cdb",
+          "elapsed_ns": 3006989417,
+          "outputs": 30,
+          "target_blocks": 15,
+          "target_positions": 30,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 9.976756097110002,
+          "p50_gap_ns": 199656539,
+          "p95_gap_ns": 201957186,
+          "clients_with_all_gaps_on_time": 1,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 199574602,
+              "p95_gap_ns": 201978065,
+              "max_gap_ns": 201978065,
+              "late_gaps": 15,
+              "gaps": 15
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 201306191,
+              "p95_gap_ns": 201957186,
+              "max_gap_ns": 201957186,
+              "late_gaps": 0,
+              "gaps": 15
+            }
+          ],
+          "throughput_over_paired_cdb": 1.0
+        }
+      ]
+    },
+    {
+      "file": "hold-b2.jsonl",
+      "sha256": "3b0c9100bbd303fcef613ba09d667f32034e328691e2e06749808fbf6797ff0a",
+      "batch": 2,
+      "layout": "causal_block",
+      "raw_peak_bytes": 6421479424,
+      "rows": [
+        {
+          "panel": "hold2",
+          "order": 0,
+          "arm": "cdb",
+          "elapsed_ns": 4780190439,
+          "outputs": 46,
+          "target_blocks": 23,
+          "target_positions": 46,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 161.82999964803457,
+          "tok_s": 9.623047572477688,
+          "p50_gap_ns": 203376866,
+          "p95_gap_ns": 205214463,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 14114,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 323570436,
+              "p95_gap_ns": 205214463,
+              "max_gap_ns": 323570436,
+              "late_gaps": 1,
+              "gaps": 23
+            },
+            {
+              "row": 14099,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 325340024,
+              "p95_gap_ns": 204112850,
+              "max_gap_ns": 325340024,
+              "late_gaps": 23,
+              "gaps": 23
+            }
+          ],
+          "throughput_over_paired_cdb": 1.0
+        },
+        {
+          "panel": "hold2",
+          "order": 0,
+          "arm": "copy4",
+          "elapsed_ns": 9408146796,
+          "outputs": 46,
+          "target_blocks": 23,
+          "target_positions": 105,
+          "discarded": 59,
+          "proposed_links": 66,
+          "committed_proposals": 7,
+          "draft_ns": 0,
+          "capture_ms": 724.6156116016209,
+          "tok_s": 4.889379491778074,
+          "p50_gap_ns": 409937323,
+          "p95_gap_ns": 732390047,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 14114,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 634308748,
+              "p95_gap_ns": 732390047,
+              "max_gap_ns": 816335920,
+              "late_gaps": 16,
+              "gaps": 23
+            },
+            {
+              "row": 14099,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 636032980,
+              "p95_gap_ns": 727188387,
+              "max_gap_ns": 816321650,
+              "late_gaps": 16,
+              "gaps": 23
+            }
+          ],
+          "throughput_over_paired_cdb": 0.5080905456356571
+        },
+        {
+          "panel": "hold2",
+          "order": 0,
+          "arm": "oracle4",
+          "elapsed_ns": 3727746407,
+          "outputs": 46,
+          "target_blocks": 6,
+          "target_positions": 46,
+          "discarded": 0,
+          "proposed_links": 34,
+          "committed_proposals": 34,
+          "draft_ns": 0,
+          "capture_ms": 174.15868723765016,
+          "tok_s": 12.339895201460253,
+          "p50_gap_ns": 1723356,
+          "p95_gap_ns": 616411489,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 14114,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 609732291,
+              "p95_gap_ns": 616411489,
+              "max_gap_ns": 640912442,
+              "late_gaps": 6,
+              "gaps": 23
+            },
+            {
+              "row": 14099,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 612997461,
+              "p95_gap_ns": 612997461,
+              "max_gap_ns": 636635860,
+              "late_gaps": 6,
+              "gaps": 23
+            }
+          ],
+          "throughput_over_paired_cdb": 1.2823271534843974
+        },
+        {
+          "panel": "hold2",
+          "order": 1,
+          "arm": "oracle4",
+          "elapsed_ns": 3535392878,
+          "outputs": 46,
+          "target_blocks": 6,
+          "target_positions": 46,
+          "discarded": 0,
+          "proposed_links": 34,
+          "committed_proposals": 34,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 13.011283777327336,
+          "p50_gap_ns": 1710891,
+          "p95_gap_ns": 609477430,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 14114,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 603687608,
+              "p95_gap_ns": 609482056,
+              "max_gap_ns": 609886889,
+              "late_gaps": 6,
+              "gaps": 23
+            },
+            {
+              "row": 14099,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 606955192,
+              "p95_gap_ns": 606281706,
+              "max_gap_ns": 606955192,
+              "late_gaps": 6,
+              "gaps": 23
+            }
+          ],
+          "throughput_over_paired_cdb": 1.2981261419512313
+        },
+        {
+          "panel": "hold2",
+          "order": 1,
+          "arm": "copy4",
+          "elapsed_ns": 8532516056,
+          "outputs": 46,
+          "target_blocks": 23,
+          "target_positions": 105,
+          "discarded": 59,
+          "proposed_links": 66,
+          "committed_proposals": 7,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 5.391141334876616,
+          "p50_gap_ns": 404508301,
+          "p95_gap_ns": 607043287,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 14114,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 403482144,
+              "p95_gap_ns": 607043287,
+              "max_gap_ns": 607261219,
+              "late_gaps": 16,
+              "gaps": 23
+            },
+            {
+              "row": 14099,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 405282279,
+              "p95_gap_ns": 606978831,
+              "max_gap_ns": 607263252,
+              "late_gaps": 16,
+              "gaps": 23
+            }
+          ],
+          "throughput_over_paired_cdb": 0.537870176496507
+        },
+        {
+          "panel": "hold2",
+          "order": 1,
+          "arm": "cdb",
+          "elapsed_ns": 4589385917,
+          "outputs": 46,
+          "target_blocks": 23,
+          "target_positions": 46,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 10.023127457991022,
+          "p50_gap_ns": 199178603,
+          "p95_gap_ns": 200985059,
+          "clients_with_all_gaps_on_time": 1,
+          "clients": [
+            {
+              "row": 14114,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 199178603,
+              "p95_gap_ns": 200985059,
+              "max_gap_ns": 200996834,
+              "late_gaps": 0,
+              "gaps": 23
+            },
+            {
+              "row": 14099,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 200974920,
+              "p95_gap_ns": 200976888,
+              "max_gap_ns": 201010026,
+              "late_gaps": 23,
+              "gaps": 23
+            }
+          ],
+          "throughput_over_paired_cdb": 1.0
+        },
+        {
+          "panel": "hold3",
+          "order": 0,
+          "arm": "cdb",
+          "elapsed_ns": 4779765913,
+          "outputs": 46,
+          "target_blocks": 23,
+          "target_positions": 46,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 114.90316363051534,
+          "tok_s": 9.623902265776085,
+          "p50_gap_ns": 205021558,
+          "p95_gap_ns": 206476255,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 278338712,
+              "p95_gap_ns": 206476255,
+              "max_gap_ns": 278338712,
+              "late_gaps": 23,
+              "gaps": 23
+            },
+            {
+              "row": 16116,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 280107815,
+              "p95_gap_ns": 206470201,
+              "max_gap_ns": 280107815,
+              "late_gaps": 23,
+              "gaps": 23
+            }
+          ],
+          "throughput_over_paired_cdb": 1.0
+        },
+        {
+          "panel": "hold3",
+          "order": 0,
+          "arm": "copy4",
+          "elapsed_ns": 6551762034,
+          "outputs": 46,
+          "target_blocks": 20,
+          "target_positions": 69,
+          "discarded": 23,
+          "proposed_links": 36,
+          "committed_proposals": 13,
+          "draft_ns": 0,
+          "capture_ms": 595.1102641411126,
+          "tok_s": 7.021012021084648,
+          "p50_gap_ns": 203560190,
+          "p95_gap_ns": 616194629,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 809039174,
+              "p95_gap_ns": 616166176,
+              "max_gap_ns": 809039174,
+              "late_gaps": 13,
+              "gaps": 23
+            },
+            {
+              "row": 16116,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 810751315,
+              "p95_gap_ns": 616194629,
+              "max_gap_ns": 810751315,
+              "late_gaps": 16,
+              "gaps": 23
+            }
+          ],
+          "throughput_over_paired_cdb": 0.7295389985466008
+        },
+        {
+          "panel": "hold3",
+          "order": 0,
+          "arm": "oracle4",
+          "elapsed_ns": 3725684357,
+          "outputs": 46,
+          "target_blocks": 6,
+          "target_positions": 46,
+          "discarded": 0,
+          "proposed_links": 34,
+          "committed_proposals": 34,
+          "draft_ns": 0,
+          "capture_ms": 166.77221842110157,
+          "tok_s": 12.346724948283105,
+          "p50_gap_ns": 1699932,
+          "p95_gap_ns": 618491807,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 604555470,
+              "p95_gap_ns": 618491807,
+              "max_gap_ns": 635077482,
+              "late_gaps": 6,
+              "gaps": 23
+            },
+            {
+              "row": 16116,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 607821223,
+              "p95_gap_ns": 614930729,
+              "max_gap_ns": 631022154,
+              "late_gaps": 6,
+              "gaps": 23
+            }
+          ],
+          "throughput_over_paired_cdb": 1.2829229357606582
+        },
+        {
+          "panel": "hold3",
+          "order": 1,
+          "arm": "oracle4",
+          "elapsed_ns": 3543852560,
+          "outputs": 46,
+          "target_blocks": 6,
+          "target_positions": 46,
+          "discarded": 0,
+          "proposed_links": 34,
+          "committed_proposals": 34,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 12.980223985390634,
+          "p50_gap_ns": 1700674,
+          "p95_gap_ns": 611487546,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 605681974,
+              "p95_gap_ns": 611523787,
+              "max_gap_ns": 611641409,
+              "late_gaps": 6,
+              "gaps": 23
+            },
+            {
+              "row": 16116,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 608985488,
+              "p95_gap_ns": 608035931,
+              "max_gap_ns": 608985488,
+              "late_gaps": 6,
+              "gaps": 23
+            }
+          ],
+          "throughput_over_paired_cdb": 1.3083741153159036
+        },
+        {
+          "panel": "hold3",
+          "order": 1,
+          "arm": "copy4",
+          "elapsed_ns": 5921718684,
+          "outputs": 46,
+          "target_blocks": 20,
+          "target_positions": 69,
+          "discarded": 23,
+          "proposed_links": 36,
+          "committed_proposals": 13,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 7.768015073780563,
+          "p50_gap_ns": 203397909,
+          "p95_gap_ns": 608082716,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 606350067,
+              "p95_gap_ns": 606350067,
+              "max_gap_ns": 609261483,
+              "late_gaps": 13,
+              "gaps": 23
+            },
+            {
+              "row": 16116,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 608082716,
+              "p95_gap_ns": 608082716,
+              "max_gap_ns": 609266638,
+              "late_gaps": 15,
+              "gaps": 23
+            }
+          ],
+          "throughput_over_paired_cdb": 0.7829964923068609
+        },
+        {
+          "panel": "hold3",
+          "order": 1,
+          "arm": "cdb",
+          "elapsed_ns": 4636684958,
+          "outputs": 46,
+          "target_blocks": 23,
+          "target_positions": 46,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 9.920881064095793,
+          "p50_gap_ns": 200731084,
+          "p95_gap_ns": 203291074,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 200652592,
+              "p95_gap_ns": 203291074,
+              "max_gap_ns": 203295946,
+              "late_gaps": 23,
+              "gaps": 23
+            },
+            {
+              "row": 16116,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 202394877,
+              "p95_gap_ns": 203270318,
+              "max_gap_ns": 203295429,
+              "late_gaps": 23,
+              "gaps": 23
+            }
+          ],
+          "throughput_over_paired_cdb": 1.0
+        }
+      ]
+    },
+    {
+      "file": "tiny-dev-b2.jsonl",
+      "sha256": "0bc58f8a19bc7b40c84d8d48a0b60b69ddf3be42a7c78a9fb1b75e4349502f6a",
+      "batch": 2,
+      "layout": "causal_block",
+      "raw_peak_bytes": 4762632192,
+      "rows": [
+        {
+          "panel": "dev",
+          "order": 0,
+          "arm": "cdb",
+          "elapsed_ns": 3175362184,
+          "outputs": 30,
+          "target_blocks": 15,
+          "target_positions": 30,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 147.63565780594945,
+          "tok_s": 9.447741158839724,
+          "p50_gap_ns": 204102567,
+          "p95_gap_ns": 325567516,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 325567516,
+              "p95_gap_ns": 325567516,
+              "max_gap_ns": 325567516,
+              "late_gaps": 15,
+              "gaps": 15
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 327344818,
+              "p95_gap_ns": 327344818,
+              "max_gap_ns": 327344818,
+              "late_gaps": 1,
+              "gaps": 15
+            }
+          ],
+          "throughput_over_paired_cdb": 1.0
+        },
+        {
+          "panel": "dev",
+          "order": 0,
+          "arm": "tiny4",
+          "elapsed_ns": 5988937599,
+          "outputs": 30,
+          "target_blocks": 7,
+          "target_positions": 52,
+          "discarded": 22,
+          "proposed_links": 38,
+          "committed_proposals": 16,
+          "draft_ns": 1552961797,
+          "capture_ms": 320.2238390222192,
+          "tok_s": 5.009235695661487,
+          "p50_gap_ns": 1830220,
+          "p95_gap_ns": 1381216105,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 1381216105,
+              "p95_gap_ns": 1381216105,
+              "max_gap_ns": 1381216105,
+              "late_gaps": 7,
+              "gaps": 15
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 1384515950,
+              "p95_gap_ns": 1384515950,
+              "max_gap_ns": 1384515950,
+              "late_gaps": 7,
+              "gaps": 15
+            }
+          ],
+          "throughput_over_paired_cdb": 0.5302045866248806
+        },
+        {
+          "panel": "dev",
+          "order": 0,
+          "arm": "tiny_free4",
+          "elapsed_ns": 3993150189,
+          "outputs": 30,
+          "target_blocks": 7,
+          "target_positions": 52,
+          "discarded": 22,
+          "proposed_links": 38,
+          "committed_proposals": 16,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 7.512865427060951,
+          "p50_gap_ns": 1811994,
+          "p95_gap_ns": 609795505,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 604929619,
+              "p95_gap_ns": 610918711,
+              "max_gap_ns": 610918711,
+              "late_gaps": 7,
+              "gaps": 15
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 608177932,
+              "p95_gap_ns": 608177932,
+              "max_gap_ns": 608177932,
+              "late_gaps": 7,
+              "gaps": 15
+            }
+          ],
+          "throughput_over_paired_cdb": 0.7952022923523451
+        },
+        {
+          "panel": "dev",
+          "order": 0,
+          "arm": "oracle4",
+          "elapsed_ns": 2485560930,
+          "outputs": 30,
+          "target_blocks": 4,
+          "target_positions": 30,
+          "discarded": 0,
+          "proposed_links": 22,
+          "committed_proposals": 22,
+          "draft_ns": 0,
+          "capture_ms": 158.57874415814877,
+          "tok_s": 12.069710155928465,
+          "p50_gap_ns": 1712014,
+          "p95_gap_ns": 629780156,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 604944596,
+              "p95_gap_ns": 633890733,
+              "max_gap_ns": 633890733,
+              "late_gaps": 4,
+              "gaps": 15
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 608195306,
+              "p95_gap_ns": 629780156,
+              "max_gap_ns": 629780156,
+              "late_gaps": 4,
+              "gaps": 15
+            }
+          ],
+          "throughput_over_paired_cdb": 1.2775233733658664
+        },
+        {
+          "panel": "dev",
+          "order": 1,
+          "arm": "oracle4",
+          "elapsed_ns": 2313968243,
+          "outputs": 30,
+          "target_blocks": 4,
+          "target_positions": 30,
+          "discarded": 0,
+          "proposed_links": 22,
+          "committed_proposals": 22,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 12.964741452590454,
+          "p50_gap_ns": 1703671,
+          "p95_gap_ns": 610576353,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 603889977,
+              "p95_gap_ns": 611117009,
+              "max_gap_ns": 611117009,
+              "late_gaps": 4,
+              "gaps": 15
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 607127115,
+              "p95_gap_ns": 607472639,
+              "max_gap_ns": 607472639,
+              "late_gaps": 4,
+              "gaps": 15
+            }
+          ],
+          "throughput_over_paired_cdb": 1.2996155129169593
+        },
+        {
+          "panel": "dev",
+          "order": 1,
+          "arm": "tiny_free4",
+          "elapsed_ns": 3991217591,
+          "outputs": 30,
+          "target_blocks": 7,
+          "target_positions": 52,
+          "discarded": 22,
+          "proposed_links": 38,
+          "committed_proposals": 16,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 7.516503251451018,
+          "p50_gap_ns": 1809716,
+          "p95_gap_ns": 608919533,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 603886299,
+              "p95_gap_ns": 610882727,
+              "max_gap_ns": 610882727,
+              "late_gaps": 7,
+              "gaps": 15
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 607130787,
+              "p95_gap_ns": 608028183,
+              "max_gap_ns": 608028183,
+              "late_gaps": 7,
+              "gaps": 15
+            }
+          ],
+          "throughput_over_paired_cdb": 0.7534715801466811
+        },
+        {
+          "panel": "dev",
+          "order": 1,
+          "arm": "tiny4",
+          "elapsed_ns": 5509823330,
+          "outputs": 30,
+          "target_blocks": 7,
+          "target_positions": 52,
+          "discarded": 22,
+          "proposed_links": 38,
+          "committed_proposals": 16,
+          "draft_ns": 1514716310,
+          "capture_ms": 0.0,
+          "tok_s": 5.444820678125082,
+          "p50_gap_ns": 1810893,
+          "p95_gap_ns": 1061026362,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 1061026362,
+              "p95_gap_ns": 1061026362,
+              "max_gap_ns": 1061026362,
+              "late_gaps": 7,
+              "gaps": 15
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 1064324779,
+              "p95_gap_ns": 1064324779,
+              "max_gap_ns": 1064324779,
+              "late_gaps": 7,
+              "gaps": 15
+            }
+          ],
+          "throughput_over_paired_cdb": 0.5458013524001685
+        },
+        {
+          "panel": "dev",
+          "order": 1,
+          "arm": "cdb",
+          "elapsed_ns": 3007269025,
+          "outputs": 30,
+          "target_blocks": 15,
+          "target_positions": 30,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 9.975828484450274,
+          "p50_gap_ns": 200036998,
+          "p95_gap_ns": 201921230,
+          "clients_with_all_gaps_on_time": 1,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 200036998,
+              "p95_gap_ns": 201963380,
+              "max_gap_ns": 201963380,
+              "late_gaps": 15,
+              "gaps": 15
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 201778979,
+              "p95_gap_ns": 201921230,
+              "max_gap_ns": 201921230,
+              "late_gaps": 0,
+              "gaps": 15
+            }
+          ],
+          "throughput_over_paired_cdb": 1.0
+        }
+      ]
+    }
+  ],
+  "shallow": {
+    "reference": "ouro-reference-service-dev.jsonl",
+    "sha256": "caa843b1be9275c5ce88dd1f7bc9c824611b0c1413c10551e81b072c320fb67f",
+    "clients": [
+      {
+        "row": 2731,
+        "mode": "greedy",
+        "suffix_outputs": 17,
+        "perfect_proposals_rejected": {
+          "1": 3,
+          "2": 4,
+          "3": 1,
+          "4": 0
+        },
+        "causal_copy_prefix_checks": {
+          "first_wrong": 5,
+          "depth1_reject_wrong": 5,
+          "depth2_reject_wrong": 5,
+          "depth3_reject_wrong": 5,
+          "depth4_reject_wrong": 5
+        }
+      },
+      {
+        "row": 6638,
+        "mode": "greedy",
+        "suffix_outputs": 31,
+        "perfect_proposals_rejected": {
+          "1": 7,
+          "2": 2,
+          "3": 0,
+          "4": 0
+        },
+        "causal_copy_prefix_checks": {
+          "correct": 18,
+          "first_wrong": 22,
+          "depth1_reject_wrong": 22,
+          "depth2_reject_wrong": 22,
+          "depth3_reject_wrong": 22,
+          "depth4_reject_wrong": 22,
+          "depth1_reject_correct": 1,
+          "depth2_reject_correct": 1
+        }
+      },
+      {
+        "row": 6661,
+        "mode": "sampling",
+        "suffix_outputs": 13,
+        "perfect_proposals_rejected": {
+          "1": 1,
+          "2": 0,
+          "3": 2,
+          "4": 0
+        },
+        "causal_copy_prefix_checks": {
+          "first_wrong": 9,
+          "depth1_reject_wrong": 9,
+          "depth2_reject_wrong": 9,
+          "depth3_reject_wrong": 7,
+          "depth4_reject_wrong": 9,
+          "correct": 2
+        }
+      },
+      {
+        "row": 6626,
+        "mode": "sampling",
+        "suffix_outputs": 31,
+        "perfect_proposals_rejected": {
+          "1": 17,
+          "2": 13,
+          "3": 5,
+          "4": 0
+        },
+        "causal_copy_prefix_checks": {
+          "first_wrong": 18,
+          "depth1_reject_wrong": 18,
+          "depth2_reject_wrong": 18,
+          "depth3_reject_wrong": 18,
+          "depth4_reject_wrong": 18,
+          "correct": 31,
+          "depth1_reject_correct": 18,
+          "depth2_reject_correct": 12,
+          "depth3_reject_correct": 3
+        }
+      }
+    ],
+    "scope": "One prospective copy block at each known true prefix, overlapping origins. Requests with complete native validation; first prefill output omitted."
+  }
+}
