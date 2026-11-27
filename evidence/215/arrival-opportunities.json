@@ -1,0 +1,674 @@
+{
+  "manifest_sha256": "a3ecfce5a5a6d03c36d3b5a8b71ae6ca33da88b9bf45fefa9fad45dbfb940a31",
+  "floor_sha256": "71bb5e57a9d8234810b661221cc38a391f5931c70fe86a14aeaf39301947974d",
+  "panels": [
+    {
+      "source": "evidence/207/ouro-cdb-hold2.jsonl",
+      "sha256": "66c09fb31df819b351633532ed9c14b22ae3c284bb2a687030e39a37a09c1195",
+      "scale": 1,
+      "quarter": 2,
+      "offered": 48,
+      "served": 3,
+      "met": 0,
+      "multi_request_ticks": 256,
+      "at_most_viable": {
+        "0": 255,
+        "1": 1
+      },
+      "first": {
+        "1": {
+          "earliest_possible_start_ns": 1477556359,
+          "root_position_visit": {
+            "14099": [
+              398,
+              1
+            ],
+            "14100": [
+              1553,
+              0
+            ]
+          },
+          "live": [
+            14100
+          ]
+        },
+        "0": {
+          "earliest_possible_start_ns": 2190835812,
+          "root_position_visit": {
+            "14099": [
+              398,
+              2
+            ],
+            "14100": [
+              1553,
+              1
+            ],
+            "14102": [
+              1296,
+              0
+            ]
+          },
+          "live": []
+        }
+      },
+      "rejected_whole_ttft_inside_successful_delivery_span": []
+    },
+    {
+      "source": "evidence/207/ouro-cdb-hold3.jsonl",
+      "sha256": "245ee68bf917c06a856eab65b3b5da4dcc5fba2c5cff69dc37d2740f4ed9ae12",
+      "scale": 1,
+      "quarter": 3,
+      "offered": 48,
+      "served": 3,
+      "met": 0,
+      "multi_request_ticks": 792,
+      "at_most_viable": {
+        "0": 787,
+        "1": 5
+      },
+      "first": {
+        "1": {
+          "earliest_possible_start_ns": 6260952484,
+          "root_position_visit": {
+            "16108": [
+              2161,
+              7
+            ],
+            "16121": [
+              3169,
+              0
+            ]
+          },
+          "live": [
+            16121
+          ]
+        },
+        "0": {
+          "earliest_possible_start_ns": 7156302174,
+          "root_position_visit": {
+            "16108": [
+              2162,
+              4
+            ],
+            "16121": [
+              3169,
+              5
+            ],
+            "16150": [
+              315,
+              4
+            ]
+          },
+          "live": []
+        }
+      },
+      "rejected_whole_ttft_inside_successful_delivery_span": []
+    },
+    {
+      "source": "evidence/207/ouro-layered-cdb-hold2.jsonl",
+      "sha256": "a40aa917a6fc7bce74c2981a09f708b8e8442a01475bb22b5577bb5fcbd1eb80",
+      "scale": 1,
+      "quarter": 2,
+      "offered": 48,
+      "served": 3,
+      "met": 0,
+      "multi_request_ticks": 296,
+      "at_most_viable": {
+        "0": 296
+      },
+      "first": {
+        "0": {
+          "earliest_possible_start_ns": 4402742540,
+          "root_position_visit": {
+            "14099": [
+              422,
+              0
+            ],
+            "14100": [
+              1553,
+              0
+            ]
+          },
+          "live": []
+        }
+      },
+      "rejected_whole_ttft_inside_successful_delivery_span": []
+    },
+    {
+      "source": "evidence/207/ouro-uniform-open-hold2.jsonl",
+      "sha256": "e11ab383007ef48e1b2be49a143ad293feaf9d09cbda2a7cb619d4aac36e6c14",
+      "scale": 1,
+      "quarter": 2,
+      "offered": 48,
+      "served": 3,
+      "met": 0,
+      "multi_request_ticks": 120,
+      "at_most_viable": {
+        "0": 119,
+        "1": 1
+      },
+      "first": {
+        "1": {
+          "earliest_possible_start_ns": 1468645435,
+          "root_position_visit": {
+            "14099": [
+              398,
+              1
+            ],
+            "14100": [
+              1553,
+              0
+            ]
+          },
+          "live": [
+            14100
+          ]
+        },
+        "0": {
+          "earliest_possible_start_ns": 2179236114,
+          "root_position_visit": {
+            "14099": [
+              398,
+              2
+            ],
+            "14100": [
+              1553,
+              1
+            ],
+            "14102": [
+              1296,
+              0
+            ]
+          },
+          "live": []
+        }
+      },
+      "rejected_whole_ttft_inside_successful_delivery_span": []
+    },
+    {
+      "source": "evidence/207/ouro-margin-open-hold2.jsonl",
+      "sha256": "d26409eb7355c079182c3aceddbd9167ddf3d24f785b7fd68981c4dd4dfd6c3d",
+      "scale": 1,
+      "quarter": 2,
+      "offered": 48,
+      "served": 3,
+      "met": 0,
+      "multi_request_ticks": 170,
+      "at_most_viable": {
+        "0": 169,
+        "1": 1
+      },
+      "first": {
+        "1": {
+          "earliest_possible_start_ns": 1481630420,
+          "root_position_visit": {
+            "14099": [
+              398,
+              1
+            ],
+            "14100": [
+              1553,
+              0
+            ]
+          },
+          "live": [
+            14100
+          ]
+        },
+        "0": {
+          "earliest_possible_start_ns": 2195555205,
+          "root_position_visit": {
+            "14099": [
+              398,
+              2
+            ],
+            "14100": [
+              1553,
+              1
+            ],
+            "14102": [
+              1296,
+              0
+            ]
+          },
+          "live": []
+        }
+      },
+      "rejected_whole_ttft_inside_successful_delivery_span": []
+    },
+    {
+      "source": "evidence/207/ouro-edf-stretch2.jsonl",
+      "sha256": "b9d5be7e07b8b3a6d8d19761db63284742b28bd92e663f38238887768b5be35b",
+      "scale": 20,
+      "quarter": 2,
+      "offered": 48,
+      "served": 10,
+      "met": 9,
+      "multi_request_ticks": 0,
+      "at_most_viable": {},
+      "first": {},
+      "rejected_whole_ttft_inside_successful_delivery_span": [
+        {
+          "incoming": 14101,
+          "depth": 8,
+          "length": 40,
+          "rejection": "development_duration_cutoff",
+          "arrival_ns": 18067620000,
+          "ttft_due_ns": 18613306799,
+          "input_core_floor_ns": "21035798784/3125",
+          "successful_resident": 14100,
+          "resident_itl_ns": 216600520,
+          "resident_first_ns": 15307792689,
+          "resident_last_ns": 22304432209,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14103,
+          "depth": 8,
+          "length": 1062,
+          "rejection": "development_duration_cutoff",
+          "arrival_ns": 24345740000,
+          "ttft_due_ns": 26289943684,
+          "input_core_floor_ns": "572820982272/3125",
+          "successful_resident": 14102,
+          "resident_itl_ns": 216600520,
+          "resident_first_ns": 22895775153,
+          "resident_last_ns": 28796682239,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14104,
+          "depth": 8,
+          "length": 1076,
+          "rejection": "development_duration_cutoff",
+          "arrival_ns": 27201480000,
+          "ttft_due_ns": 28416607303,
+          "input_core_floor_ns": "580372294656/3125",
+          "successful_resident": 14102,
+          "resident_itl_ns": 216600520,
+          "resident_first_ns": 22895775153,
+          "resident_last_ns": 28796682239,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14106,
+          "depth": 8,
+          "length": 180,
+          "rejection": "development_duration_cutoff",
+          "arrival_ns": 36452600000,
+          "ttft_due_ns": 37325698878,
+          "input_core_floor_ns": "96009543168/3125",
+          "successful_resident": 14105,
+          "resident_itl_ns": 214919590,
+          "resident_first_ns": 35964685451,
+          "resident_last_ns": 42198529939,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14109,
+          "depth": 4,
+          "length": 1026,
+          "rejection": "development_duration_cutoff",
+          "arrival_ns": 51394120000,
+          "ttft_due_ns": 52025217343,
+          "input_core_floor_ns": "236710526976/3125",
+          "successful_resident": 14108,
+          "resident_itl_ns": 418638906,
+          "resident_first_ns": 51224165738,
+          "resident_last_ns": 62696279392,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14110,
+          "depth": 4,
+          "length": 205,
+          "rejection": "deadline_elapsed",
+          "arrival_ns": 60148320000,
+          "ttft_due_ns": 60596490306,
+          "input_core_floor_ns": "46926012672/3125",
+          "successful_resident": 14108,
+          "resident_itl_ns": 418638906,
+          "resident_first_ns": 51224165738,
+          "resident_last_ns": 62696279392,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14112,
+          "depth": 8,
+          "length": 195,
+          "rejection": "development_duration_cutoff",
+          "arrival_ns": 68703980000,
+          "ttft_due_ns": 69249666799,
+          "input_core_floor_ns": "103560855552/3125",
+          "successful_resident": 14111,
+          "resident_itl_ns": 261649317,
+          "resident_first_ns": 66288151883,
+          "resident_last_ns": 81528540507,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14116,
+          "depth": 8,
+          "length": 18,
+          "rejection": "development_duration_cutoff",
+          "arrival_ns": 78272180000,
+          "ttft_due_ns": 78817866799,
+          "input_core_floor_ns": "9708830208/3125",
+          "successful_resident": 14111,
+          "resident_itl_ns": 261649317,
+          "resident_first_ns": 66288151883,
+          "resident_last_ns": 81528540507,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14117,
+          "depth": 8,
+          "length": 1196,
+          "rejection": "development_duration_cutoff",
+          "arrival_ns": 79314620000,
+          "ttft_due_ns": 81258823684,
+          "input_core_floor_ns": "645097829376/3125",
+          "successful_resident": 14111,
+          "resident_itl_ns": 261649317,
+          "resident_first_ns": 66288151883,
+          "resident_last_ns": 81528540507,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14113,
+          "depth": 8,
+          "length": 1187,
+          "rejection": "deadline_elapsed",
+          "arrival_ns": 68952820000,
+          "ttft_due_ns": 70167947303,
+          "input_core_floor_ns": "639704034816/3125",
+          "successful_resident": 14111,
+          "resident_itl_ns": 261649317,
+          "resident_first_ns": 66288151883,
+          "resident_last_ns": 81528540507,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14114,
+          "depth": 4,
+          "length": 396,
+          "rejection": "deadline_elapsed",
+          "arrival_ns": 70717260000,
+          "ttft_due_ns": 71165430306,
+          "input_core_floor_ns": "91078073856/3125",
+          "successful_resident": 14111,
+          "resident_itl_ns": 261649317,
+          "resident_first_ns": 66288151883,
+          "resident_last_ns": 81528540507,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14115,
+          "depth": 4,
+          "length": 205,
+          "rejection": "deadline_elapsed",
+          "arrival_ns": 72336320000,
+          "ttft_due_ns": 72616426442,
+          "input_core_floor_ns": "9477667584/625",
+          "successful_resident": 14111,
+          "resident_itl_ns": 261649317,
+          "resident_first_ns": 66288151883,
+          "resident_last_ns": 81528540507,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14118,
+          "depth": 4,
+          "length": 397,
+          "rejection": "deadline_elapsed",
+          "arrival_ns": 80193760000,
+          "ttft_due_ns": 80641930306,
+          "input_core_floor_ns": "91771561728/3125",
+          "successful_resident": 14111,
+          "resident_itl_ns": 261649317,
+          "resident_first_ns": 66288151883,
+          "resident_last_ns": 81528540507,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14121,
+          "depth": 8,
+          "length": 1314,
+          "rejection": "development_duration_cutoff",
+          "arrival_ns": 84452480000,
+          "ttft_due_ns": 85667607303,
+          "input_core_floor_ns": "708744605184/3125",
+          "successful_resident": 14119,
+          "resident_itl_ns": 217572628,
+          "resident_first_ns": 81707328278,
+          "resident_last_ns": 104839964984,
+          "floor_exceeds_resident_itl": true
+        },
+        {
+          "incoming": 14125,
+          "depth": 8,
+          "length": 1050,
+          "rejection": "development_duration_cutoff",
+          "arrival_ns": 94256220000,
+          "ttft_due_ns": 96200423684,
+          "input_core_floor_ns": "565809049344/3125",
+          "successful_resident": 14119,
+          "resident_itl_ns": 217572628,
+          "resident_first_ns": 81707328278,
+          "resident_last_ns": 104839964984,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14128,
+          "depth": 8,
+          "length": 1088,
+          "rejection": "development_duration_cutoff",
+          "arrival_ns": 98672060000,
+          "ttft_due_ns": 100616263684,
+          "input_core_floor_ns": "586305468672/3125",
+          "successful_resident": 14119,
+          "resident_itl_ns": 217572628,
+          "resident_first_ns": 81707328278,
+          "resident_last_ns": 104839964984,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14122,
+          "depth": 4,
+          "length": 3014,
+          "rejection": "deadline_elapsed",
+          "arrival_ns": 85877360000,
+          "ttft_due_ns": 88489771539,
+          "input_core_floor_ns": "696492986112/3125",
+          "successful_resident": 14119,
+          "resident_itl_ns": 217572628,
+          "resident_first_ns": 81707328278,
+          "resident_last_ns": 104839964984,
+          "floor_exceeds_resident_itl": true
+        },
+        {
+          "incoming": 14123,
+          "depth": 8,
+          "length": 239,
+          "rejection": "deadline_elapsed",
+          "arrival_ns": 88592940000,
+          "ttft_due_ns": 89138626799,
+          "input_core_floor_ns": "128911689984/3125",
+          "successful_resident": 14119,
+          "resident_itl_ns": 217572628,
+          "resident_first_ns": 81707328278,
+          "resident_last_ns": 104839964984,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14124,
+          "depth": 4,
+          "length": 202,
+          "rejection": "deadline_elapsed",
+          "arrival_ns": 93526380000,
+          "ttft_due_ns": 93974550306,
+          "input_core_floor_ns": "1849300992/125",
+          "successful_resident": 14119,
+          "resident_itl_ns": 217572628,
+          "resident_first_ns": 81707328278,
+          "resident_last_ns": 104839964984,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14127,
+          "depth": 4,
+          "length": 224,
+          "rejection": "deadline_elapsed",
+          "arrival_ns": 98659940000,
+          "ttft_due_ns": 98940046442,
+          "input_core_floor_ns": "51318102528/3125",
+          "successful_resident": 14119,
+          "resident_itl_ns": 217572628,
+          "resident_first_ns": 81707328278,
+          "resident_last_ns": 104839964984,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14129,
+          "depth": 4,
+          "length": 197,
+          "rejection": "deadline_elapsed",
+          "arrival_ns": 99751840000,
+          "ttft_due_ns": 100200010306,
+          "input_core_floor_ns": "9015342336/625",
+          "successful_resident": 14119,
+          "resident_itl_ns": 217572628,
+          "resident_first_ns": 81707328278,
+          "resident_last_ns": 104839964984,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14130,
+          "depth": 4,
+          "length": 395,
+          "rejection": "deadline_elapsed",
+          "arrival_ns": 101078580000,
+          "ttft_due_ns": 101358686442,
+          "input_core_floor_ns": "90846911232/3125",
+          "successful_resident": 14119,
+          "resident_itl_ns": 217572628,
+          "resident_first_ns": 81707328278,
+          "resident_last_ns": 104839964984,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14132,
+          "depth": 8,
+          "length": 1173,
+          "rejection": "development_duration_cutoff",
+          "arrival_ns": 114231400000,
+          "ttft_due_ns": 115446527303,
+          "input_core_floor_ns": "632692101888/3125",
+          "successful_resident": 14131,
+          "resident_itl_ns": 418638906,
+          "resident_first_ns": 110122847001,
+          "resident_last_ns": 129617128518,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14134,
+          "depth": 4,
+          "length": 1116,
+          "rejection": "development_duration_cutoff",
+          "arrival_ns": 118832800000,
+          "ttft_due_ns": 119463897343,
+          "input_core_floor_ns": "255665862144/3125",
+          "successful_resident": 14131,
+          "resident_itl_ns": 418638906,
+          "resident_first_ns": 110122847001,
+          "resident_last_ns": 129617128518,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14137,
+          "depth": 8,
+          "length": 404,
+          "rejection": "development_duration_cutoff",
+          "arrival_ns": 126561300000,
+          "ttft_due_ns": 127106986799,
+          "input_core_floor_ns": "217369920768/3125",
+          "successful_resident": 14131,
+          "resident_itl_ns": 418638906,
+          "resident_first_ns": 110122847001,
+          "resident_last_ns": 129617128518,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14133,
+          "depth": 8,
+          "length": 846,
+          "rejection": "deadline_elapsed",
+          "arrival_ns": 118442080000,
+          "ttft_due_ns": 120279810390,
+          "input_core_floor_ns": "456315019776/3125",
+          "successful_resident": 14131,
+          "resident_itl_ns": 418638906,
+          "resident_first_ns": 110122847001,
+          "resident_last_ns": 129617128518,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14135,
+          "depth": 8,
+          "length": 401,
+          "rejection": "deadline_elapsed",
+          "arrival_ns": 123108120000,
+          "ttft_due_ns": 123653806799,
+          "input_core_floor_ns": "42071597568/625",
+          "successful_resident": 14131,
+          "resident_itl_ns": 418638906,
+          "resident_first_ns": 110122847001,
+          "resident_last_ns": 129617128518,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14136,
+          "depth": 8,
+          "length": 1437,
+          "rejection": "deadline_elapsed",
+          "arrival_ns": 126342920000,
+          "ttft_due_ns": 128287123684,
+          "input_core_floor_ns": "775088278272/3125",
+          "successful_resident": 14131,
+          "resident_itl_ns": 418638906,
+          "resident_first_ns": 110122847001,
+          "resident_last_ns": 129617128518,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14145,
+          "depth": 4,
+          "length": 1050,
+          "rejection": "development_duration_cutoff",
+          "arrival_ns": 152297380000,
+          "ttft_due_ns": 152928477343,
+          "input_core_floor_ns": "242489592576/3125",
+          "successful_resident": 14143,
+          "resident_itl_ns": 418638906,
+          "resident_first_ns": 141667391026,
+          "resident_last_ns": 157237355955,
+          "floor_exceeds_resident_itl": false
+        },
+        {
+          "incoming": 14144,
+          "depth": 4,
+          "length": 197,
+          "rejection": "deadline_elapsed",
+          "arrival_ns": 149586840000,
+          "ttft_due_ns": 149866946442,
+          "input_core_floor_ns": "44845549056/3125",
+          "successful_resident": 14143,
+          "resident_itl_ns": 418638906,
+          "resident_first_ns": 141667391026,
+          "resident_last_ns": 157237355955,
+          "floor_exceeds_resident_itl": false
+        }
+      ]
+    }
+  ]
+}

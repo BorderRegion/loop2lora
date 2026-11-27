@@ -1,0 +1,29 @@
+{
+  "job": "hold3-paid",
+  "charge": "concurrency",
+  "elapsed_ns": 14174830356,
+  "hard_limit_s": 14,
+  "returncode": -9,
+  "timeout": true,
+  "revision": "dfc4ace",
+  "command": [
+    "/usr/bin/python",
+    "-u",
+    "scripts/elastic_frontier_service.py",
+    "assets/ouro",
+    "evidence/207/trace-prompts.json",
+    "scratch/207-inputs/request-token-ids.json",
+    "evidence/207/ouro-prefill-deadline-bound.json",
+    "evidence/215/hold3-paid.jsonl",
+    "--panel",
+    "hold3",
+    "--mode",
+    "paid",
+    "--limit",
+    "8",
+    "--snapshot",
+    "scratch/215/hold3.pt",
+    "--snapshot-sha",
+    "354bc6daf98178ef4edeef20f989058cb95e6dd62a9aad29db0e759bef26c00d"
+  ]
+}

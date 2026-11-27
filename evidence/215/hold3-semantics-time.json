@@ -1,0 +1,27 @@
+{
+  "job": "hold3-semantics",
+  "charge": "semantics",
+  "elapsed_ns": 31151403310,
+  "hard_limit_s": 75,
+  "returncode": 0,
+  "timeout": false,
+  "revision": "dfc4ace",
+  "command": [
+    "/usr/bin/python",
+    "-u",
+    "scripts/elastic_frontier_service.py",
+    "assets/ouro",
+    "evidence/207/trace-prompts.json",
+    "scratch/207-inputs/request-token-ids.json",
+    "evidence/207/ouro-prefill-deadline-bound.json",
+    "evidence/215/hold3-semantics.jsonl",
+    "--panel",
+    "hold3",
+    "--mode",
+    "semantic",
+    "--limit",
+    "8",
+    "--snapshot",
+    "scratch/215/hold3.pt"
+  ]
+}

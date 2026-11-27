@@ -1,0 +1,183 @@
+{
+  "parent": "evidence/213/device-time.json",
+  "parent_sha256": "ff0de45e96914c7d67d2be0aac7b0dc79e9821c6d291e3f55a4f60b25f72e573",
+  "deployed_git_revision": "dfc4acef0269c831570ec24817b22f9857d3648f",
+  "environment_overrides": {
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "PYTHONPATH": "scratch/ouro-hf:../looped-rope-quant/hf4"
+  },
+  "setup": {
+    "kind": "setup",
+    "panel": "hold3",
+    "mode": "semantic",
+    "limit": 8,
+    "group": [
+      16122,
+      16116
+    ],
+    "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+    "manifest_sha256": "a3ecfce5a5a6d03c36d3b5a8b71ae6ca33da88b9bf45fefa9fad45dbfb940a31",
+    "tokens_sha256": "7da201ef4e813cb468f818d7fca685788b1065750199c1d874fbc939b4620f54",
+    "deadlines_sha256": "71bb5e57a9d8234810b661221cc38a391f5931c70fe86a14aeaf39301947974d",
+    "torch": "2.11.0.post1",
+    "torch_musa": "2.11.0.post1+b431668",
+    "transformers": "4.55.0",
+    "gpu": "MTT S4000"
+  },
+  "model_safetensors_sha256": "58872a72616c736595b8b7662079c5b12c5a162ec16eae94f21c348dfa9885af",
+  "dataset_revisions": {
+    "Azure LLM Inference Trace": "790921015d50dd6aae7f7e47f39ba0e235ad6b08",
+    "ShareGPT": "192ab2185289094fc556ec8ce5ce1e8e587154ca"
+  },
+  "deployed_sources_sha256": {
+    "scripts/elastic_frontier_read.py": "f36d77fc9589fa8b52e3dd96ad271638ee3e4cc0f2e07ed756fc41c7770db6df",
+    "scripts/elastic_frontier_service.py": "394d240d731c4e450e9a96a5ce4f82be48ab997b0dbdc716f626123176de1d66",
+    "scripts/elastic_pack_service.py": "f3f9eba8a4fb44e954b9485012edc8f6b794c3dd99e2723ce45358e8c447f9bc",
+    "scripts/elastic_ouro_bucket.py": "bf93fdd53c7c0417244bfd60417b51ed6b8cc33ed83670448b751afcefb99d61",
+    "scripts/elastic_native_graph.py": "50f247b7837c8833df65fb063725fb8b409743fb1fd4f3018f25078a6b2cce3c"
+  },
+  "remote_snapshot": {
+    "path": "scratch/215/hold3.pt",
+    "size": 725881603,
+    "sha256": "354bc6daf98178ef4edeef20f989058cb95e6dd62a9aad29db0e759bef26c00d"
+  },
+  "processes": [
+    {
+      "job": "dev-semantics",
+      "section": "semantics",
+      "elapsed_ns": 29149046991,
+      "limit_seconds": 65,
+      "timeout": false,
+      "returncode": 0,
+      "completed_arms": 6,
+      "peak_reserved_bytes": 4915724288,
+      "command": [
+        "/usr/bin/python",
+        "-u",
+        "scripts/elastic_frontier_service.py",
+        "assets/ouro",
+        "evidence/207/trace-prompts.json",
+        "scratch/207-inputs/request-token-ids.json",
+        "evidence/207/ouro-prefill-deadline-bound.json",
+        "evidence/215/dev-semantics.jsonl",
+        "--panel",
+        "dev",
+        "--mode",
+        "semantic",
+        "--limit",
+        "8"
+      ],
+      "clock_sha256": "53fdd7c112bc5a7eaec590421480d860d7112f95fca5ad5e9bd5b096342e3528",
+      "raw_sha256": "1abeaddec7c7e43be14a77a68e70920131c04c5958971d890298bae5da9e378d"
+    },
+    {
+      "job": "hold3-semantics",
+      "section": "semantics",
+      "elapsed_ns": 31151403310,
+      "limit_seconds": 75,
+      "timeout": false,
+      "returncode": 0,
+      "completed_arms": 6,
+      "peak_reserved_bytes": 5070913536,
+      "command": [
+        "/usr/bin/python",
+        "-u",
+        "scripts/elastic_frontier_service.py",
+        "assets/ouro",
+        "evidence/207/trace-prompts.json",
+        "scratch/207-inputs/request-token-ids.json",
+        "evidence/207/ouro-prefill-deadline-bound.json",
+        "evidence/215/hold3-semantics.jsonl",
+        "--panel",
+        "hold3",
+        "--mode",
+        "semantic",
+        "--limit",
+        "8",
+        "--snapshot",
+        "scratch/215/hold3.pt"
+      ],
+      "clock_sha256": "e18fd3a7c663684616a719b2a71e64e89174f123b1cd9afb3da3f191af79399b",
+      "raw_sha256": "e1c7dee2591021dfe17101abe8a7177e293d5814c37bc008174dedbf445b84e7"
+    },
+    {
+      "job": "hold3-paid",
+      "section": "concurrency",
+      "elapsed_ns": 14174830356,
+      "limit_seconds": 14,
+      "timeout": true,
+      "returncode": -9,
+      "completed_arms": 0,
+      "peak_reserved_bytes": null,
+      "command": [
+        "/usr/bin/python",
+        "-u",
+        "scripts/elastic_frontier_service.py",
+        "assets/ouro",
+        "evidence/207/trace-prompts.json",
+        "scratch/207-inputs/request-token-ids.json",
+        "evidence/207/ouro-prefill-deadline-bound.json",
+        "evidence/215/hold3-paid.jsonl",
+        "--panel",
+        "hold3",
+        "--mode",
+        "paid",
+        "--limit",
+        "8",
+        "--snapshot",
+        "scratch/215/hold3.pt",
+        "--snapshot-sha",
+        "354bc6daf98178ef4edeef20f989058cb95e6dd62a9aad29db0e759bef26c00d"
+      ],
+      "clock_sha256": "d09bfd97ff2480565ed5daa8b9213b296dd2bec84dc21b85d8a14bfe48b97a59",
+      "raw_sha256": "0f557e49c914495d0acd462854122bc8fdbfc622f98b044e141930f00058ebb8"
+    },
+    {
+      "job": "hold2-semantics",
+      "section": "semantics",
+      "elapsed_ns": 29299237563,
+      "limit_seconds": 75,
+      "timeout": false,
+      "returncode": 0,
+      "completed_arms": 6,
+      "peak_reserved_bytes": 4888461312,
+      "command": [
+        "/usr/bin/python",
+        "-u",
+        "scripts/elastic_frontier_service.py",
+        "assets/ouro",
+        "evidence/207/trace-prompts.json",
+        "scratch/207-inputs/request-token-ids.json",
+        "evidence/207/ouro-prefill-deadline-bound.json",
+        "evidence/215/hold2-semantics.jsonl",
+        "--panel",
+        "hold2",
+        "--mode",
+        "semantic",
+        "--limit",
+        "8"
+      ],
+      "clock_sha256": "6815997950bb5f7184deec5e90cad7744b29450d4c276c919235d7e48c7f16d8",
+      "raw_sha256": "8636ef0398db74557e21cbf84d4d6e2a20a4332e604491dccf12fbbf5b7b17ca"
+    }
+  ],
+  "this_stage_charged_ns": {
+    "semantics": 89599687864,
+    "curves": 0,
+    "concurrency": 14174830356,
+    "trace": 0
+  },
+  "this_stage_ns": 103774518220,
+  "remaining_sections_ns": {
+    "semantics": 628843980802,
+    "curves": 256554724,
+    "concurrency": 765925854,
+    "trace": 62709000000
+  },
+  "remaining_concurrency_ns": 765925854,
+  "combined_ns": 6507424538620,
+  "total_cap_seconds": 7200,
+  "scope": "Elapsed wall time from before subprocess creation through collect/kill in each watchdog. Every process is charged wholly to the registered section. The paid run produced no complete arm."
+}

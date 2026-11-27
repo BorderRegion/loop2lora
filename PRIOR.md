@@ -48,6 +48,8 @@ E213 按 PackLoop 的附录 C 重建了直接对照，同时实测等行宽多�
 
 E214 又核对了第一轮开算前的准入边界。SuffixDecoding 已用历史后缀频率给提议路径评分并动态缩短，对接 TurboSpec 与 AdaServe 的逐请求预算也见其附录 C。PackLoop 把上下文复制送入循环模型的第一行。D-Cut 已按置信度和实测成本跨请求剪枝。对额外复制做阈值筛选属于强普通臂的能力。E214 量化的是在同一原生双请求时钟下提前获知撤销能救回哪些间隔，以及两条必做段首四轮交错时还能付几次完整筛读。任何后续服务贡献仍须实际胜过上述同权限执行。[SuffixDecoding §§3.3–3.5、附录 C](https://arxiv.org/html/2411.04975) · [PackLoop](https://arxiv.org/html/2611.30205) · [D-Cut](https://arxiv.org/html/2607.14647) · [AdaServe](https://arxiv.org/abs/2501.12162) · [E214](experiments/214-preissue-copy-clock/review.md)
 
+E215 复核了选择哪些循环读出词表和何时启动下一个位置。LoopSkim 允许指定中间检查深度，按位置固定 Gumbel 噪声并只在足深时提交。LoopSpec 从第一提议深度立即计算后继，较深状态还可触发第二条候选。PackLoop 已在并发开放到达下把额外词放进同一 KV 读行。上述能力均应给强对照。E215 量出的是同一原生双流中买一次读出和让其后继入场各占多少真实循环位置，并核算在共同计价下首次双交付的期限。对新请求预填与在途解码的相遇，Sarathi-Serve 已用分块预填构造持续解码的批次，VelServe 已为迭代尾延迟预留预算。循环模型的新增收益须来自这两类普通调度也享有相同权限后的额外全程达标请求。[LoopSkim §3](https://arxiv.org/html/2611.19896) · [LoopSpec §4](https://arxiv.org/html/2609.17184) · [PackLoop §§4–5](https://arxiv.org/html/2611.30205) · [Sarathi-Serve](https://www.usenix.org/conference/osdi24/presentation/agrawal) · [VelServe](https://arxiv.org/html/2611.18392) · [E215](experiments/215-paid-frontier-read/review.md)
+
 批量归约的确定性也有直接先例。Thinking Machines Lab 对矩阵乘、归一化及 attention 实现了不随批宽改变输出的内核。E207 的数值参照另有一个约束，必须复现指定版本 S4000 发布路径在 B=1 时的结果。替换首尾两侧的内核可以建立新的共同参照，须单独证明它与指定单行逐位等价。设备图已在两模型上区分单行 GEMV 与四行 GEMM 的派发。[原作者的实现与定义](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) · [设备节点与原生见证](experiments/207-elastic-core-slots/review.md)
 
 ### 到达前的前缀补算与缓存淘汰

@@ -1,0 +1,695 @@
+{
+  "results": [
+    {
+      "file": "evidence/207/ouro4-tail-b1.jsonl.gz",
+      "sha256": "672b7bb6678a80947aeb41f128a71116eaea011e03acc307d43cc8834a15e609",
+      "ordinary_quartets": 340,
+      "distinct_matched_native_intervals": 4,
+      "observations": [
+        {
+          "group": 0,
+          "policy": "d1w1",
+          "start": [
+            0,
+            0
+          ],
+          "roots": [
+            [
+              0,
+              1
+            ]
+          ],
+          "widths": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "intermediate_reads": 1,
+          "ordinary_ns": 121369272,
+          "checked_ns": 122096398,
+          "delta_ns": 727126,
+          "capture_inside_arm_ms": [
+            41.839220095425844,
+            68.40833835303783
+          ]
+        },
+        {
+          "group": 0,
+          "policy": "d1w2",
+          "start": [
+            0,
+            0
+          ],
+          "roots": [
+            [
+              0,
+              1
+            ]
+          ],
+          "widths": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "intermediate_reads": 1,
+          "ordinary_ns": 121369272,
+          "checked_ns": 122260865,
+          "delta_ns": 891593,
+          "capture_inside_arm_ms": [
+            41.839220095425844,
+            112.2184437699616
+          ]
+        },
+        {
+          "group": 0,
+          "policy": "d1w4",
+          "start": [
+            0,
+            0
+          ],
+          "roots": [
+            [
+              0,
+              1
+            ]
+          ],
+          "widths": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "intermediate_reads": 1,
+          "ordinary_ns": 121369272,
+          "checked_ns": 122482796,
+          "delta_ns": 1113524,
+          "capture_inside_arm_ms": [
+            41.839220095425844,
+            137.164824642241
+          ]
+        },
+        {
+          "group": 3,
+          "policy": "d1w4",
+          "start": [
+            -1,
+            -1
+          ],
+          "roots": [
+            [
+              0,
+              0
+            ]
+          ],
+          "widths": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "intermediate_reads": 1,
+          "ordinary_ns": 120859453,
+          "checked_ns": 121509774,
+          "delta_ns": 650321,
+          "capture_inside_arm_ms": [
+            41.46044375374913,
+            117.13971104472876
+          ]
+        },
+        {
+          "group": 3,
+          "policy": "d2w2",
+          "start": [
+            -1,
+            -1
+          ],
+          "roots": [
+            [
+              0,
+              0
+            ]
+          ],
+          "widths": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "intermediate_reads": 1,
+          "ordinary_ns": 120859453,
+          "checked_ns": 121581498,
+          "delta_ns": 722045,
+          "capture_inside_arm_ms": [
+            41.46044375374913,
+            60.62801368534565
+          ]
+        },
+        {
+          "group": 3,
+          "policy": "d1w1",
+          "start": [
+            -1,
+            -1
+          ],
+          "roots": [
+            [
+              0,
+              0
+            ]
+          ],
+          "widths": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "intermediate_reads": 1,
+          "ordinary_ns": 120859453,
+          "checked_ns": 121367541,
+          "delta_ns": 508088,
+          "capture_inside_arm_ms": [
+            41.46044375374913,
+            63.355728052556515
+          ]
+        },
+        {
+          "group": 3,
+          "policy": "d1w2",
+          "start": [
+            -1,
+            -1
+          ],
+          "roots": [
+            [
+              0,
+              0
+            ]
+          ],
+          "widths": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "intermediate_reads": 1,
+          "ordinary_ns": 120859453,
+          "checked_ns": 121440585,
+          "delta_ns": 581132,
+          "capture_inside_arm_ms": [
+            41.46044375374913,
+            99.49757484719157
+          ]
+        },
+        {
+          "group": 8,
+          "policy": "d1w4",
+          "start": [
+            0,
+            29
+          ],
+          "roots": [
+            [
+              0,
+              30
+            ]
+          ],
+          "widths": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "intermediate_reads": 1,
+          "ordinary_ns": 121109064,
+          "checked_ns": 121736005,
+          "delta_ns": 626941,
+          "capture_inside_arm_ms": [
+            40.193318855017424,
+            156.73107746988535
+          ]
+        },
+        {
+          "group": 8,
+          "policy": "d2w2",
+          "start": [
+            0,
+            29
+          ],
+          "roots": [
+            [
+              0,
+              30
+            ]
+          ],
+          "widths": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "intermediate_reads": 1,
+          "ordinary_ns": 121109064,
+          "checked_ns": 119332328,
+          "delta_ns": -1776736,
+          "capture_inside_arm_ms": [
+            40.193318855017424,
+            58.15915670245886
+          ]
+        },
+        {
+          "group": 8,
+          "policy": "d1w1",
+          "start": [
+            0,
+            29
+          ],
+          "roots": [
+            [
+              0,
+              30
+            ]
+          ],
+          "widths": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "intermediate_reads": 1,
+          "ordinary_ns": 121109064,
+          "checked_ns": 121632976,
+          "delta_ns": 523912,
+          "capture_inside_arm_ms": [
+            40.193318855017424,
+            73.05763754993677
+          ]
+        },
+        {
+          "group": 8,
+          "policy": "d1w2",
+          "start": [
+            0,
+            29
+          ],
+          "roots": [
+            [
+              0,
+              30
+            ]
+          ],
+          "widths": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "intermediate_reads": 1,
+          "ordinary_ns": 121109064,
+          "checked_ns": 121789283,
+          "delta_ns": 680219,
+          "capture_inside_arm_ms": [
+            40.193318855017424,
+            123.12039081007242
+          ]
+        },
+        {
+          "group": 10,
+          "policy": "d1w1",
+          "start": [
+            0,
+            11
+          ],
+          "roots": [
+            [
+              0,
+              12
+            ]
+          ],
+          "widths": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "intermediate_reads": 1,
+          "ordinary_ns": 118637492,
+          "checked_ns": 116764325,
+          "delta_ns": -1873167,
+          "capture_inside_arm_ms": [
+            16.384199261665344,
+            23.21688225492835
+          ]
+        },
+        {
+          "group": 10,
+          "policy": "d1w2",
+          "start": [
+            0,
+            11
+          ],
+          "roots": [
+            [
+              0,
+              12
+            ]
+          ],
+          "widths": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "intermediate_reads": 1,
+          "ordinary_ns": 118637492,
+          "checked_ns": 117084284,
+          "delta_ns": -1553208,
+          "capture_inside_arm_ms": [
+            16.384199261665344,
+            32.23738120868802
+          ]
+        },
+        {
+          "group": 10,
+          "policy": "d1w4",
+          "start": [
+            0,
+            11
+          ],
+          "roots": [
+            [
+              0,
+              12
+            ]
+          ],
+          "widths": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "intermediate_reads": 1,
+          "ordinary_ns": 118637492,
+          "checked_ns": 116975008,
+          "delta_ns": -1662484,
+          "capture_inside_arm_ms": [
+            16.384199261665344,
+            32.931468449532986
+          ]
+        }
+      ],
+      "delta_ns_min_median_max": [
+        -1873167,
+        604036.5,
+        1113524
+      ]
+    },
+    {
+      "file": "evidence/207/ouro4-tail-b2.jsonl.gz",
+      "sha256": "177915349b12c10c180454b0c170f419c180f3a1cd60b87f991131ee5383e9da",
+      "ordinary_quartets": 186,
+      "distinct_matched_native_intervals": 1,
+      "observations": [
+        {
+          "group": 4,
+          "policy": "d2w2",
+          "start": [
+            0,
+            29
+          ],
+          "roots": [
+            [
+              0,
+              30
+            ]
+          ],
+          "widths": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "intermediate_reads": 1,
+          "ordinary_ns": 121592140,
+          "checked_ns": 119990624,
+          "delta_ns": -1601516,
+          "capture_inside_arm_ms": [
+            51.26062221825123,
+            77.72313756868243
+          ]
+        },
+        {
+          "group": 4,
+          "policy": "d1w1",
+          "start": [
+            0,
+            29
+          ],
+          "roots": [
+            [
+              0,
+              30
+            ]
+          ],
+          "widths": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "intermediate_reads": 1,
+          "ordinary_ns": 121592140,
+          "checked_ns": 121995265,
+          "delta_ns": 403125,
+          "capture_inside_arm_ms": [
+            51.26062221825123,
+            121.16506369784474
+          ]
+        },
+        {
+          "group": 4,
+          "policy": "d1w2",
+          "start": [
+            0,
+            29
+          ],
+          "roots": [
+            [
+              0,
+              30
+            ]
+          ],
+          "widths": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "intermediate_reads": 1,
+          "ordinary_ns": 121592140,
+          "checked_ns": 122190239,
+          "delta_ns": 598099,
+          "capture_inside_arm_ms": [
+            51.26062221825123,
+            172.9511716403067
+          ]
+        },
+        {
+          "group": 4,
+          "policy": "d1w4",
+          "start": [
+            0,
+            29
+          ],
+          "roots": [
+            [
+              0,
+              30
+            ]
+          ],
+          "widths": [
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ],
+            [
+              1
+            ]
+          ],
+          "intermediate_reads": 1,
+          "ordinary_ns": 121592140,
+          "checked_ns": 122493456,
+          "delta_ns": 901316,
+          "capture_inside_arm_ms": [
+            51.26062221825123,
+            218.18770561367273
+          ]
+        }
+      ],
+      "delta_ns_min_median_max": [
+        -1601516,
+        500612.0,
+        901316
+      ]
+    },
+    {
+      "file": "evidence/213/hold2-service.jsonl",
+      "sha256": "43937eb474048b3f54eb3fbb34fa0cec3e224343dc3805c4f3e9f64cb7cd9ab0",
+      "ordinary_quartets": 30,
+      "distinct_matched_native_intervals": 0,
+      "observations": [],
+      "delta_ns_min_median_max": null
+    },
+    {
+      "file": "evidence/213/hold3-service.jsonl",
+      "sha256": "0b79907eaf59f5a35b20196a2d00e609d6883da966e991c6d4d29866f1ed6599",
+      "ordinary_quartets": 30,
+      "distinct_matched_native_intervals": 0,
+      "observations": [],
+      "delta_ns_min_median_max": null
+    }
+  ],
+  "scope": "Within the same process, cohort, original prefix and verification landmarks; host and graph work remain included. Multiple policies may match the same native interval."
+}
