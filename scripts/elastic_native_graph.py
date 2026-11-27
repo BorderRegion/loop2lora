@@ -45,7 +45,6 @@ class ChildGraph:
             ("musaGraphCreate",[out,ct.c_uint]),
             ("musaGraphAddChildGraphNode",[out,ptr,out,ct.c_size_t,ptr]),
             ("musaGraphInstantiate",[out,ptr,ct.c_ulonglong]),
-            ("musaGraphExecChildGraphNodeSetParams",[ptr,ptr,ptr]),
             ("musaGraphLaunch",[ptr,ptr]),
             ("musaGraphExecDestroy",[ptr]),
             ("musaGraphDestroy",[ptr]),
@@ -55,6 +54,17 @@ class ChildGraph:
         lib.musaGetErrorString.argtypes = [ct.c_int]
         lib.musaGetErrorString.restype = ct.c_char_p
         self.lib = lib
+        self.update_api = "musaGraphExecChildGraphNodeSetParams"
+        self.update_fn = getattr(lib,self.update_api,None)
+        if self.update_fn is None:
+            # MUSART 5.2 omits the wrapper. Both SDK headers declare the
+            # same MUgraphExec_st, MUgraphNode_st and MUgraph_st handles.
+            self.driver = ct.CDLL("libmusa.so.1")
+            self.update_api = "muGraphExecChildGraphNodeSetParams"
+            self.update_fn = getattr(self.driver,self.update_api,None)
+        if self.update_fn is not None:
+            self.update_fn.argtypes = [ptr,ptr,ptr]
+            self.update_fn.restype = ct.c_int
         self.graph, self.program = ptr(), ptr()
         self.attention_nodes = []
         try:
@@ -85,8 +95,12 @@ class ChildGraph:
             raise RuntimeError(f"{name} status {code}: {error!r}")
 
     def update(self,attention):
+        if self.update_fn is None:
+            raise RuntimeError("child graph update entry unavailable")
         for node in self.attention_nodes:
-            self.checked("musaGraphExecChildGraphNodeSetParams",self.program,node,attention.raw_musa_graph())
+            code = self.update_fn(self.program,node,attention.raw_musa_graph())
+            if code:
+                raise RuntimeError(f"{self.update_api} status {code}")
 
     def replay(self):
         self.checked("musaGraphLaunch",self.program,torch.musa.current_stream().musa_stream)
@@ -105,6 +119,7 @@ class CompositeBucket(BulkBucket):
         self.parent = self.active_attention = None
         self.builds = self.updates = self.rebuilds = 0
         self.update_error = None
+        self.update_api = None
         self.parent_ms = 0.0
         super().__init__(*args,**kwargs)
 
@@ -148,6 +163,7 @@ class CompositeBucket(BulkBucket):
                     self.rebuilds += 1
             if self.parent is None:
                 self.parent = ChildGraph(self.first,attn,self.second,self.tail)
+                self.update_api = self.parent.update_api
                 self.builds += 1
             self.active_attention = attn
             elapsed = (perf_counter()-begin)*1000

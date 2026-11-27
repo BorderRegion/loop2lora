@@ -21,7 +21,7 @@ from ouro_frontier import load_ouro
 def counters(programs):
     return {str(width):{attr:getattr(bucket,attr) for attr in
                         ("cold_ms","attention_captures","evictions","builds","updates","rebuilds",
-                         "parent_ms","update_error") if hasattr(bucket,attr)}
+                         "parent_ms","update_api","update_error") if hasattr(bucket,attr)}
             for (width,_),bucket in programs.items()}
 
 
