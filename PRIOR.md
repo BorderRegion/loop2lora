@@ -1,9 +1,10 @@
 # 已查先例
 
-2026-11-27 补查层次语言模型、基于数据学习词树和浅出口的词表剪枝。部署比较采用相同冻结模型、因果历史和同质量下的原生低位推理。
+2026-11-27 补查多保真模型管理、对比解码、循环内对比和词表树。部署比较采用相同冻结模型、因果历史和同质量下的原生低位推理。
 
 | 工作 | 已覆盖的机制及本实验的对照 |
 |---|---|
+| [多保真模型管理](https://epubs.siam.org/doi/10.1137/15M1046472) · [对比解码](https://aclanthology.org/2023.acl-long.687/) · [LoopCD](https://arxiv.org/abs/2610.02185) | 按费用结合不同精度的代理、用两个模型的分数差、对比同一循环模型的早晚预测均有先例。E206 比较同一一位矩阵的锚定与直接计算，控制跨文档错配、查表容量及真实因果历史，在相同分支上分别计量选址、方向和赔率的贡献。PG-19 这份有限读数即使事后按格给方向也过不了报价的 KL 门槛。该结果是机制诊断。[预案及阶段复盘](experiments/206-branch-sensor/review.md) |
 | [层次语言模型](https://proceedings.mlr.press/r5/morin05a.html) · [学习词表层次](https://papers.nips.cc/paper_files/paper/2008/hash/1e056d2b0ebd5c878c550da6ac5d3724-Abstract.html) · [早退词表裁剪](https://neurips2024-enlsp.github.io/papers/paper_95.pdf) | 树上条件概率分解、学习树结构、限制候选名单都有先例。E205 以每个浅层前缀的排名建树，保留完整叶分布，用真实循环的条件赔率运动限制可执行干预。按链式法则精确求最低 KL，用兄弟子树的极小极大值单独求首选可达范围，两种目标给出不同的费用结论。[已付观测、同权镜像及真实词读数](experiments/205-branch-odds/review.md) |
 | [DEIM](https://epubs.siam.org/doi/10.1137/090766498) · [目标导向降阶](https://www.sciencedirect.com/science/article/pii/S0021999106005535) · [SliceGPT](https://arxiv.org/abs/2401.15024) · [FLAP](https://arxiv.org/abs/2312.11983) | 从部分非线性恢复写入、面向特定输出选空间、整层切削和均值补偿均已有先例。E204 用同一批真实注意力头和 SwiGLU 对，在自己的因果历史里运行三轮，利用嵌套岭解的投影恒等式区分观测与输出空间损失。给原生深度同样的逐词选择权，加入全部实测采样输出并免除其费用，在普通八轮三项质量下，额外逻辑读量比至多为 1.00979 / 1.00351。[受控实验及上界](experiments/204-anchored-sampled-core/review.md) |
 | [离散受迫线性系统](https://kostasmargellos.github.io/assets/downloads/notes/notes_A2_DiscreteSystems.pdf) · [Logit Prisms](https://neuralblog.github.io/logit-prisms/) · [Learning to Cache](https://arxiv.org/abs/2406.01733) · [Loopback](https://arxiv.org/abs/2611.07226) | 共享线性传播的强迫解、按已知归一化做残差归因、跨步缓存子层以及循环块间复用已有先例。E203 在冻结 Huginn 内从原始适配器和八个后归一化构造逐词矩阵多项式，给回或移除真实的注意力和前馈跨轮来源。相对获得同等先知权的普通深度，按原矩阵逐词供应两类来源的乐观总读量比至多约 1.012。[实验与有理数下界](experiments/203-residual-transport/review.md) |
