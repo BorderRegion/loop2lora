@@ -1,0 +1,35 @@
+{
+  "previous_sha256": "5ee985acbeedb264583f9db7e1f2f17c4efc238ccd89eb675cb585f0822744a1",
+  "job": {
+    "job": "two-clients",
+    "elapsed_ns": 107554258072,
+    "returncode": 0,
+    "hard_limit_s": 140,
+    "charge": "concurrency",
+    "command": [
+      "/usr/bin/python",
+      "-u",
+      "scripts/elastic_block_trial.py",
+      "assets/ouro",
+      "evidence/207/trace-prompts.json",
+      "scratch/207-inputs/request-token-ids.json",
+      "evidence/211/two-clients.jsonl",
+      "--batch",
+      "2",
+      "--panels",
+      "hold2",
+      "hold3",
+      "--layout",
+      "causal_block",
+      "--arms",
+      "cdb",
+      "serial",
+      "oracle24",
+      "oracle42"
+    ]
+  },
+  "raw_sha256": "bef69eb04dd7c4dc4cf764b978264455b6e94040a6731aee3fd5446b81b7ad1c",
+  "combined_ns": 5940245801301,
+  "total_cap_seconds": 7200,
+  "remaining_concurrency_ns": 428817198699
+}

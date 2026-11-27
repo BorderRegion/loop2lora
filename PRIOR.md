@@ -34,6 +34,8 @@ PackLoop 的采样证明给同一请求、同一输出位置的每次读出使�
 
 E210 的外部草拟与全深块验证有直接先例。普通投机解码已用独立小模型提出多个后继，SuffixDecoding 已从当前及历史序列检索后继，LoopSkim 已在循环模型中逐深度筛选在途候选。E210 将草拟正确率、筛掉正确后继的次数、逐位可信的目标成本以及实际交付间隔分开核对，用来判断 S4000 服务尚有多少空间。这几项原语均已公开。[独立草拟](https://proceedings.mlr.press/v202/leviathan23a.html) · [SuffixDecoding](https://arxiv.org/abs/2411.04975) · [LoopSkim](https://arxiv.org/abs/2611.19896) · [E210 实付与先知分块](experiments/210-external-block-verification/review.md)
 
+VelServe 已指出一拍过长会让同批多条流一起违约。E211 对所有已测试的整块验证形状，以相邻批最后及最早的实际词交付定价，给出两条已启动的流至多一条守约的条件，并用普通排队实测达到。PackLoop 的逐循环调度可以改变派发边界，整块人数界只约束施加该原子性的执行路径。[VelServe](https://arxiv.org/html/2611.18392) · [PackLoop](https://arxiv.org/html/2611.30205) · [E211 边界](experiments/211-atomic-verifier-deadlines/review.md)
+
 **本机的直接重叠。** `~/loooop` 对应私有 `BorderRegion/loop-decode-lab`，核到 `3e187c855c07c7101981d62ba397b695ebb0ebff`。TaH2 利用剩余混合概率可证贪心词提前交付，在固定计算图上计算吞吐上界为 1.00×。更接近本提案的是该库 E132–134，已将新词真轮与旧词 KV 补算同批，也记录了积极补齐普通调度及单行 BF16 失配。E139 在既有两条波前上将分差选中的废行跨请求转用，较只借本请求的乐观 p95 分别再省 1.02% / 1.43%，预知真词时为 6.04% / 6.98%。这限制了直接重复该排程的价值。到达、使用的图、期限与可行控制不同，倍率须重测。[阶段审计](https://github.com/BorderRegion/loop-decode-lab/blob/3e187c855c07c7101981d62ba397b695ebb0ebff/STATE.md) · [真轮与补算](https://github.com/BorderRegion/loop-decode-lab/blob/3e187c855c07c7101981d62ba397b695ebb0ebff/experiments/132-ouro-confirmed-pass-batch/review.md) · [废行跨请求分配](https://github.com/BorderRegion/loop-decode-lab/blob/3e187c855c07c7101981d62ba397b695ebb0ebff/experiments/139-dead-visit-donation/review.md)
 
 **可检验的剩余问题。** 在原生单行等价、KV 行内打包、普通调度能积极补债、也能根据负载及接受率调准入时，浅层观测能否帮助调度器把一笔开销用在更接近违约、且能从中受益的请求上？需用同一真实突发时钟分别量出跨请求分配与移动首次读取前工作量的增量。仅改善同图交付、移除 Python 开销或战胜固定宽波前，都不能独自支持这个贡献。[E146 的强对照](experiments/146-verified-longer/review.md) · [E147 的原生数值反例](experiments/147-native-margin/review.md)
