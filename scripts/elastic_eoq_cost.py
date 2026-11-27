@@ -14,26 +14,33 @@ class CalibrationDeadline(Exception):
     pass
 
 
-def calibration(model, source, layout, emit, bank, prefix_lengths):
+def calibration(model, source, layout, emit, bank, prefix_lengths, previous=None):
     torch.musa.synchronize()
     begin = perf_counter_ns()
-    samples, profiles = {}, {}
+    samples = dict(previous["samples"]) if previous else {}
+    profiles = dict(previous["profiles"]) if previous else {}
+    if previous and (previous["layout"] != layout or previous["device"] != torch.musa.get_device_name(0)):
+        raise ValueError("cannot reuse a different device or attention layout")
+    cells_before = len(samples)
+    targets = ((1, 3), (1, 8)) if previous else ((2, 3), (2, 8), (1, 3), (1, 8))
+    soft_ns = 640_000_000 if previous else 3_000_000_000
     def stop(*_):
         raise CalibrationDeadline()
     def headroom():
-        if perf_counter_ns()-begin > 3_000_000_000:
+        if perf_counter_ns()-begin > soft_ns:
             stop()
     old = signal.signal(signal.SIGALRM, stop)
-    signal.setitimer(signal.ITIMER_REAL, 3.45)
+    signal.setitimer(signal.ITIMER_REAL, .765 if previous else 3.45)
     interrupted = False
     try:
         # The same head-major values as the serving prefixes, in the engine's routed KV layout.
         # Repeating source positions only fills the price fixture; no live KV is overwritten.
         capacity = 528
-        scratch = OuroStore(model, [capacity]*2, 4)
+        slots = max(n for n, width in targets)
+        scratch = OuroStore(model, [capacity]*slots, 4)
         local = torch.arange(capacity, device=bank.keys.device)
         source_offsets = torch.cat([local % prefix_lengths[s]+bank.base_offsets[4*s+d]
-                                    for s in range(2) for d in range(4)])
+                                    for s in range(slots) for d in range(4)])
         for dst, src in ((scratch.keys, bank.keys), (scratch.values, bank.values)):
             source_layers = src.view(24, bank.stage_stride, *src.shape[1:])
             dst.view(24, scratch.stage_stride, *dst.shape[1:]).copy_(source_layers.index_select(1, source_offsets))
@@ -79,7 +86,7 @@ def calibration(model, source, layout, emit, bank, prefix_lengths):
             samples[key] = dict(event_ns=intervals, median_ns=median(intervals))
             return samples[key]["median_ns"]
 
-        for n, width in ((2, 3), (2, 8), (1, 3), (1, 8)):
+        for n, width in targets:
             profile = []
             for length in (384, 528):
                 shallow = measure(n, width, (0,), length)
@@ -95,7 +102,7 @@ def calibration(model, source, layout, emit, bank, prefix_lengths):
         torch.musa.synchronize()
         elapsed = perf_counter_ns()-begin
         emit(kind="calibration_clock", elapsed_ns=elapsed, interrupted=interrupted,
-             profiles=sorted(profiles), intervals=len(samples))
+             profiles=sorted(profiles), intervals=len(samples), new_cells=len(samples)-cells_before)
     return dict(layout=layout, model_revision="574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
                 profiles=profiles, samples=samples, elapsed_ns=elapsed, interrupted=interrupted,
                 device=torch.musa.get_device_name(0),

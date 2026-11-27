@@ -63,7 +63,10 @@ def main(args):
             else:
                 if args.calibrate:
                     from elastic_eoq_cost import calibration
-                    table = calibration(model, source, layout, emit, bank, [len(p) for p, _ in cohort])
+                    previous = json.loads(args.extend_costs.read_bytes()) if args.extend_costs else None
+                    table = calibration(model, source, layout, emit, bank, [len(p) for p, _ in cohort], previous)
+                    if args.extend_costs:
+                        table["previous_sha256"] = hashlib.sha256(args.extend_costs.read_bytes()).hexdigest()
                     if args.costs.exists():
                         raise ValueError("refusing to overwrite installed engine calibration")
                     args.costs.write_text(json.dumps(table, indent=2)+"\n")
@@ -75,7 +78,8 @@ def main(args):
                      profiles=list(table["profiles"]))
                 arms = [("cdb", 1)]
                 for w in args.widths:
-                    arms.append(("pipeline", w))
+                    if not args.without_pipeline:
+                        arms.append(("pipeline", w))
                     if f"2x{w}" in table["profiles"]:
                         arms.append(("eoq", w))
                 orders = [arms, list(reversed(arms))]
@@ -113,7 +117,11 @@ if __name__ == "__main__":
     p.add_argument("--probe", action="store_true")
     p.add_argument("--calibrate", action="store_true")
     p.add_argument("--costs", type=Path)
+    p.add_argument("--extend-costs", type=Path)
+    p.add_argument("--without-pipeline", action="store_true")
     args = p.parse_args()
     if args.probe and (args.calibrate or args.costs) or not args.probe and (args.costs is None or len(args.layouts) != 1):
         p.error("a paid trial requires the engine's calibration and one fixed layout")
+    if args.extend_costs and not args.calibrate:
+        p.error("--extend-costs needs --calibrate")
     main(args)
