@@ -11,7 +11,7 @@ from elastic_copy_frontier import block_draft
 from elastic_stage_bound import prices
 
 
-def replay(arm, refs, prompts, setup, *, controls=None):
+def replay(arm, refs, prompts, setup, *, controls=None, frontiers=None):
     depth, limit = setup["depth"], setup["limit"]
     lanes = [dict(words=r["words"][:1], inputs=[], levels=[], preds=[], head=0) for r in refs]
     paid = [0]*depth
@@ -40,6 +40,10 @@ def replay(arm, refs, prompts, setup, *, controls=None):
             l["preds"].extend([None]*len(new))
             issued.append(len(new))
         first_deep = sum(l["levels"].count(1) for l in lanes)
+        if frontiers is not None:
+            frontiers.append(dict(active=active, starts=issued, length=max(len(prompts[s])+len(lanes[s]["inputs"]) for s in active),
+                                  ready=[[lanes[s]["levels"][lanes[s]["head"]:].count(v) for v in range(depth)]
+                                         for s in active]))
         cap = setup["max_deep_width"]
         if controls is None:
             admit = arm["policy"]!="blocks2" or first_deep>=2*len(active) or not any(issued)
