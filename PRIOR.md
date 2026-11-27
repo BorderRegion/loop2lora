@@ -22,6 +22,7 @@
 | AnchorKV，2611.00117 | 残差锚点按需精确重建 KV，已有存储和重放的盈亏条件及级联重算。 | 明确每笔债的生产者、首次真读和实付工时。将延后既有生产与从存储锚点重新生产分别计价。[方法与逐位重放实验](https://arxiv.org/html/2611.00117) |
 | LoopSkim / CopyLoop / Loop Behind | 逐深度检查复制草稿、按位置固定采样随机数、浅筛上下文复制，以及将较旧词的深 KV 计算移到关键路径之外均已有材料。 | 优先给 PackLoop 对照同样的行内复制和拒绝机会。有损的后补读出只能作机制对照。[LoopSkim](https://arxiv.org/abs/2611.19896) · [CopyLoop](https://arxiv.org/abs/2610.38822) · [Loop Behind 作者说明，11 月 24 日](https://huggingface.co/blog/XijieGong/loop-behind-rethinking-where-extra-loops-pay-off-i) |
 | 通用自适应投机服务 | TurboSpec（早版 SmartSpec）按负载、硬件和成功率闭环调投机量。AdaServe 按各请求的时限和硬件成本定制树。AdaSpec 按负载和配置调策略。 | 至少在同一可行行集合上加入按成功率和时限分配的普通策略。与其比较循环真实读依赖所带来的增量。[TurboSpec](https://arxiv.org/abs/2406.14066) · [AdaServe](https://arxiv.org/abs/2501.12162) · [AdaSpec](https://arxiv.org/abs/2503.05096) |
+| MagicDec，2408.11049 | 在普通自回归模型上，中长上下文的 KV 带宽瓶颈可使投机在高吞吐区仍有收益，草稿 KV 策略会改变趋势。 | 将“高并发下开启投机会显著变慢”作为待证假设。分别记录历史长度、独立 KV 读行数与每行有效位置数，只在实测可行配置上判断交叉。[作者的成本模型与实验](https://arxiv.org/abs/2408.11049) |
 | TETRIS 与 D-Cut | TETRIS 在同一批的多个请求中选择最可能被接受的草稿。D-Cut 进一步同时使用逐请求草稿置信度和运行时验证成本调整预算，直接覆盖“把低置信请求的槽转给高置信请求”。 | 给通用对照同样的当词分差、提议链、时限、已测行价和可行槽。只在同批中移走低收益草稿已经有直接先例。[TETRIS](https://arxiv.org/abs/2502.15197) · [D-Cut §3](https://arxiv.org/html/2607.14647) |
 | ASPIRE | 稀疏注意力草拟和全注意力验证共用一次前向，调度器按各请求的接受率与整批成本独立决定验证时刻。 | 混合真行和投机行、允许各请求异步验证均已有先例。额外可检验的是每个逻辑循环的 KV 首次真读期限和同一 KV 行内的位置打包如何改变支付同一机会成本的请求。[方法与调度器附录](https://arxiv.org/html/2609.17943) |
 

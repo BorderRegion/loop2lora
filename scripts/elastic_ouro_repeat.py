@@ -41,6 +41,67 @@ def compare(control, new):
                 same_sequence=words==old_words, changed_shared_kv_sections=changed, first_kv_difference=first)
 
 
+def copy_prefix(cache, depth, nlayer):
+    duplicate = fresh_cache(depth,nlayer)
+    for i, layer in enumerate(cache.layers):
+        duplicate.update(layer.keys.clone(),layer.values.clone(),i)
+    return duplicate
+
+
+def branch_at_prefill(model, row, inputs, count, emit):
+    if count < 2:
+        raise ValueError("need a generated suffix")
+    depth, prefix = row["ouro_depth"], inputs.size(1)
+    nlayer = len(model.model.layers)
+    default_anchor = None
+    for deterministic in (False, True):
+        torch.use_deterministic_algorithms(deterministic)
+        mode_anchor = None
+        try:
+            for sample in range(3):
+                base = fresh_cache(depth,nlayer)
+                torch.manual_seed(row["seed"])
+                torch.musa.manual_seed(row["seed"])
+                tokens = model.generate(input_ids=inputs,past_key_values=base,logits_to_keep=1,
+                                        exit_at_step=depth-1,generation_config=config(model,"greedy",1))
+                first = int(tokens[0,-1])
+                base_hashes = fingerprints(base,prefix)
+                source = ([first],base_hashes)
+                if mode_anchor is None:
+                    mode_anchor = source
+                if default_anchor is None:
+                    default_anchor = source
+                emit(kind="prefill",deterministic=deterministic,sample=sample,first=first,
+                     compared_to_first_same_mode=compare(mode_anchor,source),
+                     compared_to_default=compare(default_anchor,source))
+                branch_anchor = None
+                for fork in range(2):
+                    cloned = copy_prefix(base,depth,nlayer)
+                    if fingerprints(cloned,prefix) != base_hashes:
+                        raise ValueError("a fork started from different prefix bytes")
+                    # All prompt input positions are already in this copy. Native generate
+                    # receives the original ids plus the first emitted id, with its normal cache slicing.
+                    out = model.generate(input_ids=tokens,past_key_values=cloned,logits_to_keep=1,
+                                         exit_at_step=depth-1,generation_config=config(model,"greedy",count-1))
+                    words = out[0,prefix:].tolist()
+                    if len(words)<2 or cloned.get_seq_length()!=prefix+len(words)-1:
+                        raise ValueError("native continuation did not consume exactly the uncached suffix")
+                    section_hashes = fingerprints(cloned,prefix)
+                    item = (words,section_hashes)
+                    if branch_anchor is None:
+                        branch_anchor = item
+                    emit(kind="fork",deterministic=deterministic,sample=sample,fork=fork,words=words,
+                         same_prefix_continuation=compare(branch_anchor,item),
+                         suffix_digest=hashlib.sha256("".join(h for layer in section_hashes for h in layer[1:]).encode()).hexdigest())
+                    del cloned, out
+                del base, tokens
+        except RuntimeError as exc:
+            if not deterministic:
+                raise
+            emit(kind="deterministic_runtime_error",message=str(exc)[:450])
+    torch.use_deterministic_algorithms(False)
+
+
 @torch.inference_mode()
 def main(args):
     import torch_musa
@@ -62,6 +123,10 @@ def main(args):
             out.write(json.dumps(r,allow_nan=False)+"\n")
         emit(kind="setup",row=row["row"],depth=depth,input_tokens=len(ids),seed=row["seed"],
              torch=str(torch.__version__),musa=str(torch_musa.__version__),transformers=transformers.__version__)
+        if args.fork_prefix:
+            branch_at_prefill(model,row,inputs,args.count,emit)
+            emit(kind="complete",peak_reserved_bytes=torch.musa.max_memory_reserved())
+            return
         for variant in ("clean_first","clean_again","logits_only","observed","clean_last"):
             cache = fresh_cache(depth,len(model.model.layers))
             deliver = Deliveries(ids)
@@ -112,4 +177,5 @@ if __name__=="__main__":
         p.add_argument(field,type=Path)
     p.add_argument("--row",type=int,required=True)
     p.add_argument("--count",type=int,default=32)
+    p.add_argument("--fork-prefix",action="store_true")
     main(p.parse_args())

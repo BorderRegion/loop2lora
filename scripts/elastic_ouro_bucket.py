@@ -1,0 +1,177 @@
+"""Ouro decode buckets with native singleton reductions and shared, indexed KV storage."""
+
+from collections import OrderedDict
+from time import perf_counter
+
+import torch
+
+
+def capture(fn):
+    graph = torch.musa.MUSAGraph()
+    begin = perf_counter()
+    torch.musa.synchronize()
+    with torch.musa.graph(graph):
+        fn()
+    torch.musa.synchronize()
+    return graph, (perf_counter()-begin)*1000
+
+
+class OuroStore:
+    def __init__(self, model, capacities, depth):
+        cfg = model.config
+        self.capacities, self.depth = tuple(capacities), depth
+        self.slots = len(capacities)
+        self.layers = len(model.model.layers)
+        self.base_offsets = []
+        total = 0
+        for capacity in capacities:
+            self.base_offsets.extend(total + d*capacity for d in range(depth))
+            total += depth*capacity
+        self.stage_stride = total
+        self.visit_offsets = torch.tensor(self.base_offsets,device=model.model.embed_tokens.weight.device)
+        shape = (self.layers*self.stage_stride, cfg.num_key_value_heads, cfg.head_dim)
+        self.keys = model.model.embed_tokens.weight.new_empty(shape)
+        self.values = torch.empty_like(self.keys)
+
+    def seed(self, slot, cache, prefix):
+        # An installing request owns its slot. The next valid write replaces any old tail.
+        if len(cache.layers) != self.layers*self.depth:
+            raise ValueError("prefix is missing a target visit")
+        for i, item in enumerate(cache.layers):
+            visit, layer = divmod(i,self.layers)
+            base = layer*self.stage_stride + self.base_offsets[slot*self.depth+visit]
+            for arena, src in ((self.keys,item.keys),(self.values,item.values)):
+                arena[base:base+prefix].copy_(src[0,:,:prefix].transpose(0,1))
+
+    def position(self, slot, position):
+        # Only used by the numerical audit. Match the reference order (visit, layer, K/V).
+        pieces = []
+        for visit in range(self.depth):
+            for layer in range(self.layers):
+                address = layer*self.stage_stride + self.base_offsets[slot*self.depth+visit] + position
+                pieces.extend((self.keys[address],self.values[address]))
+        return torch.stack(pieces)
+
+
+class OuroBucket:
+    """Record row-local arithmetic in projection order; replay without Python attention loops."""
+    def __init__(self, model, source, bank, width, max_attention_graphs=4):
+        self.model, self.source, self.bank = model, source, bank
+        self.width, self.max_attention_graphs = width, max_attention_graphs
+        tr, cfg = model.model, model.config
+        if cfg._attn_implementation != "eager" or any(layer.attention_type!="full_attention" for layer in tr.layers):
+            raise ValueError("unregistered attention configuration")
+        if any(layer.self_attn.scaling!=tr.layers[0].self_attn.scaling for layer in tr.layers):
+            raise ValueError("attention stages cannot share this graph")
+        self.hidden = tr.embed_tokens.weight.new_zeros(width,1,cfg.hidden_size)
+        self.query = torch.empty_like(self.hidden)
+        self.key = self.hidden.new_empty(width,1,cfg.num_key_value_heads*cfg.head_dim)
+        self.value = torch.empty_like(self.key)
+        self.context = torch.zeros_like(self.hidden)
+        self.route = torch.zeros(width,device=self.hidden.device,dtype=torch.long)
+        self.layer_offset = self.route.new_zeros(1)
+        self.offsets = torch.arange(bank.layers,device=self.hidden.device,dtype=torch.long)*bank.stage_stride
+        self.first = []
+        self.second = []
+        self.cold_ms = 0.0
+        self.attention_graphs = OrderedDict()
+        self.attention_captures = self.evictions = 0
+        for layer in tr.layers:
+            self.first.append(self.record(lambda layer=layer: self.project(layer)))
+            self.second.append(self.record(lambda layer=layer: self.finish_layer(layer)))
+        self.tail = self.record(self.finish_pass)
+
+    def record(self, fn):
+        graph, elapsed = capture(fn)
+        self.cold_ms += elapsed
+        return graph
+
+    def project(self, layer):
+        a = layer.self_attn
+        norm = [layer.input_layernorm(x) for x in self.hidden.split(1)]
+        for op, target in ((a.q_proj,self.query),(a.k_proj,self.key),(a.v_proj,self.value)):
+            torch.cat([op(x) for x in norm],out=target)
+
+    def finish_layer(self, layer):
+        projected = [layer.self_attn.o_proj(y) for y in self.context.split(1)]
+        residual = [x + layer.input_layernorm_2(y) for x,y in zip(self.hidden.split(1),projected)]
+        norm = [layer.post_attention_layernorm(x) for x in residual]
+        mlp = layer.mlp
+        gate = [mlp.act_fn(mlp.gate_proj(x)) for x in norm]
+        up = [mlp.up_proj(x) for x in norm]
+        down = [mlp.down_proj(g*u) for g,u in zip(gate,up)]
+        torch.cat([x + layer.post_attention_layernorm_2(y) for x,y in zip(residual,down)],out=self.hidden)
+
+    def finish_pass(self):
+        tr = self.model.model
+        norm = [tr.norm(x) for x in self.hidden.split(1)]
+        for h in norm:
+            tr.early_exit_gate(h)
+        torch.cat(norm,out=self.hidden)
+
+    def attention(self, lengths, actual):
+        key = (tuple(lengths),actual)
+        if key in self.attention_graphs:
+            self.attention_graphs.move_to_end(key)
+            return self.attention_graphs[key][0]
+        if len(self.attention_graphs) == self.max_attention_graphs:
+            torch.musa.current_stream().synchronize()
+            self.attention_graphs.popitem(last=False)
+            self.evictions += 1
+        device = self.hidden.device
+        bank = self.bank
+        n = self.model.config.head_dim
+        module = self.model.model.layers[0].self_attn
+        ends = torch.tensor([l-1 for l in lengths],device=device)
+        owners = torch.tensor([i for i,l in enumerate(lengths) for _ in range(l)],device=device)
+        columns = torch.tensor([j for l in lengths for j in range(l)],device=device)
+        rope = [self.model.model.rotary_emb(self.hidden[i:i+1],ends[i:i+1,None]) for i in range(self.width)]
+        masks = [self.hidden.new_zeros(1,1,1,l) for l in lengths]
+        def op():
+            queries, keys, values = [], [], []
+            for i, (cos,sin) in enumerate(rope):
+                q,k,v = (x[i:i+1].view(1,1,-1,n).transpose(1,2) for x in (self.query,self.key,self.value))
+                q,k = self.source.apply_rotary_pos_emb(q,k,cos,sin)
+                queries.append(q)
+                keys.append(k[:,:,0])
+                values.append(v[:,:,0])
+            base = self.layer_offset + bank.visit_offsets.index_select(0,self.route)
+            dest = (base+ends)[:actual]
+            bank.keys.index_copy_(0,dest,torch.cat(keys[:actual]))
+            bank.values.index_copy_(0,dest,torch.cat(values[:actual]))
+            indices = base.index_select(0,owners) + columns
+            histories = [x.index_select(0,indices).split(lengths) for x in (bank.keys,bank.values)]
+            outputs = []
+            for q,k,v,mask in zip(queries,*histories,masks):
+                k,v = (x.transpose(0,1)[None].contiguous() for x in (k,v))
+                y,_ = self.source.eager_attention_forward(module,q,k,v,mask,scaling=module.scaling,dropout=0.0)
+                outputs.append(y.reshape(1,1,-1).contiguous())
+            torch.cat(outputs,out=self.context)
+        graph = self.record(op)
+        # The graph uses storages created before capture. Its Python handle does
+        # not own those tensors, so retain the operation closure through eviction.
+        self.attention_graphs[key] = (graph,op)
+        self.attention_captures += 1
+        return graph
+
+    def run(self, jobs):
+        # Each tuple is (slot, zero-based visit, position, 1x1xd hidden).
+        if not 0 < len(jobs) <= self.width:
+            raise ValueError("invalid bucket occupancy")
+        addresses = {(s,d,p) for s,d,p,_ in jobs}
+        if len(addresses)!=len(jobs) or any(not (0<=s<self.bank.slots and 0<=d<self.bank.depth
+                                            and 0<=p<self.bank.capacities[s]) for s,d,p in addresses):
+            raise ValueError("invalid live KV address")
+        filled = [*jobs, *([jobs[0]]*(self.width-len(jobs)))]
+        lengths = [p+1 for _,_,p,_ in filled]
+        torch.cat([x for _,_,_,x in filled],out=self.hidden)
+        self.route.copy_(torch.tensor([s*self.bank.depth+d for s,d,_,_ in filled],device=self.hidden.device))
+        for j, (first,second) in enumerate(zip(self.first,self.second)):
+            first.replay()
+            self.layer_offset.copy_(self.offsets[j:j+1])
+            if j == 0:
+                graph = self.attention(lengths,len(jobs))
+            graph.replay()
+            second.replay()
+        self.tail.replay()
+        return list(self.hidden[:len(jobs)].clone().split(1))

@@ -108,3 +108,49 @@ python scripts/elastic_tokenizer_audit.py ouro scratch/207-inputs/sharegpt.json 
 ```
 
 选取开发段四条消息，Ouro 的第一次正式单请求生成和同种子、读出各深度的第二次生成在前四词上全部相同。四轮逐元素核查 192 份有效 K/V，八轮核查 384 份。按步恢复实际的目标采样 RNG 状态，末轮手工读出均复现官方实际采样词。初筛含进程启动为 28.208 秒。放长至最多 32 个输出时，第六条的两次八轮贪心词序出现差异，进程于 63.659 秒结束。旧断言没有记录首差位置。此前已核完的两条四轮贪心共 50 词，在真实前缀的第一轮提议中命中 39 词；两条四轮采样同随机状态提议命中 26/46。两组的第二轮分别为 43/50、33/46。不同前缀的在途草稿还会受错误祖先影响。这些是开发段条件提议数，不属于服务接受率或吞吐。[四词筛选](../../evidence/207/ouro-reference-service-smoke.jsonl) · [五条已完的长回放](../../evidence/207/ouro-reference-service-dev.jsonl)
+
+### 同一原生单请求的预填与续写
+
+Azure 行 2714 的 428 词输入、同一权重和种子，在同进程两次未加任何钩子的发布版 Ouro-8 贪心生成中，输出头四词相同，第五词分别为 9519 和 520。共同输入的首次 K/V 散列分歧已经出现在预填，第 44 个循环缓存层的 K（第二轮第 20 个物理层）。另外保留 logits 的运行在该处出现 18.75 对 18.75，较小词 ID 520 胜出。一次加诊断钩子的运行是 18.75 对 18.625，选 9519。相同的无钩子调用还有一次逐词和逐 KV 复现第一遍。该配置的单个默认官方运行不能为另一个独立运行给出唯一的逐位金标准。尚未定位到制造首个浮点差异的内核。[五次原生运行](../../evidence/207/ouro8-repeat-2714.jsonl)
+
+分别在默认模式和打开 PyTorch 确定性开关时独立做三次预填。每份预填都复制出两套逐层核对相同的 KV，从该状态用官方缓存续写再走 11 个输出。六对续写均逐词相同，且每个新输入的全部 K/V 散列都相同。三份默认预填相对第一份分别有 0、296、182 个层/类别的前缀张量散列不同，第五词为 520、9519、9519。确定性开关下三份预填相对该模式第一份仍有 0、20、0 个不同的前缀张量，三次都选 9519。相同起点上的解码调度仍可直接对拍，完整服务的独立逐位承诺在此配置上已有反例。两个进程分别占用 68.053、113.238 秒。[预填与缓存续写的交叉对照](../../evidence/207/ouro8-fork-2714.jsonl)
+
+```sh
+env PYTHONPATH=scratch/ouro-hf:../looped-rope-quant/hf4 /usr/bin/python -u scripts/elastic_ouro_repeat.py \
+  assets/ouro evidence/207/trace-prompts.json scratch/207-inputs/request-token-ids.json \
+  evidence/207/ouro8-fork-2714.jsonl --row 2714 --count 12 --fork-prefix
+```
+
+## 主曲线的剩余两组与散行拐点
+
+Huginn-16、Ouro-4 补齐 L=512 的十档 W。Huginn 的 76 格和 Ouro 的 38 格各有 21 对 eager 及 21 对 graph 计时。Huginn 外部计时器在落盘 `complete` 后清理进程时返回 124，逐格核对样本数齐全，两进程分别计 162.189、123.677 秒。[Huginn 的原始计时](../../evidence/207/huginn16-l512-curves.jsonl) · [Ouro 的原始计时](../../evidence/207/ouro4-l512-curves.jsonl)
+
+按模型、深度、历史长度、阶段、布局和执行方式分别拟合。对独立历史行的 Core 图，四种模型深度、两档 L、两种投影的 16 组都选中了仿射拟合。在 W=1 起步的 5% 时长容限内，保持本批原生值的单行投影均容不下第二个实算位置。普通 Huginn 图在 L=128 的第二个位置有余量，但其数值对拍失败。此结论覆盖这些采样宽度和实现。固定桶的填充位置、共享历史的相邻位置、其他实现及不同到达时刻需要独立计价。[全阶段拟合、原始散列与三组交错估计](../../evidence/207/main-knees.json)
+
+```sh
+python3 scripts/elastic_knees.py evidence/207/main-knees.json \
+  evidence/207/huginn16-l128-curves.jsonl evidence/207/huginn16-l512-curves.jsonl \
+  evidence/207/huginn32-main-curves.jsonl evidence/207/ouro4-l128-curves.jsonl \
+  evidence/207/ouro4-l512-curves.jsonl evidence/207/ouro8-main-curves.jsonl
+```
+
+## 相同原生预填上的 Ouro-4 贪心服务
+
+对开发段的真实请求分别实际完成原生预填并交付首词，再从该起点独立执行纯 CDB 和固定波前（第 1 轮出草稿，每请求最多两个未决草稿）。审计单独逐词对照官方缓存续写的全词表 logits 和全部 96 个循环层的新 K/V。两臂在下列请求及位置均通过。计时臂自己读取 logits、做决定和回滚，交付时刻计在各自的解码时钟上。每个物理层统一收集历史并写入活动行的 KV。数值敏感的浮点操作复用单行归约，图重放时消除了逐请求的 Python 注意力派发，图内仍执行各行自己的注意力。短样本中仍有因长度变化导致的图捕获。
+
+| 并发与续写间隔数 | 两臂同量输出总毫秒，CDB / 波前 | ITL 中位毫秒，CDB / 波前 | 最长间隔毫秒，CDB / 波前 | 实算 Core 行，CDB / 波前 | 波前丢弃的已算 Core 行 |
+|---|---:|---:|---:|---:|---:|
+| 1，7 个 | 819.5 / 825.6 | 117.9 / 92.3 | 118.4 / 260.5 | 28 / 28 | 0 |
+| 2，8 个 | 792.6 / 910.5 | 197.6 / 133.0 | 200.1 / 472.8 | 32 / 37 | 5 |
+| 8，56 个 | 4790.1 / 7248.3 | 682.7 / 684.0 | 691.3 / 2396.1 | 224 / 269 | 45 |
+
+B=8 的有效吞吐为 11.69 / 7.73 词/秒，CDB 对这一个固定波前为 1.51 倍，波前有 15 次提议遭拒。B=1 的波前保住了全部已算 Core 行，观测中位间隔缩短约 22%，最长间隔增加 142 ms。各 B 只有一个计时块。B=2 是早期功能哨点，每请求最多 5 个总输出、池按同一最大长度分配。B=1、8 改按各请求长度预留池、各最多 8 个总输出。该表没有每格 200 个有效间隔，也没有调过的最佳静态臂或到达排队时间。当前只能确认固定策略在部分负载有实付浪费。正式 p95 交叉、独立原生保证、突发 SLO 和普通调度上的净空间仍待验证。[B=1](../../evidence/207/ouro4-real-b1.jsonl) · [B=2 初筛](../../evidence/207/ouro4-real-b2-smoke.jsonl) · [B=8](../../evidence/207/ouro4-real-b8.jsonl)
+
+```sh
+env PYTHONPATH=scratch/ouro-hf:../looped-rope-quant/hf4 OMP_NUM_THREADS=4 OPENBLAS_NUM_THREADS=1 \
+  /usr/bin/python -u scripts/elastic_ouro_serve.py assets/ouro evidence/207/trace-prompts.json \
+  scratch/207-inputs/request-token-ids.json evidence/207/ouro4-real-b8.jsonl \
+  --depth 4 --concurrency 8 --length 128 --limit 8 --window 2 --proposal-depth 1 --mode greedy --repeats 1
+```
+
+三个设备进程的外部用时按 B=1、2、8 分别为 25.854、26.596、55.438 秒。至此 24 个设备进程计 2000.286 秒。语义检查 214.567/1200 秒，阶段曲线 1404.673/1800 秒，并发与原生参照 381.046/2700 秒，真实到达流的端到端计时 0/1500 秒。48 请求窗达标数还没有实付分母，不能用阶段曲线倍率推算服务净增益。
