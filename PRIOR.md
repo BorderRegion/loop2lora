@@ -4,6 +4,7 @@
 
 | 工作 | 已覆盖的机制及本实验的对照 |
 |---|---|
+| [Huginn 原论文 §6.3](https://arxiv.org/html/2502.05171v2#S6.SS3) · [Late Entry](https://arxiv.org/abs/2611.24576) · [局部线性嵌入](https://cs.nyu.edu/~roweis/lle/papers/lleintro.pdf) · [流体的平衡降阶](https://cwrowley.princeton.edu/papers/bt_ijbc3.pdf) · [目标导向误差控制](https://www.cambridge.org/core/journals/acta-numerica/article/abs/an-optimal-control-approach-to-a-posteriori-error-estimation-in-finite-element-methods/5C67A03F528C6FA69F37A97DF5C3BE19) | 上一词终态热启动、当前词直接进入末轮、用邻近样本的重构系数、按输出可观测性或伴随估计选择重要方向都已有先例。E166/167 在相同真实递归历史与私有当前 K/V 上交叉替换地址与目标函数，实测旧词方向的局部灵敏度、同秩随机空间和有限步全词表收益。教师方向与可部署观测之间的差距仍待解释。 |
 | [Loop-wise Contrastive Decoding](https://arxiv.org/abs/2609.24196) · [Decoding Looped Transformers Better for (Almost) Free](https://arxiv.org/abs/2610.02185) · [Late Entry](https://arxiv.org/abs/2611.24576) | 早晚轮分布对比、循环保留末段和用真实历史均已有。E165 固定外部历史和同一物理终点，增加早期入口产生同候选的真实分差；把共享尾部扫描实际支付五、六轮与四轮只购买候选读数分别计价，并用条件分布的精确交换区分质量和名次。 |
 | [动态模态分解](https://arxiv.org/abs/1312.0041) · [Logit Prisms](https://neuralblog.github.io/logit-prisms/index.pdf) · [LoopCD](https://arxiv.org/abs/2610.02185) · [Late Entry](https://arxiv.org/html/2611.24576v1) | 用状态快照辨识线性递推、将残差支路投到词表方向、对比跨轮分数与进入连续晚轮已有先例。E163 固定锚点候选，取实际两层 Coda 的四个支路读数，在真实循环与不同晚入预算上比较同维错配、终点直接拟合和四步复合，并度量全词表与等质量矩阵成本。 |
 | [AggreVaTe](https://arxiv.org/abs/1406.5979) · [OPT-Tree](https://aclanthology.org/2025.tacl-1.8/) | 从专家后续代价学习动作、最大化单步接受长度建立草稿树均已有。E162 固定冻结模型的因果候选、原生验证轨迹及跨块准备费用，给实际到达的改选次数定价，得到按动作对后续扫描贡献训练时必须越过的门槛。 |
