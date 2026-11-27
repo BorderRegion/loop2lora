@@ -1,0 +1,220 @@
+{
+  "wiki_test": {
+    "ledger": {
+      "base": 8491484160,
+      "adapter": 111513600,
+      "per_site_basis": 126720,
+      "small_attention_per_loop": 17233920,
+      "small_ffn_per_loop": 25344000,
+      "raw_rows_per_loop": 58576896,
+      "temporary_per_loop": 1351680,
+      "anchor_traffic": 1351680,
+      "late_kv_per_history_word": 36864,
+      "mean_late_history": 1788864.0,
+      "joint_before_history": 8959165440,
+      "costs": {
+        "joint8": 8960954304.0,
+        "columns8": 8960954304.0,
+        "rows8": 9048487872.0,
+        "attention8": 8884922304.0,
+        "ffn8": 8907463680
+      }
+    },
+    "at_exact_target": {
+      "joint8": {
+        "bytes": 8960954304.0,
+        "kl_ratio": 1.25805572236517,
+        "hit_ratio": 1.2322619838682758,
+        "same_cost_best_kl": {
+          "kl": 0.14550546738354003,
+          "nll": 3.4329290337887155,
+          "arms": [
+            "193_M4U_5",
+            "193_M4U_6"
+          ],
+          "second_weight": 0.5062772274767686
+        },
+        "passes": true,
+        "minimum_matches": 341,
+        "maximum_kl": 0.0781969485560072
+      },
+      "columns8": {
+        "bytes": 8960954304.0,
+        "kl_ratio": 1.25805572236517,
+        "hit_ratio": 1.2322619838682758,
+        "same_cost_best_kl": {
+          "kl": 0.14550546738354003,
+          "nll": 3.4329290337887155,
+          "arms": [
+            "193_M4U_5",
+            "193_M4U_6"
+          ],
+          "second_weight": 0.5062772274767686
+        },
+        "passes": true,
+        "minimum_matches": 341,
+        "maximum_kl": 0.0781969485560072
+      },
+      "rows8": {
+        "bytes": 9048487872.0,
+        "kl_ratio": 1.245885500370155,
+        "hit_ratio": 1.2203412862130876,
+        "same_cost_best_kl": {
+          "kl": 0.1397851042020716,
+          "nll": 3.4296014164182513,
+          "arms": [
+            "193_M4U_5",
+            "193_M4U_6"
+          ],
+          "second_weight": 0.6006735435888092
+        },
+        "passes": true,
+        "minimum_matches": 342,
+        "maximum_kl": 0.07395045307412658
+      },
+      "attention8": {
+        "bytes": 8884922304.0,
+        "kl_ratio": 1.2688214318908242,
+        "hit_ratio": 1.242806965574564,
+        "same_cost_best_kl": {
+          "kl": 0.15047419724741817,
+          "nll": 3.4358194152696937,
+          "arms": [
+            "193_M4U_5",
+            "193_M4U_6"
+          ],
+          "second_weight": 0.42428421758791474
+        },
+        "passes": true,
+        "minimum_matches": 340,
+        "maximum_kl": 0.08188547116345246
+      },
+      "ffn8": {
+        "bytes": 8907463680,
+        "kl_ratio": 1.2656105312348576,
+        "hit_ratio": 1.2396618975604965,
+        "same_cost_best_kl": {
+          "kl": 0.14900110686305232,
+          "nll": 3.434962497448958,
+          "arms": [
+            "193_M4U_5",
+            "193_M4U_6"
+          ],
+          "second_weight": 0.4485928674363519
+        },
+        "passes": true,
+        "minimum_matches": 341,
+        "maximum_kl": 0.0807919266693062
+      }
+    }
+  },
+  "pg19": {
+    "ledger": {
+      "base": 8491484160,
+      "adapter": 111513600,
+      "per_site_basis": 126720,
+      "small_attention_per_loop": 17233920,
+      "small_ffn_per_loop": 25344000,
+      "raw_rows_per_loop": 58576896,
+      "temporary_per_loop": 1351680,
+      "anchor_traffic": 1351680,
+      "late_kv_per_history_word": 36864,
+      "mean_late_history": 4737672.0,
+      "joint_before_history": 8959165440,
+      "costs": {
+        "joint8": 8963903112.0,
+        "columns8": 8963903112.0,
+        "rows8": 9051436680.0,
+        "attention8": 8887871112.0,
+        "ffn8": 8907463680
+      }
+    },
+    "at_exact_target": {
+      "joint8": {
+        "bytes": 8963903112.0,
+        "kl_ratio": 1.257571980744071,
+        "hit_ratio": 1.2576418663995037,
+        "same_cost_best_kl": {
+          "kl": 0.16116639460240553,
+          "nll": 3.3222496080341526,
+          "arms": [
+            "183_q3_7",
+            "193_M4U_6"
+          ],
+          "second_weight": 0.0035143237491167267
+        },
+        "passes": true,
+        "minimum_matches": 438,
+        "maximum_kl": 0.07463644074354073
+      },
+      "columns8": {
+        "bytes": 8963903112.0,
+        "kl_ratio": 1.257571980744071,
+        "hit_ratio": 1.2576418663995037,
+        "same_cost_best_kl": {
+          "kl": 0.16116639460240553,
+          "nll": 3.3222496080341526,
+          "arms": [
+            "183_q3_7",
+            "193_M4U_6"
+          ],
+          "second_weight": 0.0035143237491167267
+        },
+        "passes": true,
+        "minimum_matches": 438,
+        "maximum_kl": 0.07463644074354073
+      },
+      "rows8": {
+        "bytes": 9051436680.0,
+        "kl_ratio": 1.24541040171711,
+        "hit_ratio": 1.2454796115305753,
+        "same_cost_best_kl": {
+          "kl": 0.15366296942862148,
+          "nll": 3.310241668007105,
+          "arms": [
+            "183_q3_7",
+            "193_M4U_6"
+          ],
+          "second_weight": 0.19527043936538915
+        },
+        "passes": true,
+        "minimum_matches": 440,
+        "maximum_kl": 0.06955394472719482
+      },
+      "attention8": {
+        "bytes": 8887871112.0,
+        "kl_ratio": 1.2683299802284287,
+        "hit_ratio": 1.2684004637262567,
+        "same_cost_best_kl": {
+          "kl": 0.16799791336925113,
+          "nll": 3.325059217662275,
+          "arms": [
+            "193_M4U_5",
+            "183_q3_7"
+          ],
+          "second_weight": 0.8419170751500717
+        },
+        "passes": true,
+        "minimum_matches": 435,
+        "maximum_kl": 0.07930823238759577
+      },
+      "ffn8": {
+        "bytes": 8907463680,
+        "kl_ratio": 1.2655402027702438,
+        "hit_ratio": 1.2656105312348576,
+        "same_cost_best_kl": {
+          "kl": 0.1662357657871589,
+          "nll": 3.3243775402382916,
+          "arms": [
+            "193_M4U_5",
+            "183_q3_7"
+          ],
+          "second_weight": 0.8835312540780373
+        },
+        "passes": true,
+        "minimum_matches": 436,
+        "maximum_kl": 0.07810436565427319
+      }
+    }
+  }
+}

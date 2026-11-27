@@ -1,0 +1,133 @@
+{
+  "revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+  "docs": 96,
+  "positions": 7680,
+  "pairs": 23040,
+  "metrics": [
+    {
+      "site": 0,
+      "shape": [
+        5280,
+        768
+      ],
+      "sha": "4f0ee45c0e2a17b005fc6194b33603690903804ad173cad1a6302122334665c2",
+      "prior_sha": "484683dc12d9da0202ae0a5e1e8f16d0a22959062b6777ef72859b9eab407c41",
+      "normal_equation_relative": 8.085530980414503e-16,
+      "projection_relative": [
+        0.0016620499081909657,
+        0.002095526782795787
+      ]
+    },
+    {
+      "site": 1,
+      "shape": [
+        5280,
+        1536
+      ],
+      "sha": "427bef908a8c657d6e563c831c782a80ab0da1d74e0233e23fbe805119998475",
+      "prior_sha": "41c6b777b00bdc25ba57f7368d09a6d202b49a1f98c74505e5a3cf13f145db1d",
+      "normal_equation_relative": 8.340856247044681e-16,
+      "projection_relative": [
+        0.001662181573919952,
+        0.0021832757629454136
+      ]
+    },
+    {
+      "site": 2,
+      "shape": [
+        5280,
+        768
+      ],
+      "sha": "439957a1bec2393b25bad3f511dc8131824b5f9c0595e9f7181995509217f955",
+      "prior_sha": "12aa62cec2ba406997be0c089ea1514dcbdd637812da32fa56fbd7d767dafb64",
+      "normal_equation_relative": 7.786316699232752e-16,
+      "projection_relative": [
+        0.0016545653343200684,
+        0.0020908790174871683
+      ]
+    },
+    {
+      "site": 3,
+      "shape": [
+        5280,
+        1536
+      ],
+      "sha": "f3b10bee89a5119491efac1d1abf0d48636f57e5818f0cb1054567aebeaf680a",
+      "prior_sha": "2814a66b4d08390d6495e61e113085e73997f9c33460ab3cb657b231e5e6c2de",
+      "normal_equation_relative": 8.223946213811789e-16,
+      "projection_relative": [
+        0.001660567824728787,
+        0.0021930444054305553
+      ]
+    },
+    {
+      "site": 4,
+      "shape": [
+        5280,
+        768
+      ],
+      "sha": "83a21e4afe75abca8fee08c34c97b7c026973de685b424346eb34da30bfc8aa1",
+      "prior_sha": "4595d630b6671fd84bf4c78e4ea3fc51f09ab9ff5bf5e14e98f0c29bd15e7e77",
+      "normal_equation_relative": 7.98460035432796e-16,
+      "projection_relative": [
+        0.001659017987549305,
+        0.0020854780450463295
+      ]
+    },
+    {
+      "site": 5,
+      "shape": [
+        5280,
+        1536
+      ],
+      "sha": "4967d7aa00eb82b16e8ba23c1d05acf7b16ccf45eb70f9d45ba91ebbda82dfdc",
+      "prior_sha": "72041ee7db21d672697bd3ef49364270244e6c352dba1ad7403134cae1b24668",
+      "normal_equation_relative": 8.117432259319211e-16,
+      "projection_relative": [
+        0.0016595158958807588,
+        0.002181578893214464
+      ]
+    },
+    {
+      "site": 6,
+      "shape": [
+        5280,
+        768
+      ],
+      "sha": "15b4bc395410e0fb023519613a44bb140a82d17e21a8974c9438af06fcb767fd",
+      "prior_sha": "8d7ec22eae85906f1911f8bd201296b4030747fe832aa54c1830b456aa95ea86",
+      "normal_equation_relative": 7.797909403141441e-16,
+      "projection_relative": [
+        0.0016564035322517157,
+        0.0020245725754648447
+      ]
+    },
+    {
+      "site": 7,
+      "shape": [
+        5280,
+        1536
+      ],
+      "sha": "98a2946ea964669e0cbfd82790ed99f2e50b68c26b23f8f719739c8d1d683a42",
+      "prior_sha": "f920a8581e88cd48aa96604dceae3ed73f2109360be0a126f0d499c380afe215",
+      "normal_equation_relative": 7.235306136041684e-16,
+      "projection_relative": [
+        0.0016591455787420273,
+        0.002077554352581501
+      ]
+    }
+  ],
+  "dense_sha": "3ca9721c4f06ea4eade9bf0a888f270fcae03dd6a63776a54855a5e451700511",
+  "dense_bytes": 97323853,
+  "seconds": 29.788239566143602,
+  "peak_bytes": 10836726784,
+  "hashes": {
+    "evidence/204/fit.json": "cccebf334d55ccf7ee90bdaf31d205831140d7ef093e1cfbe2169f66e1e35b6d",
+    "evidence/204/weights.pt": "03f9ba1bbeeee1ffc5e1945f0d5e68823318dd624af07d5149530d7b6b273456",
+    "evidence/202/capture.jsonl": "c7616a5ec24b9e61e0f00c05314b91154c86a8832447c4d371ddabdc36a46654",
+    "experiments/204-anchored-sampled-core/output-space.md": "aa2a96768821bc2f5293b09c67d9b2ed9386b2e6eb9600bd3c3c5cfa7f98c0f4",
+    "evidence/204/full-width-preflight.json": "4ae0f2438af988348ad741c7aa10fb45c71cbbb5e29f57b239970dabbad90f08",
+    "/root/autodl-tmp/loop2lora/scripts/sampled_completion_fit.py": "c39593c3b377b10215d3deff8fd065af552925aa02ac1be1c54d9f645b278cdc",
+    "/root/autodl-tmp/loop2lora/scripts/sampled_core.py": "c668954c7c3982083c87e9ae81d218edb9f3a9f45bf5cc87a46b13ce03174362"
+  }
+}

@@ -1,9 +1,10 @@
 # 已查先例
 
-2026-11-27 补查离散受迫系统、注意力和前馈残差分解、循环块记忆与可逆 Koopman 坐标。部署比较采用相同冻结模型、因果历史和同质量下的原生低位推理。
+2026-11-27 补查非线性项离散采样、结构化通道剪枝和按输出目标选择降阶空间。部署比较采用相同冻结模型、因果历史和同质量下的原生低位推理。
 
 | 工作 | 已覆盖的机制及本实验的对照 |
 |---|---|
+| [DEIM](https://epubs.siam.org/doi/10.1137/090766498) · [目标导向降阶](https://www.sciencedirect.com/science/article/pii/S0021999106005535) · [SliceGPT](https://arxiv.org/abs/2401.15024) · [FLAP](https://arxiv.org/abs/2312.11983) | 从部分非线性恢复写入、面向特定输出选空间、整层切削和均值补偿均已有先例。E204 用同一批真实注意力头和 SwiGLU 对，在自己的因果历史里运行三轮，利用嵌套岭解的投影恒等式区分观测与输出空间损失。给原生深度同样的逐词选择权，加入全部实测采样输出并免除其费用，在普通八轮三项质量下，额外逻辑读量比至多为 1.00979 / 1.00351。[受控实验及上界](experiments/204-anchored-sampled-core/review.md) |
 | [离散受迫线性系统](https://kostasmargellos.github.io/assets/downloads/notes/notes_A2_DiscreteSystems.pdf) · [Logit Prisms](https://neuralblog.github.io/logit-prisms/) · [Learning to Cache](https://arxiv.org/abs/2406.01733) · [Loopback](https://arxiv.org/abs/2611.07226) | 共享线性传播的强迫解、按已知归一化做残差归因、跨步缓存子层以及循环块间复用已有先例。E203 在冻结 Huginn 内从原始适配器和八个后归一化构造逐词矩阵多项式，给回或移除真实的注意力和前馈跨轮来源。相对获得同等先知权的普通深度，按原矩阵逐词供应两类来源的乐观总读量比至多约 1.012。[实验与有理数下界](experiments/203-residual-transport/review.md) |
 | [可逆 Koopman 坐标](https://arxiv.org/abs/2110.07786) · [深度线性嵌入](https://arxiv.org/abs/1712.09707) · [NICE](https://arxiv.org/abs/1410.8516) · [LoopFold](https://arxiv.org/abs/2610.35556) | 学习可逆坐标变换、在线性状态空间内复合，以及用预测器和校正器并行循环深度已有先例。E202 用冻结的普通四位 Huginn 的两个真实锚点确定逐词仿射外力，在完整宽度上比较共享生成矩阵与同信息同价的三个自由端点。闭式方案只找回 13/181 个真实深轮修正，未达到部署门槛。 |
 | [指数 Rosenbrock 型积分器](https://na.math.kit.edu/download/papers/rosei.pdf) · [Looped Transformers under the Jacobian Lens](https://arxiv.org/abs/2609.01924) · [LoopFold](https://arxiv.org/abs/2610.35556) | 在局部作用点使用雅可比矩阵函数、在循环模型上追踪干预和用学习到的预测校正并行计算深度分别已有先例。E201 在同一组自然选词上比较整段因果状态的离散雅可比幂、原矩阵同次测量的一条跨轮变化及同成本末轮校正，检验哪部分修正可恢复、何种目标值得支付。[复盘与数值核查](experiments/201-anchor-jacobian-fold/review.md) |
