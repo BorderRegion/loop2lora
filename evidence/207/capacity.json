@@ -1,0 +1,71 @@
+{
+  "trace_sha256": "2f1e5b666d4e3055fdbba98598ce2ec307767b9064e03e2fa46676dbcc7d0bf8",
+  "duration_s": 3501.721937,
+  "requests": 19366,
+  "prompt_token_count_capped_at_2048": 18246354,
+  "no_prefix_reuse": true,
+  "precision": "BF16",
+  "traffic_scope": "full resident dense history incl. nonloop blocks",
+  "compute_scope": "core projections only, inputs capped at 2048, ignores all generated tokens",
+  "hardware_spec": "https://docs.mthreads.com/s4000/s4000-doc-online/product_specifications/",
+  "peak_bf16_tflops": 100,
+  "memory_cap_bytes": 45097156608,
+  "models": {
+    "huginn": [
+      {
+        "depth": 16,
+        "core_only_flop_floor_per_position": 52387048960,
+        "bf16_known_resident_weight_bytes": 7129436160,
+        "full_kv_bytes_per_position": 1436160,
+        "max_resident_distinct_requests": {
+          "128": 206,
+          "512": 51,
+          "2048": 12
+        },
+        "raw_prompt_core_seconds_at_100_tflops": 9558.726403394918,
+        "raw_prompt_core_demand_in_device_equivalents": 2.7297217127365867
+      },
+      {
+        "depth": 32,
+        "core_only_flop_floor_per_position": 104774097920,
+        "bf16_known_resident_weight_bytes": 7129436160,
+        "full_kv_bytes_per_position": 2787840,
+        "max_resident_distinct_requests": {
+          "128": 106,
+          "512": 26,
+          "2048": 6
+        },
+        "raw_prompt_core_seconds_at_100_tflops": 19117.452806789835,
+        "raw_prompt_core_demand_in_device_equivalents": 5.459443425473173
+      }
+    ],
+    "ouro": [
+      {
+        "depth": 4,
+        "core_only_flop_floor_per_position": 9862938624,
+        "bf16_known_resident_weight_bytes": 2667577344,
+        "full_kv_bytes_per_position": 786432,
+        "max_resident_distinct_requests": {
+          "128": 421,
+          "512": 105,
+          "2048": 26
+        },
+        "raw_prompt_core_seconds_at_100_tflops": 1799.626696137769,
+        "raw_prompt_core_demand_in_device_equivalents": 0.5139262135929467
+      },
+      {
+        "depth": 8,
+        "core_only_flop_floor_per_position": 19725877248,
+        "bf16_known_resident_weight_bytes": 2667577344,
+        "full_kv_bytes_per_position": 1572864,
+        "max_resident_distinct_requests": {
+          "128": 210,
+          "512": 52,
+          "2048": 13
+        },
+        "raw_prompt_core_seconds_at_100_tflops": 3599.253392275538,
+        "raw_prompt_core_demand_in_device_equivalents": 1.0278524271858933
+      }
+    ]
+  }
+}

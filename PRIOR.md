@@ -27,6 +27,8 @@
 
 **可检验的剩余问题。** 在原生单行等价、KV 行内打包、普通调度能积极补债、也能根据负载及接受率调准入时，浅层观测能否帮助调度器把一笔开销用在更接近违约、且能从中受益的请求上？需用同一真实突发时钟分别量出跨请求分配与移动首次读取前工作量的增量。仅改善同图交付、移除 Python 开销或战胜固定宽波前，都不能独自支持这个贡献。[E146 的强对照](experiments/146-verified-longer/review.md) · [E147 的原生数值反例](experiments/147-native-margin/review.md)
 
+批量归约的确定性也有直接先例。Thinking Machines Lab 对矩阵乘、归一化及 attention 实现了不随批宽改变输出的内核。E207 的数值参照另有一个约束，必须复现指定版本 S4000 发布路径在 B=1 时的结果。替换首尾两侧的内核可以建立新的共同参照，须单独证明它与指定单行逐位等价。设备图已在两模型上区分单行 GEMV 与四行 GEMM 的派发。[原作者的实现与定义](https://thinkingmachines.ai/blog/defeating-nondeterminism-in-llm-inference/) · [设备节点与原生见证](experiments/207-elastic-core-slots/review.md)
+
 ## 第一阶段查重记录　E001–E206
 
 2026-11-27 补查多保真模型管理、对比解码、循环内对比和词表树。部署比较采用相同冻结模型、因果历史和同质量下的原生低位推理。

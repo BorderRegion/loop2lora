@@ -1,0 +1,1388 @@
+{
+  "azure": {
+    "revision": "790921015d50dd6aae7f7e47f39ba0e235ad6b08",
+    "sha256": "2f1e5b666d4e3055fdbba98598ce2ec307767b9064e03e2fa46676dbcc7d0bf8",
+    "requests": 19366,
+    "first": "2023-11-16 18:15:46.6805900",
+    "last": "2023-11-16 19:14:08.4025270",
+    "timestamp_unit_ns": 100,
+    "tied": 0,
+    "mean_arrivals_per_s": 5.53042198907183,
+    "supplied_output_tokens_per_s": 1167.6155541644312,
+    "development_reference": {
+      "output_tokens_per_s": 1232.4858860909567,
+      "stage_only_tokens_per_s": 84.322558555168,
+      "target_fraction": 0.75,
+      "time_dilation": [
+        1,
+        20
+      ]
+    },
+    "windows": [
+      {
+        "split": "development",
+        "quarter": 0,
+        "start_row_zero_based": 2688,
+        "middle_rate_over_faster_edge": 1.905111416816996,
+        "rates_per_s": [
+          4.880250050998613,
+          9.733560017131065,
+          5.109181505716664
+        ],
+        "requests": [
+          {
+            "row": 2688,
+            "arrival_100ns": 0,
+            "input_tokens": 1025,
+            "output_budget": 414
+          },
+          {
+            "row": 2689,
+            "arrival_100ns": 1281860,
+            "input_tokens": 1171,
+            "output_budget": 396
+          },
+          {
+            "row": 2690,
+            "arrival_100ns": 4237000,
+            "input_tokens": 4095,
+            "output_budget": 87
+          },
+          {
+            "row": 2691,
+            "arrival_100ns": 6904220,
+            "input_tokens": 371,
+            "output_budget": 62
+          },
+          {
+            "row": 2692,
+            "arrival_100ns": 8024270,
+            "input_tokens": 881,
+            "output_budget": 141
+          },
+          {
+            "row": 2693,
+            "arrival_100ns": 8511420,
+            "input_tokens": 413,
+            "output_budget": 106
+          },
+          {
+            "row": 2694,
+            "arrival_100ns": 10326950,
+            "input_tokens": 120,
+            "output_budget": 12
+          },
+          {
+            "row": 2695,
+            "arrival_100ns": 17564550,
+            "input_tokens": 2106,
+            "output_budget": 114
+          },
+          {
+            "row": 2696,
+            "arrival_100ns": 20576320,
+            "input_tokens": 2935,
+            "output_budget": 63
+          },
+          {
+            "row": 2697,
+            "arrival_100ns": 21943350,
+            "input_tokens": 1087,
+            "output_budget": 394
+          },
+          {
+            "row": 2698,
+            "arrival_100ns": 24151860,
+            "input_tokens": 1136,
+            "output_budget": 396
+          },
+          {
+            "row": 2699,
+            "arrival_100ns": 24968300,
+            "input_tokens": 376,
+            "output_budget": 56
+          },
+          {
+            "row": 2700,
+            "arrival_100ns": 26360360,
+            "input_tokens": 1244,
+            "output_budget": 396
+          },
+          {
+            "row": 2701,
+            "arrival_100ns": 26554840,
+            "input_tokens": 1184,
+            "output_budget": 424
+          },
+          {
+            "row": 2702,
+            "arrival_100ns": 29590840,
+            "input_tokens": 1047,
+            "output_budget": 87
+          },
+          {
+            "row": 2703,
+            "arrival_100ns": 30736130,
+            "input_tokens": 1999,
+            "output_budget": 97
+          },
+          {
+            "row": 2704,
+            "arrival_100ns": 31009100,
+            "input_tokens": 4101,
+            "output_budget": 25
+          },
+          {
+            "row": 2705,
+            "arrival_100ns": 31510080,
+            "input_tokens": 1085,
+            "output_budget": 375
+          },
+          {
+            "row": 2706,
+            "arrival_100ns": 31746790,
+            "input_tokens": 1002,
+            "output_budget": 398
+          },
+          {
+            "row": 2707,
+            "arrival_100ns": 32811720,
+            "input_tokens": 1063,
+            "output_budget": 385
+          },
+          {
+            "row": 2708,
+            "arrival_100ns": 33617030,
+            "input_tokens": 1315,
+            "output_budget": 163
+          },
+          {
+            "row": 2709,
+            "arrival_100ns": 33897260,
+            "input_tokens": 1150,
+            "output_budget": 411
+          },
+          {
+            "row": 2710,
+            "arrival_100ns": 35666450,
+            "input_tokens": 1098,
+            "output_budget": 88
+          },
+          {
+            "row": 2711,
+            "arrival_100ns": 36074480,
+            "input_tokens": 4074,
+            "output_budget": 200
+          },
+          {
+            "row": 2712,
+            "arrival_100ns": 37269620,
+            "input_tokens": 1158,
+            "output_budget": 427
+          },
+          {
+            "row": 2713,
+            "arrival_100ns": 37890520,
+            "input_tokens": 1069,
+            "output_budget": 388
+          },
+          {
+            "row": 2714,
+            "arrival_100ns": 38902710,
+            "input_tokens": 429,
+            "output_budget": 100
+          },
+          {
+            "row": 2715,
+            "arrival_100ns": 43029710,
+            "input_tokens": 4085,
+            "output_budget": 41
+          },
+          {
+            "row": 2716,
+            "arrival_100ns": 44642160,
+            "input_tokens": 1076,
+            "output_budget": 404
+          },
+          {
+            "row": 2717,
+            "arrival_100ns": 45638060,
+            "input_tokens": 385,
+            "output_budget": 87
+          },
+          {
+            "row": 2718,
+            "arrival_100ns": 45673890,
+            "input_tokens": 4076,
+            "output_budget": 50
+          },
+          {
+            "row": 2719,
+            "arrival_100ns": 46419700,
+            "input_tokens": 398,
+            "output_budget": 146
+          },
+          {
+            "row": 2720,
+            "arrival_100ns": 46933830,
+            "input_tokens": 1035,
+            "output_budget": 373
+          },
+          {
+            "row": 2721,
+            "arrival_100ns": 50631030,
+            "input_tokens": 2697,
+            "output_budget": 100
+          },
+          {
+            "row": 2722,
+            "arrival_100ns": 51016380,
+            "input_tokens": 1089,
+            "output_budget": 395
+          },
+          {
+            "row": 2723,
+            "arrival_100ns": 51290240,
+            "input_tokens": 1316,
+            "output_budget": 203
+          },
+          {
+            "row": 2724,
+            "arrival_100ns": 52468900,
+            "input_tokens": 870,
+            "output_budget": 81
+          },
+          {
+            "row": 2725,
+            "arrival_100ns": 52695500,
+            "input_tokens": 1170,
+            "output_budget": 502
+          },
+          {
+            "row": 2726,
+            "arrival_100ns": 54200070,
+            "input_tokens": 1190,
+            "output_budget": 375
+          },
+          {
+            "row": 2727,
+            "arrival_100ns": 56683210,
+            "input_tokens": 1027,
+            "output_budget": 390
+          },
+          {
+            "row": 2728,
+            "arrival_100ns": 62852730,
+            "input_tokens": 1145,
+            "output_budget": 478
+          },
+          {
+            "row": 2729,
+            "arrival_100ns": 65767490,
+            "input_tokens": 982,
+            "output_budget": 442
+          },
+          {
+            "row": 2730,
+            "arrival_100ns": 65861310,
+            "input_tokens": 1103,
+            "output_budget": 411
+          },
+          {
+            "row": 2731,
+            "arrival_100ns": 67224150,
+            "input_tokens": 306,
+            "output_budget": 18
+          },
+          {
+            "row": 2732,
+            "arrival_100ns": 71473090,
+            "input_tokens": 1254,
+            "output_budget": 419
+          },
+          {
+            "row": 2733,
+            "arrival_100ns": 73025400,
+            "input_tokens": 957,
+            "output_budget": 74
+          },
+          {
+            "row": 2734,
+            "arrival_100ns": 74826230,
+            "input_tokens": 1067,
+            "output_budget": 395
+          },
+          {
+            "row": 2735,
+            "arrival_100ns": 76292740,
+            "input_tokens": 1176,
+            "output_budget": 500
+          }
+        ]
+      },
+      {
+        "split": "development",
+        "quarter": 1,
+        "start_row_zero_based": 6617,
+        "middle_rate_over_faster_edge": 1.6564075889151153,
+        "rates_per_s": [
+          4.564388458669919,
+          7.5604876816974205,
+          4.268023936216374
+        ],
+        "requests": [
+          {
+            "row": 6617,
+            "arrival_100ns": 0,
+            "input_tokens": 1437,
+            "output_budget": 82
+          },
+          {
+            "row": 6618,
+            "arrival_100ns": 3878660,
+            "input_tokens": 407,
+            "output_budget": 90
+          },
+          {
+            "row": 6619,
+            "arrival_100ns": 4046690,
+            "input_tokens": 1049,
+            "output_budget": 411
+          },
+          {
+            "row": 6620,
+            "arrival_100ns": 6332340,
+            "input_tokens": 2341,
+            "output_budget": 46
+          },
+          {
+            "row": 6621,
+            "arrival_100ns": 10109970,
+            "input_tokens": 4084,
+            "output_budget": 29
+          },
+          {
+            "row": 6622,
+            "arrival_100ns": 10137110,
+            "input_tokens": 384,
+            "output_budget": 87
+          },
+          {
+            "row": 6623,
+            "arrival_100ns": 18490170,
+            "input_tokens": 1080,
+            "output_budget": 559
+          },
+          {
+            "row": 6624,
+            "arrival_100ns": 20074090,
+            "input_tokens": 407,
+            "output_budget": 96
+          },
+          {
+            "row": 6625,
+            "arrival_100ns": 21166280,
+            "input_tokens": 4077,
+            "output_budget": 34
+          },
+          {
+            "row": 6626,
+            "arrival_100ns": 22042950,
+            "input_tokens": 453,
+            "output_budget": 53
+          },
+          {
+            "row": 6627,
+            "arrival_100ns": 24754330,
+            "input_tokens": 381,
+            "output_budget": 93
+          },
+          {
+            "row": 6628,
+            "arrival_100ns": 25129490,
+            "input_tokens": 1164,
+            "output_budget": 414
+          },
+          {
+            "row": 6629,
+            "arrival_100ns": 27676310,
+            "input_tokens": 1010,
+            "output_budget": 419
+          },
+          {
+            "row": 6630,
+            "arrival_100ns": 30419040,
+            "input_tokens": 1014,
+            "output_budget": 429
+          },
+          {
+            "row": 6631,
+            "arrival_100ns": 30464870,
+            "input_tokens": 2008,
+            "output_budget": 50
+          },
+          {
+            "row": 6632,
+            "arrival_100ns": 32863110,
+            "input_tokens": 384,
+            "output_budget": 67
+          },
+          {
+            "row": 6633,
+            "arrival_100ns": 33473790,
+            "input_tokens": 1014,
+            "output_budget": 419
+          },
+          {
+            "row": 6634,
+            "arrival_100ns": 33584870,
+            "input_tokens": 1024,
+            "output_budget": 428
+          },
+          {
+            "row": 6635,
+            "arrival_100ns": 35002570,
+            "input_tokens": 4098,
+            "output_budget": 43
+          },
+          {
+            "row": 6636,
+            "arrival_100ns": 35312750,
+            "input_tokens": 1118,
+            "output_budget": 415
+          },
+          {
+            "row": 6637,
+            "arrival_100ns": 37125880,
+            "input_tokens": 1190,
+            "output_budget": 53
+          },
+          {
+            "row": 6638,
+            "arrival_100ns": 38732690,
+            "input_tokens": 403,
+            "output_budget": 86
+          },
+          {
+            "row": 6639,
+            "arrival_100ns": 40427250,
+            "input_tokens": 1065,
+            "output_budget": 406
+          },
+          {
+            "row": 6640,
+            "arrival_100ns": 42115340,
+            "input_tokens": 1065,
+            "output_budget": 447
+          },
+          {
+            "row": 6641,
+            "arrival_100ns": 42559730,
+            "input_tokens": 1065,
+            "output_budget": 474
+          },
+          {
+            "row": 6642,
+            "arrival_100ns": 43169940,
+            "input_tokens": 999,
+            "output_budget": 418
+          },
+          {
+            "row": 6643,
+            "arrival_100ns": 43757420,
+            "input_tokens": 1795,
+            "output_budget": 122
+          },
+          {
+            "row": 6644,
+            "arrival_100ns": 47020510,
+            "input_tokens": 1037,
+            "output_budget": 386
+          },
+          {
+            "row": 6645,
+            "arrival_100ns": 47680150,
+            "input_tokens": 1036,
+            "output_budget": 418
+          },
+          {
+            "row": 6646,
+            "arrival_100ns": 49942370,
+            "input_tokens": 395,
+            "output_budget": 95
+          },
+          {
+            "row": 6647,
+            "arrival_100ns": 51869270,
+            "input_tokens": 3683,
+            "output_budget": 47
+          },
+          {
+            "row": 6648,
+            "arrival_100ns": 53313780,
+            "input_tokens": 1084,
+            "output_budget": 445
+          },
+          {
+            "row": 6649,
+            "arrival_100ns": 55359240,
+            "input_tokens": 1090,
+            "output_budget": 554
+          },
+          {
+            "row": 6650,
+            "arrival_100ns": 56402860,
+            "input_tokens": 1819,
+            "output_budget": 69
+          },
+          {
+            "row": 6651,
+            "arrival_100ns": 57940990,
+            "input_tokens": 998,
+            "output_budget": 429
+          },
+          {
+            "row": 6652,
+            "arrival_100ns": 62051840,
+            "input_tokens": 2014,
+            "output_budget": 71
+          },
+          {
+            "row": 6653,
+            "arrival_100ns": 65593440,
+            "input_tokens": 385,
+            "output_budget": 102
+          },
+          {
+            "row": 6654,
+            "arrival_100ns": 69686870,
+            "input_tokens": 4081,
+            "output_budget": 48
+          },
+          {
+            "row": 6655,
+            "arrival_100ns": 73134700,
+            "input_tokens": 2248,
+            "output_budget": 69
+          },
+          {
+            "row": 6656,
+            "arrival_100ns": 74402440,
+            "input_tokens": 200,
+            "output_budget": 162
+          },
+          {
+            "row": 6657,
+            "arrival_100ns": 76955680,
+            "input_tokens": 406,
+            "output_budget": 90
+          },
+          {
+            "row": 6658,
+            "arrival_100ns": 80684330,
+            "input_tokens": 4074,
+            "output_budget": 44
+          },
+          {
+            "row": 6659,
+            "arrival_100ns": 81664410,
+            "input_tokens": 46,
+            "output_budget": 233
+          },
+          {
+            "row": 6660,
+            "arrival_100ns": 82134150,
+            "input_tokens": 1318,
+            "output_budget": 198
+          },
+          {
+            "row": 6661,
+            "arrival_100ns": 83167610,
+            "input_tokens": 237,
+            "output_budget": 14
+          },
+          {
+            "row": 6662,
+            "arrival_100ns": 89084610,
+            "input_tokens": 1354,
+            "output_budget": 148
+          },
+          {
+            "row": 6663,
+            "arrival_100ns": 89182970,
+            "input_tokens": 1054,
+            "output_budget": 589
+          },
+          {
+            "row": 6664,
+            "arrival_100ns": 90504310,
+            "input_tokens": 374,
+            "output_budget": 59
+          }
+        ]
+      },
+      {
+        "split": "holdout",
+        "quarter": 2,
+        "start_row_zero_based": 14099,
+        "middle_rate_over_faster_edge": 1.8324161008911617,
+        "rates_per_s": [
+          4.242245810994374,
+          10.437592590144268,
+          5.696082120795674
+        ],
+        "requests": [
+          {
+            "row": 14099,
+            "arrival_100ns": 0,
+            "input_tokens": 400,
+            "output_budget": 102
+          },
+          {
+            "row": 14100,
+            "arrival_100ns": 7316740,
+            "input_tokens": 1544,
+            "output_budget": 65
+          },
+          {
+            "row": 14101,
+            "arrival_100ns": 9033810,
+            "input_tokens": 40,
+            "output_budget": 132
+          },
+          {
+            "row": 14102,
+            "arrival_100ns": 11113130,
+            "input_tokens": 1289,
+            "output_budget": 56
+          },
+          {
+            "row": 14103,
+            "arrival_100ns": 12172870,
+            "input_tokens": 1061,
+            "output_budget": 378
+          },
+          {
+            "row": 14104,
+            "arrival_100ns": 13600740,
+            "input_tokens": 1079,
+            "output_budget": 387
+          },
+          {
+            "row": 14105,
+            "arrival_100ns": 17756560,
+            "input_tokens": 957,
+            "output_budget": 60
+          },
+          {
+            "row": 14106,
+            "arrival_100ns": 18226300,
+            "input_tokens": 181,
+            "output_budget": 199
+          },
+          {
+            "row": 14107,
+            "arrival_100ns": 22465140,
+            "input_tokens": 1136,
+            "output_budget": 519
+          },
+          {
+            "row": 14108,
+            "arrival_100ns": 25433940,
+            "input_tokens": 196,
+            "output_budget": 57
+          },
+          {
+            "row": 14109,
+            "arrival_100ns": 25697060,
+            "input_tokens": 1037,
+            "output_budget": 388
+          },
+          {
+            "row": 14110,
+            "arrival_100ns": 30074160,
+            "input_tokens": 205,
+            "output_budget": 61
+          },
+          {
+            "row": 14111,
+            "arrival_100ns": 32960880,
+            "input_tokens": 223,
+            "output_budget": 75
+          },
+          {
+            "row": 14112,
+            "arrival_100ns": 34351990,
+            "input_tokens": 195,
+            "output_budget": 119
+          },
+          {
+            "row": 14113,
+            "arrival_100ns": 34476410,
+            "input_tokens": 1189,
+            "output_budget": 76
+          },
+          {
+            "row": 14114,
+            "arrival_100ns": 35358630,
+            "input_tokens": 397,
+            "output_budget": 112
+          },
+          {
+            "row": 14115,
+            "arrival_100ns": 36168160,
+            "input_tokens": 206,
+            "output_budget": 217
+          },
+          {
+            "row": 14116,
+            "arrival_100ns": 39136090,
+            "input_tokens": 18,
+            "output_budget": 154
+          },
+          {
+            "row": 14117,
+            "arrival_100ns": 39657310,
+            "input_tokens": 1185,
+            "output_budget": 395
+          },
+          {
+            "row": 14118,
+            "arrival_100ns": 40096880,
+            "input_tokens": 396,
+            "output_budget": 96
+          },
+          {
+            "row": 14119,
+            "arrival_100ns": 40680910,
+            "input_tokens": 181,
+            "output_budget": 221
+          },
+          {
+            "row": 14120,
+            "arrival_100ns": 40754850,
+            "input_tokens": 1117,
+            "output_budget": 395
+          },
+          {
+            "row": 14121,
+            "arrival_100ns": 42226240,
+            "input_tokens": 1303,
+            "output_budget": 423
+          },
+          {
+            "row": 14122,
+            "arrival_100ns": 42938680,
+            "input_tokens": 3069,
+            "output_budget": 155
+          },
+          {
+            "row": 14123,
+            "arrival_100ns": 44296470,
+            "input_tokens": 239,
+            "output_budget": 14
+          },
+          {
+            "row": 14124,
+            "arrival_100ns": 46763190,
+            "input_tokens": 202,
+            "output_budget": 80
+          },
+          {
+            "row": 14125,
+            "arrival_100ns": 47128110,
+            "input_tokens": 1051,
+            "output_budget": 422
+          },
+          {
+            "row": 14126,
+            "arrival_100ns": 47634020,
+            "input_tokens": 2546,
+            "output_budget": 65
+          },
+          {
+            "row": 14127,
+            "arrival_100ns": 49329970,
+            "input_tokens": 223,
+            "output_budget": 115
+          },
+          {
+            "row": 14128,
+            "arrival_100ns": 49336030,
+            "input_tokens": 1085,
+            "output_budget": 395
+          },
+          {
+            "row": 14129,
+            "arrival_100ns": 49875920,
+            "input_tokens": 197,
+            "output_budget": 217
+          },
+          {
+            "row": 14130,
+            "arrival_100ns": 50539290,
+            "input_tokens": 393,
+            "output_budget": 97
+          },
+          {
+            "row": 14131,
+            "arrival_100ns": 54835350,
+            "input_tokens": 388,
+            "output_budget": 96
+          },
+          {
+            "row": 14132,
+            "arrival_100ns": 57115700,
+            "input_tokens": 1172,
+            "output_budget": 429
+          },
+          {
+            "row": 14133,
+            "arrival_100ns": 59221040,
+            "input_tokens": 848,
+            "output_budget": 79
+          },
+          {
+            "row": 14134,
+            "arrival_100ns": 59416400,
+            "input_tokens": 1114,
+            "output_budget": 375
+          },
+          {
+            "row": 14135,
+            "arrival_100ns": 61554060,
+            "input_tokens": 401,
+            "output_budget": 97
+          },
+          {
+            "row": 14136,
+            "arrival_100ns": 63171460,
+            "input_tokens": 1451,
+            "output_budget": 89
+          },
+          {
+            "row": 14137,
+            "arrival_100ns": 63280650,
+            "input_tokens": 404,
+            "output_budget": 121
+          },
+          {
+            "row": 14138,
+            "arrival_100ns": 66461630,
+            "input_tokens": 120,
+            "output_budget": 12
+          },
+          {
+            "row": 14139,
+            "arrival_100ns": 66801380,
+            "input_tokens": 1049,
+            "output_budget": 414
+          },
+          {
+            "row": 14140,
+            "arrival_100ns": 67091140,
+            "input_tokens": 1181,
+            "output_budget": 384
+          },
+          {
+            "row": 14141,
+            "arrival_100ns": 68862500,
+            "input_tokens": 1129,
+            "output_budget": 404
+          },
+          {
+            "row": 14142,
+            "arrival_100ns": 70023220,
+            "input_tokens": 1108,
+            "output_budget": 407
+          },
+          {
+            "row": 14143,
+            "arrival_100ns": 70618400,
+            "input_tokens": 371,
+            "output_budget": 77
+          },
+          {
+            "row": 14144,
+            "arrival_100ns": 74793420,
+            "input_tokens": 197,
+            "output_budget": 82
+          },
+          {
+            "row": 14145,
+            "arrival_100ns": 76148690,
+            "input_tokens": 1051,
+            "output_budget": 433
+          },
+          {
+            "row": 14146,
+            "arrival_100ns": 81169240,
+            "input_tokens": 1044,
+            "output_budget": 366
+          }
+        ]
+      },
+      {
+        "split": "holdout",
+        "quarter": 3,
+        "start_row_zero_based": 16108,
+        "middle_rate_over_faster_edge": 2.489958410326781,
+        "rates_per_s": [
+          5.305895486593063,
+          13.211459091157305,
+          4.8672964082921855
+        ],
+        "requests": [
+          {
+            "row": 16108,
+            "arrival_100ns": 0,
+            "input_tokens": 2156,
+            "output_budget": 90
+          },
+          {
+            "row": 16109,
+            "arrival_100ns": 318700,
+            "input_tokens": 1314,
+            "output_budget": 225
+          },
+          {
+            "row": 16110,
+            "arrival_100ns": 1046060,
+            "input_tokens": 2452,
+            "output_budget": 127
+          },
+          {
+            "row": 16111,
+            "arrival_100ns": 4320140,
+            "input_tokens": 391,
+            "output_budget": 88
+          },
+          {
+            "row": 16112,
+            "arrival_100ns": 4695810,
+            "input_tokens": 1058,
+            "output_budget": 386
+          },
+          {
+            "row": 16113,
+            "arrival_100ns": 4941470,
+            "input_tokens": 848,
+            "output_budget": 449
+          },
+          {
+            "row": 16114,
+            "arrival_100ns": 11316840,
+            "input_tokens": 469,
+            "output_budget": 60
+          },
+          {
+            "row": 16115,
+            "arrival_100ns": 11952280,
+            "input_tokens": 401,
+            "output_budget": 128
+          },
+          {
+            "row": 16116,
+            "arrival_100ns": 13119430,
+            "input_tokens": 401,
+            "output_budget": 89
+          },
+          {
+            "row": 16117,
+            "arrival_100ns": 14178730,
+            "input_tokens": 1005,
+            "output_budget": 401
+          },
+          {
+            "row": 16118,
+            "arrival_100ns": 16355630,
+            "input_tokens": 1375,
+            "output_budget": 70
+          },
+          {
+            "row": 16119,
+            "arrival_100ns": 17583710,
+            "input_tokens": 1184,
+            "output_budget": 375
+          },
+          {
+            "row": 16120,
+            "arrival_100ns": 22499570,
+            "input_tokens": 1076,
+            "output_budget": 459
+          },
+          {
+            "row": 16121,
+            "arrival_100ns": 27322390,
+            "input_tokens": 3185,
+            "output_budget": 100
+          },
+          {
+            "row": 16122,
+            "arrival_100ns": 28054460,
+            "input_tokens": 488,
+            "output_budget": 98
+          },
+          {
+            "row": 16123,
+            "arrival_100ns": 28270440,
+            "input_tokens": 1416,
+            "output_budget": 396
+          },
+          {
+            "row": 16124,
+            "arrival_100ns": 31001550,
+            "input_tokens": 1419,
+            "output_budget": 111
+          },
+          {
+            "row": 16125,
+            "arrival_100ns": 31093880,
+            "input_tokens": 390,
+            "output_budget": 88
+          },
+          {
+            "row": 16126,
+            "arrival_100ns": 31293360,
+            "input_tokens": 1020,
+            "output_budget": 414
+          },
+          {
+            "row": 16127,
+            "arrival_100ns": 32099720,
+            "input_tokens": 1031,
+            "output_budget": 392
+          },
+          {
+            "row": 16128,
+            "arrival_100ns": 32361610,
+            "input_tokens": 1130,
+            "output_budget": 388
+          },
+          {
+            "row": 16129,
+            "arrival_100ns": 34072090,
+            "input_tokens": 2423,
+            "output_budget": 99
+          },
+          {
+            "row": 16130,
+            "arrival_100ns": 36043450,
+            "input_tokens": 1076,
+            "output_budget": 429
+          },
+          {
+            "row": 16131,
+            "arrival_100ns": 36394930,
+            "input_tokens": 3857,
+            "output_budget": 132
+          },
+          {
+            "row": 16132,
+            "arrival_100ns": 37345090,
+            "input_tokens": 200,
+            "output_budget": 217
+          },
+          {
+            "row": 16133,
+            "arrival_100ns": 38354950,
+            "input_tokens": 1049,
+            "output_budget": 400
+          },
+          {
+            "row": 16134,
+            "arrival_100ns": 38458070,
+            "input_tokens": 181,
+            "output_budget": 92
+          },
+          {
+            "row": 16135,
+            "arrival_100ns": 38484630,
+            "input_tokens": 400,
+            "output_budget": 112
+          },
+          {
+            "row": 16136,
+            "arrival_100ns": 38753480,
+            "input_tokens": 2135,
+            "output_budget": 66
+          },
+          {
+            "row": 16137,
+            "arrival_100ns": 41043250,
+            "input_tokens": 1009,
+            "output_budget": 398
+          },
+          {
+            "row": 16138,
+            "arrival_100ns": 42265810,
+            "input_tokens": 1093,
+            "output_budget": 481
+          },
+          {
+            "row": 16139,
+            "arrival_100ns": 42355330,
+            "input_tokens": 400,
+            "output_budget": 112
+          },
+          {
+            "row": 16140,
+            "arrival_100ns": 44252620,
+            "input_tokens": 394,
+            "output_budget": 89
+          },
+          {
+            "row": 16141,
+            "arrival_100ns": 44294070,
+            "input_tokens": 1745,
+            "output_budget": 105
+          },
+          {
+            "row": 16142,
+            "arrival_100ns": 46797570,
+            "input_tokens": 1029,
+            "output_budget": 645
+          },
+          {
+            "row": 16143,
+            "arrival_100ns": 50051330,
+            "input_tokens": 1300,
+            "output_budget": 79
+          },
+          {
+            "row": 16144,
+            "arrival_100ns": 53676500,
+            "input_tokens": 203,
+            "output_budget": 162
+          },
+          {
+            "row": 16145,
+            "arrival_100ns": 55657310,
+            "input_tokens": 1026,
+            "output_budget": 405
+          },
+          {
+            "row": 16146,
+            "arrival_100ns": 56626840,
+            "input_tokens": 15,
+            "output_budget": 150
+          },
+          {
+            "row": 16147,
+            "arrival_100ns": 56803790,
+            "input_tokens": 1316,
+            "output_budget": 218
+          },
+          {
+            "row": 16148,
+            "arrival_100ns": 60979160,
+            "input_tokens": 2735,
+            "output_budget": 131
+          },
+          {
+            "row": 16149,
+            "arrival_100ns": 61777130,
+            "input_tokens": 1013,
+            "output_budget": 420
+          },
+          {
+            "row": 16150,
+            "arrival_100ns": 63731320,
+            "input_tokens": 315,
+            "output_budget": 116
+          },
+          {
+            "row": 16151,
+            "arrival_100ns": 64129610,
+            "input_tokens": 215,
+            "output_budget": 217
+          },
+          {
+            "row": 16152,
+            "arrival_100ns": 66695950,
+            "input_tokens": 1030,
+            "output_budget": 63
+          },
+          {
+            "row": 16153,
+            "arrival_100ns": 71503330,
+            "input_tokens": 1330,
+            "output_budget": 46
+          },
+          {
+            "row": 16154,
+            "arrival_100ns": 74468390,
+            "input_tokens": 1050,
+            "output_budget": 404
+          },
+          {
+            "row": 16155,
+            "arrival_100ns": 75070550,
+            "input_tokens": 120,
+            "output_budget": 12
+          }
+        ]
+      }
+    ]
+  },
+  "archived_work": {
+    "sha256": "bb6358e8266b21706496fc212dca1aa668a02582458f1d3e400e7a0f6ec7a817",
+    "depth": 16,
+    "stride": 4,
+    "arms": [
+      {
+        "prompt": 0,
+        "arm": "early_dynamic",
+        "committed": 64,
+        "full_target_rows_at_commit": 1024,
+        "remaining_target_rows_for_those_input_positions": 0,
+        "discarded_target_rows": 456,
+        "total_core_rows": 1480,
+        "open_positions_at_drain": 0
+      },
+      {
+        "prompt": 0,
+        "arm": "latest",
+        "committed": 64,
+        "full_target_rows_at_commit": 1024,
+        "remaining_target_rows_for_those_input_positions": 0,
+        "discarded_target_rows": 24,
+        "total_core_rows": 1316,
+        "open_positions_at_drain": 0
+      },
+      {
+        "prompt": 0,
+        "arm": "late_latest",
+        "committed": 64,
+        "full_target_rows_at_commit": 1024,
+        "remaining_target_rows_for_those_input_positions": 0,
+        "discarded_target_rows": 120,
+        "total_core_rows": 1480,
+        "open_positions_at_drain": 0
+      },
+      {
+        "prompt": 1,
+        "arm": "early_dynamic",
+        "committed": 64,
+        "full_target_rows_at_commit": 1024,
+        "remaining_target_rows_for_those_input_positions": 0,
+        "discarded_target_rows": 396,
+        "total_core_rows": 1420,
+        "open_positions_at_drain": 0
+      },
+      {
+        "prompt": 1,
+        "arm": "latest",
+        "committed": 64,
+        "full_target_rows_at_commit": 1024,
+        "remaining_target_rows_for_those_input_positions": 0,
+        "discarded_target_rows": 144,
+        "total_core_rows": 1496,
+        "open_positions_at_drain": 0
+      },
+      {
+        "prompt": 1,
+        "arm": "late_latest",
+        "committed": 64,
+        "full_target_rows_at_commit": 1024,
+        "remaining_target_rows_for_those_input_positions": 0,
+        "discarded_target_rows": 168,
+        "total_core_rows": 1560,
+        "open_positions_at_drain": 0
+      },
+      {
+        "prompt": 2,
+        "arm": "latest",
+        "committed": 64,
+        "full_target_rows_at_commit": 1024,
+        "remaining_target_rows_for_those_input_positions": 0,
+        "discarded_target_rows": 120,
+        "total_core_rows": 1460,
+        "open_positions_at_drain": 0
+      },
+      {
+        "prompt": 2,
+        "arm": "late_latest",
+        "committed": 64,
+        "full_target_rows_at_commit": 1024,
+        "remaining_target_rows_for_those_input_positions": 0,
+        "discarded_target_rows": 144,
+        "total_core_rows": 1520,
+        "open_positions_at_drain": 0
+      },
+      {
+        "prompt": 2,
+        "arm": "early_dynamic",
+        "committed": 64,
+        "full_target_rows_at_commit": 1024,
+        "remaining_target_rows_for_those_input_positions": 0,
+        "discarded_target_rows": 588,
+        "total_core_rows": 1612,
+        "open_positions_at_drain": 0
+      },
+      {
+        "prompt": 3,
+        "arm": "late_latest",
+        "committed": 64,
+        "full_target_rows_at_commit": 1024,
+        "remaining_target_rows_for_those_input_positions": 0,
+        "discarded_target_rows": 72,
+        "total_core_rows": 1400,
+        "open_positions_at_drain": 0
+      },
+      {
+        "prompt": 3,
+        "arm": "early_dynamic",
+        "committed": 64,
+        "full_target_rows_at_commit": 1024,
+        "remaining_target_rows_for_those_input_positions": 0,
+        "discarded_target_rows": 540,
+        "total_core_rows": 1564,
+        "open_positions_at_drain": 0
+      },
+      {
+        "prompt": 3,
+        "arm": "latest",
+        "committed": 64,
+        "full_target_rows_at_commit": 1024,
+        "remaining_target_rows_for_those_input_positions": 0,
+        "discarded_target_rows": 48,
+        "total_core_rows": 1352,
+        "open_positions_at_drain": 0
+      }
+    ]
+  },
+  "archived_stage": {
+    "sha256": "0c62e0c5ddf1a740d4be6c418c214ac841b76b33bb9290d284411b87e260d45d",
+    "model": "Huginn",
+    "context": 64,
+    "device": "MTT S4000",
+    "host_median_ms": {
+      "1": {
+        "prelude": 4.803083837032318,
+        "core": 8.341485168784857,
+        "coda": 5.717428866773844
+      },
+      "2": {
+        "prelude": 4.937507212162018,
+        "core": 8.905165363103151,
+        "coda": 6.03746622800827
+      },
+      "4": {
+        "prelude": 5.298522301018238,
+        "core": 9.67012532055378,
+        "coda": 6.472233217209578
+      },
+      "8": {
+        "prelude": 5.488149356096983,
+        "core": 10.198460891842842,
+        "coda": 6.7686899565160275
+      },
+      "16": {
+        "prelude": 5.957063753157854,
+        "core": 11.038350407034159,
+        "coda": 7.1768928319215775
+      }
+    }
+  }
+}

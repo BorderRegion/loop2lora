@@ -1,0 +1,1 @@
+{"kind": "setup", "model": "ouro", "torch": "2.11.0.post1", "torch_musa": "2.11.0.post1+b431668", "transformers": "4.55.0", "hardware": "MTT S4000", "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1", "arm": "real singleton inputs, projector prices exclude packing, pages include gather"}
