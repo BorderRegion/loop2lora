@@ -1,9 +1,10 @@
 # 已查先例
 
-2026-11-27 补查局部线性化的矩阵函数、循环模型 Jacobian 干预、跨深度预测与校正，以及相邻词和跨层值混合。部署比较采用相同冻结模型、因果历史和同质量下的原生低位推理。
+2026-11-27 补查可逆坐标里的 Koopman 动力学、加法耦合、循环模型的预测校正和局部线性化。部署比较采用相同冻结模型、因果历史和同质量下的原生低位推理。
 
 | 工作 | 已覆盖的机制及本实验的对照 |
 |---|---|
+| [可逆 Koopman 坐标](https://arxiv.org/abs/2110.07786) · [深度线性嵌入](https://arxiv.org/abs/1712.09707) · [NICE](https://arxiv.org/abs/1410.8516) · [LoopFold](https://arxiv.org/abs/2610.35556) | 学习可逆坐标变换、在线性状态空间内复合，以及用预测器和校正器并行循环深度已有先例。E202 用冻结的普通四位 Huginn 的两个真实锚点确定逐词仿射外力，在完整宽度上比较共享生成矩阵与同信息同价的三个自由端点。闭式方案只找回 13/181 个真实深轮修正，未达到部署门槛。 |
 | [指数 Rosenbrock 型积分器](https://na.math.kit.edu/download/papers/rosei.pdf) · [Looped Transformers under the Jacobian Lens](https://arxiv.org/abs/2609.01924) · [LoopFold](https://arxiv.org/abs/2610.35556) | 在局部作用点使用雅可比矩阵函数、在循环模型上追踪干预和用学习到的预测校正并行计算深度分别已有先例。E201 在同一组自然选词上比较整段因果状态的离散雅可比幂、原矩阵同次测量的一条跨轮变化及同成本末轮校正，检验哪部分修正可恢复、何种目标值得支付。[复盘与数值核查](experiments/201-anchor-jacobian-fold/review.md) |
 | [Multi-token Attention](https://openreview.net/pdf/9532870a0ce87caae8564ef996ce940c575cebee.pdf) · [Depth-Attention](https://arxiv.org/abs/2606.05014) · [归纳头](https://arxiv.org/abs/2209.11895) | 相邻词之间混合注意力、读取其他深度的 V、读取重复片段的后继均有先例。E200 让当前词门控的跨轮 V 增量在两个相邻的普通缓存行间等量转移。用本词写入、使用当前 V 方向的相邻转移作同规模对照。留出结果和逐词择优上限均未达到部署目标。[协议与复盘](experiments/200-conservative-value-transfer/review.md) |
 | [Deep Reuse](https://research.csc.ncsu.edu/picture/publications/papers/ics19.pdf) · [LUT-NN](https://arxiv.org/abs/2302.03213) · [ICC](https://openaccess.thecvf.com/content/CVPR2025/papers/Chen_Accelerating_Diffusion_Transformer_via_Increment-Calibrated_Caching_with_Channel-Aware_Singular_Value_Decomposition_CVPR_2025_paper.pdf) · [LQER](https://arxiv.org/abs/2402.02446) | 在线复用相似激活、预存分组质心乘积、对步间变化做低成本补偿、低秩修补量化误差均有先例。E198 在当前词的共享权重循环里保存四次真实分组部分和，比较同成本普通深度、全矩阵四系数及单锚点。E199 给这两份实测输出逐词先知后求出三项质量同时匹配的精确上界。这一组合在此次测量中未形成部署收益。[E198](experiments/198-block-product-reuse/review.md) · [E199](experiments/199-block-fallback-bound/review.md) |
