@@ -256,6 +256,8 @@ def main(args):
     if hasattr(torch.musa,"set_per_process_memory_fraction"):
         torch.musa.set_per_process_memory_fraction(cap/torch.musa.get_device_properties(0).total_memory)
     stages = ["core","prelude","coda","head"] if args.model=="huginn" else ["core","head"]
+    if args.core_only:
+        stages = ["core"]
     start=time.perf_counter()
     with args.output.open("x",buffering=1) as out:
         def emit(**row):
@@ -264,7 +266,7 @@ def main(args):
              torch_musa=str(torch_musa.__version__),device=torch.musa.get_device_name(0),
              input="one published-tokenizer WikiText trajectory; distinct KV allocations per request replica",
              scopes="active stage only, append included, charged gather fallback measured separately",
-             widths=args.widths,lengths=args.lengths,policies=args.policies,repeats=args.repeats)
+             widths=args.widths,lengths=args.lengths,policies=args.policies,repeats=args.repeats,stages=stages)
         for length in args.lengths:
             meta,ids = token_window(args,tokenizer,length)
             fixture=huginn_fixture if args.model=="huginn" else ouro_fixture
@@ -311,5 +313,6 @@ if __name__=="__main__":
     p.add_argument("--repeats",type=int,default=21)
     p.add_argument("--policies",nargs="+",choices=("packed","native_linear"),default=["packed"])
     p.add_argument("--blocks",action="store_true")
+    p.add_argument("--core-only",action="store_true")
     p.add_argument("--padded",action="store_true")
     main(p.parse_args())

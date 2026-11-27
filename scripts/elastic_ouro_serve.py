@@ -118,7 +118,8 @@ def prepare(model, row, ids, mode, budget):
                 prefix=prefix,words=words,logits=logits,kv=gold_kv,prefill_ttft_ms=ttft)
 
 
-def serve(model, source, store, programs, cohort, proposal_depth, window, audit, emit, observe_margins=False):
+def serve(model, source, store, programs, cohort, proposal_depth, window, audit, emit, observe_margins=False,
+          attention_layout="native", natural_width=False):
     depth = model.config.total_ut_steps
     eos = model.config.eos_token_id
     eos = {eos} if isinstance(eos,int) else set(eos or [])
@@ -149,10 +150,10 @@ def serve(model, source, store, programs, cohort, proposal_depth, window, audit,
         widths=[]
         for left in range(0,len(jobs),buckets[-1]):
             chunk=jobs[left:left+buckets[-1]]
-            width=next(w for w in buckets if w>=len(chunk))
+            width=len(chunk) if natural_width else next(w for w in buckets if w>=len(chunk))
             widths.append(width)
             if width not in programs:
-                programs[width]=OuroBucket(model,source,store,width)
+                programs[width]=OuroBucket(model,source,store,width,attention_layout=attention_layout)
             updated=programs[width].run(chunk)
             for (lane,node),state in zip(nodes[left:left+len(chunk)],updated,strict=True):
                 node.hidden=state
@@ -235,7 +236,8 @@ def main(args):
         def emit(**v):
             f.write(json.dumps(v,allow_nan=False)+"\n")
         emit(kind="setup",depth=args.depth,concurrency=args.concurrency,rows=[r["row"] for r in selected],
-             limit=args.limit,mode=args.mode,scope="closed decode from actual shared prefill; includes cold graphs where built",
+             limit=args.limit,mode=args.mode,attention_layout=args.attention_layout,natural_width=args.natural_width,
+             scope="closed decode from actual shared prefill; includes cold graphs where built",
              manifest_sha256=hashlib.sha256(args.manifest.read_bytes()).hexdigest())
         cohort=[]
         capacities=[r["models"]["ouro"]["tokens"]+min(args.limit,r["output_budget"]) for r in selected]
@@ -253,7 +255,8 @@ def main(args):
         for repeat in range(args.repeats):
             order.extend((False,w) for w in ((0,args.window) if repeat%2==0 else (args.window,0)))
         for check,window in order:
-            if not serve(model,source,store,programs,cohort,args.proposal_depth,window,check,emit):
+            if not serve(model,source,store,programs,cohort,args.proposal_depth,window,check,emit,
+                         attention_layout=args.attention_layout,natural_width=args.natural_width):
                 raise ValueError("served prefix diverged from official same-state continuation")
         emit(kind="complete",peak_reserved_bytes=torch.musa.max_memory_reserved())
 
@@ -263,6 +266,8 @@ if __name__=="__main__":
     for field in ("model_dir","manifest","tokens","output"):
         p.add_argument(field,type=Path)
     p.add_argument("--depth",type=int,default=4)
+    p.add_argument("--attention-layout",choices=("native","batched"),default="native")
+    p.add_argument("--natural-width",action="store_true")
     p.add_argument("--concurrency",type=int,default=2)
     p.add_argument("--length",type=int,default=128)
     p.add_argument("--limit",type=int,default=5)

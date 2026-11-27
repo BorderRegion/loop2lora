@@ -33,9 +33,10 @@ class OuroStore:
         self.keys = model.model.embed_tokens.weight.new_empty(shape)
         self.values = torch.empty_like(self.keys)
 
-    def seed(self, slot, cache, prefix):
+    def seed(self, slot, cache, prefix, depth=None):
         # An installing request owns its slot. The next valid write replaces any old tail.
-        if len(cache.layers) != self.layers*self.depth:
+        depth=self.depth if depth is None else depth
+        if not 0<depth<=self.depth or len(cache.layers) != self.layers*depth:
             raise ValueError("prefix is missing a target visit")
         for i, item in enumerate(cache.layers):
             visit, layer = divmod(i,self.layers)
@@ -43,10 +44,10 @@ class OuroStore:
             for arena, src in ((self.keys,item.keys),(self.values,item.values)):
                 arena[base:base+prefix].copy_(src[0,:,:prefix].transpose(0,1))
 
-    def position(self, slot, position):
+    def position(self, slot, position, depth=None):
         # Only used by the numerical audit. Match the reference order (visit, layer, K/V).
         pieces = []
-        for visit in range(self.depth):
+        for visit in range(self.depth if depth is None else depth):
             for layer in range(self.layers):
                 address = layer*self.stage_stride + self.base_offsets[slot*self.depth+visit] + position
                 pieces.extend((self.keys[address],self.values[address]))
@@ -55,9 +56,12 @@ class OuroStore:
 
 class OuroBucket:
     """Record row-local arithmetic in projection order; replay without Python attention loops."""
-    def __init__(self, model, source, bank, width, max_attention_graphs=4):
+    def __init__(self, model, source, bank, width, max_attention_graphs=4, attention_layout="native"):
         self.model, self.source, self.bank = model, source, bank
         self.width, self.max_attention_graphs = width, max_attention_graphs
+        self.attention_layout=attention_layout
+        if attention_layout not in ("native","batched"):
+            raise ValueError("unknown attention layout")
         tr, cfg = model.model, model.config
         if cfg._attn_implementation != "eager" or any(layer.attention_type!="full_attention" for layer in tr.layers):
             raise ValueError("unregistered attention configuration")
@@ -69,6 +73,7 @@ class OuroBucket:
         self.value = torch.empty_like(self.key)
         self.context = torch.zeros_like(self.hidden)
         self.route = torch.zeros(width,device=self.hidden.device,dtype=torch.long)
+        self.ends = torch.zeros_like(self.route) if attention_layout=="batched" else None
         self.layer_offset = self.route.new_zeros(1)
         self.offsets = torch.arange(bank.layers,device=self.hidden.device,dtype=torch.long)*bank.stage_stride
         self.first = []
@@ -110,7 +115,11 @@ class OuroBucket:
         torch.cat(norm,out=self.hidden)
 
     def attention(self, lengths, actual):
-        key = (tuple(lengths),actual)
+        if self.attention_layout=="batched":
+            span=1<<(max(lengths)-1).bit_length()
+            key=(span,actual)
+        else:
+            key=(tuple(lengths),actual)
         if key in self.attention_graphs:
             self.attention_graphs.move_to_end(key)
             return self.attention_graphs[key][0]
@@ -122,6 +131,30 @@ class OuroBucket:
         bank = self.bank
         n = self.model.config.head_dim
         module = self.model.model.layers[0].self_attn
+        if self.attention_layout=="batched":
+            columns=torch.arange(span,device=device)
+
+            def packed():
+                q,k,v=(x.view(self.width,1,-1,n).transpose(1,2) for x in (self.query,self.key,self.value))
+                cos,sin=self.model.model.rotary_emb(self.hidden,self.ends[:,None])
+                q,k=self.source.apply_rotary_pos_emb(q,k,cos,sin)
+                base=self.layer_offset+bank.visit_offsets.index_select(0,self.route)
+                dest=(base+self.ends)[:actual]
+                bank.keys.index_copy_(0,dest,k[:actual,:,0])
+                bank.values.index_copy_(0,dest,v[:actual,:,0])
+                # Padded columns address the last legal position, including for a recycled slot.
+                indices=(base[:,None]+torch.minimum(columns[None,:],self.ends[:,None])).flatten()
+                key,value=(a.index_select(0,indices).view(self.width,span,-1,n).transpose(1,2).contiguous()
+                           for a in (bank.keys,bank.values))
+                mask=self.hidden.new_zeros(self.width,1,1,span).masked_fill(
+                    columns[None,None,None,:]>self.ends[:,None,None,None],float("-inf"))
+                out,_=self.source.eager_attention_forward(module,q,key,value,mask,scaling=module.scaling,dropout=0.0)
+                self.context.copy_(out.reshape_as(self.context))
+
+            graph=self.record(packed)
+            self.attention_graphs[key]=(graph,packed)
+            self.attention_captures+=1
+            return graph
         ends = torch.tensor([l-1 for l in lengths],device=device)
         owners = torch.tensor([i for i,l in enumerate(lengths) for _ in range(l)],device=device)
         columns = torch.tensor([j for l in lengths for j in range(l)],device=device)
@@ -164,6 +197,8 @@ class OuroBucket:
             raise ValueError("invalid live KV address")
         filled = [*jobs, *([jobs[0]]*(self.width-len(jobs)))]
         lengths = [p+1 for _,_,p,_ in filled]
+        if self.ends is not None:
+            self.ends.copy_(torch.tensor([n-1 for n in lengths],device=self.hidden.device))
         torch.cat([x for _,_,_,x in filled],out=self.hidden)
         self.route.copy_(torch.tensor([s*self.bank.depth+d for s,d,_,_ in filled],device=self.hidden.device))
         for j, (first,second) in enumerate(zip(self.first,self.second)):

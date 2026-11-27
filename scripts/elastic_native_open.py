@@ -10,47 +10,70 @@ from time import perf_counter_ns, sleep
 
 import torch
 
+from elastic_admission import cost, priority
 from elastic_slo_native import generate, load_native
 from elastic_trace_prompts import token_sha
 
 
-def replay(model, family, rows, inputs, table, scale, emit):
-    arrivals=Queue()
-    epoch=perf_counter_ns()+50_000_000
-    ready={r["row"]:epoch+scale*r["arrival_100ns"]*100 for r in rows}
+class TimedArrivals:
+    def __init__(self, rows, scale):
+        self.queue=Queue()
+        self.epoch=perf_counter_ns()+50_000_000
+        self.ready={r["row"]:self.epoch+scale*r["arrival_100ns"]*100 for r in rows}
+        self.thread=Thread(target=self.offer,args=(rows,),daemon=True)
+        self.thread.start()
 
-    def offer():
-        for r in rows:
-            remaining=ready[r["row"]]-perf_counter_ns()
+    def offer(self,rows):
+        for row in rows:
+            remaining=self.ready[row["row"]]-perf_counter_ns()
             if remaining>0:
                 sleep(remaining/1e9)
-            arrivals.put((r,perf_counter_ns()))
+            self.queue.put((row,perf_counter_ns()))
 
-    producer=Thread(target=offer,daemon=True)
-    producer.start()
+    def receive(self,block):
+        offers=[self.queue.get()] if block else []
+        while True:
+            try:
+                offers.append(self.queue.get_nowait())
+            except Empty:
+                return offers
+
+
+def replay(model, family, rows, inputs, table, scale, emit, decline_unpriced=False,rule=None):
+    stream=TimedArrivals(rows,scale)
+    epoch,ready=stream.epoch,stream.ready
     waiting=[]
     finished=accepted=successes=0
     quarter=rows[0]["quarter"]
+    cutoff=rule and rule["cutoff_ns"]
+    order=rule["order"] if rule else "edf"
     while finished<len(rows):
-        offers=[] if waiting else [arrivals.get()]
-        while True:
-            try:
-                offers.append(arrivals.get_nowait())
-            except Empty:
-                break
-        for row,ingress in offers:
+        for row,ingress in stream.receive(not waiting):
             rid=row["row"]
-            length=row["models"][family]["tokens"]
-            depth=row[family+"_depth"]
-            edge=next(e for e in (512,1024,2048,4096) if length<=e)
-            limit=table[depth,edge,row["slo"]]
-            typical=table[depth,edge,"relaxed"]["ttft_ns"]//2
+            prediction=cost(row,family,table)
+            if prediction is None:
+                if not decline_unpriced:
+                    raise ValueError("offer has no native deadline table")
+                emit(kind="arrival",quarter=quarter,row=rid,external_ns=ready[rid]-epoch,
+                     observed_ingress_ns=ingress-epoch,ttft_due_ns=None,itl_limit_ns=None)
+                emit(kind="rejected",quarter=quarter,row=rid,time_ns=perf_counter_ns()-epoch,
+                     reason="uncalibrated_native_slo")
+                finished+=1
+                continue
+            typical,work,limit=prediction
             due=ready[rid]+limit["ttft_ns"]
-            waiting.append((due,rid,row,typical,limit))
             emit(kind="arrival",quarter=quarter,row=rid,external_ns=ready[rid]-epoch,
                  observed_ingress_ns=ingress-epoch,ttft_due_ns=due-epoch,itl_limit_ns=limit["itl_ns"])
-        waiting.sort(key=lambda item:(item[0],item[1]))
-        due,rid,row,typical,limit=waiting.pop(0)
+            if cutoff is not None and work>cutoff:
+                emit(kind="rejected",quarter=quarter,row=rid,time_ns=perf_counter_ns()-epoch,
+                     reason="development_duration_cutoff",predicted_work_ns=work)
+                finished+=1
+                continue
+            waiting.append((due,rid,row,typical,limit,work))
+        if not waiting:
+            continue
+        waiting.sort(key=lambda item:priority(order,item[0],item[5],item[1]))
+        due,rid,row,typical,limit,_=waiting.pop(0)
         start=perf_counter_ns()
         if start+typical>due:
             emit(kind="rejected",quarter=quarter,row=rid,time_ns=start-epoch,
@@ -69,7 +92,7 @@ def replay(model, family, rows, inputs, table, scale, emit):
                  deliveries_ns=[v-epoch for v in deliveries],service_ttft_ns=deliveries[0]-ready[rid],
                  ttft_due_ns=due-epoch,itl_limit_ns=limit["itl_ns"],slo_pass=on_time,**result)
         finished+=1
-    producer.join()
+    stream.thread.join()
     span=ready[rows[-1]["row"]]-epoch
     emit(kind="window",quarter=quarter,time_scale=scale,arrivals=len(rows),admitted=accepted,
          fully_on_time=successes,offered_span_ns=span,drain_from_first_ns=perf_counter_ns()-epoch,
@@ -92,20 +115,28 @@ def main(args):
     if len(panels)!=1:
         raise ValueError("missing or duplicate native deadline table")
     table={(r["depth"],r["upper"],r["slo"]):r for r in panels[0]["deadline_table"]}
+    rule=None
+    if args.admission:
+        learned=json.loads(args.admission.read_bytes())
+        if (learned["model"]!=args.family or learned["manifest_sha256"]!=bounds["manifest_sha256"]
+                or learned["bounds_sha256"]!=hashlib.sha256(args.bounds.read_bytes()).hexdigest()):
+            raise ValueError("ordinary admission was calibrated with different inputs")
+        rule=learned["selected"]
     for row in manifest["requests"]:
         if row["quarter"] in args.quarters:
             length=row["models"][args.family]["tokens"]
             edge=next(e for e in (512,1024,2048,4096) if length<=e)
             limit=table.get((row[args.family+"_depth"],edge,row["slo"]))
-            if limit is None or limit["itl_ns"] is None:
+            if (limit is None or limit["itl_ns"] is None) and not args.decline_unpriced:
                 raise ValueError(f"Azure row {row['row']} has no measured full-request SLO")
     model=load_native(args.family,args.model_dir)
     with args.output.open("x",buffering=1) as out:
         def emit(**record):
             out.write(json.dumps(record,allow_nan=False,separators=(",",":"))+"\n")
         emit(kind="setup",model=args.family,quarters=args.quarters,time_scale=args.scale,
-             policy="nonpreemptive, one resident native request, earliest TTFT deadline among arrived requests; "
-                    "reject when the development median prefill would miss; finish every admitted sequence",
+             decline_unpriced=args.decline_unpriced,admission=rule,
+             policy="nonpreemptive single native request; choose among arrivals, reject predicted late prefills, "
+                    "finish every admitted sequence",
              manifest_sha256=hashlib.sha256(manifest_raw).hexdigest(),
              bounds_sha256=hashlib.sha256(args.bounds.read_bytes()).hexdigest(),
              device=torch.musa.get_device_name(0),torch=str(torch.__version__),torch_musa=str(torch_musa.__version__))
@@ -118,7 +149,7 @@ def main(args):
             for r in rows:
                 if token_sha(indices[str(r["row"])][args.family])!=r["models"][args.family]["sha256"]:
                     raise ValueError(f"wrong tokens at Azure row {r['row']}")
-            replay(model,args.family,rows,indices,table,args.scale,emit)
+            replay(model,args.family,rows,indices,table,args.scale,emit,args.decline_unpriced,rule)
         emit(kind="complete",peak_reserved_bytes=torch.musa.max_memory_reserved())
 
 
@@ -129,4 +160,6 @@ if __name__=="__main__":
         p.add_argument(field,type=Path)
     p.add_argument("--quarters",type=int,nargs="+",required=True)
     p.add_argument("--scale",type=int,choices=(1,20),default=1)
+    p.add_argument("--decline-unpriced",action="store_true")
+    p.add_argument("--admission",type=Path)
     main(p.parse_args())

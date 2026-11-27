@@ -3,6 +3,7 @@
 import argparse
 from collections import Counter
 from functools import cache
+from fractions import Fraction
 import hashlib
 import json
 from pathlib import Path
@@ -51,10 +52,13 @@ def price_panel(options, max_roots=32):
         # The registered largest speculative horizon is four more positions per request.
         upper = 5 * roots
         affordable = max(n for n in range(roots, upper+1) if 100*cover(roots, n)[0] <= 105*base)
+        rate, positions = max((Fraction(n*base,roots*cover(roots,n)[0]),n)
+                              for n in range(roots,affordable+1))
         counts.append(dict(roots=roots, base_ns=base, extra=affordable-roots,
                            base_calls=witness(roots, roots), granted_ns=cover(roots, affordable)[0],
                            granted_calls=witness(roots, affordable),
-                           next_ns=cover(roots, affordable+1)[0] if affordable<upper else None))
+                           next_ns=cover(roots, affordable+1)[0] if affordable<upper else None,
+                           all_useful_core_rate_upper=str(rate),rate_witness_positions=positions))
     return dict(menu=menu, occupancies=counts)
 
 
@@ -88,18 +92,33 @@ def trace_opportunities(path, panels):
 
 
 def main(args):
-    panels = []
-    for path in args.curves:
+    groups = {}
+    for path in [*args.curves,*args.partial_curves]:
         raw = path.read_bytes()
         records = [json.loads(line) for line in raw.splitlines()]
         header = records[0]
-        if records[-1]["kind"]!="complete":
+        finished=records[-1]["kind"]=="complete"
+        if not finished and path not in args.partial_curves:
             raise ValueError(f"incomplete stage prices {path}")
         for length in header["lengths"]:
-            options = prices(records,length)["core"]
-            panels.append(dict(model=header["model"], depth=header["depth"], length=length,
-                               file=path.name, sha256=hashlib.sha256(raw).hexdigest(),
-                               **price_panel(options)))
+            options = prices(records,length).get("core",[])
+            if not options:
+                continue
+            key = header["model"],header["depth"],length
+            choice, sources = groups.setdefault(key, ([], []))
+            choice.extend(options)
+            source=dict(file=path.name,sha256=hashlib.sha256(raw).hexdigest())
+            if not finished:
+                cells=[r for r in records if r["kind"]=="price" and r["stage"]=="core" and r["length"]==length]
+                if any(len(s)!=header["repeats"] for r in cells for s in r["event_host_ms"].values()):
+                    raise ValueError("partial result contains an incomplete timing cell")
+                source.update(complete_run=False,completed_widths=sorted({r["logical_w"] for r in cells}),
+                              requested_widths=header["widths"])
+            sources.append(source)
+    panels=[]
+    for (model,depth,length), (options,sources) in groups.items():
+        provenance = sources[0] if len(sources)==1 else {"sources":sources}
+        panels.append(dict(model=model,depth=depth,length=length,**provenance,**price_panel(options)))
     with args.output.open("x") as out:
         json.dump(dict(scope="serial measured Core price menu, additive host medians rounded to nanoseconds; "
                              "a distinct mandatory histories and at most four extra positions per request; "
@@ -115,5 +134,6 @@ if __name__ == "__main__":
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument("output",type=Path)
     parser.add_argument("--curves",type=Path,nargs="+",required=True)
+    parser.add_argument("--partial-curves",type=Path,nargs="*",default=[])
     parser.add_argument("--traces",type=Path,nargs="*",default=[])
     main(parser.parse_args())

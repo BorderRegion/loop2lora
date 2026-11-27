@@ -1,37 +1,45 @@
 {
-  "last_completed_job": "huginn16-real-b8",
+  "last_completed_job": "ouro4-native-attention-control",
   "source": "One external elapsed clock per exclusive S4000 process, including startup, capture, warmup, failure and teardown. Source files on the device host are scratch/207-<job>-time.txt. No overlapping jobs.",
-  "total_device_ms": 3696441,
+  "total_device_ms": 4921385,
   "total_cap_seconds": 7200,
   "sections": {
     "semantics": {
       "cap_seconds": 1200,
-      "device_ms": 214567,
+      "device_ms": 328662,
       "jobs_ms": {
+        "huginn": 32683,
         "huginn-bmm": 37216,
         "huginn-mudnn": 33777,
         "huginn-tiles": 33910,
-        "huginn": 32683,
+        "ouro": 8494,
         "ouro-bmm": 22585,
+        "ouro-cdb-native-smoke": 27288,
+        "ouro-cdb-open-smoke": 26499,
         "ouro-reference": 22987,
         "ouro-tiles": 22915,
-        "ouro": 8494
+        "ouro4-mixed-attention": 29892,
+        "ouro4-native-attention-control": 30416
       }
     },
     "curves": {
       "cap_seconds": 1800,
-      "device_ms": 1612954,
+      "device_ms": 1796099,
       "jobs_ms": {
         "huginn16-l128-curves": 259502,
         "huginn16-l2048": 58273,
         "huginn16-l512-curves": 162189,
+        "huginn16-natural-widths": 41803,
         "huginn16-stage-ready": 24092,
         "huginn16-stage-smoke": 22961,
         "huginn32-l2048": 60700,
         "huginn32-main-curves": 299240,
+        "ouro4-intermediate-widths": 60265,
         "ouro4-l128-curves": 264209,
         "ouro4-l2048": 43951,
         "ouro4-l512-curves": 123677,
+        "ouro4-natural-widths": 53850,
+        "ouro4-nine-longer": 27227,
         "ouro4-stage-smoke": 23634,
         "ouro8-l2048": 45357,
         "ouro8-main-curves": 225169
@@ -39,15 +47,17 @@
     },
     "concurrency": {
       "cap_seconds": 2700,
-      "device_ms": 1634712,
+      "device_ms": 1765216,
       "jobs_ms": {
         "huginn16-real-b1": 31462,
         "huginn16-real-b8": 79882,
         "ouro-reference-service-dev": 63659,
         "ouro-reference-service-smoke": 28208,
         "ouro4-real-b1": 25854,
+        "ouro4-real-b16": 92127,
         "ouro4-real-b2-smoke": 26596,
         "ouro4-real-b32": 159450,
+        "ouro4-real-b4": 38377,
         "ouro4-real-b8": 55438,
         "ouro4-tail-b1": 501065,
         "ouro4-tail-b2": 481807,
@@ -57,10 +67,17 @@
     },
     "trace": {
       "cap_seconds": 1500,
-      "device_ms": 234208,
+      "device_ms": 1031408,
       "jobs_ms": {
+        "huginn-native-hold3": 197889,
         "huginn-native-slo": 161512,
-        "ouro-native-slo": 72696
+        "huginn-raw-native-open": 167214,
+        "huginn-slo-recovery": 99447,
+        "ouro-admission-hold3": 36807,
+        "ouro-cdb-hold2": 75092,
+        "ouro-cdb-hold3": 165876,
+        "ouro-native-slo": 72696,
+        "ouro-raw-native-open": 54875
       }
     }
   }

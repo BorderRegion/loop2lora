@@ -1,0 +1,289 @@
+"""Serve independently arriving, mixed-depth Ouro requests and verify each actual prefill continuation."""
+
+import argparse
+from copy import deepcopy
+from dataclasses import dataclass, field
+import hashlib
+import json
+from pathlib import Path
+from time import perf_counter_ns
+
+import torch
+
+from elastic_native_open import TimedArrivals
+from elastic_ouro_bucket import OuroBucket, OuroStore
+from elastic_ouro_reference import Deliveries, fresh_cache, tensor_sha
+from elastic_ouro_serve import draw
+from elastic_slo_native import generate
+from elastic_trace_prompts import token_sha
+from ouro_frontier import load_ouro
+
+
+@dataclass
+class Offer:
+    row: dict
+    ids: list
+    arrival: int
+    due: int
+    itl: int
+    prefill_cost: int
+
+
+@dataclass
+class Stream:
+    offer: Offer
+    slot: int
+    depth: int
+    words: list
+    delivery: list
+    initial_rng: object
+    rng: object
+    visit: int = 0
+    hidden: object = None
+    logits: list = field(default_factory=list)
+    archived: list | None = None
+
+    @property
+    def length(self):
+        return len(self.offer.ids)
+
+
+def options(model, row, count):
+    cfg=deepcopy(model.generation_config)
+    cfg.max_new_tokens=count
+    cfg.do_sample=row["mode"]=="sampling"
+    cfg.use_cache=True
+    if cfg.do_sample:
+        cfg.temperature,cfg.top_p,cfg.top_k=.8,.95,0
+    if cfg.pad_token_id is None:
+        cfg.pad_token_id=cfg.eos_token_id[0] if isinstance(cfg.eos_token_id,list) else cfg.eos_token_id
+    return cfg
+
+
+def install(model, store, offer, slot):
+    row=offer.row
+    depth=row["ouro_depth"]
+    model.config.total_ut_steps=model.model.total_ut_steps=depth
+    cache=fresh_cache(depth,store.layers)
+    cfg=options(model,row,1)
+    ids=torch.tensor([offer.ids],device="musa")
+    sink=Deliveries(offer.ids)
+    torch.manual_seed(row["seed"])
+    torch.musa.manual_seed(row["seed"])
+    model.generate(input_ids=ids,generation_config=cfg,past_key_values=cache,streamer=sink,
+                   exit_at_step=depth-1,logits_to_keep=1)
+    if len(sink.words)!=1:
+        raise ValueError("native prefill failed to deliver one token")
+    rng=torch.musa.get_rng_state().clone() if cfg.do_sample else None
+    store.seed(slot,cache,len(offer.ids),depth)
+    return Stream(offer,slot,depth,sink.words,sink.clock,rng,rng)
+
+
+def history(stream, store):
+    end=stream.length+len(stream.words)-1
+    if stream.archived is not None:
+        yield from stream.archived
+        return
+    for visit in range(stream.depth):
+        for layer in range(store.layers):
+            base=layer*store.stage_stride+store.base_offsets[stream.slot*store.depth+visit]
+            yield tuple(bank[base:base+end].transpose(0,1)[None] for bank in (store.keys,store.values))
+
+
+def verify(model,store,stream):
+    row=stream.offer.row
+    count=len(stream.words)-1
+    if count==0:
+        return dict(row=row["row"],suffix=0,matched=True,first_from_native_generate=True)
+    model.config.total_ut_steps=model.model.total_ut_steps=stream.depth
+    cache=fresh_cache(stream.depth,store.layers)
+    for i,(k,v) in enumerate(history(stream,store)):
+        cache.update(k[:,:,:stream.length].to("musa").contiguous(),
+                     v[:,:,:stream.length].to("musa").contiguous(),i)
+    if stream.initial_rng is not None:
+        torch.musa.set_rng_state(stream.initial_rng)
+    seq=torch.tensor([stream.offer.ids+stream.words[:1]],device="musa")
+    out=model.generate(input_ids=seq,generation_config=options(model,row,count),past_key_values=cache,
+                       return_dict_in_generate=True,output_logits=True,exit_at_step=stream.depth-1,logits_to_keep=1)
+    words=out.sequences[0,stream.length:].tolist()
+    logits=tensor_sha(torch.cat(stream.logits).float())
+    gold_logits=tensor_sha(torch.cat(out.logits).float())
+    observed,expected=hashlib.sha256(),hashlib.sha256()
+    first=None
+    for i,((k,v),layer) in enumerate(zip(history(stream,store),cache.layers,strict=True)):
+        for part,actual,gold in (("K",k,layer.keys),("V",v,layer.values)):
+            a=actual[:,:,stream.length:].detach().contiguous().view(torch.uint8).cpu()
+            g=gold[:,:,stream.length:].detach().contiguous().view(torch.uint8).cpu()
+            observed.update(a.numpy())
+            expected.update(g.numpy())
+            if not torch.equal(a,g):
+                common=min(a.size(2),g.size(2))
+                changed=(a[:,:,:common]!=g[:,:,:common]).any(dim=3).any(dim=1).flatten().nonzero()
+                position=int(changed[0,0]) if len(changed) else common
+                if first is None or position<first["suffix_position"]:
+                    first=dict(suffix_position=position,visit=i//store.layers,layer=i%store.layers,part=part)
+    return dict(row=row["row"],suffix=count,matched=words==stream.words and logits==gold_logits and first is None,
+                words_match=words==stream.words,logits_sha=logits,native_logits_sha=gold_logits,
+                kv_sha=observed.hexdigest(),native_kv_sha=expected.hexdigest(),first_kv_difference=first)
+
+
+def decode_tick(model,source,store,programs,active,attention_layout):
+    jobs=[]
+    for stream in active:
+        if stream.visit==0:
+            inp=torch.tensor([[stream.words[-1]]],device="musa")
+            stream.hidden=model.model.embed_tokens(inp)
+        jobs.append((stream.slot,stream.visit,stream.length+len(stream.words)-1,stream.hidden))
+    width=len(jobs)
+    if width not in programs:
+        programs[width]=OuroBucket(model,source,store,width,attention_layout=attention_layout)
+    states=programs[width].run(jobs)
+    for stream,state in zip(active,states,strict=True):
+        stream.hidden=state
+        stream.visit+=1
+        if stream.visit==stream.depth:
+            scores=model.lm_head(state)[:,-1]
+            word,stream.rng=draw(scores,stream.offer.row["mode"],stream.rng)
+            stream.delivery.append(perf_counter_ns())
+            stream.words.append(word)
+            stream.logits.append(scores)
+            stream.visit=0
+    return [[s,d,p] for s,d,p,_ in jobs]
+
+
+def replay(model,source,store,programs,rows,tokens,table,args,emit):
+    stream=TimedArrivals(rows,args.scale)
+    epoch=stream.epoch
+    eos=model.generation_config.eos_token_id
+    eos=set(eos if isinstance(eos,list) else [eos])
+    waiting,finished=[],[]
+    slots=[None]*store.slots
+    previous=[None]*store.slots
+    offers=rejected=passed=0
+    quarter=rows[0]["quarter"]
+    def event(kind,**fields):
+        emit(kind=kind,quarter=quarter,**fields)
+    while offers<len(rows) or waiting or any(slots):
+        for row,when in stream.receive(not waiting and not any(slots) and offers<len(rows)):
+            rid=row["row"]
+            ids=tokens[str(rid)]["ouro"]
+            edge=next(e for e in (512,1024,2048,4096) if len(ids)<=e)
+            cell=table[row["ouro_depth"],edge,row["slo"]]
+            native=table[row["ouro_depth"],edge,"relaxed"]
+            arrival=stream.ready[rid]
+            waiting.append(Offer(row,ids,arrival,arrival+cell["ttft_ns"],cell["itl_ns"],native["ttft_ns"]//2))
+            event("arrival",row=rid,external_ns=arrival-epoch,observed_ingress_ns=when-epoch,
+                  ttft_due_ns=waiting[-1].due-epoch,itl_limit_ns=cell["itl_ns"])
+            offers+=1
+        now=perf_counter_ns()
+        feasible=[]
+        for offer in waiting:
+            if not args.smoke and now+offer.prefill_cost>offer.due:
+                event("rejected",row=offer.row["row"],time_ns=now-epoch,reason="native_prefill_predicted_late")
+                rejected+=1
+            else:
+                feasible.append(offer)
+        waiting=sorted(feasible,key=lambda x:(x.due,x.row["row"]))
+        if waiting and None in slots:
+            slot=slots.index(None)
+            old=previous[slot]
+            if old is not None:
+                before=perf_counter_ns()
+                old.archived=[(k.cpu(),v.cpu()) for k,v in history(old,store)]
+                event("audit_spill",row=old.offer.row["row"],elapsed_ns=perf_counter_ns()-before,
+                      bytes=sum(k.numel()*k.element_size()+v.numel()*v.element_size() for k,v in old.archived))
+            offer=waiting.pop(0)
+            event("admitted",row=offer.row["row"],slot=slot,start_ns=perf_counter_ns()-epoch)
+            slots[slot]=install(model,store,offer,slot)
+            previous[slot]=None
+        active=[s for s in slots if s is not None and s.words[-1] not in eos and len(s.words)<s.offer.row["output_budget"]]
+        if active:
+            tick=decode_tick(model,source,store,programs,active,args.attention_layout)
+            event("tick",work=tick,host_return_ns=perf_counter_ns()-epoch)
+        for i,s in enumerate(slots):
+            if s is None or (s.words[-1] not in eos and len(s.words)<s.offer.row["output_budget"]):
+                continue
+            gaps=[b-a for a,b in zip(s.delivery,s.delivery[1:])]
+            ok=s.delivery[0]<=s.offer.due and max(gaps,default=0)<=s.offer.itl
+            event("served",row=s.offer.row["row"],depth=s.depth,mode=s.offer.row["mode"],
+                  words=s.words,deliveries_ns=[a-epoch for a in s.delivery],external_ns=s.offer.arrival-epoch,
+                  ttft_due_ns=s.offer.due-epoch,itl_limit_ns=s.offer.itl,slo_pass=ok)
+            passed+=int(ok)
+            finished.append(s)
+            previous[i]=s
+            slots[i]=None
+    stream.thread.join()
+    if len(finished)+rejected!=len(rows):
+        raise ValueError("service did not account for every arrival")
+    event("window",arrivals=offers,admitted=len(finished),fully_on_time=passed,offered_span_ns=rows[-1]["arrival_100ns"]*100*args.scale,
+          drain_from_first_ns=perf_counter_ns()-epoch,
+          captures={w:dict(ms=b.cold_ms,count=b.attention_captures,evictions=b.evictions) for w,b in programs.items()})
+    mismatches=[]
+    for s in finished:
+        certificate=verify(model,store,s)
+        event("audit",**certificate)
+        if not certificate["matched"]:
+            mismatches.append(s.offer.row["row"])
+    if mismatches:
+        raise ValueError(f"CDB continuation differed from the actual native prefix for {mismatches}")
+
+
+@torch.inference_mode()
+def main(args):
+    import torch_musa
+    raw=args.manifest.read_bytes()
+    ids=args.tokens.read_bytes()
+    manifest=json.loads(raw)
+    bounds=json.loads(args.bounds.read_bytes())
+    if hashlib.sha256(raw).hexdigest()!=bounds["manifest_sha256"] or hashlib.sha256(ids).hexdigest()!=manifest["token_cache_sha256"]:
+        raise ValueError("changed native inputs or SLO table")
+    table={(r["depth"],r["upper"],r["slo"]):r for p in bounds["panels"] if p["model"]=="ouro" for r in p["deadline_table"]}
+    windows=[]
+    tokens=json.loads(ids)
+    for quarter in args.quarters:
+        rows=[r for r in manifest["requests"] if r["quarter"]==quarter]
+        if len(rows)!=48 or rows!=sorted(rows,key=lambda r:(r["arrival_100ns"],r["row"])):
+            raise ValueError("incorrect arrival window")
+        if any(token_sha(tokens[str(r["row"])]["ouro"])!=r["models"]["ouro"]["sha256"] for r in rows):
+            raise ValueError("unexpected request tokens")
+        if args.smoke:
+            if quarter>=2:
+                raise ValueError("semantic smoke requires a development window")
+            wanted=((8,"greedy"),(4,"greedy"),(4,"sampling"))
+            sample=[next(r for r in rows if (r["ouro_depth"],r["mode"])==pair
+                         and r["models"]["ouro"]["tokens"]<=1536) for pair in wanted]
+            rows=[dict(r,output_budget=min(4,r["output_budget"])) for r in rows if r in sample]
+        windows.append(rows)
+    model,_,source=load_ouro(args.model_dir,"musa")
+    properties=torch.musa.get_device_properties(0)
+    torch.musa.set_per_process_memory_fraction(42*2**30/properties.total_memory)
+    capacity=manifest["common_position_limit"]
+    if args.smoke:
+        capacity=max(r["models"]["ouro"]["tokens"]+r["output_budget"] for rows in windows for r in rows)
+    with args.output.open("x",buffering=1) as out:
+        def emit(**r):
+            out.write(json.dumps(r,allow_nan=False,separators=(",",":"))+"\n")
+        emit(kind="setup",model="ouro",torch=str(torch.__version__),torch_musa=str(torch_musa.__version__),
+             device=torch.musa.get_device_name(0),slots=args.slots,scale=args.scale,smoke=args.smoke,quarters=args.quarters,
+             attention_layout=args.attention_layout,
+             manifest_sha256=hashlib.sha256(raw).hexdigest(),bounds_sha256=hashlib.sha256(args.bounds.read_bytes()).hexdigest(),
+             policy="EDF monolithic native prefill, at most one admission per decode tick, all mandatory visits, exact live width")
+        warm=next(r for r in manifest["requests"] if r["split"]=="development")
+        emit(kind="warmup",**generate(model,"ouro",warm,tokens[str(warm["row"])]["ouro"][:64],2))
+        bank=OuroStore(model,[capacity]*args.slots,8)
+        programs={}
+        for rows in windows:
+            replay(model,source,bank,programs,rows,tokens,table,args,emit)
+        emit(kind="complete",peak_reserved_bytes=torch.musa.max_memory_reserved())
+
+
+if __name__=="__main__":
+    p=argparse.ArgumentParser(description=__doc__)
+    for key in ("model_dir","manifest","tokens","bounds","output"):
+        p.add_argument(key,type=Path)
+    p.add_argument("--quarters",type=int,nargs="+",required=True)
+    p.add_argument("--scale",type=int,choices=(1,20),default=1)
+    p.add_argument("--slots",type=int,choices=(1,2,3),default=3)
+    p.add_argument("--attention-layout",choices=("native","batched"),default="batched")
+    p.add_argument("--smoke",action="store_true")
+    main(p.parse_args())
