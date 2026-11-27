@@ -71,6 +71,7 @@ class PackedPlan:
         starts = [lane.extend(self.width) for lane in active]
         backlog = [lane.backlog(1) for lane in active]
         length = max(len(lane.ids) + lane.tail for lane in active)
+        priced = True
         if self.policy in ("pipeline", "force_pipeline"):
             narrow, wide = 0, 0
         elif self.policy == "force_blocks":
@@ -78,10 +79,12 @@ class PackedPlan:
             tau = self.rule.pass_ns or 1
             narrow, wide = tau, 8*tau
         else:
-            narrow, wide = interpolate(self.table, len(active), self.width, length)
+            entries = self.table["profiles"].get(f"{len(active)}x{self.width}", [])
+            priced = bool(entries and entries[0]["length"] <= length <= entries[-1]["length"])
+            narrow, wide = interpolate(self.table, len(active), self.width, length) if priced else (0, 0)
         choice = self.rule.choose(backlog, starts, narrow, wide)
         width = 8 if choice["deep_attention_share"] is not None and choice["deep_attention_share"] >= .4 else self.width
-        choice.update(deep_width=width, current_length=length)
+        choice.update(deep_width=width, current_length=length, priced=priced)
         tasks = []
         for lane in active:
             for visit, begin in enumerate(lane.front):

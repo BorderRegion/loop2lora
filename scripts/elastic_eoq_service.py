@@ -63,7 +63,7 @@ def main(args):
             else:
                 if args.calibrate:
                     from elastic_eoq_cost import calibration
-                    table = calibration(model, source, layout, emit)
+                    table = calibration(model, source, layout, emit, bank, [len(p) for p, _ in cohort])
                     if args.costs.exists():
                         raise ValueError("refusing to overwrite installed engine calibration")
                     args.costs.write_text(json.dumps(table, indent=2)+"\n")
