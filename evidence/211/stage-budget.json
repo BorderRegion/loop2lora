@@ -1,0 +1,29 @@
+{
+  "curve_sha256": "c769fabfa212fee51195d4ae882104954b1c01d3a7bcb24a6e0649e66e24e7c1",
+  "certificate_sha256": "664f8f006d3ec9cb44c4852b6ef9a2f872b6464d885ddf76e61b7b8e38c0015d",
+  "scope": "Two decoded positions sharing the Ouro core weights and using independent histories. Measured prepared-stage fixture at L=512 versus an actual service receipt. A transferable stage price is an assumption, not a decomposition of the actual wall time.",
+  "length": 512,
+  "core_visits": 4,
+  "measured_stage": {
+    "packed": {
+      "repeats": 21,
+      "host_median_ms": 25.06827376782894,
+      "device_median_ms": 24.942354202270508,
+      "output_diff": 3413,
+      "kv_diff": 127103
+    },
+    "native_linear": {
+      "repeats": 21,
+      "host_median_ms": 31.311738770455122,
+      "device_median_ms": 31.186925888061523,
+      "output_diff": 0,
+      "kv_diff": 0
+    }
+  },
+  "actual_min_two_client_gap_ms": 195.673004,
+  "tight_limit_ms": 135.982893,
+  "required_gap_reduction_ms": 59.690111,
+  "conditional_native_stage_sum_ms": 125.24695508182049,
+  "conditional_available_for_all_other_work_ms": 10.735937918179502,
+  "ordinary_wide_four_visit_difference_ms": 24.973860010504723
+}
