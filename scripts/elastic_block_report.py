@@ -22,7 +22,7 @@ def percentile_ns(values, q):
     return sorted(values)[ceil(q * len(values)) - 1]
 
 
-def audit_run(path, meta, deadlines, manifest_hash):
+def audit_run(path, meta, deadlines, manifest_hash, *, baseline="cdb"):
     data = read_log(path)
     if (data[0]["manifest_sha256"] != manifest_hash or data[-1]["kind"] != "complete"):
         raise ValueError("incomplete run or unrelated prompt source")
@@ -93,7 +93,7 @@ def audit_run(path, meta, deadlines, manifest_hash):
                           p50_gap_ns=percentile_ns(all_gaps,.5), p95_gap_ns=percentile_ns(all_gaps,.95),
                           clients_with_all_gaps_on_time=len(clients)-misses, clients=clients))
     for row in panel:
-        cdb = next(x for x in panel if (x["panel"],x["order"],x["arm"])==(row["panel"],row["order"],"cdb"))
+        cdb = next(x for x in panel if (x["panel"],x["order"],x["arm"])==(row["panel"],row["order"],baseline))
         if row["outputs"] != cdb["outputs"]:
             raise ValueError("unequal delivered work")
         row["throughput_over_paired_cdb"] = cdb["elapsed_ns"] / row["elapsed_ns"]

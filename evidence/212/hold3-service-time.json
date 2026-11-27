@@ -1,0 +1,24 @@
+{
+  "job": "hold3-service",
+  "elapsed_ns": 70444885398,
+  "returncode": 0,
+  "hard_limit_s": 115,
+  "charge": "concurrency",
+  "command": [
+    "/usr/bin/python",
+    "-u",
+    "scripts/elastic_native_service.py",
+    "assets/ouro",
+    "evidence/207/trace-prompts.json",
+    "scratch/207-inputs/request-token-ids.json",
+    "evidence/212/hold3-service.jsonl",
+    "--limit",
+    "24",
+    "--panels",
+    "hold3",
+    "--backends",
+    "current",
+    "bulk",
+    "owned"
+  ]
+}

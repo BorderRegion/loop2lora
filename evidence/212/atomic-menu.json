@@ -1,0 +1,756 @@
+{
+  "scope": "Both native first tokens delivered at a common epoch. Each full-depth action immediately delivers, with the minimum measured or discounted no-delivery gap for its shape. Sorted shape is free to use either slot order. Per-request maximum gap is the objective.",
+  "sources": {
+    "dev-b1.jsonl": "a7478d963ba37adab8c2d32152425a9629e3d7a9819f207615da06e8873eed0c",
+    "dev-b2.jsonl": "ce39ba7399a58494b8a068d02ad2cd30b4221fb1553a92f635149ff8876c4b64",
+    "hold-b2.jsonl": "3b0c9100bbd303fcef613ba09d667f32034e328691e2e06749808fbf6797ff0a",
+    "tiny-dev-b2.jsonl": "0bc58f8a19bc7b40c84d8d48a0b60b69ddf3be42a7c78a9fb1b75e4349502f6a",
+    "dev-child.jsonl": "62d6b74d31356214d8fd6ca00bdfb93746de8fdee34e979c739bdd066d9a994a",
+    "dev-owned.jsonl": "ae77b475a01dcd64142e685e16e1a559606c7f5d2efbbc4150fa98fd6bfe073f",
+    "hold2-service.jsonl": "c57956ed238c70bae01c7458ddd5f4a790afec0bbfbe06e27f2cf97db1865e20",
+    "hold3-service.jsonl": "a664fe5f88447c0ff583db65b1cc29364d3268f872d8673ee22ce2682c5b8d21",
+    "two-clients.jsonl": "bef69eb04dd7c4dc4cf764b978264455b6e94040a6731aee3fd5446b81b7ad1c"
+  },
+  "manifest_sha256": "a3ecfce5a5a6d03c36d3b5a8b71ae6ca33da88b9bf45fefa9fad45dbfb940a31",
+  "deadlines_sha256": "71bb5e57a9d8234810b661221cc38a391f5931c70fe86a14aeaf39301947974d",
+  "prices": [
+    {
+      "widths": [
+        1
+      ],
+      "samples": 146,
+      "minimum_blackout_ns": 115106889,
+      "maximum_blackout_ns": 124209546,
+      "minimum_witness": {
+        "file": "dev-b1.jsonl",
+        "arm": "cdb",
+        "panel": "dev",
+        "first_row": 6638,
+        "block": 6
+      }
+    },
+    {
+      "widths": [
+        1,
+        1
+      ],
+      "samples": 338,
+      "minimum_blackout_ns": 156168546,
+      "maximum_blackout_ns": 205501963,
+      "minimum_witness": {
+        "file": "hold2-service.jsonl",
+        "arm": "owned",
+        "panel": "hold2",
+        "first_row": 14114,
+        "block": 3
+      }
+    },
+    {
+      "widths": [
+        1,
+        2
+      ],
+      "samples": 1,
+      "minimum_blackout_ns": 267919022,
+      "maximum_blackout_ns": 267919022,
+      "minimum_witness": {
+        "file": "hold-b2.jsonl",
+        "arm": "copy4",
+        "panel": "hold3",
+        "first_row": 16122,
+        "block": 12
+      }
+    },
+    {
+      "widths": [
+        1,
+        3
+      ],
+      "samples": 1,
+      "minimum_blackout_ns": 334425417,
+      "maximum_blackout_ns": 334425417,
+      "minimum_witness": {
+        "file": "hold-b2.jsonl",
+        "arm": "copy4",
+        "panel": "hold3",
+        "first_row": 16122,
+        "block": 3
+      }
+    },
+    {
+      "widths": [
+        1,
+        4
+      ],
+      "samples": 16,
+      "minimum_blackout_ns": 400393740,
+      "maximum_blackout_ns": 406843737,
+      "minimum_witness": {
+        "file": "hold-b2.jsonl",
+        "arm": "copy4",
+        "panel": "hold3",
+        "first_row": 16122,
+        "block": 7
+      }
+    },
+    {
+      "widths": [
+        2
+      ],
+      "samples": 38,
+      "minimum_blackout_ns": 183111340,
+      "maximum_blackout_ns": 190009759,
+      "minimum_witness": {
+        "file": "two-clients.jsonl",
+        "arm": "oracle24",
+        "panel": "hold2",
+        "first_row": 14114,
+        "block": 9
+      }
+    },
+    {
+      "widths": [
+        2,
+        2
+      ],
+      "samples": 9,
+      "minimum_blackout_ns": 333918685,
+      "maximum_blackout_ns": 394123167,
+      "minimum_witness": {
+        "file": "tiny-dev-b2.jsonl",
+        "arm": "tiny_free4",
+        "panel": "dev",
+        "first_row": 6638,
+        "block": 6
+      }
+    },
+    {
+      "widths": [
+        2,
+        3
+      ],
+      "samples": 5,
+      "minimum_blackout_ns": 400608567,
+      "maximum_blackout_ns": 406534751,
+      "minimum_witness": {
+        "file": "two-clients.jsonl",
+        "arm": "oracle42",
+        "panel": "hold3",
+        "first_row": 16122,
+        "block": 5
+      }
+    },
+    {
+      "widths": [
+        2,
+        4
+      ],
+      "samples": 20,
+      "minimum_blackout_ns": 466405013,
+      "maximum_blackout_ns": 474816385,
+      "minimum_witness": {
+        "file": "two-clients.jsonl",
+        "arm": "oracle42",
+        "panel": "hold2",
+        "first_row": 14114,
+        "block": 4
+      }
+    },
+    {
+      "widths": [
+        3
+      ],
+      "samples": 4,
+      "minimum_blackout_ns": 251366269,
+      "maximum_blackout_ns": 256781980,
+      "minimum_witness": {
+        "file": "dev-b1.jsonl",
+        "arm": "oracle4",
+        "panel": "dev",
+        "first_row": 6638,
+        "block": 3
+      }
+    },
+    {
+      "widths": [
+        3,
+        3
+      ],
+      "samples": 4,
+      "minimum_blackout_ns": 470516065,
+      "maximum_blackout_ns": 472707719,
+      "minimum_witness": {
+        "file": "tiny-dev-b2.jsonl",
+        "arm": "oracle4",
+        "panel": "dev",
+        "first_row": 6638,
+        "block": 3
+      }
+    },
+    {
+      "widths": [
+        3,
+        4
+      ],
+      "samples": 2,
+      "minimum_blackout_ns": 540105909,
+      "maximum_blackout_ns": 540161693,
+      "minimum_witness": {
+        "file": "dev-b2.jsonl",
+        "arm": "copy4",
+        "panel": "dev",
+        "first_row": 6638,
+        "block": 2
+      }
+    },
+    {
+      "widths": [
+        4
+      ],
+      "samples": 20,
+      "minimum_blackout_ns": 317923642,
+      "maximum_blackout_ns": 323662462,
+      "minimum_witness": {
+        "file": "hold-b2.jsonl",
+        "arm": "copy4",
+        "panel": "hold2",
+        "first_row": 14114,
+        "block": 16
+      }
+    },
+    {
+      "widths": [
+        4,
+        4
+      ],
+      "samples": 38,
+      "minimum_blackout_ns": 602264299,
+      "maximum_blackout_ns": 1061026362,
+      "minimum_witness": {
+        "file": "hold-b2.jsonl",
+        "arm": "oracle4",
+        "panel": "hold2",
+        "first_row": 14114,
+        "block": 2
+      }
+    }
+  ],
+  "minimum_single_ns": 115106889,
+  "minimum_joint_ns": 156168546,
+  "bounds": [
+    {
+      "panel": "hold2",
+      "tighter_row": 14099,
+      "tight_remaining": 23,
+      "tight_limit_ns": 135982893,
+      "peer_limit_ns": 217572628,
+      "first_possible_uniform_scale": "45327631/52056182",
+      "required_uniform_price_cut_fraction": 0.12925556084770107,
+      "scenarios": [
+        {
+          "price_percent": 100,
+          "conditions": {
+            "joint_too_late": true,
+            "peer_then_tight_too_late": true,
+            "tight_done_then_peer_too_late": true
+          },
+          "upper_clients": 1
+        },
+        {
+          "price_percent": 95,
+          "conditions": {
+            "joint_too_late": true,
+            "peer_then_tight_too_late": true,
+            "tight_done_then_peer_too_late": true
+          },
+          "upper_clients": 1
+        },
+        {
+          "price_percent": 80,
+          "conditions": {
+            "joint_too_late": false,
+            "peer_then_tight_too_late": true,
+            "tight_done_then_peer_too_late": true
+          },
+          "upper_clients": 2
+        },
+        {
+          "price_percent": 70,
+          "conditions": {
+            "joint_too_late": false,
+            "peer_then_tight_too_late": true,
+            "tight_done_then_peer_too_late": true
+          },
+          "upper_clients": 2
+        }
+      ],
+      "service": [
+        {
+          "arm": "cdb",
+          "order": 0,
+          "elapsed_ns": 4785681545,
+          "clients_passing": 0,
+          "clients": [
+            {
+              "row": 14114,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 330579244,
+              "p95_gap_ns": 204320634,
+              "max_gap_ns": 330579244,
+              "late_gaps": 1,
+              "gaps": 23
+            },
+            {
+              "row": 14099,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 332347790,
+              "p95_gap_ns": 204340503,
+              "max_gap_ns": 332347790,
+              "late_gaps": 23,
+              "gaps": 23
+            }
+          ]
+        },
+        {
+          "arm": "serial",
+          "order": 0,
+          "elapsed_ns": 5572883007,
+          "clients_passing": 1,
+          "clients": [
+            {
+              "row": 14114,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 166570591,
+              "p95_gap_ns": 121779963,
+              "max_gap_ns": 166570591,
+              "late_gaps": 0,
+              "gaps": 23
+            },
+            {
+              "row": 14099,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 2939843294,
+              "p95_gap_ns": 122862899,
+              "max_gap_ns": 2939843294,
+              "late_gaps": 1,
+              "gaps": 23
+            }
+          ]
+        },
+        {
+          "arm": "oracle24",
+          "order": 0,
+          "elapsed_ns": 4284253406,
+          "clients_passing": 0,
+          "clients": [
+            {
+              "row": 14114,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 728976789,
+              "p95_gap_ns": 550222668,
+              "max_gap_ns": 728976789,
+              "late_gaps": 6,
+              "gaps": 23
+            },
+            {
+              "row": 14099,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 731189829,
+              "p95_gap_ns": 545553085,
+              "max_gap_ns": 731189829,
+              "late_gaps": 6,
+              "gaps": 23
+            }
+          ]
+        },
+        {
+          "arm": "oracle42",
+          "order": 0,
+          "elapsed_ns": 3871727872,
+          "clients_passing": 0,
+          "clients": [
+            {
+              "row": 14114,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 472546727,
+              "p95_gap_ns": 479493322,
+              "max_gap_ns": 479594000,
+              "late_gaps": 6,
+              "gaps": 23
+            },
+            {
+              "row": 14099,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 475767213,
+              "p95_gap_ns": 479326681,
+              "max_gap_ns": 479479314,
+              "late_gaps": 11,
+              "gaps": 23
+            }
+          ]
+        },
+        {
+          "arm": "oracle42",
+          "order": 1,
+          "elapsed_ns": 3835610985,
+          "clients_passing": 0,
+          "clients": [
+            {
+              "row": 14114,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 467364137,
+              "p95_gap_ns": 473552670,
+              "max_gap_ns": 474538806,
+              "late_gaps": 6,
+              "gaps": 23
+            },
+            {
+              "row": 14099,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 470583686,
+              "p95_gap_ns": 473385161,
+              "max_gap_ns": 474426352,
+              "late_gaps": 11,
+              "gaps": 23
+            }
+          ]
+        },
+        {
+          "arm": "oracle24",
+          "order": 1,
+          "elapsed_ns": 3851346400,
+          "clients_passing": 0,
+          "clients": [
+            {
+              "row": 14114,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 472573006,
+              "p95_gap_ns": 479249259,
+              "max_gap_ns": 479286187,
+              "late_gaps": 6,
+              "gaps": 23
+            },
+            {
+              "row": 14099,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 474806934,
+              "p95_gap_ns": 474682436,
+              "max_gap_ns": 474806934,
+              "late_gaps": 6,
+              "gaps": 23
+            }
+          ]
+        },
+        {
+          "arm": "serial",
+          "order": 1,
+          "elapsed_ns": 5477155510,
+          "clients_passing": 1,
+          "clients": [
+            {
+              "row": 14114,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 119303672,
+              "p95_gap_ns": 119354272,
+              "max_gap_ns": 119567937,
+              "late_gaps": 0,
+              "gaps": 23
+            },
+            {
+              "row": 14099,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 2844710315,
+              "p95_gap_ns": 120982512,
+              "max_gap_ns": 2844710315,
+              "late_gaps": 1,
+              "gaps": 23
+            }
+          ]
+        },
+        {
+          "arm": "cdb",
+          "order": 1,
+          "elapsed_ns": 4587634194,
+          "clients_passing": 1,
+          "clients": [
+            {
+              "row": 14114,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 198702394,
+              "p95_gap_ns": 200941366,
+              "max_gap_ns": 201015971,
+              "late_gaps": 0,
+              "gaps": 23
+            },
+            {
+              "row": 14099,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 200440179,
+              "p95_gap_ns": 200941222,
+              "max_gap_ns": 200994121,
+              "late_gaps": 23,
+              "gaps": 23
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "panel": "hold3",
+      "tighter_row": 16116,
+      "tight_remaining": 23,
+      "tight_limit_ns": 135982893,
+      "peer_limit_ns": 135982893,
+      "first_possible_uniform_scale": "45327631/52056182",
+      "required_uniform_price_cut_fraction": 0.12925556084770107,
+      "scenarios": [
+        {
+          "price_percent": 100,
+          "conditions": {
+            "joint_too_late": true,
+            "peer_then_tight_too_late": true,
+            "tight_done_then_peer_too_late": true
+          },
+          "upper_clients": 1
+        },
+        {
+          "price_percent": 95,
+          "conditions": {
+            "joint_too_late": true,
+            "peer_then_tight_too_late": true,
+            "tight_done_then_peer_too_late": true
+          },
+          "upper_clients": 1
+        },
+        {
+          "price_percent": 80,
+          "conditions": {
+            "joint_too_late": false,
+            "peer_then_tight_too_late": true,
+            "tight_done_then_peer_too_late": true
+          },
+          "upper_clients": 2
+        },
+        {
+          "price_percent": 70,
+          "conditions": {
+            "joint_too_late": false,
+            "peer_then_tight_too_late": true,
+            "tight_done_then_peer_too_late": true
+          },
+          "upper_clients": 2
+        }
+      ],
+      "service": [
+        {
+          "arm": "cdb",
+          "order": 0,
+          "elapsed_ns": 4773468332,
+          "clients_passing": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 272972551,
+              "p95_gap_ns": 206275926,
+              "max_gap_ns": 272972551,
+              "late_gaps": 23,
+              "gaps": 23
+            },
+            {
+              "row": 16116,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 274731253,
+              "p95_gap_ns": 206265468,
+              "max_gap_ns": 274731253,
+              "late_gaps": 23,
+              "gaps": 23
+            }
+          ]
+        },
+        {
+          "arm": "serial",
+          "order": 0,
+          "elapsed_ns": 5663742229,
+          "clients_passing": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 2973922858,
+              "p95_gap_ns": 123823172,
+              "max_gap_ns": 2973922858,
+              "late_gaps": 1,
+              "gaps": 23
+            },
+            {
+              "row": 16116,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 167086695,
+              "p95_gap_ns": 123012924,
+              "max_gap_ns": 167086695,
+              "late_gaps": 1,
+              "gaps": 23
+            }
+          ]
+        },
+        {
+          "arm": "oracle24",
+          "order": 0,
+          "elapsed_ns": 4198425398,
+          "clients_passing": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 628947303,
+              "p95_gap_ns": 548298206,
+              "max_gap_ns": 628947303,
+              "late_gaps": 11,
+              "gaps": 23
+            },
+            {
+              "row": 16116,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 631194067,
+              "p95_gap_ns": 543688356,
+              "max_gap_ns": 631194067,
+              "late_gaps": 6,
+              "gaps": 23
+            }
+          ]
+        },
+        {
+          "arm": "oracle42",
+          "order": 0,
+          "elapsed_ns": 3906855531,
+          "clients_passing": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 479400419,
+              "p95_gap_ns": 482877285,
+              "max_gap_ns": 483042014,
+              "late_gaps": 6,
+              "gaps": 23
+            },
+            {
+              "row": 16116,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 482696696,
+              "p95_gap_ns": 482696696,
+              "max_gap_ns": 482879532,
+              "late_gaps": 11,
+              "gaps": 23
+            }
+          ]
+        },
+        {
+          "arm": "oracle42",
+          "order": 1,
+          "elapsed_ns": 3856602368,
+          "clients_passing": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 473510657,
+              "p95_gap_ns": 477135026,
+              "max_gap_ns": 478239717,
+              "late_gaps": 6,
+              "gaps": 23
+            },
+            {
+              "row": 16116,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 476729628,
+              "p95_gap_ns": 476983669,
+              "max_gap_ns": 478025818,
+              "late_gaps": 11,
+              "gaps": 23
+            }
+          ]
+        },
+        {
+          "arm": "oracle24",
+          "order": 1,
+          "elapsed_ns": 3867878411,
+          "clients_passing": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 471320411,
+              "p95_gap_ns": 478366546,
+              "max_gap_ns": 478824354,
+              "late_gaps": 11,
+              "gaps": 23
+            },
+            {
+              "row": 16116,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 473557580,
+              "p95_gap_ns": 473743767,
+              "max_gap_ns": 474209386,
+              "late_gaps": 6,
+              "gaps": 23
+            }
+          ]
+        },
+        {
+          "arm": "serial",
+          "order": 1,
+          "elapsed_ns": 5639699734,
+          "clients_passing": 1,
+          "clients": [
+            {
+              "row": 16122,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 2941722815,
+              "p95_gap_ns": 123814374,
+              "max_gap_ns": 2941722815,
+              "late_gaps": 1,
+              "gaps": 23
+            },
+            {
+              "row": 16116,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 124209546,
+              "p95_gap_ns": 123630271,
+              "max_gap_ns": 124209546,
+              "late_gaps": 0,
+              "gaps": 23
+            }
+          ]
+        },
+        {
+          "arm": "cdb",
+          "order": 1,
+          "elapsed_ns": 4724094219,
+          "clients_passing": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 204838767,
+              "p95_gap_ns": 207180712,
+              "max_gap_ns": 207288783,
+              "late_gaps": 23,
+              "gaps": 23
+            },
+            {
+              "row": 16116,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 206558744,
+              "p95_gap_ns": 207146462,
+              "max_gap_ns": 207247812,
+              "late_gaps": 23,
+              "gaps": 23
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

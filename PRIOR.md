@@ -32,6 +32,8 @@
 
 PackLoop 的采样证明给同一请求、同一输出位置的每次读出使用同一组 Gumbel 噪声，对照也使用这组噪声。E207 的 Ouro 参照恢复发布环境中该请求的目标 RNG 状态，经原采样过滤后执行 `torch.multinomial`。因此，复现 PackLoop 时要分别标出与哪一个采样器逐词相同，以及哪些批形已经对过有效 KV。两套采样器即使表达相同的概率分布，同一个整数种子也不足以建立逐串相等。[PackLoop §4 与附录 E](https://arxiv.org/html/2611.30205) · [本机原生采样核对](scripts/elastic_ouro_reference.py)
 
+11 月 28 日复核还有两项直接影响强对照。D-Cut 的式 (4)–(5) 已为整批设四档验证容量，按每个草稿及其祖先都能通过的概率在请求之间排序，再用预计前进词数除以实测整拍耗时选档。ExactLoop 在 Ouro 上已经拼接 Q/K/V 和 gate/up 投影，单层线性调用由七次减至四次。作者在 GH200 的指定 cuBLAS 路径核过逐位结果，在 L40S 上发现了差异。其图缓存预算也改变了高并发时投机的相对速度。E212 将普通 CDB 放在同一后端上测，分别报告新长度的首次捕获、重复长度的重放和真实请求的形状复用机会。后续若移植投影拼接，归入同后端普通臂，在 S4000 另核归约与实际交付时钟。[D-Cut §3.3](https://arxiv.org/html/2607.14647#S3.SS3) · [ExactLoop §§4–5 与附录](https://arxiv.org/html/2611.05150) · [E212 复核](experiments/212-native-serving-gap/review.md)
+
 E210 的外部草拟与全深块验证有直接先例。普通投机解码已用独立小模型提出多个后继，SuffixDecoding 已从当前及历史序列检索后继，LoopSkim 已在循环模型中逐深度筛选在途候选。E210 将草拟正确率、筛掉正确后继的次数、逐位可信的目标成本以及实际交付间隔分开核对，用来判断 S4000 服务尚有多少空间。这几项原语均已公开。[独立草拟](https://proceedings.mlr.press/v202/leviathan23a.html) · [SuffixDecoding](https://arxiv.org/abs/2411.04975) · [LoopSkim](https://arxiv.org/abs/2611.19896) · [E210 实付与先知分块](experiments/210-external-block-verification/review.md)
 
 VelServe 已指出一拍过长会让同批多条流一起违约。E211 对所有已测试的整块验证形状，以相邻批最后及最早的实际词交付定价，给出两条已启动的流至多一条守约的条件，并用普通排队实测达到。PackLoop 的逐循环调度可以改变派发边界，整块人数界只约束施加该原子性的执行路径。[VelServe](https://arxiv.org/html/2611.18392) · [PackLoop](https://arxiv.org/html/2611.30205) · [E211 边界](experiments/211-atomic-verifier-deadlines/review.md)

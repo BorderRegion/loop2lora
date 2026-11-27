@@ -1,0 +1,1612 @@
+{
+  "manifest_sha256": "a3ecfce5a5a6d03c36d3b5a8b71ae6ca33da88b9bf45fefa9fad45dbfb940a31",
+  "deadlines_sha256": "71bb5e57a9d8234810b661221cc38a391f5931c70fe86a14aeaf39301947974d",
+  "earlier_reference_sha256": "bef69eb04dd7c4dc4cf764b978264455b6e94040a6731aee3fd5446b81b7ad1c",
+  "runs": [
+    {
+      "file": "dev-child.jsonl",
+      "sha256": "62d6b74d31356214d8fd6ca00bdfb93746de8fdee34e979c739bdd066d9a994a",
+      "batch": 2,
+      "layout": "causal_block",
+      "raw_peak_bytes": 5121245184,
+      "rows": [
+        {
+          "panel": "dev",
+          "order": 0,
+          "arm": "current",
+          "elapsed_ns": 3183213941,
+          "outputs": 30,
+          "target_blocks": 15,
+          "target_positions": 30,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 155.29781440272927,
+          "tok_s": 9.424437237346217,
+          "p50_gap_ns": 204276653,
+          "p95_gap_ns": 331714130,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 331714130,
+              "p95_gap_ns": 331714130,
+              "max_gap_ns": 331714130,
+              "late_gaps": 15,
+              "gaps": 15,
+              "p50_gap_ns": 204300934
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 333478548,
+              "p95_gap_ns": 333478548,
+              "max_gap_ns": 333478548,
+              "late_gaps": 1,
+              "gaps": 15,
+              "p50_gap_ns": 204276653
+            }
+          ],
+          "throughput_over_paired_cdb": 1.0,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 155.29781440272927,
+              "attention_captures": 15,
+              "evictions": 0
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        },
+        {
+          "panel": "dev",
+          "order": 0,
+          "arm": "bulk",
+          "elapsed_ns": 2755512484,
+          "outputs": 30,
+          "target_blocks": 15,
+          "target_positions": 30,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 82.04889576882124,
+          "tok_s": 10.887266950956047,
+          "p50_gap_ns": 180514996,
+          "p95_gap_ns": 235272154,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 235272154,
+              "p95_gap_ns": 235272154,
+              "max_gap_ns": 235272154,
+              "late_gaps": 15,
+              "gaps": 15,
+              "p50_gap_ns": 180514996
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 236969907,
+              "p95_gap_ns": 236969907,
+              "max_gap_ns": 236969907,
+              "late_gaps": 1,
+              "gaps": 15,
+              "p50_gap_ns": 180549843
+            }
+          ],
+          "throughput_over_paired_cdb": 1.1552166645890616,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 82.04889576882124,
+              "attention_captures": 15,
+              "evictions": 0
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        },
+        {
+          "panel": "dev",
+          "order": 0,
+          "arm": "child",
+          "elapsed_ns": 2954467155,
+          "outputs": 30,
+          "target_blocks": 15,
+          "target_positions": 30,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 122.46043421328068,
+          "tok_s": 10.154115251959874,
+          "p50_gap_ns": 194913733,
+          "p95_gap_ns": 235086792,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 235086792,
+              "p95_gap_ns": 235086792,
+              "max_gap_ns": 235086792,
+              "late_gaps": 15,
+              "gaps": 15,
+              "p50_gap_ns": 194970698
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 236815557,
+              "p95_gap_ns": 236815557,
+              "max_gap_ns": 236815557,
+              "late_gaps": 1,
+              "gaps": 15,
+              "p50_gap_ns": 194913733
+            }
+          ],
+          "throughput_over_paired_cdb": 1.07742404095198,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 122.46043421328068,
+              "attention_captures": 15,
+              "evictions": 0,
+              "builds": 1,
+              "updates": 14,
+              "rebuilds": 0,
+              "parent_ms": 69.49959322810173,
+              "update_api": "muGraphExecChildGraphNodeSetParams",
+              "update_error": null
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        },
+        {
+          "panel": "dev",
+          "order": 1,
+          "arm": "child",
+          "elapsed_ns": 2871671144,
+          "outputs": 30,
+          "target_blocks": 15,
+          "target_positions": 30,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 56.950914673507214,
+          "tok_s": 10.446878662510251,
+          "p50_gap_ns": 191228582,
+          "p95_gap_ns": 193296383,
+          "clients_with_all_gaps_on_time": 1,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 189915357,
+              "p95_gap_ns": 193296383,
+              "max_gap_ns": 193296383,
+              "late_gaps": 15,
+              "gaps": 15,
+              "p50_gap_ns": 191228582
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 191622437,
+              "p95_gap_ns": 193347085,
+              "max_gap_ns": 193347085,
+              "late_gaps": 0,
+              "gaps": 15,
+              "p50_gap_ns": 191622437
+            }
+          ],
+          "throughput_over_paired_cdb": 1.047146893989892,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 179.4113488867879,
+              "attention_captures": 15,
+              "evictions": 0,
+              "builds": 1,
+              "updates": 29,
+              "rebuilds": 0,
+              "parent_ms": 126.45050790160894,
+              "update_api": "muGraphExecChildGraphNodeSetParams",
+              "update_error": null
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        },
+        {
+          "panel": "dev",
+          "order": 1,
+          "arm": "bulk",
+          "elapsed_ns": 2650415067,
+          "outputs": 30,
+          "target_blocks": 15,
+          "target_positions": 30,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 11.318981835534517,
+          "p50_gap_ns": 175917161,
+          "p95_gap_ns": 178262017,
+          "clients_with_all_gaps_on_time": 1,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 175917161,
+              "p95_gap_ns": 178352580,
+              "max_gap_ns": 178352580,
+              "late_gaps": 15,
+              "gaps": 15,
+              "p50_gap_ns": 175917161
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 177622940,
+              "p95_gap_ns": 178262017,
+              "max_gap_ns": 178262017,
+              "late_gaps": 0,
+              "gaps": 15,
+              "p50_gap_ns": 177449622
+            }
+          ],
+          "throughput_over_paired_cdb": 1.1345624903965277,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 82.04889576882124,
+              "attention_captures": 15,
+              "evictions": 0
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        },
+        {
+          "panel": "dev",
+          "order": 1,
+          "arm": "current",
+          "elapsed_ns": 3007061519,
+          "outputs": 30,
+          "target_blocks": 15,
+          "target_positions": 30,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 9.976516878835428,
+          "p50_gap_ns": 200255270,
+          "p95_gap_ns": 201854752,
+          "clients_with_all_gaps_on_time": 1,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 200255270,
+              "p95_gap_ns": 201827571,
+              "max_gap_ns": 201827571,
+              "late_gaps": 15,
+              "gaps": 15,
+              "p50_gap_ns": 200255270
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 201984807,
+              "p95_gap_ns": 201984807,
+              "max_gap_ns": 201984807,
+              "late_gaps": 0,
+              "gaps": 15,
+              "p50_gap_ns": 201180672
+            }
+          ],
+          "throughput_over_paired_cdb": 1.0,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 155.29781440272927,
+              "attention_captures": 15,
+              "evictions": 0
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        }
+      ],
+      "references": [
+        {
+          "row": 6638,
+          "length": 401,
+          "mode": "greedy",
+          "seed": 2280947897,
+          "bank_install_ns": {
+            "routed": 3292401
+          }
+        },
+        {
+          "row": 6626,
+          "length": 452,
+          "mode": "sampling",
+          "seed": 3039345335,
+          "bank_install_ns": {
+            "routed": 3065802
+          }
+        }
+      ],
+      "outputs_checked_per_client": [
+        15,
+        15
+      ],
+      "independent_prefill_comparison": [],
+      "repetitions_including_first_capture": {}
+    },
+    {
+      "file": "dev-owned.jsonl",
+      "sha256": "ae77b475a01dcd64142e685e16e1a559606c7f5d2efbbc4150fa98fd6bfe073f",
+      "batch": 2,
+      "layout": "causal_block",
+      "raw_peak_bytes": 5028970496,
+      "rows": [
+        {
+          "panel": "dev",
+          "order": 0,
+          "arm": "current",
+          "elapsed_ns": 1342036830,
+          "outputs": 12,
+          "target_blocks": 6,
+          "target_positions": 12,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 128.95492278039455,
+          "tok_s": 8.941632399164485,
+          "p50_gap_ns": 204166273,
+          "p95_gap_ns": 324347335,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 322577116,
+              "p95_gap_ns": 322577116,
+              "max_gap_ns": 322577116,
+              "late_gaps": 6,
+              "gaps": 6,
+              "p50_gap_ns": 204166273
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 324347335,
+              "p95_gap_ns": 324347335,
+              "max_gap_ns": 324347335,
+              "late_gaps": 1,
+              "gaps": 6,
+              "p50_gap_ns": 204152944
+            }
+          ],
+          "throughput_over_paired_cdb": 1.0,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 128.95492278039455,
+              "attention_captures": 6,
+              "evictions": 0
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        },
+        {
+          "panel": "dev",
+          "order": 0,
+          "arm": "bulk",
+          "elapsed_ns": 1133026678,
+          "outputs": 12,
+          "target_blocks": 6,
+          "target_positions": 12,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 64.81289025396109,
+          "tok_s": 10.591101015540254,
+          "p50_gap_ns": 180264997,
+          "p95_gap_ns": 235803550,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 234041884,
+              "p95_gap_ns": 234041884,
+              "max_gap_ns": 234041884,
+              "late_gaps": 6,
+              "gaps": 6,
+              "p50_gap_ns": 180264997
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 235803550,
+              "p95_gap_ns": 235803550,
+              "max_gap_ns": 235803550,
+              "late_gaps": 1,
+              "gaps": 6,
+              "p50_gap_ns": 180241471
+            }
+          ],
+          "throughput_over_paired_cdb": 1.1844706360921187,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 64.81289025396109,
+              "attention_captures": 6,
+              "evictions": 0
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        },
+        {
+          "panel": "dev",
+          "order": 0,
+          "arm": "owned_eager",
+          "elapsed_ns": 1175395725,
+          "outputs": 12,
+          "target_blocks": 6,
+          "target_positions": 12,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 18.545831087976694,
+          "tok_s": 10.209327586247602,
+          "p50_gap_ns": 195812927,
+          "p95_gap_ns": 196697013,
+          "clients_with_all_gaps_on_time": 1,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 194444848,
+              "p95_gap_ns": 196687485,
+              "max_gap_ns": 196687485,
+              "late_gaps": 6,
+              "gaps": 6,
+              "p50_gap_ns": 195442870
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 196151801,
+              "p95_gap_ns": 196697013,
+              "max_gap_ns": 196697013,
+              "late_gaps": 0,
+              "gaps": 6,
+              "p50_gap_ns": 195812927
+            }
+          ],
+          "throughput_over_paired_cdb": 1.1417744691899403,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 18.545831087976694,
+              "attention_captures": 0,
+              "evictions": 0
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        },
+        {
+          "panel": "dev",
+          "order": 0,
+          "arm": "owned",
+          "elapsed_ns": 5294970422,
+          "outputs": 12,
+          "target_blocks": 6,
+          "target_positions": 12,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 5026.787971612066,
+          "tok_s": 2.2663016114578025,
+          "p50_gap_ns": 883721827,
+          "p95_gap_ns": 889806604,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 866073382,
+              "p95_gap_ns": 889803071,
+              "max_gap_ns": 889803071,
+              "late_gaps": 6,
+              "gaps": 6,
+              "p50_gap_ns": 883721827
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 867841616,
+              "p95_gap_ns": 889806604,
+              "max_gap_ns": 889806604,
+              "late_gaps": 6,
+              "gaps": 6,
+              "p50_gap_ns": 883707958
+            }
+          ],
+          "throughput_over_paired_cdb": 0.25345501920539343,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 5026.787971612066,
+              "attention_captures": 24,
+              "evictions": 0
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        },
+        {
+          "panel": "dev",
+          "order": 1,
+          "arm": "owned",
+          "elapsed_ns": 966900708,
+          "outputs": 12,
+          "target_blocks": 6,
+          "target_positions": 12,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 12.410788306093577,
+          "p50_gap_ns": 161703856,
+          "p95_gap_ns": 162206860,
+          "clients_with_all_gaps_on_time": 1,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 160462069,
+              "p95_gap_ns": 161956660,
+              "max_gap_ns": 161956660,
+              "late_gaps": 6,
+              "gaps": 6,
+              "p50_gap_ns": 160462069
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 162206860,
+              "p95_gap_ns": 162206860,
+              "max_gap_ns": 162206860,
+              "late_gaps": 0,
+              "gaps": 6,
+              "p50_gap_ns": 161703856
+            }
+          ],
+          "throughput_over_paired_cdb": 1.2488202956202614,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 5026.787971612066,
+              "attention_captures": 24,
+              "evictions": 0
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        },
+        {
+          "panel": "dev",
+          "order": 1,
+          "arm": "owned_eager",
+          "elapsed_ns": 1166245783,
+          "outputs": 12,
+          "target_blocks": 6,
+          "target_positions": 12,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 10.289426272677892,
+          "p50_gap_ns": 194554007,
+          "p95_gap_ns": 195364369,
+          "clients_with_all_gaps_on_time": 1,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 193056175,
+              "p95_gap_ns": 195364369,
+              "max_gap_ns": 195364369,
+              "late_gaps": 6,
+              "gaps": 6,
+              "p50_gap_ns": 193745216
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 194764711,
+              "p95_gap_ns": 195348729,
+              "max_gap_ns": 195348729,
+              "late_gaps": 0,
+              "gaps": 6,
+              "p50_gap_ns": 194554007
+            }
+          ],
+          "throughput_over_paired_cdb": 1.0353608524044713,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 18.545831087976694,
+              "attention_captures": 0,
+              "evictions": 0
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        },
+        {
+          "panel": "dev",
+          "order": 1,
+          "arm": "bulk",
+          "elapsed_ns": 1059785585,
+          "outputs": 12,
+          "target_blocks": 6,
+          "target_positions": 12,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 11.323045123320865,
+          "p50_gap_ns": 177289664,
+          "p95_gap_ns": 177783745,
+          "clients_with_all_gaps_on_time": 1,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 175717310,
+              "p95_gap_ns": 177740056,
+              "max_gap_ns": 177740056,
+              "late_gaps": 6,
+              "gaps": 6,
+              "p50_gap_ns": 175717310
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 177495656,
+              "p95_gap_ns": 177783745,
+              "max_gap_ns": 177783745,
+              "late_gaps": 0,
+              "gaps": 6,
+              "p50_gap_ns": 177289664
+            }
+          ],
+          "throughput_over_paired_cdb": 1.1393674768656152,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 64.81289025396109,
+              "attention_captures": 6,
+              "evictions": 0
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        },
+        {
+          "panel": "dev",
+          "order": 1,
+          "arm": "current",
+          "elapsed_ns": 1207485228,
+          "outputs": 12,
+          "target_blocks": 6,
+          "target_positions": 12,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 9.93800977580158,
+          "p50_gap_ns": 201819935,
+          "p95_gap_ns": 202208911,
+          "clients_with_all_gaps_on_time": 1,
+          "clients": [
+            {
+              "row": 6638,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 200428442,
+              "p95_gap_ns": 202009676,
+              "max_gap_ns": 202009676,
+              "late_gaps": 6,
+              "gaps": 6,
+              "p50_gap_ns": 200428442
+            },
+            {
+              "row": 6626,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 202208911,
+              "p95_gap_ns": 202208911,
+              "max_gap_ns": 202208911,
+              "late_gaps": 0,
+              "gaps": 6,
+              "p50_gap_ns": 201819935
+            }
+          ],
+          "throughput_over_paired_cdb": 1.0,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 128.95492278039455,
+              "attention_captures": 6,
+              "evictions": 0
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        }
+      ],
+      "references": [
+        {
+          "row": 6638,
+          "length": 401,
+          "mode": "greedy",
+          "seed": 2280947897,
+          "bank_install_ns": {
+            "routed": 2983166,
+            "owned": 3718984
+          }
+        },
+        {
+          "row": 6626,
+          "length": 452,
+          "mode": "sampling",
+          "seed": 3039345335,
+          "bank_install_ns": {
+            "routed": 2932013,
+            "owned": 3547552
+          }
+        }
+      ],
+      "outputs_checked_per_client": [
+        6,
+        6
+      ],
+      "independent_prefill_comparison": [],
+      "repetitions_including_first_capture": {
+        "current": {
+          "1.00": 18,
+          "1.15": 51
+        },
+        "bulk": {
+          "1.00": 46,
+          "1.15": null
+        }
+      },
+      "equal_cost_hit_fraction_vs_bulk": {
+        "cold": 0.9616166141079862,
+        "hot": 0.9785389600589044
+      }
+    },
+    {
+      "file": "hold2-service.jsonl",
+      "sha256": "c57956ed238c70bae01c7458ddd5f4a790afec0bbfbe06e27f2cf97db1865e20",
+      "batch": 2,
+      "layout": "causal_block",
+      "raw_peak_bytes": 5700059136,
+      "rows": [
+        {
+          "panel": "hold2",
+          "order": 0,
+          "arm": "current",
+          "elapsed_ns": 4775707077,
+          "outputs": 46,
+          "target_blocks": 23,
+          "target_positions": 46,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 158.60676253214478,
+          "tok_s": 9.632081544853929,
+          "p50_gap_ns": 203000220,
+          "p95_gap_ns": 204187837,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 14114,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 321977185,
+              "p95_gap_ns": 204175047,
+              "max_gap_ns": 321977185,
+              "late_gaps": 1,
+              "gaps": 23,
+              "p50_gap_ns": 203008242
+            },
+            {
+              "row": 14099,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 323748441,
+              "p95_gap_ns": 204187837,
+              "max_gap_ns": 323748441,
+              "late_gaps": 23,
+              "gaps": 23,
+              "p50_gap_ns": 203000220
+            }
+          ],
+          "throughput_over_paired_cdb": 1.0,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 158.60676253214478,
+              "attention_captures": 23,
+              "evictions": 0
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        },
+        {
+          "panel": "hold2",
+          "order": 0,
+          "arm": "bulk",
+          "elapsed_ns": 4158209861,
+          "outputs": 46,
+          "target_blocks": 23,
+          "target_positions": 46,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 95.02405347302556,
+          "tok_s": 11.062452723090207,
+          "p50_gap_ns": 179222170,
+          "p95_gap_ns": 180444216,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 14114,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 232199826,
+              "p95_gap_ns": 180444216,
+              "max_gap_ns": 232199826,
+              "late_gaps": 1,
+              "gaps": 23,
+              "p50_gap_ns": 179231748
+            },
+            {
+              "row": 14099,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 233908430,
+              "p95_gap_ns": 179948729,
+              "max_gap_ns": 233908430,
+              "late_gaps": 23,
+              "gaps": 23,
+              "p50_gap_ns": 179222170
+            }
+          ],
+          "throughput_over_paired_cdb": 1.1485007338834743,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 95.02405347302556,
+              "attention_captures": 23,
+              "evictions": 0
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        },
+        {
+          "panel": "hold2",
+          "order": 0,
+          "arm": "owned",
+          "elapsed_ns": 20131808655,
+          "outputs": 46,
+          "target_blocks": 23,
+          "target_positions": 46,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 19110.403531230986,
+          "tok_s": 2.28494124836495,
+          "p50_gap_ns": 875803626,
+          "p95_gap_ns": 878193169,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 14114,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 859243150,
+              "p95_gap_ns": 878166599,
+              "max_gap_ns": 878550366,
+              "late_gaps": 23,
+              "gaps": 23,
+              "p50_gap_ns": 875804555
+            },
+            {
+              "row": 14099,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 860958659,
+              "p95_gap_ns": 878193169,
+              "max_gap_ns": 878557188,
+              "late_gaps": 23,
+              "gaps": 23,
+              "p50_gap_ns": 875797866
+            }
+          ],
+          "throughput_over_paired_cdb": 0.2372219584857762,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 19110.403531230986,
+              "attention_captures": 92,
+              "evictions": 0
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        },
+        {
+          "panel": "hold2",
+          "order": 1,
+          "arm": "owned",
+          "elapsed_ns": 3683232534,
+          "outputs": 46,
+          "target_blocks": 23,
+          "target_positions": 46,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 12.489029561770264,
+          "p50_gap_ns": 160563771,
+          "p95_gap_ns": 161670383,
+          "clients_with_all_gaps_on_time": 1,
+          "clients": [
+            {
+              "row": 14114,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 160563771,
+              "p95_gap_ns": 161621640,
+              "max_gap_ns": 161670383,
+              "late_gaps": 0,
+              "gaps": 23,
+              "p50_gap_ns": 160563771
+            },
+            {
+              "row": 14099,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 162311701,
+              "p95_gap_ns": 161708341,
+              "max_gap_ns": 162311701,
+              "late_gaps": 23,
+              "gaps": 23,
+              "p50_gap_ns": 161052897
+            }
+          ],
+          "throughput_over_paired_cdb": 1.2487184093167005,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 19110.403531230986,
+              "attention_captures": 92,
+              "evictions": 0
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        },
+        {
+          "panel": "hold2",
+          "order": 1,
+          "arm": "bulk",
+          "elapsed_ns": 4036389626,
+          "outputs": 46,
+          "target_blocks": 23,
+          "target_positions": 46,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 11.396323016909864,
+          "p50_gap_ns": 175222519,
+          "p95_gap_ns": 176983122,
+          "clients_with_all_gaps_on_time": 1,
+          "clients": [
+            {
+              "row": 14114,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 175222519,
+              "p95_gap_ns": 176881789,
+              "max_gap_ns": 177050919,
+              "late_gaps": 0,
+              "gaps": 23,
+              "p50_gap_ns": 175222519
+            },
+            {
+              "row": 14099,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 176983122,
+              "p95_gap_ns": 176983122,
+              "max_gap_ns": 177077140,
+              "late_gaps": 23,
+              "gaps": 23,
+              "p50_gap_ns": 176364090
+            }
+          ],
+          "throughput_over_paired_cdb": 1.1394639014464656,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 95.02405347302556,
+              "attention_captures": 23,
+              "evictions": 0
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        },
+        {
+          "panel": "hold2",
+          "order": 1,
+          "arm": "current",
+          "elapsed_ns": 4599320271,
+          "outputs": 46,
+          "target_blocks": 23,
+          "target_positions": 46,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 10.001477890122777,
+          "p50_gap_ns": 199915422,
+          "p95_gap_ns": 201491952,
+          "clients_with_all_gaps_on_time": 1,
+          "clients": [
+            {
+              "row": 14114,
+              "itl_limit_ns": 217572628,
+              "first_gap_ns": 199915422,
+              "p95_gap_ns": 201334709,
+              "max_gap_ns": 201499558,
+              "late_gaps": 0,
+              "gaps": 23,
+              "p50_gap_ns": 199915422
+            },
+            {
+              "row": 14099,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 201660973,
+              "p95_gap_ns": 201491952,
+              "max_gap_ns": 201660973,
+              "late_gaps": 23,
+              "gaps": 23,
+              "p50_gap_ns": 200829955
+            }
+          ],
+          "throughput_over_paired_cdb": 1.0,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 158.60676253214478,
+              "attention_captures": 23,
+              "evictions": 0
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        }
+      ],
+      "references": [
+        {
+          "row": 14114,
+          "length": 396,
+          "mode": "greedy",
+          "seed": 1683460798,
+          "bank_install_ns": {
+            "routed": 2972762,
+            "owned": 3474823
+          }
+        },
+        {
+          "row": 14099,
+          "length": 398,
+          "mode": "sampling",
+          "seed": 2210304827,
+          "bank_install_ns": {
+            "routed": 3005493,
+            "owned": 3432258
+          }
+        }
+      ],
+      "outputs_checked_per_client": [
+        23,
+        23
+      ],
+      "independent_prefill_comparison": [
+        {
+          "row": 14114,
+          "changed_indices": {
+            "words": [],
+            "logits": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22
+            ],
+            "kv": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22
+            ]
+          }
+        },
+        {
+          "row": 14099,
+          "changed_indices": {
+            "words": [],
+            "logits": [],
+            "kv": []
+          }
+        }
+      ],
+      "repetitions_including_first_capture": {
+        "current": {
+          "1.00": 18,
+          "1.15": 52
+        },
+        "bulk": {
+          "1.00": 47,
+          "1.15": null
+        }
+      },
+      "equal_cost_hit_fraction_vs_bulk": {
+        "cold": 0.9711234988666531,
+        "hot": 0.9785296253364374
+      }
+    },
+    {
+      "file": "hold3-service.jsonl",
+      "sha256": "a664fe5f88447c0ff583db65b1cc29364d3268f872d8673ee22ce2682c5b8d21",
+      "batch": 2,
+      "layout": "causal_block",
+      "raw_peak_bytes": 5859442688,
+      "rows": [
+        {
+          "panel": "hold3",
+          "order": 0,
+          "arm": "current",
+          "elapsed_ns": 4826322312,
+          "outputs": 46,
+          "target_blocks": 23,
+          "target_positions": 46,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 158.34561083465815,
+          "tok_s": 9.53106672665172,
+          "p50_gap_ns": 205049530,
+          "p95_gap_ns": 206339131,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 323302265,
+              "p95_gap_ns": 206297545,
+              "max_gap_ns": 323302265,
+              "late_gaps": 23,
+              "gaps": 23,
+              "p50_gap_ns": 205049530
+            },
+            {
+              "row": 16116,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 325080798,
+              "p95_gap_ns": 206339131,
+              "max_gap_ns": 325080798,
+              "late_gaps": 23,
+              "gaps": 23,
+              "p50_gap_ns": 205061183
+            }
+          ],
+          "throughput_over_paired_cdb": 1.0,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 158.34561083465815,
+              "attention_captures": 23,
+              "evictions": 0
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        },
+        {
+          "panel": "hold3",
+          "order": 0,
+          "arm": "bulk",
+          "elapsed_ns": 4197372065,
+          "outputs": 46,
+          "target_blocks": 23,
+          "target_positions": 46,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 93.12492376193404,
+          "tok_s": 10.959238134635081,
+          "p50_gap_ns": 181012857,
+          "p95_gap_ns": 181723559,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 232389385,
+              "p95_gap_ns": 181723559,
+              "max_gap_ns": 232389385,
+              "late_gaps": 23,
+              "gaps": 23,
+              "p50_gap_ns": 181017229
+            },
+            {
+              "row": 16116,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 234100693,
+              "p95_gap_ns": 181680926,
+              "max_gap_ns": 234100693,
+              "late_gaps": 23,
+              "gaps": 23,
+              "p50_gap_ns": 181012857
+            }
+          ],
+          "throughput_over_paired_cdb": 1.1498438159067512,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 93.12492376193404,
+              "attention_captures": 23,
+              "evictions": 0
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        },
+        {
+          "panel": "hold3",
+          "order": 0,
+          "arm": "owned",
+          "elapsed_ns": 20223020973,
+          "outputs": 46,
+          "target_blocks": 23,
+          "target_positions": 46,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 19191.9381339103,
+          "tok_s": 2.2746354296628164,
+          "p50_gap_ns": 879103463,
+          "p95_gap_ns": 882890466,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 866710190,
+              "p95_gap_ns": 882871510,
+              "max_gap_ns": 884588280,
+              "late_gaps": 23,
+              "gaps": 23,
+              "p50_gap_ns": 879154435
+            },
+            {
+              "row": 16116,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 868464872,
+              "p95_gap_ns": 882890466,
+              "max_gap_ns": 884605010,
+              "late_gaps": 23,
+              "gaps": 23,
+              "p50_gap_ns": 879103463
+            }
+          ],
+          "throughput_over_paired_cdb": 0.23865486360537733,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 19191.9381339103,
+              "attention_captures": 92,
+              "evictions": 0
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        },
+        {
+          "panel": "hold3",
+          "order": 1,
+          "arm": "owned",
+          "elapsed_ns": 3721913876,
+          "outputs": 46,
+          "target_blocks": 23,
+          "target_positions": 46,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 12.359232785213432,
+          "p50_gap_ns": 161883820,
+          "p95_gap_ns": 163536784,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 161883820,
+              "p95_gap_ns": 163388606,
+              "max_gap_ns": 163574694,
+              "late_gaps": 23,
+              "gaps": 23,
+              "p50_gap_ns": 161883820
+            },
+            {
+              "row": 16116,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 163676227,
+              "p95_gap_ns": 163536784,
+              "max_gap_ns": 163676227,
+              "late_gaps": 23,
+              "gaps": 23,
+              "p50_gap_ns": 162787341
+            }
+          ],
+          "throughput_over_paired_cdb": 1.2484770671249137,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 19191.9381339103,
+              "attention_captures": 92,
+              "evictions": 0
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        },
+        {
+          "panel": "hold3",
+          "order": 1,
+          "arm": "bulk",
+          "elapsed_ns": 4081549490,
+          "outputs": 46,
+          "target_blocks": 23,
+          "target_positions": 46,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 11.270229630365208,
+          "p50_gap_ns": 176830001,
+          "p95_gap_ns": 178939719,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 176830001,
+              "p95_gap_ns": 178939719,
+              "max_gap_ns": 179129807,
+              "late_gaps": 23,
+              "gaps": 23,
+              "p50_gap_ns": 176830001
+            },
+            {
+              "row": 16116,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 178576893,
+              "p95_gap_ns": 178906750,
+              "max_gap_ns": 179091089,
+              "late_gaps": 23,
+              "gaps": 23,
+              "p50_gap_ns": 178248852
+            }
+          ],
+          "throughput_over_paired_cdb": 1.1384706056816671,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 93.12492376193404,
+              "attention_captures": 23,
+              "evictions": 0
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        },
+        {
+          "panel": "hold3",
+          "order": 1,
+          "arm": "current",
+          "elapsed_ns": 4646724120,
+          "outputs": 46,
+          "target_blocks": 23,
+          "target_positions": 46,
+          "discarded": 0,
+          "proposed_links": 0,
+          "committed_proposals": 0,
+          "draft_ns": 0,
+          "capture_ms": 0.0,
+          "tok_s": 9.899447183018905,
+          "p50_gap_ns": 201401327,
+          "p95_gap_ns": 203514431,
+          "clients_with_all_gaps_on_time": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 201401327,
+              "p95_gap_ns": 203514431,
+              "max_gap_ns": 203553124,
+              "late_gaps": 23,
+              "gaps": 23,
+              "p50_gap_ns": 201401327
+            },
+            {
+              "row": 16116,
+              "itl_limit_ns": 135982893,
+              "first_gap_ns": 203139057,
+              "p95_gap_ns": 203502698,
+              "max_gap_ns": 203523627,
+              "late_gaps": 23,
+              "gaps": 23,
+              "p50_gap_ns": 202760642
+            }
+          ],
+          "throughput_over_paired_cdb": 1.0,
+          "graph_counters": {
+            "2": {
+              "cold_ms": 158.34561083465815,
+              "attention_captures": 23,
+              "evictions": 0
+            }
+          },
+          "observed_widths": [
+            2
+          ]
+        }
+      ],
+      "references": [
+        {
+          "row": 16122,
+          "length": 489,
+          "mode": "greedy",
+          "seed": 4085341795,
+          "bank_install_ns": {
+            "routed": 2976197,
+            "owned": 3930722
+          }
+        },
+        {
+          "row": 16116,
+          "length": 404,
+          "mode": "sampling",
+          "seed": 2899133993,
+          "bank_install_ns": {
+            "routed": 3029652,
+            "owned": 3499465
+          }
+        }
+      ],
+      "outputs_checked_per_client": [
+        23,
+        23
+      ],
+      "independent_prefill_comparison": [
+        {
+          "row": 16122,
+          "changed_indices": {
+            "words": [],
+            "logits": [],
+            "kv": []
+          }
+        },
+        {
+          "row": 16116,
+          "changed_indices": {
+            "words": [],
+            "logits": [],
+            "kv": []
+          }
+        }
+      ],
+      "repetitions_including_first_capture": {
+        "current": {
+          "1.00": 18,
+          "1.15": 52
+        },
+        "bulk": {
+          "1.00": 46,
+          "1.15": null
+        }
+      },
+      "equal_cost_hit_fraction_vs_bulk": {
+        "cold": 0.9711862854895087,
+        "hot": 0.978205364531851
+      }
+    }
+  ]
+}
