@@ -11,6 +11,7 @@ import torch
 from elastic_block_trial import decode, select_panel
 from elastic_copy_verify import poison_tail
 from elastic_native_graph import BulkBucket, CompositeBucket
+from elastic_owned_kv import ContiguousOwnedBucket, EagerOwnedBucket, OwnedBucket, OwnedStore
 from elastic_ouro_bucket import OuroBucket, OuroStore
 from elastic_ouro_serve import prepare
 from elastic_trace_prompts import token_sha
@@ -28,7 +29,8 @@ def counters(programs):
 def main(args):
     import torch_musa
     import transformers
-    factories = dict(current=OuroBucket,bulk=BulkBucket,child=CompositeBucket)
+    factories = dict(current=OuroBucket,bulk=BulkBucket,child=CompositeBucket,owned=OwnedBucket,
+                     owned_eager=EagerOwnedBucket,owned_copy=ContiguousOwnedBucket)
     data = args.manifest.read_bytes()
     manifest = json.loads(data)
     tokens_raw = args.tokens.read_bytes()
@@ -53,7 +55,8 @@ def main(args):
             rows = select_panel(manifest,panel)
             prompts = [ids[str(r["row"])]["ouro"] for r in rows]
             capacity = [len(p)+args.limit for p in prompts]
-            bank = OuroStore(model,capacity,4)
+            routed = OuroStore(model,capacity,4) if any(not b.startswith("owned") for b in args.backends) else None
+            owned = OwnedStore(model,capacity,4) if any(b.startswith("owned") for b in args.backends) else None
             cohort = []
             for slot,(r,prompt) in enumerate(zip(rows,prompts,strict=True)):
                 if token_sha(prompt)!=r["models"]["ouro"]["sha256"]:
@@ -61,11 +64,14 @@ def main(args):
                 info = prepare(model,r,prompt,r["mode"],args.limit,retain_kv_reference=True)
                 info["serial_priority"] = (r["slo"]!="relaxed",len(prompt),r["row"])
                 prefix = info.pop("prefix")
-                torch.musa.synchronize()
-                begin = perf_counter_ns()
-                bank.seed(slot,prefix,len(prompt))
-                torch.musa.synchronize()
-                install = perf_counter_ns()-begin
+                install = {}
+                for name,bank in (("routed",routed),("owned",owned)):
+                    if bank is not None:
+                        torch.musa.synchronize()
+                        begin = perf_counter_ns()
+                        bank.seed(slot,prefix,len(prompt))
+                        torch.musa.synchronize()
+                        install[name] = perf_counter_ns()-begin
                 cohort.append((slot,info))
                 emit(kind="reference",panel=panel,row=r["row"],length=len(prompt),mode=r["mode"],seed=r["seed"],
                      limit=info["limit"],words=info["words"],logits=info["logits"],kv=info["kv"],
@@ -77,9 +83,12 @@ def main(args):
                 for backend in backends:
                     if backend in disabled:
                         continue
+                    use_owned = backend.startswith("owned")
+                    bank = owned if use_owned else routed
                     try:
                         result = decode(model,source,bank,programs[backend],cohort,prompts,"cdb","causal_block",
-                                        stops,None,{},bucket_factory=factories[backend],clear_tail=poison_tail)
+                                        stops,None,{},bucket_factory=factories[backend],
+                                        clear_tail=OwnedStore.clear if use_owned else poison_tail)
                     except RuntimeError as e:
                         if backend!="child" or not str(e).startswith("musaGraph"):
                             raise
@@ -105,6 +114,7 @@ if __name__=="__main__":
     for key in ("model_dir","manifest","tokens","output"):
         p.add_argument(key,type=Path)
     p.add_argument("--panels",nargs="+",choices=("dev","hold2","hold3"),default=["dev"])
-    p.add_argument("--backends",nargs="+",choices=("current","bulk","child"),default=["current","bulk","child"])
+    p.add_argument("--backends",nargs="+",choices=("current","bulk","child","owned","owned_eager","owned_copy"),
+                   default=["current","bulk","child"])
     p.add_argument("--limit",type=int,required=True)
     main(p.parse_args())
