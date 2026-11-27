@@ -11,7 +11,7 @@ from elastic_copy_frontier import block_draft
 from elastic_stage_bound import prices
 
 
-def replay(arm, refs, prompts, setup):
+def replay(arm, refs, prompts, setup, *, controls=None):
     depth, limit = setup["depth"], setup["limit"]
     lanes = [dict(words=r["words"][:1], inputs=[], levels=[], preds=[], head=0) for r in refs]
     paid = [0]*depth
@@ -20,7 +20,7 @@ def replay(arm, refs, prompts, setup):
     # (distinct histories, positions, actually used readouts)
     charges = []
     gathered = calls = 0
-    for tick in arm["ticks"]:
+    for tick_index, tick in enumerate(arm["ticks"]):
         active = [s for s,l in enumerate(lanes) if l["words"][-1] not in refs[s]["eos"] and len(l["words"])<limit]
         issued = []
         for s in active:
@@ -40,7 +40,14 @@ def replay(arm, refs, prompts, setup):
             l["preds"].extend([None]*len(new))
             issued.append(len(new))
         first_deep = sum(l["levels"].count(1) for l in lanes)
-        admit = arm["policy"]!="blocks2" or first_deep>=2*len(active) or not any(issued)
+        cap = setup["max_deep_width"]
+        if controls is None:
+            admit = arm["policy"]!="blocks2" or first_deep>=2*len(active) or not any(issued)
+        else:
+            view = controls[tick_index]
+            if view["backlog"] != [lanes[s]["levels"].count(1) for s in active]:
+                raise ValueError("first deep backlog disagrees with live tokens")
+            admit, cap = view["admit"], view["deep_width"]
         expected = []
         for s in active:
             l = lanes[s]
@@ -48,7 +55,7 @@ def replay(arm, refs, prompts, setup):
                 if v == 1 and not admit:
                     continue
                 ready = [i for i in range(l["head"],len(l["inputs"])) if l["levels"][i]==v]
-                expected.extend([s,v,i] for i in ready[:setup["max_deep_width"]])
+                expected.extend([s,v,i] for i in ready[:cap if v else setup["max_shallow_width"]])
         if (issued,first_deep,admit,expected)!=(tick["starts"],tick["first_deep_backlog"],
                                                 tick["first_deep_admitted"],tick["rows"]):
             raise ValueError("dispatched cells disagree with causally available hypotheses")
@@ -58,11 +65,18 @@ def replay(arm, refs, prompts, setup):
             owners = {}
             for s,v,i in chunk:
                 owners.setdefault((s,v),[]).append(i)
+            by_width = {}
             for (s,_),positions in owners.items():
                 if positions!=list(range(positions[0],positions[-1]+1)):
                     raise ValueError("noncontiguous shared KV read")
-                gathered += len(prompts[s])+positions[-1]+1
-            calls += len(owners) if arm["layout"]=="causal_block" else width
+                span = len(prompts[s])+positions[-1]+1
+                by_width.setdefault(len(positions), []).append(span)
+            if arm["layout"] == "width_groups":
+                gathered += sum(len(spans)*max(spans) for spans in by_width.values())
+                calls += len(by_width)
+            else:
+                gathered += sum(sum(spans) for spans in by_width.values())
+                calls += len(owners) if arm["layout"] in ("causal_block","separate_groups") else width
             split += width
         if split != len(expected):
             raise ValueError("physical dispatch widths lost positions")
