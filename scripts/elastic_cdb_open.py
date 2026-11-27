@@ -1,6 +1,7 @@
 """Serve independently arriving, mixed-depth Ouro requests and verify each actual prefill continuation."""
 
 import argparse
+from contextlib import ExitStack
 from copy import deepcopy
 from dataclasses import dataclass, field
 import hashlib
@@ -27,6 +28,7 @@ class Offer:
     due: int
     itl: int
     prefill_cost: int
+    native_itl: int
 
 
 @dataclass
@@ -60,7 +62,7 @@ def options(model, row, count):
     return cfg
 
 
-def install(model, store, offer, slot):
+def install(model, store, offer, slot, prefill_layers=0, between_layers=None):
     row=offer.row
     depth=row["ouro_depth"]
     model.config.total_ut_steps=model.model.total_ut_steps=depth
@@ -70,8 +72,15 @@ def install(model, store, offer, slot):
     sink=Deliveries(offer.ids)
     torch.manual_seed(row["seed"])
     torch.musa.manual_seed(row["seed"])
-    model.generate(input_ids=ids,generation_config=cfg,past_key_values=cache,streamer=sink,
-                   exit_at_step=depth-1,logits_to_keep=1)
+    with ExitStack() as hooks:
+        if between_layers is not None:
+            for index,layer in enumerate(model.model.layers,1):
+                if index % prefill_layers == 0 or index == store.layers:
+                    def finished(mod, args, output, index=index):
+                        between_layers(index)
+                    hooks.callback(layer.register_forward_hook(finished).remove)
+        model.generate(input_ids=ids,generation_config=cfg,past_key_values=cache,streamer=sink,
+                       exit_at_step=depth-1,logits_to_keep=1)
     if len(sink.words)!=1:
         raise ValueError("native prefill failed to deliver one token")
     rng=torch.musa.get_rng_state().clone() if cfg.do_sample else None
@@ -163,6 +172,9 @@ def replay(model,source,store,programs,rows,tokens,table,args,emit):
     quarter=rows[0]["quarter"]
     def event(kind,**fields):
         emit(kind=kind,quarter=quarter,**fields)
+    def decoding():
+        return [s for s in slots if s is not None and s.words[-1] not in eos
+                and len(s.words)<s.offer.row["output_budget"]]
     while offers<len(rows) or waiting or any(slots):
         for row,when in stream.receive(not waiting and not any(slots) and offers<len(rows)):
             rid=row["row"]
@@ -171,7 +183,8 @@ def replay(model,source,store,programs,rows,tokens,table,args,emit):
             cell=table[row["ouro_depth"],edge,row["slo"]]
             native=table[row["ouro_depth"],edge,"relaxed"]
             arrival=stream.ready[rid]
-            waiting.append(Offer(row,ids,arrival,arrival+cell["ttft_ns"],cell["itl_ns"],native["ttft_ns"]//2))
+            waiting.append(Offer(row,ids,arrival,arrival+cell["ttft_ns"],cell["itl_ns"],
+                                 native["ttft_ns"]//2,native["itl_ns"]//2))
             event("arrival",row=rid,external_ns=arrival-epoch,observed_ingress_ns=when-epoch,
                   ttft_due_ns=waiting[-1].due-epoch,itl_limit_ns=cell["itl_ns"])
             offers+=1
@@ -194,9 +207,48 @@ def replay(model,source,store,programs,rows,tokens,table,args,emit):
                       bytes=sum(k.numel()*k.element_size()+v.numel()*v.element_size() for k,v in old.archived))
             offer=waiting.pop(0)
             event("admitted",row=offer.row["row"],slot=slot,start_ns=perf_counter_ns()-epoch)
-            slots[slot]=install(model,store,offer,slot)
+            step=None
+            if args.prefill_layers and decoding():
+                visits=offer.row["ouro_depth"]
+                segments=(store.layers+args.prefill_layers-1)//args.prefill_layers*visits
+                estimate=offer.prefill_cost//segments
+                last=perf_counter_ns()
+                def step(layer):
+                    nonlocal last,estimate
+                    active=decoding()
+                    if not active:
+                        return
+                    torch.musa.synchronize()
+                    now=perf_counter_ns()
+                    estimate=(3*estimate+(now-last))//4
+                    last=now
+                    def due(clients):
+                        tick=sum(s.offer.native_itl//s.depth for s in clients)
+                        return any(last+estimate+(s.depth-s.visit)*tick>=s.delivery[-1]+s.offer.itl for s in clients)
+                    if not args.smoke and not due(active):
+                        return
+                    # Keep sampling on the in-progress official prefill's original random stream.
+                    saved=torch.musa.get_rng_state().clone()
+                    begin=last
+                    count=0
+                    try:
+                        for _ in range(max(s.depth-s.visit for s in active)):
+                            if not active or (count and (args.smoke or not due(active))):
+                                break
+                            work=decode_tick(model,source,store,programs,active,args.attention_layout)
+                            torch.musa.synchronize()
+                            last=perf_counter_ns()
+                            event("tick",work=work,host_return_ns=last-epoch,during_prefill=offer.row["row"])
+                            count+=1
+                            active=decoding()
+                    finally:
+                        torch.musa.set_rng_state(saved)
+                    last=perf_counter_ns()
+                    event("prefill_yield",row=offer.row["row"],layer=layer,start_ns=begin-epoch,
+                          end_ns=last-epoch,visits=count,estimated_next_segment_ns=estimate)
+            slots[slot]=install(model,store,offer,slot,args.prefill_layers,step)
             previous[slot]=None
-        active=[s for s in slots if s is not None and s.words[-1] not in eos and len(s.words)<s.offer.row["output_budget"]]
+        active=decoding()
         if active:
             tick=decode_tick(model,source,store,programs,active,args.attention_layout)
             event("tick",work=tick,host_return_ns=perf_counter_ns()-epoch)
@@ -268,8 +320,9 @@ def main(args):
         emit(kind="setup",model="ouro",torch=str(torch.__version__),torch_musa=str(torch_musa.__version__),
              device=torch.musa.get_device_name(0),slots=args.slots,scale=args.scale,smoke=args.smoke,quarters=args.quarters,
              attention_layout=args.attention_layout,eos=model.generation_config.eos_token_id,
+             prefill_layers=args.prefill_layers,force_development_interleave=bool(args.smoke and args.prefill_layers),
              manifest_sha256=hashlib.sha256(raw).hexdigest(),bounds_sha256=hashlib.sha256(args.bounds.read_bytes()).hexdigest(),
-             policy="EDF monolithic native prefill, at most one admission per decode tick, all mandatory visits, exact live width")
+             policy="EDF native prefill, at most one admission per outer decode tick, all mandatory visits, exact live width")
         warm=next(r for r in manifest["requests"] if r["split"]=="development")
         emit(kind="warmup",**generate(model,"ouro",warm,tokens[str(warm["row"])]["ouro"][:64],2))
         bank=OuroStore(model,[capacity]*args.slots,8)
@@ -287,5 +340,6 @@ if __name__=="__main__":
     p.add_argument("--scale",type=int,choices=(1,20),default=1)
     p.add_argument("--slots",type=int,choices=(1,2,3),default=3)
     p.add_argument("--attention-layout",choices=("native","batched"),default="native")
+    p.add_argument("--prefill-layers",type=int,choices=(0,4),default=0)
     p.add_argument("--smoke",action="store_true")
     main(p.parse_args())

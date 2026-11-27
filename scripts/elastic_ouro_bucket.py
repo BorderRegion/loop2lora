@@ -6,6 +6,23 @@ from time import perf_counter
 import torch
 
 
+def history_groups(jobs, width):
+    """Rows in each group share a request and visit and write contiguous positions in this tick."""
+    by_owner = {}
+    for i, (slot, visit, pos, _) in enumerate(jobs):
+        by_owner.setdefault((slot, visit), []).append((pos, i))
+    groups = []
+    for owned in by_owner.values():
+        previous = None
+        for pos, i in sorted(owned):
+            if previous is None or pos != previous + 1:
+                groups.append([])
+            groups[-1].append(i)
+            previous = pos
+    groups.extend([i] for i in range(len(jobs), width))
+    return tuple(tuple(group) for group in groups)
+
+
 def capture(fn):
     graph = torch.musa.MUSAGraph()
     begin = perf_counter()
@@ -60,7 +77,7 @@ class OuroBucket:
         self.model, self.source, self.bank = model, source, bank
         self.width, self.max_attention_graphs = width, max_attention_graphs
         self.attention_layout=attention_layout
-        if attention_layout not in ("native","batched"):
+        if attention_layout not in ("native","batched","shared_gather","causal_block"):
             raise ValueError("unknown attention layout")
         tr, cfg = model.model, model.config
         if cfg._attn_implementation != "eager" or any(layer.attention_type!="full_attention" for layer in tr.layers):
@@ -73,7 +90,7 @@ class OuroBucket:
         self.value = torch.empty_like(self.key)
         self.context = torch.zeros_like(self.hidden)
         self.route = torch.zeros(width,device=self.hidden.device,dtype=torch.long)
-        self.ends = torch.zeros_like(self.route) if attention_layout=="batched" else None
+        self.ends = torch.zeros_like(self.route)
         self.layer_offset = self.route.new_zeros(1)
         self.offsets = torch.arange(bank.layers,device=self.hidden.device,dtype=torch.long)*bank.stage_stride
         self.first = []
@@ -114,12 +131,12 @@ class OuroBucket:
             tr.early_exit_gate(h)
         torch.cat(norm,out=self.hidden)
 
-    def attention(self, lengths, actual):
-        if self.attention_layout=="batched":
+    def attention(self, lengths, actual, layout, groups):
+        if layout=="batched":
             span=1<<(max(lengths)-1).bit_length()
-            key=(span,actual)
+            key=(layout,span,actual)
         else:
-            key=(tuple(lengths),actual)
+            key=(layout,tuple(lengths),actual,groups)
         if key in self.attention_graphs:
             self.attention_graphs.move_to_end(key)
             return self.attention_graphs[key][0]
@@ -131,7 +148,7 @@ class OuroBucket:
         bank = self.bank
         n = self.model.config.head_dim
         module = self.model.model.layers[0].self_attn
-        if self.attention_layout=="batched":
+        if layout=="batched":
             columns=torch.arange(span,device=device)
 
             def packed():
@@ -156,10 +173,19 @@ class OuroBucket:
             self.attention_captures+=1
             return graph
         ends = torch.tensor([l-1 for l in lengths],device=device)
-        owners = torch.tensor([i for i,l in enumerate(lengths) for _ in range(l)],device=device)
-        columns = torch.tensor([j for l in lengths for j in range(l)],device=device)
+        spans = [lengths[group[-1]] for group in groups]
+        owners = torch.tensor([g[0] for g,span in zip(groups,spans) for _ in range(span)],device=device)
+        columns = torch.tensor([j for span in spans for j in range(span)],device=device)
         rope = [self.model.model.rotary_emb(self.hidden[i:i+1],ends[i:i+1,None]) for i in range(self.width)]
         masks = [self.hidden.new_zeros(1,1,1,l) for l in lengths]
+        block_masks = {}
+        if layout == "causal_block":
+            for group, span in zip(groups,spans):
+                if len(group)>1:
+                    end = ends[list(group),None]
+                    future = torch.arange(span,device=device)[None,:] > end
+                    mask = self.hidden.new_zeros(len(group),span).masked_fill(future,torch.finfo(self.hidden.dtype).min)
+                    block_masks[group] = mask[None,None]
         def op():
             queries, keys, values = [], [], []
             for i, (cos,sin) in enumerate(rope):
@@ -173,12 +199,22 @@ class OuroBucket:
             bank.keys.index_copy_(0,dest,torch.cat(keys[:actual]))
             bank.values.index_copy_(0,dest,torch.cat(values[:actual]))
             indices = base.index_select(0,owners) + columns
-            histories = [x.index_select(0,indices).split(lengths) for x in (bank.keys,bank.values)]
-            outputs = []
-            for q,k,v,mask in zip(queries,*histories,masks):
-                k,v = (x.transpose(0,1)[None].contiguous() for x in (k,v))
-                y,_ = self.source.eager_attention_forward(module,q,k,v,mask,scaling=module.scaling,dropout=0.0)
-                outputs.append(y.reshape(1,1,-1).contiguous())
+            histories = [x.index_select(0,indices).split(spans) for x in (bank.keys,bank.values)]
+            outputs = [None]*self.width
+            for group,k_history,v_history in zip(groups,*histories):
+                if group in block_masks:
+                    q = torch.cat([queries[i] for i in group],dim=2)
+                    k,v = (x.transpose(0,1)[None].contiguous() for x in (k_history,v_history))
+                    y,_ = self.source.eager_attention_forward(module,q,k,v,block_masks[group],
+                                                              scaling=module.scaling,dropout=0.0)
+                    for j,i in enumerate(group):
+                        outputs[i] = y[:,j:j+1].reshape(1,1,-1)
+                else:
+                    for i in group:
+                        k,v = (x[:lengths[i]].transpose(0,1)[None].contiguous() for x in (k_history,v_history))
+                        y,_ = self.source.eager_attention_forward(module,queries[i],k,v,masks[i],
+                                                                  scaling=module.scaling,dropout=0.0)
+                        outputs[i] = y.reshape(1,1,-1).contiguous()
             torch.cat(outputs,out=self.context)
         graph = self.record(op)
         # The graph uses storages created before capture. Its Python handle does
@@ -187,7 +223,7 @@ class OuroBucket:
         self.attention_captures += 1
         return graph
 
-    def run(self, jobs):
+    def run(self, jobs, *, attention_layout=None):
         # Each tuple is (slot, zero-based visit, position, 1x1xd hidden).
         if not 0 < len(jobs) <= self.width:
             raise ValueError("invalid bucket occupancy")
@@ -197,7 +233,14 @@ class OuroBucket:
             raise ValueError("invalid live KV address")
         filled = [*jobs, *([jobs[0]]*(self.width-len(jobs)))]
         lengths = [p+1 for _,_,p,_ in filled]
-        if self.ends is not None:
+        layout = self.attention_layout if attention_layout is None else attention_layout
+        if layout in ("shared_gather","causal_block"):
+            groups = history_groups(jobs,self.width)
+        elif layout in ("native","batched"):
+            groups = tuple((i,) for i in range(self.width))
+        else:
+            raise ValueError("unknown attention layout")
+        if layout == "batched":
             self.ends.copy_(torch.tensor([n-1 for n in lengths],device=self.hidden.device))
         torch.cat([x for _,_,_,x in filled],out=self.hidden)
         self.route.copy_(torch.tensor([s*self.bank.depth+d for s,d,_,_ in filled],device=self.hidden.device))
@@ -205,7 +248,7 @@ class OuroBucket:
             first.replay()
             self.layer_offset.copy_(self.offsets[j:j+1])
             if j == 0:
-                graph = self.attention(lengths,len(jobs))
+                graph = self.attention(lengths,len(jobs),layout,groups)
             graph.replay()
             second.replay()
         self.tail.replay()

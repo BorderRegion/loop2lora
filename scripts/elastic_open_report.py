@@ -36,6 +36,19 @@ def panel(path,manifest,manifest_sha):
             raise ValueError("request has contradictory terminal records")
         if window and (set(reject)|set(served)!=original.keys() or len(arrive)!=48):
             raise ValueError("completed window omitted arrivals")
+        segments={}
+        for rid,begin in admitted.items():
+            if rid not in served:
+                continue
+            start=begin["start_ns"]
+            end=served[rid]["deliveries_ns"][0]
+            segments[rid]=[]
+            for y in (r for r in rows if r["kind"]=="prefill_yield" and r["row"]==rid):
+                if not start<=y["start_ns"]<=y["end_ns"]<=end or y["visits"]<1:
+                    raise ValueError("invalid prefill preemption interval")
+                segments[rid].append((start,y["start_ns"]))
+                start=y["end_ns"]
+            segments[rid].append((start,end))
         blocked={}
         gaps=[]
         ttfts=[]
@@ -60,15 +73,14 @@ def panel(path,manifest,manifest_sha):
             if ok!=r["slo_pass"] or r["external_ns"]!=arrive[rid]["external_ns"]:
                 raise ValueError("clock disagrees with recorded SLO decision")
             barriers=[]
-            for other,begin in admitted.items():
-                if rid==other or other not in served:
+            for other,spans in segments.items():
+                if rid==other:
                     continue
-                start=begin["start_ns"]
-                end=served[other]["deliveries_ns"][0]
-                if end-start>limit and clocks[0]<=start and end<=clocks[-1]:
-                    if any(start<x<end for x in clocks):
-                        raise ValueError("delivery occurred inside supposedly blocking prefill")
-                    barriers.append(dict(other=other,start_ns=start,end_ns=end,duration_ns=end-start))
+                for start,end in spans:
+                    if end-start>limit and clocks[0]<=start and end<=clocks[-1]:
+                        if any(start<x<end for x in clocks):
+                            raise ValueError("delivery occurred inside supposedly blocking prefill")
+                        barriers.append(dict(other=other,start_ns=start,end_ns=end,duration_ns=end-start))
             if barriers:
                 blocked[rid]=barriers
             ttft=clocks[0]-r["external_ns"]

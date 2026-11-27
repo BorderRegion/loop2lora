@@ -80,7 +80,7 @@ def draw(logits, mode, state):
     return word, torch.musa.get_rng_state().clone() if mode=="sampling" else None
 
 
-def prepare(model, row, ids, mode, budget):
+def prepare(model, row, ids, mode, budget, *, retain_kv_reference=False):
     depth = model.config.total_ut_steps
     layers = len(model.model.layers)
     x = torch.tensor([ids],device="musa")
@@ -109,13 +109,20 @@ def prepare(model, row, ids, mode, budget):
     else:
         words = [first]
     gold_kv = []
+    kv_reference = None
     if len(words)>1:
         suffix = [getattr(s,k)[0,:,len(ids):].transpose(0,1).contiguous()
                   for s in ref.layers for k in ("keys","values")]
         assert all(x.size(0)==len(words)-1 for x in suffix)
-        gold_kv = [tensor_sha(v) for v in torch.stack(suffix,dim=1)]
-    return dict(row=row["row"],length=len(ids),limit=limit,first=first,rng=rng,mode=mode,
+        by_position = torch.stack(suffix,dim=1)
+        gold_kv = [tensor_sha(v) for v in by_position]
+        if retain_kv_reference:
+            kv_reference = by_position.cpu()
+    info = dict(row=row["row"],length=len(ids),limit=limit,first=first,rng=rng,mode=mode,
                 prefix=prefix,words=words,logits=logits,kv=gold_kv,prefill_ttft_ms=ttft)
+    if retain_kv_reference:
+        info["kv_reference"] = kv_reference
+    return info
 
 
 def serve(model, source, store, programs, cohort, proposal_depth, window, audit, emit, observe_margins=False,
