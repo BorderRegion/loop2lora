@@ -1,0 +1,1 @@
+AttributeError: 'OuroConfig' object has no attribute 'pad_token_id'. Did you mean: 'bos_token_id'?

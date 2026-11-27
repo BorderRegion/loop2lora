@@ -1,0 +1,233 @@
+{
+  "previous_sha256": "42fbdcf3202ad24e9caf5db74f98099c0585d6e1852c80f245f5384767ad5ea9",
+  "initial_section_ledger_sha256": "4cf7d8d93ab8110c08620297794f98d21f2333cbc2d4875fcd8c97863572dcc0",
+  "model_assets_sha256": "c62a66c5013c17cf037c5471d7c425d7ee0655d6df62ed60da37e9415404093d",
+  "manifest_sha256": "a3ecfce5a5a6d03c36d3b5a8b71ae6ca33da88b9bf45fefa9fad45dbfb940a31",
+  "jobs": [
+    {
+      "job": "dev-semantics",
+      "elapsed_ns": 7322907374,
+      "returncode": 1,
+      "hard_limit_s": 70,
+      "charge": "semantics",
+      "command": [
+        "/usr/bin/python",
+        "-u",
+        "scripts/elastic_eoq_service.py",
+        "assets/ouro",
+        "evidence/207/trace-prompts.json",
+        "scratch/207-inputs/request-token-ids.json",
+        "evidence/213/dev-semantics.jsonl",
+        "--panel",
+        "dev",
+        "--layouts",
+        "width_groups",
+        "separate_groups",
+        "--limit",
+        "8",
+        "--widths",
+        "3",
+        "8",
+        "--probe"
+      ],
+      "charged_ns": {
+        "semantics": 7322907374
+      },
+      "environment_overrides": {
+        "OMP_NUM_THREADS": "2",
+        "TOKENIZERS_PARALLELISM": "false"
+      },
+      "revision": "a03ced37eb07e793b487601dfb389ac0b646946a",
+      "raw_sha256": "1c8cb58e01a1ed42ec9ae267dac5e857c887f3830a0fcab4677a3941884cec7d",
+      "clock_sha256": "89c3100274b724e028a66292b9dcaaded8bd92992fb1e5f1c6567d324b4df44a"
+    },
+    {
+      "job": "dev-native",
+      "elapsed_ns": 38560423960,
+      "returncode": 0,
+      "hard_limit_s": 65,
+      "charge": "semantics",
+      "command": [
+        "/usr/bin/python",
+        "-u",
+        "scripts/elastic_eoq_service.py",
+        "assets/ouro",
+        "evidence/207/trace-prompts.json",
+        "scratch/207-inputs/request-token-ids.json",
+        "evidence/213/dev-native.jsonl",
+        "--panel",
+        "dev",
+        "--layouts",
+        "width_groups",
+        "separate_groups",
+        "--limit",
+        "8",
+        "--widths",
+        "3",
+        "8",
+        "--probe"
+      ],
+      "charged_ns": {
+        "semantics": 38560423960
+      },
+      "environment_overrides": {
+        "OMP_NUM_THREADS": "4",
+        "OPENBLAS_NUM_THREADS": "1",
+        "TOKENIZERS_PARALLELISM": "false",
+        "PYTHONPATH": "scratch/ouro-hf:../looped-rope-quant/hf4"
+      },
+      "revision": "e4c972a9b2e37ec92f13d247f99c724ac374e1fb",
+      "raw_sha256": "648ae34d41067c6b04541db95bc9aef80c6e05c39fb341c59eb12cbdf25ec70d",
+      "clock_sha256": "8d3492957f14d6b18e151bcff68f9a3bf805dbf0d0d1c5278d676add44badac4"
+    },
+    {
+      "job": "hold2-service",
+      "elapsed_ns": 66693803760,
+      "returncode": 0,
+      "hard_limit_s": 86,
+      "charge": "concurrency",
+      "command": [
+        "/usr/bin/python",
+        "-u",
+        "scripts/elastic_eoq_service.py",
+        "assets/ouro",
+        "evidence/207/trace-prompts.json",
+        "scratch/207-inputs/request-token-ids.json",
+        "evidence/213/hold2-service.jsonl",
+        "--panel",
+        "hold2",
+        "--layouts",
+        "width_groups",
+        "--widths",
+        "3",
+        "8",
+        "--limit",
+        "16",
+        "--calibrate",
+        "--costs",
+        "evidence/213/calibration.json"
+      ],
+      "charged_ns": {
+        "concurrency": 63690608358,
+        "curves": 3003195402
+      },
+      "environment_overrides": {
+        "OMP_NUM_THREADS": "4",
+        "OPENBLAS_NUM_THREADS": "1",
+        "TOKENIZERS_PARALLELISM": "false",
+        "PYTHONPATH": "scratch/ouro-hf:../looped-rope-quant/hf4"
+      },
+      "revision": "7c61c281ff823874be2c3ba81c78dda99d1e3063",
+      "raw_sha256": "43937eb474048b3f54eb3fbb34fa0cec3e224343dc3805c4f3e9f64cb7cd9ab0",
+      "clock_sha256": "948b6243c93581a842c6d3a47f8ce7d77d5dedb8cc9fbe5ffde5a01c270e63d4"
+    },
+    {
+      "job": "hold3-service",
+      "elapsed_ns": 60686767579,
+      "returncode": 0,
+      "hard_limit_s": 80,
+      "charge": "concurrency",
+      "command": [
+        "/usr/bin/python",
+        "-u",
+        "scripts/elastic_eoq_service.py",
+        "assets/ouro",
+        "evidence/207/trace-prompts.json",
+        "scratch/207-inputs/request-token-ids.json",
+        "evidence/213/hold3-service.jsonl",
+        "--panel",
+        "hold3",
+        "--layouts",
+        "width_groups",
+        "--widths",
+        "3",
+        "8",
+        "--limit",
+        "16",
+        "--costs",
+        "evidence/213/calibration.json"
+      ],
+      "charged_ns": {
+        "concurrency": 60686767579
+      },
+      "environment_overrides": {
+        "OMP_NUM_THREADS": "4",
+        "OPENBLAS_NUM_THREADS": "1",
+        "TOKENIZERS_PARALLELISM": "false",
+        "PYTHONPATH": "scratch/ouro-hf:../looped-rope-quant/hf4"
+      },
+      "revision": "827c600785cce8dbd39e9c5598f339c74647e7c2",
+      "raw_sha256": "0b79907eaf59f5a35b20196a2d00e609d6883da966e991c6d4d29866f1ed6599",
+      "clock_sha256": "1f4dfe5d09bbf9a3e9494fbb218cfdad435aa555f76acddc4f60d66fbfddafd6"
+    },
+    {
+      "job": "hold3-priced-tail",
+      "elapsed_ns": 37808897983,
+      "returncode": 0,
+      "hard_limit_s": 40,
+      "charge": "concurrency",
+      "command": [
+        "/usr/bin/python",
+        "-u",
+        "scripts/elastic_eoq_service.py",
+        "assets/ouro",
+        "evidence/207/trace-prompts.json",
+        "scratch/207-inputs/request-token-ids.json",
+        "evidence/213/hold3-priced-tail.jsonl",
+        "--panel",
+        "hold3",
+        "--layouts",
+        "width_groups",
+        "--widths",
+        "3",
+        "--limit",
+        "16",
+        "--calibrate",
+        "--extend-costs",
+        "evidence/213/calibration.json",
+        "--without-pipeline",
+        "--costs",
+        "evidence/213/calibration-extended.json"
+      ],
+      "charged_ns": {
+        "concurrency": 37167648109,
+        "curves": 641249874
+      },
+      "environment_overrides": {
+        "OMP_NUM_THREADS": "4",
+        "OPENBLAS_NUM_THREADS": "1",
+        "TOKENIZERS_PARALLELISM": "false",
+        "PYTHONPATH": "scratch/ouro-hf:../looped-rope-quant/hf4"
+      },
+      "revision": "535f4fb1e607a7e70d5b0cd1025329cc2771b1f5",
+      "raw_sha256": "7411930c9e3c15fe9edd411c7e25f123ffd0a587a9d34998b16b54151ea3d756",
+      "clock_sha256": "c33c9bd8528130543257a57f638697d56bb6ebe7c18a148ade17752ea23fad62"
+    }
+  ],
+  "failed_error_sha256": "75f7ba75c47ab09cf7f52882193e3b5d15c39204c3409ebea0f085111df0c480",
+  "last_deployed_sources_sha256": {
+    "elastic_eoq": "a4a0a5295ada9f95c05431ac90147f90356411923be5250e5df60ec2b5eb6d52",
+    "elastic_eoq_cost": "04452437f8ac04671ddbe01c05a2697c88e450aa6ad88a597738a560172b9415",
+    "elastic_eoq_read": "18a87690abbca3b1d6952f9270562f0045abe1ec2806a1cd9aedd23683ad28a4",
+    "elastic_eoq_service": "5699ad111d2323ff4550602fcc0a0e578e22335a1e6997e71ec570b0e6e170a9",
+    "elastic_pack_service": "05883c02da58768abf814e89e42831e26f2bebab27338ec10404040972e9f327",
+    "elastic_ouro_bucket": "bf93fdd53c7c0417244bfd60417b51ed6b8cc33ed83670448b751afcefb99d61",
+    "elastic_native_graph": "50f247b7837c8833df65fb063725fb8b409743fb1fd4f3018f25078a6b2cce3c"
+  },
+  "this_stage_charged_ns": {
+    "semantics": 45883331334,
+    "curves": 3644445276,
+    "concurrency": 161545024046
+  },
+  "this_stage_ns": 211072800656,
+  "remaining_sections_ns": {
+    "semantics": 718443668666,
+    "curves": 256554724,
+    "concurrency": 14940756210,
+    "trace": 62709000000
+  },
+  "remaining_concurrency_ns": 14940756210,
+  "combined_ns": 6403650020400,
+  "total_cap_seconds": 7200,
+  "scope": "Dedicated read-only calibration measured within the two paid processes is charged once to curves; all other time in those processes is charged to concurrency."
+}

@@ -1,0 +1,27 @@
+{
+  "job": "hold3-service",
+  "elapsed_ns": 60686767579,
+  "returncode": 0,
+  "hard_limit_s": 80,
+  "charge": "concurrency",
+  "command": [
+    "/usr/bin/python",
+    "-u",
+    "scripts/elastic_eoq_service.py",
+    "assets/ouro",
+    "evidence/207/trace-prompts.json",
+    "scratch/207-inputs/request-token-ids.json",
+    "evidence/213/hold3-service.jsonl",
+    "--panel",
+    "hold3",
+    "--layouts",
+    "width_groups",
+    "--widths",
+    "3",
+    "8",
+    "--limit",
+    "16",
+    "--costs",
+    "evidence/213/calibration.json"
+  ]
+}

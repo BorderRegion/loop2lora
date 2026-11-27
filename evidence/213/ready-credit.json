@@ -1,0 +1,6184 @@
+{
+  "manifest_sha256": "a3ecfce5a5a6d03c36d3b5a8b71ae6ca33da88b9bf45fefa9fad45dbfb940a31",
+  "deadline_sha256": "71bb5e57a9d8234810b661221cc38a391f5931c70fe86a14aeaf39301947974d",
+  "sources": {
+    "evidence/210/hold-b2.jsonl": "3b0c9100bbd303fcef613ba09d667f32034e328691e2e06749808fbf6797ff0a",
+    "evidence/211/two-clients.jsonl": "bef69eb04dd7c4dc4cf764b978264455b6e94040a6731aee3fd5446b81b7ad1c",
+    "evidence/212/hold2-service.jsonl": "c57956ed238c70bae01c7458ddd5f4a790afec0bbfbe06e27f2cf97db1865e20",
+    "evidence/212/hold3-service.jsonl": "a664fe5f88447c0ff583db65b1cc29364d3268f872d8673ee22ce2682c5b8d21",
+    "evidence/213/hold2-service.jsonl": "43937eb474048b3f54eb3fbb34fa0cec3e224343dc3805c4f3e9f64cb7cd9ab0",
+    "evidence/213/hold3-service.jsonl": "0b79907eaf59f5a35b20196a2d00e609d6883da966e991c6d4d29866f1ed6599",
+    "evidence/213/hold3-priced-tail.jsonl": "7411930c9e3c15fe9edd411c7e25f123ffd0a587a9d34998b16b54151ea3d756"
+  },
+  "best": [
+    {
+      "panel": "hold2",
+      "horizon": 15,
+      "include_oracles": false,
+      "candidates": 24,
+      "best_real_count": 1,
+      "best_buffered_count": 1,
+      "witness": {
+        "file": "evidence/212/hold2-service.jsonl",
+        "panel": "hold2",
+        "horizon": 15,
+        "order": 1,
+        "policy": "owned",
+        "oracle": false,
+        "clients": [
+          {
+            "row": 14114,
+            "ttft_ns": 448170306,
+            "itl_ns": 217572628,
+            "minimum_credit_ns": 0,
+            "binding_suffix_index": 0,
+            "actual_late_indices": []
+          },
+          {
+            "row": 14099,
+            "ttft_ns": 280106442,
+            "itl_ns": 135982893,
+            "minimum_credit_ns": 362073027,
+            "binding_suffix_index": 15,
+            "actual_late_indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          }
+        ],
+        "actual_passing": 1,
+        "optimistic_passing": 1,
+        "largest_deficit_ns": 81966585
+      },
+      "closest_to_both": {
+        "file": "evidence/212/hold2-service.jsonl",
+        "panel": "hold2",
+        "horizon": 15,
+        "order": 1,
+        "policy": "owned",
+        "oracle": false,
+        "clients": [
+          {
+            "row": 14114,
+            "ttft_ns": 448170306,
+            "itl_ns": 217572628,
+            "minimum_credit_ns": 0,
+            "binding_suffix_index": 0,
+            "actual_late_indices": []
+          },
+          {
+            "row": 14099,
+            "ttft_ns": 280106442,
+            "itl_ns": 135982893,
+            "minimum_credit_ns": 362073027,
+            "binding_suffix_index": 15,
+            "actual_late_indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          }
+        ],
+        "actual_passing": 1,
+        "optimistic_passing": 1,
+        "largest_deficit_ns": 81966585
+      }
+    },
+    {
+      "panel": "hold2",
+      "horizon": 15,
+      "include_oracles": true,
+      "candidates": 30,
+      "best_real_count": 1,
+      "best_buffered_count": 1,
+      "witness": {
+        "file": "evidence/211/two-clients.jsonl",
+        "panel": "hold2",
+        "horizon": 15,
+        "order": 1,
+        "policy": "oracle24",
+        "oracle": true,
+        "clients": [
+          {
+            "row": 14114,
+            "ttft_ns": 448170306,
+            "itl_ns": 217572628,
+            "minimum_credit_ns": 428746873,
+            "binding_suffix_index": 9,
+            "actual_late_indices": [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11
+            ]
+          },
+          {
+            "row": 14099,
+            "ttft_ns": 280106442,
+            "itl_ns": 135982893,
+            "minimum_credit_ns": 338824041,
+            "binding_suffix_index": 1,
+            "actual_late_indices": [
+              1,
+              5,
+              9,
+              13
+            ]
+          }
+        ],
+        "actual_passing": 0,
+        "optimistic_passing": 1,
+        "largest_deficit_ns": 58717599
+      },
+      "closest_to_both": {
+        "file": "evidence/211/two-clients.jsonl",
+        "panel": "hold2",
+        "horizon": 15,
+        "order": 1,
+        "policy": "oracle24",
+        "oracle": true,
+        "clients": [
+          {
+            "row": 14114,
+            "ttft_ns": 448170306,
+            "itl_ns": 217572628,
+            "minimum_credit_ns": 428746873,
+            "binding_suffix_index": 9,
+            "actual_late_indices": [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11
+            ]
+          },
+          {
+            "row": 14099,
+            "ttft_ns": 280106442,
+            "itl_ns": 135982893,
+            "minimum_credit_ns": 338824041,
+            "binding_suffix_index": 1,
+            "actual_late_indices": [
+              1,
+              5,
+              9,
+              13
+            ]
+          }
+        ],
+        "actual_passing": 0,
+        "optimistic_passing": 1,
+        "largest_deficit_ns": 58717599
+      }
+    },
+    {
+      "panel": "hold2",
+      "horizon": 23,
+      "include_oracles": false,
+      "candidates": 14,
+      "best_real_count": 1,
+      "best_buffered_count": 1,
+      "witness": {
+        "file": "evidence/212/hold2-service.jsonl",
+        "panel": "hold2",
+        "horizon": 23,
+        "order": 1,
+        "policy": "owned",
+        "oracle": false,
+        "clients": [
+          {
+            "row": 14114,
+            "ttft_ns": 448170306,
+            "itl_ns": 217572628,
+            "minimum_credit_ns": 0,
+            "binding_suffix_index": 0,
+            "actual_late_indices": []
+          },
+          {
+            "row": 14099,
+            "ttft_ns": 280106442,
+            "itl_ns": 135982893,
+            "minimum_credit_ns": 555570623,
+            "binding_suffix_index": 23,
+            "actual_late_indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ]
+          }
+        ],
+        "actual_passing": 1,
+        "optimistic_passing": 1,
+        "largest_deficit_ns": 275464181
+      },
+      "closest_to_both": {
+        "file": "evidence/212/hold2-service.jsonl",
+        "panel": "hold2",
+        "horizon": 23,
+        "order": 1,
+        "policy": "owned",
+        "oracle": false,
+        "clients": [
+          {
+            "row": 14114,
+            "ttft_ns": 448170306,
+            "itl_ns": 217572628,
+            "minimum_credit_ns": 0,
+            "binding_suffix_index": 0,
+            "actual_late_indices": []
+          },
+          {
+            "row": 14099,
+            "ttft_ns": 280106442,
+            "itl_ns": 135982893,
+            "minimum_credit_ns": 555570623,
+            "binding_suffix_index": 23,
+            "actual_late_indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ]
+          }
+        ],
+        "actual_passing": 1,
+        "optimistic_passing": 1,
+        "largest_deficit_ns": 275464181
+      }
+    },
+    {
+      "panel": "hold2",
+      "horizon": 23,
+      "include_oracles": true,
+      "candidates": 20,
+      "best_real_count": 1,
+      "best_buffered_count": 1,
+      "witness": {
+        "file": "evidence/211/two-clients.jsonl",
+        "panel": "hold2",
+        "horizon": 23,
+        "order": 1,
+        "policy": "oracle24",
+        "oracle": true,
+        "clients": [
+          {
+            "row": 14114,
+            "ttft_ns": 448170306,
+            "itl_ns": 217572628,
+            "minimum_credit_ns": 428746873,
+            "binding_suffix_index": 9,
+            "actual_late_indices": [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11
+            ]
+          },
+          {
+            "row": 14099,
+            "ttft_ns": 280106442,
+            "itl_ns": 135982893,
+            "minimum_credit_ns": 338824041,
+            "binding_suffix_index": 1,
+            "actual_late_indices": [
+              1,
+              5,
+              9,
+              13,
+              17,
+              21
+            ]
+          }
+        ],
+        "actual_passing": 0,
+        "optimistic_passing": 1,
+        "largest_deficit_ns": 58717599
+      },
+      "closest_to_both": {
+        "file": "evidence/211/two-clients.jsonl",
+        "panel": "hold2",
+        "horizon": 23,
+        "order": 1,
+        "policy": "oracle24",
+        "oracle": true,
+        "clients": [
+          {
+            "row": 14114,
+            "ttft_ns": 448170306,
+            "itl_ns": 217572628,
+            "minimum_credit_ns": 428746873,
+            "binding_suffix_index": 9,
+            "actual_late_indices": [
+              1,
+              3,
+              5,
+              7,
+              9,
+              11
+            ]
+          },
+          {
+            "row": 14099,
+            "ttft_ns": 280106442,
+            "itl_ns": 135982893,
+            "minimum_credit_ns": 338824041,
+            "binding_suffix_index": 1,
+            "actual_late_indices": [
+              1,
+              5,
+              9,
+              13,
+              17,
+              21
+            ]
+          }
+        ],
+        "actual_passing": 0,
+        "optimistic_passing": 1,
+        "largest_deficit_ns": 58717599
+      }
+    },
+    {
+      "panel": "hold3",
+      "horizon": 15,
+      "include_oracles": false,
+      "candidates": 28,
+      "best_real_count": 1,
+      "best_buffered_count": 1,
+      "witness": {
+        "file": "evidence/211/two-clients.jsonl",
+        "panel": "hold3",
+        "horizon": 15,
+        "order": 1,
+        "policy": "serial",
+        "oracle": false,
+        "clients": [
+          {
+            "row": 16122,
+            "ttft_ns": 280106442,
+            "itl_ns": 135982893,
+            "minimum_credit_ns": 2805739922,
+            "binding_suffix_index": 1,
+            "actual_late_indices": [
+              1
+            ]
+          },
+          {
+            "row": 16116,
+            "ttft_ns": 280106442,
+            "itl_ns": 135982893,
+            "minimum_credit_ns": 0,
+            "binding_suffix_index": 0,
+            "actual_late_indices": []
+          }
+        ],
+        "actual_passing": 1,
+        "optimistic_passing": 1,
+        "largest_deficit_ns": 2525633480
+      },
+      "closest_to_both": {
+        "file": "evidence/212/hold3-service.jsonl",
+        "panel": "hold3",
+        "horizon": 15,
+        "order": 1,
+        "policy": "owned",
+        "oracle": false,
+        "clients": [
+          {
+            "row": 16122,
+            "ttft_ns": 280106442,
+            "itl_ns": 135982893,
+            "minimum_credit_ns": 386666758,
+            "binding_suffix_index": 15,
+            "actual_late_indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "row": 16116,
+            "ttft_ns": 280106442,
+            "itl_ns": 135982893,
+            "minimum_credit_ns": 388380000,
+            "binding_suffix_index": 15,
+            "actual_late_indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          }
+        ],
+        "actual_passing": 0,
+        "optimistic_passing": 0,
+        "largest_deficit_ns": 108273558
+      }
+    },
+    {
+      "panel": "hold3",
+      "horizon": 15,
+      "include_oracles": true,
+      "candidates": 34,
+      "best_real_count": 1,
+      "best_buffered_count": 1,
+      "witness": {
+        "file": "evidence/211/two-clients.jsonl",
+        "panel": "hold3",
+        "horizon": 15,
+        "order": 1,
+        "policy": "serial",
+        "oracle": false,
+        "clients": [
+          {
+            "row": 16122,
+            "ttft_ns": 280106442,
+            "itl_ns": 135982893,
+            "minimum_credit_ns": 2805739922,
+            "binding_suffix_index": 1,
+            "actual_late_indices": [
+              1
+            ]
+          },
+          {
+            "row": 16116,
+            "ttft_ns": 280106442,
+            "itl_ns": 135982893,
+            "minimum_credit_ns": 0,
+            "binding_suffix_index": 0,
+            "actual_late_indices": []
+          }
+        ],
+        "actual_passing": 1,
+        "optimistic_passing": 1,
+        "largest_deficit_ns": 2525633480
+      },
+      "closest_to_both": {
+        "file": "evidence/212/hold3-service.jsonl",
+        "panel": "hold3",
+        "horizon": 15,
+        "order": 1,
+        "policy": "owned",
+        "oracle": false,
+        "clients": [
+          {
+            "row": 16122,
+            "ttft_ns": 280106442,
+            "itl_ns": 135982893,
+            "minimum_credit_ns": 386666758,
+            "binding_suffix_index": 15,
+            "actual_late_indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          },
+          {
+            "row": 16116,
+            "ttft_ns": 280106442,
+            "itl_ns": 135982893,
+            "minimum_credit_ns": 388380000,
+            "binding_suffix_index": 15,
+            "actual_late_indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15
+            ]
+          }
+        ],
+        "actual_passing": 0,
+        "optimistic_passing": 0,
+        "largest_deficit_ns": 108273558
+      }
+    },
+    {
+      "panel": "hold3",
+      "horizon": 23,
+      "include_oracles": false,
+      "candidates": 14,
+      "best_real_count": 1,
+      "best_buffered_count": 1,
+      "witness": {
+        "file": "evidence/211/two-clients.jsonl",
+        "panel": "hold3",
+        "horizon": 23,
+        "order": 1,
+        "policy": "serial",
+        "oracle": false,
+        "clients": [
+          {
+            "row": 16122,
+            "ttft_ns": 280106442,
+            "itl_ns": 135982893,
+            "minimum_credit_ns": 2805739922,
+            "binding_suffix_index": 1,
+            "actual_late_indices": [
+              1
+            ]
+          },
+          {
+            "row": 16116,
+            "ttft_ns": 280106442,
+            "itl_ns": 135982893,
+            "minimum_credit_ns": 0,
+            "binding_suffix_index": 0,
+            "actual_late_indices": []
+          }
+        ],
+        "actual_passing": 1,
+        "optimistic_passing": 1,
+        "largest_deficit_ns": 2525633480
+      },
+      "closest_to_both": {
+        "file": "evidence/212/hold3-service.jsonl",
+        "panel": "hold3",
+        "horizon": 23,
+        "order": 1,
+        "policy": "owned",
+        "oracle": false,
+        "clients": [
+          {
+            "row": 16122,
+            "ttft_ns": 280106442,
+            "itl_ns": 135982893,
+            "minimum_credit_ns": 592551298,
+            "binding_suffix_index": 23,
+            "actual_late_indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ]
+          },
+          {
+            "row": 16116,
+            "ttft_ns": 280106442,
+            "itl_ns": 135982893,
+            "minimum_credit_ns": 594249202,
+            "binding_suffix_index": 23,
+            "actual_late_indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ]
+          }
+        ],
+        "actual_passing": 0,
+        "optimistic_passing": 0,
+        "largest_deficit_ns": 314142760
+      }
+    },
+    {
+      "panel": "hold3",
+      "horizon": 23,
+      "include_oracles": true,
+      "candidates": 20,
+      "best_real_count": 1,
+      "best_buffered_count": 1,
+      "witness": {
+        "file": "evidence/211/two-clients.jsonl",
+        "panel": "hold3",
+        "horizon": 23,
+        "order": 1,
+        "policy": "serial",
+        "oracle": false,
+        "clients": [
+          {
+            "row": 16122,
+            "ttft_ns": 280106442,
+            "itl_ns": 135982893,
+            "minimum_credit_ns": 2805739922,
+            "binding_suffix_index": 1,
+            "actual_late_indices": [
+              1
+            ]
+          },
+          {
+            "row": 16116,
+            "ttft_ns": 280106442,
+            "itl_ns": 135982893,
+            "minimum_credit_ns": 0,
+            "binding_suffix_index": 0,
+            "actual_late_indices": []
+          }
+        ],
+        "actual_passing": 1,
+        "optimistic_passing": 1,
+        "largest_deficit_ns": 2525633480
+      },
+      "closest_to_both": {
+        "file": "evidence/212/hold3-service.jsonl",
+        "panel": "hold3",
+        "horizon": 23,
+        "order": 1,
+        "policy": "owned",
+        "oracle": false,
+        "clients": [
+          {
+            "row": 16122,
+            "ttft_ns": 280106442,
+            "itl_ns": 135982893,
+            "minimum_credit_ns": 592551298,
+            "binding_suffix_index": 23,
+            "actual_late_indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ]
+          },
+          {
+            "row": 16116,
+            "ttft_ns": 280106442,
+            "itl_ns": 135982893,
+            "minimum_credit_ns": 594249202,
+            "binding_suffix_index": 23,
+            "actual_late_indices": [
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              8,
+              9,
+              10,
+              11,
+              12,
+              13,
+              14,
+              15,
+              16,
+              17,
+              18,
+              19,
+              20,
+              21,
+              22,
+              23
+            ]
+          }
+        ],
+        "actual_passing": 0,
+        "optimistic_passing": 0,
+        "largest_deficit_ns": 314142760
+      }
+    }
+  ],
+  "runs": [
+    {
+      "file": "evidence/210/hold-b2.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 0,
+      "policy": "cdb",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 105997808,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1119482982,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 839376540
+    },
+    {
+      "file": "evidence/210/hold-b2.jsonl",
+      "panel": "hold2",
+      "horizon": 23,
+      "order": 0,
+      "policy": "cdb",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 105997808,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1652556993,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 1372450551
+    },
+    {
+      "file": "evidence/210/hold-b2.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 0,
+      "policy": "copy4",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 4248508907,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 4186531736,
+          "binding_suffix_index": 13,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 3906425294
+    },
+    {
+      "file": "evidence/210/hold-b2.jsonl",
+      "panel": "hold2",
+      "horizon": 23,
+      "order": 0,
+      "policy": "copy4",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 4769038382,
+          "binding_suffix_index": 18,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 4797920902,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            17,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 4517814460
+    },
+    {
+      "file": "evidence/210/hold-b2.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 0,
+      "policy": "oracle4",
+      "oracle": true,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 392159663,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 697760144,
+          "binding_suffix_index": 13,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 417653702
+    },
+    {
+      "file": "evidence/210/hold-b2.jsonl",
+      "panel": "hold2",
+      "horizon": 23,
+      "order": 0,
+      "policy": "oracle4",
+      "oracle": true,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 392159663,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13,
+            17,
+            21
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 868682190,
+          "binding_suffix_index": 21,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13,
+            17,
+            21
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 588575748
+    },
+    {
+      "file": "evidence/210/hold-b2.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 1,
+      "policy": "oracle4",
+      "oracle": true,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 386114980,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 672465440,
+          "binding_suffix_index": 13,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 392358998
+    },
+    {
+      "file": "evidence/210/hold-b2.jsonl",
+      "panel": "hold2",
+      "horizon": 23,
+      "order": 1,
+      "policy": "oracle4",
+      "oracle": true,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 386114980,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13,
+            17,
+            21
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 739552300,
+          "binding_suffix_index": 17,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13,
+            17,
+            21
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 459445858
+    },
+    {
+      "file": "evidence/210/hold-b2.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 1,
+      "policy": "copy4",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 3558889421,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 3692539960,
+          "binding_suffix_index": 13,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 3412433518
+    },
+    {
+      "file": "evidence/210/hold-b2.jsonl",
+      "panel": "hold2",
+      "horizon": 23,
+      "order": 1,
+      "policy": "copy4",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 3953782091,
+          "binding_suffix_index": 18,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 4103284252,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            17,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 3823177810
+    },
+    {
+      "file": "evidence/210/hold-b2.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 1,
+      "policy": "cdb",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 0,
+          "binding_suffix_index": 0,
+          "actual_late_indices": []
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 952342305,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 1,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 672235863
+    },
+    {
+      "file": "evidence/210/hold-b2.jsonl",
+      "panel": "hold2",
+      "horizon": 23,
+      "order": 1,
+      "policy": "cdb",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 0,
+          "binding_suffix_index": 0,
+          "actual_late_indices": []
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1461730313,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "actual_passing": 1,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 1181623871
+    },
+    {
+      "file": "evidence/210/hold-b2.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 0,
+      "policy": "cdb",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1099041650,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1100816275,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 820709833
+    },
+    {
+      "file": "evidence/210/hold-b2.jsonl",
+      "panel": "hold3",
+      "horizon": 23,
+      "order": 0,
+      "policy": "cdb",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1650390014,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1652133197,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 1372026755
+    },
+    {
+      "file": "evidence/210/hold-b2.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 0,
+      "policy": "copy4",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 2685328679,
+          "binding_suffix_index": 10,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            14
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 3658406019,
+          "binding_suffix_index": 14,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 3378299577
+    },
+    {
+      "file": "evidence/210/hold-b2.jsonl",
+      "panel": "hold3",
+      "horizon": 23,
+      "order": 0,
+      "policy": "copy4",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 2685328679,
+          "binding_suffix_index": 10,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            14,
+            18,
+            22
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 3658406019,
+          "binding_suffix_index": 14,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            18,
+            19
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 3378299577
+    },
+    {
+      "file": "evidence/210/hold-b2.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 0,
+      "policy": "oracle4",
+      "oracle": true,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 695997797,
+          "binding_suffix_index": 13,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 699239987,
+          "binding_suffix_index": 13,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 419133545
+    },
+    {
+      "file": "evidence/210/hold-b2.jsonl",
+      "panel": "hold3",
+      "horizon": 23,
+      "order": 0,
+      "policy": "oracle4",
+      "oracle": true,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 863847009,
+          "binding_suffix_index": 21,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13,
+            17,
+            21
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 866614113,
+          "binding_suffix_index": 21,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13,
+            17,
+            21
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 586507671
+    },
+    {
+      "file": "evidence/210/hold-b2.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 1,
+      "policy": "oracle4",
+      "oracle": true,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 676925845,
+          "binding_suffix_index": 13,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 680147644,
+          "binding_suffix_index": 13,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 400041202
+    },
+    {
+      "file": "evidence/210/hold-b2.jsonl",
+      "panel": "hold3",
+      "horizon": 23,
+      "order": 1,
+      "policy": "oracle4",
+      "oracle": true,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 746169255,
+          "binding_suffix_index": 17,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13,
+            17,
+            21
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 749446682,
+          "binding_suffix_index": 17,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13,
+            17,
+            21
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 469340240
+    },
+    {
+      "file": "evidence/210/hold-b2.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 1,
+      "policy": "copy4",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 2219828252,
+          "binding_suffix_index": 10,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            14
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 3088773046,
+          "binding_suffix_index": 14,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 2808666604
+    },
+    {
+      "file": "evidence/210/hold-b2.jsonl",
+      "panel": "hold3",
+      "horizon": 23,
+      "order": 1,
+      "policy": "copy4",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 2219828252,
+          "binding_suffix_index": 10,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            14,
+            18,
+            22
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 3088773046,
+          "binding_suffix_index": 14,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            19
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 2808666604
+    },
+    {
+      "file": "evidence/210/hold-b2.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 1,
+      "policy": "cdb",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 979970491,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 981702324,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 701595882
+    },
+    {
+      "file": "evidence/210/hold-b2.jsonl",
+      "panel": "hold3",
+      "horizon": 23,
+      "order": 1,
+      "policy": "cdb",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1507314463,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1509040054,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 1228933612
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 0,
+      "policy": "cdb",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 113006616,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1123992540,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 843886098
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold2",
+      "horizon": 23,
+      "order": 0,
+      "policy": "cdb",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 113006616,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1658047018,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 1377940576
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 0,
+      "policy": "serial",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 0,
+          "binding_suffix_index": 0,
+          "actual_late_indices": []
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 2803860401,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1
+          ]
+        }
+      ],
+      "actual_passing": 1,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 2523753959
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold2",
+      "horizon": 23,
+      "order": 0,
+      "policy": "serial",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 0,
+          "binding_suffix_index": 0,
+          "actual_late_indices": []
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 2803860401,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1
+          ]
+        }
+      ],
+      "actual_passing": 1,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 2523753959
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 0,
+      "policy": "oracle24",
+      "oracle": true,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 823580363,
+          "binding_suffix_index": 11,
+          "actual_late_indices": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 595206936,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 375410057
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold2",
+      "horizon": 23,
+      "order": 0,
+      "policy": "oracle24",
+      "oracle": true,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 823580363,
+          "binding_suffix_index": 11,
+          "actual_late_indices": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 595206936,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13,
+            17,
+            21
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 375410057
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 0,
+      "policy": "oracle42",
+      "oracle": true,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 254974099,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1312801163,
+          "binding_suffix_index": 11,
+          "actual_late_indices": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 1032694721
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold2",
+      "horizon": 23,
+      "order": 0,
+      "policy": "oracle42",
+      "oracle": true,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 254974099,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13,
+            17,
+            21
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1312801163,
+          "binding_suffix_index": 11,
+          "actual_late_indices": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 1032694721
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 1,
+      "policy": "oracle42",
+      "oracle": true,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 249791509,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1279842220,
+          "binding_suffix_index": 11,
+          "actual_late_indices": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 999735778
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold2",
+      "horizon": 23,
+      "order": 1,
+      "policy": "oracle42",
+      "oracle": true,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 249791509,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13,
+            17,
+            21
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1279842220,
+          "binding_suffix_index": 11,
+          "actual_late_indices": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 999735778
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 1,
+      "policy": "oracle24",
+      "oracle": true,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 428746873,
+          "binding_suffix_index": 9,
+          "actual_late_indices": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 338824041,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 58717599
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold2",
+      "horizon": 23,
+      "order": 1,
+      "policy": "oracle24",
+      "oracle": true,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 428746873,
+          "binding_suffix_index": 9,
+          "actual_late_indices": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 338824041,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13,
+            17,
+            21
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 58717599
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 1,
+      "policy": "serial",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 0,
+          "binding_suffix_index": 0,
+          "actual_late_indices": []
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 2708727422,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1
+          ]
+        }
+      ],
+      "actual_passing": 1,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 2428620980
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold2",
+      "horizon": 23,
+      "order": 1,
+      "policy": "serial",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 0,
+          "binding_suffix_index": 0,
+          "actual_late_indices": []
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 2708727422,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1
+          ]
+        }
+      ],
+      "actual_passing": 1,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 2428620980
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 1,
+      "policy": "cdb",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 0,
+          "binding_suffix_index": 0,
+          "actual_late_indices": []
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 951252072,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 1,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 671145630
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold2",
+      "horizon": 23,
+      "order": 1,
+      "policy": "cdb",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 0,
+          "binding_suffix_index": 0,
+          "actual_late_indices": []
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1459987807,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "actual_passing": 1,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 1179881365
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 0,
+      "policy": "cdb",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1093990811,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1095738168,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 815631726
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold3",
+      "horizon": 23,
+      "order": 0,
+      "policy": "cdb",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1644086094,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1645833203,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 1365726761
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 0,
+      "policy": "serial",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 2837939965,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 31103802,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 2557833523
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold3",
+      "horizon": 23,
+      "order": 0,
+      "policy": "serial",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 2837939965,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 31103802,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 2557833523
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 0,
+      "policy": "oracle24",
+      "oracle": true,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1620737010,
+          "binding_suffix_index": 11,
+          "actual_late_indices": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 495211174,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 1340630568
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold3",
+      "horizon": 23,
+      "order": 0,
+      "policy": "oracle24",
+      "oracle": true,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1620737010,
+          "binding_suffix_index": 11,
+          "actual_late_indices": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 495211174,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13,
+            17,
+            21
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 1340630568
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 0,
+      "policy": "oracle42",
+      "oracle": true,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 343417526,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1329328190,
+          "binding_suffix_index": 11,
+          "actual_late_indices": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 1049221748
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold3",
+      "horizon": 23,
+      "order": 0,
+      "policy": "oracle42",
+      "oracle": true,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 343417526,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13,
+            17,
+            21
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1329328190,
+          "binding_suffix_index": 11,
+          "actual_late_indices": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 1049221748
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 1,
+      "policy": "oracle42",
+      "oracle": true,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 337527764,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1296919329,
+          "binding_suffix_index": 11,
+          "actual_late_indices": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 1016812887
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold3",
+      "horizon": 23,
+      "order": 1,
+      "policy": "oracle42",
+      "oracle": true,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 337527764,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13,
+            17,
+            21
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1296919329,
+          "binding_suffix_index": 11,
+          "actual_late_indices": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 1016812887
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 1,
+      "policy": "oracle24",
+      "oracle": true,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1304731062,
+          "binding_suffix_index": 11,
+          "actual_late_indices": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 337574687,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 1024624620
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold3",
+      "horizon": 23,
+      "order": 1,
+      "policy": "oracle24",
+      "oracle": true,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1304731062,
+          "binding_suffix_index": 11,
+          "actual_late_indices": [
+            1,
+            3,
+            5,
+            7,
+            9,
+            11,
+            13,
+            15,
+            17,
+            19,
+            21
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 337574687,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1,
+            5,
+            9,
+            13,
+            17,
+            21
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 1024624620
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 1,
+      "policy": "serial",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 2805739922,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 0,
+          "binding_suffix_index": 0,
+          "actual_late_indices": []
+        }
+      ],
+      "actual_passing": 1,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 2525633480
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold3",
+      "horizon": 23,
+      "order": 1,
+      "policy": "serial",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 2805739922,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 0,
+          "binding_suffix_index": 0,
+          "actual_late_indices": []
+        }
+      ],
+      "actual_passing": 1,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 2525633480
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 1,
+      "policy": "cdb",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1036797049,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1038503223,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 758396781
+    },
+    {
+      "file": "evidence/211/two-clients.jsonl",
+      "panel": "hold3",
+      "horizon": 23,
+      "order": 1,
+      "policy": "cdb",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1594750517,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1596460518,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 1316354076
+    },
+    {
+      "file": "evidence/212/hold2-service.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 0,
+      "policy": "current",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 104404557,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1115556801,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 835450359
+    },
+    {
+      "file": "evidence/212/hold2-service.jsonl",
+      "panel": "hold2",
+      "horizon": 23,
+      "order": 0,
+      "policy": "current",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 104404557,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1648072626,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 1367966184
+    },
+    {
+      "file": "evidence/212/hold2-service.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 0,
+      "policy": "bulk",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 14627198,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 691009647,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 410903205
+    },
+    {
+      "file": "evidence/212/hold2-service.jsonl",
+      "panel": "hold2",
+      "horizon": 23,
+      "order": 0,
+      "policy": "bulk",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 14627198,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1030575319,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 750468877
+    },
+    {
+      "file": "evidence/212/hold2-service.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 0,
+      "policy": "owned",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 9858939083,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 11084603254,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 10804496812
+    },
+    {
+      "file": "evidence/212/hold2-service.jsonl",
+      "panel": "hold2",
+      "horizon": 23,
+      "order": 0,
+      "policy": "owned",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 15125856221,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 17004173429,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 16724066987
+    },
+    {
+      "file": "evidence/212/hold2-service.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 1,
+      "policy": "owned",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 0,
+          "binding_suffix_index": 0,
+          "actual_late_indices": []
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 362073027,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 1,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 81966585
+    },
+    {
+      "file": "evidence/212/hold2-service.jsonl",
+      "panel": "hold2",
+      "horizon": 23,
+      "order": 1,
+      "policy": "owned",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 0,
+          "binding_suffix_index": 0,
+          "actual_late_indices": []
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 555570623,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "actual_passing": 1,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 275464181
+    },
+    {
+      "file": "evidence/212/hold2-service.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 1,
+      "policy": "bulk",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 0,
+          "binding_suffix_index": 0,
+          "actual_late_indices": []
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 591681387,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 1,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 311574945
+    },
+    {
+      "file": "evidence/212/hold2-service.jsonl",
+      "panel": "hold2",
+      "horizon": 23,
+      "order": 1,
+      "policy": "bulk",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 0,
+          "binding_suffix_index": 0,
+          "actual_late_indices": []
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 908730072,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "actual_passing": 1,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 628623630
+    },
+    {
+      "file": "evidence/212/hold2-service.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 1,
+      "policy": "current",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 0,
+          "binding_suffix_index": 0,
+          "actual_late_indices": []
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 959012268,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 1,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 678905826
+    },
+    {
+      "file": "evidence/212/hold2-service.jsonl",
+      "panel": "hold2",
+      "horizon": 23,
+      "order": 1,
+      "policy": "current",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 0,
+          "binding_suffix_index": 0,
+          "actual_late_indices": []
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1471675940,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "actual_passing": 1,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 1191569498
+    },
+    {
+      "file": "evidence/212/hold3-service.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 0,
+      "policy": "current",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1146254816,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1147985037,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 867878595
+    },
+    {
+      "file": "evidence/212/hold3-service.jsonl",
+      "panel": "hold3",
+      "horizon": 23,
+      "order": 0,
+      "policy": "current",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1696928425,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1698687293,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 1418580851
+    },
+    {
+      "file": "evidence/212/hold3-service.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 0,
+      "policy": "bulk",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 714114786,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 715812051,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 435705609
+    },
+    {
+      "file": "evidence/212/hold3-service.jsonl",
+      "panel": "hold3",
+      "horizon": 23,
+      "order": 0,
+      "policy": "bulk",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1068013019,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1069737886,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 789631444
+    },
+    {
+      "file": "evidence/212/hold3-service.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 0,
+      "policy": "owned",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 11142915974,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 11144704751,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 10864598309
+    },
+    {
+      "file": "evidence/212/hold3-service.jsonl",
+      "panel": "hold3",
+      "horizon": 23,
+      "order": 0,
+      "policy": "owned",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 17093624822,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 17095384243,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 16815277801
+    },
+    {
+      "file": "evidence/212/hold3-service.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 1,
+      "policy": "owned",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 386666758,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 388380000,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 108273558
+    },
+    {
+      "file": "evidence/212/hold3-service.jsonl",
+      "panel": "hold3",
+      "horizon": 23,
+      "order": 1,
+      "policy": "owned",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 592551298,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 594249202,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 314142760
+    },
+    {
+      "file": "evidence/212/hold3-service.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 1,
+      "policy": "bulk",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 619096098,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 620949026,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 340842584
+    },
+    {
+      "file": "evidence/212/hold3-service.jsonl",
+      "panel": "hold3",
+      "horizon": 23,
+      "order": 1,
+      "policy": "bulk",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 952150728,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 953895353,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 673788911
+    },
+    {
+      "file": "evidence/212/hold3-service.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 1,
+      "policy": "current",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 986934890,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 988658089,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 708551647
+    },
+    {
+      "file": "evidence/212/hold3-service.jsonl",
+      "panel": "hold3",
+      "horizon": 23,
+      "order": 1,
+      "policy": "current",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1517347556,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1519082860,
+          "binding_suffix_index": 23,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15,
+            16,
+            17,
+            18,
+            19,
+            20,
+            21,
+            22,
+            23
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 1238976418
+    },
+    {
+      "file": "evidence/213/hold2-service.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 0,
+      "policy": "cdb-1",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 6599954,
+          "binding_suffix_index": 1,
+          "actual_late_indices": [
+            1
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 550859703,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 270753261
+    },
+    {
+      "file": "evidence/213/hold2-service.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 0,
+      "policy": "pipeline-3",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 902318666,
+          "binding_suffix_index": 4,
+          "actual_late_indices": [
+            1,
+            3,
+            4,
+            9,
+            11
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1905764803,
+          "binding_suffix_index": 12,
+          "actual_late_indices": [
+            1,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            12,
+            14
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 1625658361
+    },
+    {
+      "file": "evidence/213/hold2-service.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 0,
+      "policy": "eoq-3",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 907651437,
+          "binding_suffix_index": 4,
+          "actual_late_indices": [
+            1,
+            3,
+            4,
+            9,
+            11
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1909647320,
+          "binding_suffix_index": 12,
+          "actual_late_indices": [
+            1,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            12,
+            14
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 1629540878
+    },
+    {
+      "file": "evidence/213/hold2-service.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 0,
+      "policy": "pipeline-8",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 2150289250,
+          "binding_suffix_index": 9,
+          "actual_late_indices": [
+            1,
+            3,
+            4,
+            5,
+            9
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 3536163740,
+          "binding_suffix_index": 12,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 3256057298
+    },
+    {
+      "file": "evidence/213/hold2-service.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 0,
+      "policy": "eoq-8",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 2164286085,
+          "binding_suffix_index": 9,
+          "actual_late_indices": [
+            1,
+            3,
+            4,
+            5,
+            9
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 3553958881,
+          "binding_suffix_index": 12,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            14
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 3273852439
+    },
+    {
+      "file": "evidence/213/hold2-service.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 1,
+      "policy": "eoq-8",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 879983001,
+          "binding_suffix_index": 5,
+          "actual_late_indices": [
+            1,
+            3,
+            4,
+            5,
+            9
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1943628704,
+          "binding_suffix_index": 12,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 1663522262
+    },
+    {
+      "file": "evidence/213/hold2-service.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 1,
+      "policy": "pipeline-8",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 877125851,
+          "binding_suffix_index": 5,
+          "actual_late_indices": [
+            1,
+            3,
+            4,
+            5,
+            9
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1937889418,
+          "binding_suffix_index": 12,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            12
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 1657782976
+    },
+    {
+      "file": "evidence/213/hold2-service.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 1,
+      "policy": "eoq-3",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 264918192,
+          "binding_suffix_index": 4,
+          "actual_late_indices": [
+            1,
+            4,
+            9
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1012467229,
+          "binding_suffix_index": 12,
+          "actual_late_indices": [
+            1,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            12
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 732360787
+    },
+    {
+      "file": "evidence/213/hold2-service.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 1,
+      "policy": "pipeline-3",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 265597310,
+          "binding_suffix_index": 4,
+          "actual_late_indices": [
+            1,
+            4,
+            9
+          ]
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1012862593,
+          "binding_suffix_index": 12,
+          "actual_late_indices": [
+            1,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            10,
+            12
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 732756151
+    },
+    {
+      "file": "evidence/213/hold2-service.jsonl",
+      "panel": "hold2",
+      "horizon": 15,
+      "order": 1,
+      "policy": "cdb-1",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 14114,
+          "ttft_ns": 448170306,
+          "itl_ns": 217572628,
+          "minimum_credit_ns": 0,
+          "binding_suffix_index": 0,
+          "actual_late_indices": []
+        },
+        {
+          "row": 14099,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 448822481,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 1,
+      "optimistic_passing": 1,
+      "largest_deficit_ns": 168716039
+    },
+    {
+      "file": "evidence/213/hold3-service.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 0,
+      "policy": "cdb-1",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 804701480,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 806451124,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 526344682
+    },
+    {
+      "file": "evidence/213/hold3-service.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 0,
+      "policy": "pipeline-3",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1004384596,
+          "binding_suffix_index": 10,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            6,
+            10,
+            14
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1761793696,
+          "binding_suffix_index": 12,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            12
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 1481687254
+    },
+    {
+      "file": "evidence/213/hold3-service.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 0,
+      "policy": "eoq-3",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 993732696,
+          "binding_suffix_index": 10,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            6,
+            10,
+            14
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1753641612,
+          "binding_suffix_index": 12,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            12
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 1473535170
+    },
+    {
+      "file": "evidence/213/hold3-service.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 0,
+      "policy": "pipeline-8",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 2017965547,
+          "binding_suffix_index": 10,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            6,
+            7,
+            8,
+            9,
+            10,
+            14
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 2754555082,
+          "binding_suffix_index": 12,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            12
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 2474448640
+    },
+    {
+      "file": "evidence/213/hold3-service.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 0,
+      "policy": "eoq-8",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 2028494782,
+          "binding_suffix_index": 10,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            6,
+            7,
+            8,
+            9,
+            10,
+            14
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 2766479607,
+          "binding_suffix_index": 12,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            10,
+            12
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 2486373165
+    },
+    {
+      "file": "evidence/213/hold3-service.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 1,
+      "policy": "eoq-8",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 844454390,
+          "binding_suffix_index": 10,
+          "actual_late_indices": [
+            1,
+            3,
+            6,
+            10,
+            14
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1472754683,
+          "binding_suffix_index": 7,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            12
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 1192648241
+    },
+    {
+      "file": "evidence/213/hold3-service.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 1,
+      "policy": "pipeline-8",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 837670863,
+          "binding_suffix_index": 10,
+          "actual_late_indices": [
+            1,
+            3,
+            6,
+            10,
+            14
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1466468530,
+          "binding_suffix_index": 7,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            12
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 1186362088
+    },
+    {
+      "file": "evidence/213/hold3-service.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 1,
+      "policy": "eoq-3",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 401887005,
+          "binding_suffix_index": 10,
+          "actual_late_indices": [
+            1,
+            3,
+            6,
+            10,
+            14
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1042901754,
+          "binding_suffix_index": 7,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            12
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 762795312
+    },
+    {
+      "file": "evidence/213/hold3-service.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 1,
+      "policy": "pipeline-3",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 399993432,
+          "binding_suffix_index": 10,
+          "actual_late_indices": [
+            1,
+            3,
+            6,
+            10,
+            14
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1040628656,
+          "binding_suffix_index": 7,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            12
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 760522214
+    },
+    {
+      "file": "evidence/213/hold3-service.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 1,
+      "policy": "cdb-1",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 470313518,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 472045189,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 191938747
+    },
+    {
+      "file": "evidence/213/hold3-priced-tail.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 0,
+      "policy": "cdb-1",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 572845081,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 574588279,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 294481837
+    },
+    {
+      "file": "evidence/213/hold3-priced-tail.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 0,
+      "policy": "eoq-3",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 984559304,
+          "binding_suffix_index": 10,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            6,
+            10,
+            14
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1739841416,
+          "binding_suffix_index": 12,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            8,
+            9,
+            12
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 1459734974
+    },
+    {
+      "file": "evidence/213/hold3-priced-tail.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 1,
+      "policy": "eoq-3",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 399245335,
+          "binding_suffix_index": 10,
+          "actual_late_indices": [
+            1,
+            3,
+            6,
+            10,
+            14
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 1039861780,
+          "binding_suffix_index": 7,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            7,
+            12
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 759755338
+    },
+    {
+      "file": "evidence/213/hold3-priced-tail.jsonl",
+      "panel": "hold3",
+      "horizon": 15,
+      "order": 1,
+      "policy": "cdb-1",
+      "oracle": false,
+      "clients": [
+        {
+          "row": 16122,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 470286256,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        },
+        {
+          "row": 16116,
+          "ttft_ns": 280106442,
+          "itl_ns": 135982893,
+          "minimum_credit_ns": 472052695,
+          "binding_suffix_index": 15,
+          "actual_late_indices": [
+            1,
+            2,
+            3,
+            4,
+            5,
+            6,
+            7,
+            8,
+            9,
+            10,
+            11,
+            12,
+            13,
+            14,
+            15
+          ]
+        }
+      ],
+      "actual_passing": 0,
+      "optimistic_passing": 0,
+      "largest_deficit_ns": 191946253
+    }
+  ],
+  "scope": "Fixed two-client readiness clocks. Independently donate the entire TTFT to each stream, zero prefill cost, arbitrary lossless output pacing. Changes of execution order, checks or initial computed cells are outside this fixed-clock relaxation."
+}

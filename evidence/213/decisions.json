@@ -1,0 +1,3472 @@
+{
+  "prices_sha256": [
+    "64b375c30185d56c5cc8b6392e0a97b6c1a667f39faaa9e047e83bf6d682eacc",
+    "1677c489fd78fdc0f287e714a1acd5c3100f35abbc5c89ab1329a8a86a196224"
+  ],
+  "runs": [
+    {
+      "file": "dev-native.jsonl",
+      "sha256": "648ae34d41067c6b04541db95bc9aef80c6e05c39fb341c59eb12cbdf25ec70d",
+      "panel": "dev",
+      "probe": true,
+      "peak_reserved": 9246343168,
+      "arms": [
+        {
+          "policy": "force_pipeline",
+          "width": 3,
+          "layout": "width_groups",
+          "order": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "deadline_ns": 135982893,
+              "intervals": 7,
+              "first_gap_ns": 1024170039,
+              "p95_ns": 1024170039,
+              "max_ns": 1024170039,
+              "late": 3
+            },
+            {
+              "row": 6626,
+              "deadline_ns": 217572628,
+              "intervals": 7,
+              "first_gap_ns": 1028468464,
+              "p95_ns": 1028468464,
+              "max_ns": 1028468464,
+              "late": 2
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 4,
+              "pipeline": 8
+            },
+            "contested_passes": 7,
+            "unpriced_passes": 0,
+            "maximum_share_when_wait_possible": 0.0,
+            "first_dispatch_change_price_scale": null,
+            "first_change_witness": null
+          },
+          "trace_sha256": "1d1cd6d7759f4fb2cd652cf5eddd8a0379517f3b9bdc4648e0be2de0343758af",
+          "commits": 14,
+          "paid_by_visit": [
+            25,
+            15,
+            14,
+            14
+          ],
+          "dropped_by_visit": [
+            11,
+            1,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              8,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0149253731343284,
+          "readouts": 57,
+          "passes": 12,
+          "elapsed_ns": 1951993180,
+          "tokens_per_s": 7.17215620599658,
+          "cold_ms": 698.3583536930382,
+          "itl_ns": {
+            "50": 125007740,
+            "95": 1028468464
+          },
+          "indexed_history_positions_per_physical_layer": 23617,
+          "attention_calls_per_physical_layer": 17
+        },
+        {
+          "policy": "force_blocks",
+          "width": 3,
+          "layout": "width_groups",
+          "order": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "deadline_ns": 135982893,
+              "intervals": 7,
+              "first_gap_ns": 1332171642,
+              "p95_ns": 1332171642,
+              "max_ns": 1332171642,
+              "late": 2
+            },
+            {
+              "row": 6626,
+              "deadline_ns": 217572628,
+              "intervals": 7,
+              "first_gap_ns": 1337061784,
+              "p95_ns": 1337061784,
+              "max_ns": 1337061784,
+              "late": 1
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 5,
+              "wait": 6,
+              "drain": 2
+            },
+            "contested_passes": 6,
+            "unpriced_passes": 0,
+            "maximum_share_when_wait_possible": 1.0,
+            "first_dispatch_change_price_scale": null,
+            "first_change_witness": null
+          },
+          "trace_sha256": "ffabfdca1377b69fb93aed7343e8c7cddd656618ebe35a191be7d167e4cf1c17",
+          "commits": 14,
+          "paid_by_visit": [
+            25,
+            16,
+            15,
+            14
+          ],
+          "dropped_by_visit": [
+            11,
+            2,
+            1,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              8,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.044776119402985,
+          "readouts": 59,
+          "passes": 13,
+          "elapsed_ns": 1482340641,
+          "tokens_per_s": 9.444522812621178,
+          "cold_ms": 396.00642770528793,
+          "itl_ns": {
+            "50": 1707649,
+            "95": 1337061784
+          },
+          "indexed_history_positions_per_physical_layer": 12259,
+          "attention_calls_per_physical_layer": 17
+        },
+        {
+          "policy": "force_pipeline",
+          "width": 8,
+          "layout": "width_groups",
+          "order": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "deadline_ns": 135982893,
+              "intervals": 7,
+              "first_gap_ns": 985482973,
+              "p95_ns": 985482973,
+              "max_ns": 985482973,
+              "late": 3
+            },
+            {
+              "row": 6626,
+              "deadline_ns": 217572628,
+              "intervals": 7,
+              "first_gap_ns": 989790374,
+              "p95_ns": 989790374,
+              "max_ns": 989790374,
+              "late": 2
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 4,
+              "pipeline": 8
+            },
+            "contested_passes": 7,
+            "unpriced_passes": 0,
+            "maximum_share_when_wait_possible": 0.0,
+            "first_dispatch_change_price_scale": null,
+            "first_change_witness": null
+          },
+          "trace_sha256": "83a3814ea83241d2699b652dc1af89a90afa6bcecb9601005375603e2395c895",
+          "commits": 14,
+          "paid_by_visit": [
+            33,
+            15,
+            14,
+            14
+          ],
+          "dropped_by_visit": [
+            19,
+            1,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              16,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0133333333333334,
+          "readouts": 57,
+          "passes": 12,
+          "elapsed_ns": 1910697867,
+          "tokens_per_s": 7.327165765868309,
+          "cold_ms": 755.5921212770045,
+          "itl_ns": {
+            "50": 124391723,
+            "95": 989790374
+          },
+          "indexed_history_positions_per_physical_layer": 23625,
+          "attention_calls_per_physical_layer": 17
+        },
+        {
+          "policy": "force_blocks",
+          "width": 8,
+          "layout": "width_groups",
+          "order": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "deadline_ns": 135982893,
+              "intervals": 7,
+              "first_gap_ns": 1402446228,
+              "p95_ns": 1402446228,
+              "max_ns": 1402446228,
+              "late": 2
+            },
+            {
+              "row": 6626,
+              "deadline_ns": 217572628,
+              "intervals": 7,
+              "first_gap_ns": 1407234376,
+              "p95_ns": 1407234376,
+              "max_ns": 1407234376,
+              "late": 1
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 5,
+              "wait": 6,
+              "drain": 2
+            },
+            "contested_passes": 6,
+            "unpriced_passes": 0,
+            "maximum_share_when_wait_possible": 1.0,
+            "first_dispatch_change_price_scale": null,
+            "first_change_witness": null
+          },
+          "trace_sha256": "fc9d3b0121d8ce673f64dae314a6f5a25c7af08227895bc6515a6ecacd513f14",
+          "commits": 14,
+          "paid_by_visit": [
+            33,
+            16,
+            15,
+            14
+          ],
+          "dropped_by_visit": [
+            19,
+            2,
+            1,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              16,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.04,
+          "readouts": 59,
+          "passes": 13,
+          "elapsed_ns": 1552279693,
+          "tokens_per_s": 9.018993202792611,
+          "cold_ms": 390.13327239081264,
+          "itl_ns": {
+            "50": 1710270,
+            "95": 1407234376
+          },
+          "indexed_history_positions_per_physical_layer": 12267,
+          "attention_calls_per_physical_layer": 17
+        },
+        {
+          "policy": "force_pipeline",
+          "width": 3,
+          "layout": "separate_groups",
+          "order": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "deadline_ns": 135982893,
+              "intervals": 7,
+              "first_gap_ns": 827646302,
+              "p95_ns": 827646302,
+              "max_ns": 827646302,
+              "late": 4
+            },
+            {
+              "row": 6626,
+              "deadline_ns": 217572628,
+              "intervals": 7,
+              "first_gap_ns": 831953511,
+              "p95_ns": 831953511,
+              "max_ns": 831953511,
+              "late": 3
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 4,
+              "pipeline": 8
+            },
+            "contested_passes": 7,
+            "unpriced_passes": 0,
+            "maximum_share_when_wait_possible": 0.0,
+            "first_dispatch_change_price_scale": null,
+            "first_change_witness": null
+          },
+          "trace_sha256": "1d1cd6d7759f4fb2cd652cf5eddd8a0379517f3b9bdc4648e0be2de0343758af",
+          "commits": 14,
+          "paid_by_visit": [
+            25,
+            15,
+            14,
+            14
+          ],
+          "dropped_by_visit": [
+            11,
+            1,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              8,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0149253731343284,
+          "readouts": 57,
+          "passes": 12,
+          "elapsed_ns": 1834242767,
+          "tokens_per_s": 7.632577460233213,
+          "cold_ms": 648.4774588607252,
+          "itl_ns": {
+            "50": 141530606,
+            "95": 831953511
+          },
+          "indexed_history_positions_per_physical_layer": 22630,
+          "attention_calls_per_physical_layer": 52
+        },
+        {
+          "policy": "force_blocks",
+          "width": 3,
+          "layout": "separate_groups",
+          "order": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "deadline_ns": 135982893,
+              "intervals": 7,
+              "first_gap_ns": 1552949490,
+              "p95_ns": 1552949490,
+              "max_ns": 1552949490,
+              "late": 2
+            },
+            {
+              "row": 6626,
+              "deadline_ns": 217572628,
+              "intervals": 7,
+              "first_gap_ns": 1557722277,
+              "p95_ns": 1557722277,
+              "max_ns": 1557722277,
+              "late": 1
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 5,
+              "wait": 6,
+              "drain": 2
+            },
+            "contested_passes": 6,
+            "unpriced_passes": 0,
+            "maximum_share_when_wait_possible": 1.0,
+            "first_dispatch_change_price_scale": null,
+            "first_change_witness": null
+          },
+          "trace_sha256": "ffabfdca1377b69fb93aed7343e8c7cddd656618ebe35a191be7d167e4cf1c17",
+          "commits": 14,
+          "paid_by_visit": [
+            25,
+            16,
+            15,
+            14
+          ],
+          "dropped_by_visit": [
+            11,
+            2,
+            1,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              8,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.044776119402985,
+          "readouts": 59,
+          "passes": 13,
+          "elapsed_ns": 1710808566,
+          "tokens_per_s": 8.183265081921503,
+          "cold_ms": 398.5378686338663,
+          "itl_ns": {
+            "50": 1721826,
+            "95": 1557722277
+          },
+          "indexed_history_positions_per_physical_layer": 11755,
+          "attention_calls_per_physical_layer": 27
+        },
+        {
+          "policy": "force_pipeline",
+          "width": 8,
+          "layout": "separate_groups",
+          "order": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "deadline_ns": 135982893,
+              "intervals": 7,
+              "first_gap_ns": 1001800240,
+              "p95_ns": 1001800240,
+              "max_ns": 1001800240,
+              "late": 4
+            },
+            {
+              "row": 6626,
+              "deadline_ns": 217572628,
+              "intervals": 7,
+              "first_gap_ns": 1006081728,
+              "p95_ns": 1006081728,
+              "max_ns": 1006081728,
+              "late": 3
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 4,
+              "pipeline": 8
+            },
+            "contested_passes": 7,
+            "unpriced_passes": 0,
+            "maximum_share_when_wait_possible": 0.0,
+            "first_dispatch_change_price_scale": null,
+            "first_change_witness": null
+          },
+          "trace_sha256": "83a3814ea83241d2699b652dc1af89a90afa6bcecb9601005375603e2395c895",
+          "commits": 14,
+          "paid_by_visit": [
+            33,
+            15,
+            14,
+            14
+          ],
+          "dropped_by_visit": [
+            19,
+            1,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              16,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              0,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0133333333333334,
+          "readouts": 57,
+          "passes": 12,
+          "elapsed_ns": 1977037952,
+          "tokens_per_s": 7.081300581932379,
+          "cold_ms": 710.0373269058764,
+          "itl_ns": {
+            "50": 141475257,
+            "95": 1006081728
+          },
+          "indexed_history_positions_per_physical_layer": 22638,
+          "attention_calls_per_physical_layer": 52
+        },
+        {
+          "policy": "force_blocks",
+          "width": 8,
+          "layout": "separate_groups",
+          "order": 0,
+          "clients": [
+            {
+              "row": 6638,
+              "deadline_ns": 135982893,
+              "intervals": 7,
+              "first_gap_ns": 1401998989,
+              "p95_ns": 1401998989,
+              "max_ns": 1401998989,
+              "late": 2
+            },
+            {
+              "row": 6626,
+              "deadline_ns": 217572628,
+              "intervals": 7,
+              "first_gap_ns": 1406842353,
+              "p95_ns": 1406842353,
+              "max_ns": 1406842353,
+              "late": 1
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 5,
+              "wait": 6,
+              "drain": 2
+            },
+            "contested_passes": 6,
+            "unpriced_passes": 0,
+            "maximum_share_when_wait_possible": 1.0,
+            "first_dispatch_change_price_scale": null,
+            "first_change_witness": null
+          },
+          "trace_sha256": "fc9d3b0121d8ce673f64dae314a6f5a25c7af08227895bc6515a6ecacd513f14",
+          "commits": 14,
+          "paid_by_visit": [
+            33,
+            16,
+            15,
+            14
+          ],
+          "dropped_by_visit": [
+            19,
+            2,
+            1,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              16,
+              0,
+              0,
+              0
+            ],
+            [
+              1,
+              1,
+              0,
+              0
+            ],
+            [
+              2,
+              1,
+              1,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.04,
+          "readouts": 59,
+          "passes": 13,
+          "elapsed_ns": 1559517811,
+          "tokens_per_s": 8.977133766124073,
+          "cold_ms": 368.1528293527663,
+          "itl_ns": {
+            "50": 1708876,
+            "95": 1406842353
+          },
+          "indexed_history_positions_per_physical_layer": 11763,
+          "attention_calls_per_physical_layer": 27
+        }
+      ]
+    },
+    {
+      "file": "hold2-service.jsonl",
+      "sha256": "43937eb474048b3f54eb3fbb34fa0cec3e224343dc3805c4f3e9f64cb7cd9ab0",
+      "panel": "hold2",
+      "probe": false,
+      "peak_reserved": 13184794624,
+      "arms": [
+        {
+          "policy": "cdb",
+          "width": 1,
+          "layout": "width_groups",
+          "order": 0,
+          "clients": [
+            {
+              "row": 14114,
+              "deadline_ns": 217572628,
+              "intervals": 15,
+              "first_gap_ns": 224172582,
+              "p95_ns": 224172582,
+              "max_ns": 224172582,
+              "late": 1
+            },
+            {
+              "row": 14099,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 225938197,
+              "p95_ns": 225938197,
+              "max_ns": 225938197,
+              "late": 15
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {},
+          "trace_sha256": "ffa20c5bd8cd1965d6202fa6a0493be407d29160161a4eb9a69ae49a2428a135",
+          "commits": 30,
+          "paid_by_visit": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "dropped_by_visit": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0,
+          "readouts": 30,
+          "passes": 60,
+          "elapsed_ns": 2590642119,
+          "tokens_per_s": 11.580140606831538,
+          "cold_ms": 79.12694197148085,
+          "itl_ns": {
+            "50": 169596355,
+            "95": 224172582
+          },
+          "indexed_history_positions_per_physical_layer": 48720,
+          "attention_calls_per_physical_layer": 60,
+          "throughput_over_cdb": 1.0
+        },
+        {
+          "policy": "pipeline",
+          "width": 3,
+          "layout": "width_groups",
+          "order": 0,
+          "clients": [
+            {
+              "row": 14114,
+              "deadline_ns": 217572628,
+              "intervals": 15,
+              "first_gap_ns": 705377378,
+              "p95_ns": 705377378,
+              "max_ns": 705377378,
+              "late": 5
+            },
+            {
+              "row": 14099,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 708154644,
+              "p95_ns": 708154644,
+              "max_ns": 708154644,
+              "late": 10
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 9,
+              "pipeline": 21
+            },
+            "contested_passes": 20,
+            "unpriced_passes": 0,
+            "maximum_share_when_wait_possible": 0.0,
+            "first_dispatch_change_price_scale": 8.79064118318057,
+            "first_change_witness": {
+              "tick": 23,
+              "ready": [
+                [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "starts": [
+                0,
+                3
+              ],
+              "pass_ns": 135574791.016811,
+              "narrow_ns": 6169051.298611111,
+              "wide_ns": 10405355.013888888
+            },
+            "first_changed_tick_just_above": 23,
+            "extended_price_sensitivity": {
+              "scale": 8.79064118318057,
+              "witness": {
+                "tick": 23,
+                "ready": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    3,
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                "starts": [
+                  0,
+                  3
+                ],
+                "pass_ns": 135574791.016811,
+                "narrow_ns": 6169051.298611111,
+                "wide_ns": 10405355.013888888
+              },
+              "tick": 23
+            }
+          },
+          "trace_sha256": "d865fd2ddbcc4386e8d00255bba7c06702a2d89bd821433d388972cfda2f5d16",
+          "commits": 30,
+          "paid_by_visit": [
+            99,
+            34,
+            30,
+            30
+          ],
+          "dropped_by_visit": [
+            69,
+            4,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              32,
+              0,
+              0,
+              0
+            ],
+            [
+              21,
+              3,
+              0,
+              0
+            ],
+            [
+              12,
+              1,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0211640211640212,
+          "readouts": 124,
+          "passes": 30,
+          "elapsed_ns": 3795472531,
+          "tokens_per_s": 7.90415416129908,
+          "cold_ms": 855.8707511983812,
+          "itl_ns": {
+            "50": 151464594,
+            "95": 705377378
+          },
+          "indexed_history_positions_per_physical_layer": 55268,
+          "attention_calls_per_physical_layer": 54,
+          "throughput_over_cdb": 0.6825611561776839
+        },
+        {
+          "policy": "eoq",
+          "width": 3,
+          "layout": "width_groups",
+          "order": 0,
+          "clients": [
+            {
+              "row": 14114,
+              "deadline_ns": 217572628,
+              "intervals": 15,
+              "first_gap_ns": 709677895,
+              "p95_ns": 709677895,
+              "max_ns": 709677895,
+              "late": 5
+            },
+            {
+              "row": 14099,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 712403139,
+              "p95_ns": 712403139,
+              "max_ns": 712403139,
+              "late": 10
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 9,
+              "pipeline": 21
+            },
+            "contested_passes": 20,
+            "unpriced_passes": 6,
+            "maximum_share_when_wait_possible": 0.04537486831447277,
+            "first_dispatch_change_price_scale": null,
+            "first_change_witness": null
+          },
+          "installed_price_prefix": {
+            "earliest_unknown_tick": 24,
+            "completed": [
+              15,
+              11
+            ],
+            "lower_elapsed_ns": 3346189239,
+            "already_failed": [
+              true,
+              true
+            ],
+            "upper_clients": 0
+          },
+          "repriced": {
+            "first_different_dispatch": null,
+            "first_unpriced_possible_change": null,
+            "unpriced_passes_seen": 0
+          },
+          "trace_sha256": "d865fd2ddbcc4386e8d00255bba7c06702a2d89bd821433d388972cfda2f5d16",
+          "commits": 30,
+          "paid_by_visit": [
+            99,
+            34,
+            30,
+            30
+          ],
+          "dropped_by_visit": [
+            69,
+            4,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              32,
+              0,
+              0,
+              0
+            ],
+            [
+              21,
+              3,
+              0,
+              0
+            ],
+            [
+              12,
+              1,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0211640211640212,
+          "readouts": 124,
+          "passes": 30,
+          "elapsed_ns": 3798012391,
+          "tokens_per_s": 7.898868384708226,
+          "cold_ms": 859.5843408256769,
+          "itl_ns": {
+            "50": 151229954,
+            "95": 709677895
+          },
+          "indexed_history_positions_per_physical_layer": 55268,
+          "attention_calls_per_physical_layer": 54,
+          "throughput_over_cdb": 0.6821047043287543,
+          "same_dispatches_and_screening_as_pipeline": true
+        },
+        {
+          "policy": "pipeline",
+          "width": 8,
+          "layout": "width_groups",
+          "order": 0,
+          "clients": [
+            {
+              "row": 14114,
+              "deadline_ns": 217572628,
+              "intervals": 15,
+              "first_gap_ns": 1175307483,
+              "p95_ns": 1175307483,
+              "max_ns": 1175307483,
+              "late": 5
+            },
+            {
+              "row": 14099,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 1178049965,
+              "p95_ns": 1178049965,
+              "max_ns": 1178049965,
+              "late": 13
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 9,
+              "pipeline": 21
+            },
+            "contested_passes": 20,
+            "unpriced_passes": 0,
+            "maximum_share_when_wait_possible": 0.0,
+            "first_dispatch_change_price_scale": 9.721147702898357,
+            "first_change_witness": {
+              "tick": 23,
+              "ready": [
+                [
+                  0,
+                  0,
+                  0,
+                  1
+                ],
+                [
+                  3,
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "starts": [
+                0,
+                3
+              ],
+              "pass_ns": 198675388.35157117,
+              "narrow_ns": 8174976.635416667,
+              "wide_ns": 10405355.013888888
+            },
+            "first_changed_tick_just_above": 23,
+            "extended_price_sensitivity": {
+              "scale": 9.721147702898357,
+              "witness": {
+                "tick": 23,
+                "ready": [
+                  [
+                    0,
+                    0,
+                    0,
+                    1
+                  ],
+                  [
+                    3,
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                "starts": [
+                  0,
+                  3
+                ],
+                "pass_ns": 198675388.35157117,
+                "narrow_ns": 8174976.635416667,
+                "wide_ns": 10405355.013888888
+              },
+              "tick": 23
+            }
+          },
+          "trace_sha256": "4ffbc6b2b90e3a6e29c65fad5657dd57f7ec233d69f9218e674a64a7ce6698dc",
+          "commits": 30,
+          "paid_by_visit": [
+            193,
+            34,
+            30,
+            30
+          ],
+          "dropped_by_visit": [
+            163,
+            4,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              101,
+              0,
+              0,
+              0
+            ],
+            [
+              31,
+              3,
+              0,
+              0
+            ],
+            [
+              26,
+              1,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0141342756183747,
+          "readouts": 124,
+          "passes": 30,
+          "elapsed_ns": 5426230819,
+          "tokens_per_s": 5.528699570787647,
+          "cold_ms": 1534.9713717587292,
+          "itl_ns": {
+            "50": 202039552,
+            "95": 1175307483
+          },
+          "indexed_history_positions_per_physical_layer": 55359,
+          "attention_calls_per_physical_layer": 55,
+          "throughput_over_cdb": 0.47742939904598997
+        },
+        {
+          "policy": "eoq",
+          "width": 8,
+          "layout": "width_groups",
+          "order": 0,
+          "clients": [
+            {
+              "row": 14114,
+              "deadline_ns": 217572628,
+              "intervals": 15,
+              "first_gap_ns": 1179947419,
+              "p95_ns": 1179947419,
+              "max_ns": 1179947419,
+              "late": 5
+            },
+            {
+              "row": 14099,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 1182677822,
+              "p95_ns": 1182677822,
+              "max_ns": 1182677822,
+              "late": 13
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 9,
+              "pipeline": 21
+            },
+            "contested_passes": 20,
+            "unpriced_passes": 6,
+            "maximum_share_when_wait_possible": 0.04100597485452617,
+            "first_dispatch_change_price_scale": null,
+            "first_change_witness": null
+          },
+          "installed_price_prefix": {
+            "earliest_unknown_tick": 24,
+            "completed": [
+              15,
+              11
+            ],
+            "lower_elapsed_ns": 4924023040,
+            "already_failed": [
+              true,
+              true
+            ],
+            "upper_clients": 0
+          },
+          "repriced": {
+            "first_different_dispatch": null,
+            "first_unpriced_possible_change": 24,
+            "unpriced_passes_seen": 6
+          },
+          "trace_sha256": "4ffbc6b2b90e3a6e29c65fad5657dd57f7ec233d69f9218e674a64a7ce6698dc",
+          "commits": 30,
+          "paid_by_visit": [
+            193,
+            34,
+            30,
+            30
+          ],
+          "dropped_by_visit": [
+            163,
+            4,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              101,
+              0,
+              0,
+              0
+            ],
+            [
+              31,
+              3,
+              0,
+              0
+            ],
+            [
+              26,
+              1,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0141342756183747,
+          "readouts": 124,
+          "passes": 30,
+          "elapsed_ns": 5443064962,
+          "tokens_per_s": 5.511600579717645,
+          "cold_ms": 1544.7902707383037,
+          "itl_ns": {
+            "50": 204019534,
+            "95": 1179947419
+          },
+          "indexed_history_positions_per_physical_layer": 55359,
+          "attention_calls_per_physical_layer": 55,
+          "throughput_over_cdb": 0.47595282016404494,
+          "same_dispatches_and_screening_as_pipeline": true
+        },
+        {
+          "policy": "eoq",
+          "width": 8,
+          "layout": "width_groups",
+          "order": 1,
+          "clients": [
+            {
+              "row": 14114,
+              "deadline_ns": 217572628,
+              "intervals": 15,
+              "first_gap_ns": 678124485,
+              "p95_ns": 678124485,
+              "max_ns": 678124485,
+              "late": 5
+            },
+            {
+              "row": 14099,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 680881500,
+              "p95_ns": 680881500,
+              "max_ns": 680881500,
+              "late": 11
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 9,
+              "pipeline": 21
+            },
+            "contested_passes": 20,
+            "unpriced_passes": 6,
+            "maximum_share_when_wait_possible": 0.06975225736792363,
+            "first_dispatch_change_price_scale": null,
+            "first_change_witness": null
+          },
+          "installed_price_prefix": {
+            "earliest_unknown_tick": 24,
+            "completed": [
+              15,
+              11
+            ],
+            "lower_elapsed_ns": 3450218894,
+            "already_failed": [
+              true,
+              true
+            ],
+            "upper_clients": 0
+          },
+          "repriced": {
+            "first_different_dispatch": null,
+            "first_unpriced_possible_change": 24,
+            "unpriced_passes_seen": 6
+          },
+          "trace_sha256": "4ffbc6b2b90e3a6e29c65fad5657dd57f7ec233d69f9218e674a64a7ce6698dc",
+          "commits": 30,
+          "paid_by_visit": [
+            193,
+            34,
+            30,
+            30
+          ],
+          "dropped_by_visit": [
+            163,
+            4,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              101,
+              0,
+              0,
+              0
+            ],
+            [
+              31,
+              3,
+              0,
+              0
+            ],
+            [
+              26,
+              1,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0141342756183747,
+          "readouts": 124,
+          "passes": 30,
+          "elapsed_ns": 3768899776,
+          "tokens_per_s": 7.959882666829504,
+          "cold_ms": 0.0,
+          "itl_ns": {
+            "50": 165109095,
+            "95": 678124485
+          },
+          "indexed_history_positions_per_physical_layer": 55359,
+          "attention_calls_per_physical_layer": 55,
+          "throughput_over_cdb": 0.6603051744297697,
+          "same_dispatches_and_screening_as_pipeline": true
+        },
+        {
+          "policy": "pipeline",
+          "width": 8,
+          "layout": "width_groups",
+          "order": 1,
+          "clients": [
+            {
+              "row": 14114,
+              "deadline_ns": 217572628,
+              "intervals": 15,
+              "first_gap_ns": 677112950,
+              "p95_ns": 677112950,
+              "max_ns": 677112950,
+              "late": 5
+            },
+            {
+              "row": 14099,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 679852404,
+              "p95_ns": 679852404,
+              "max_ns": 679852404,
+              "late": 11
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 9,
+              "pipeline": 21
+            },
+            "contested_passes": 20,
+            "unpriced_passes": 0,
+            "maximum_share_when_wait_possible": 0.0,
+            "first_dispatch_change_price_scale": 5.728761267834359,
+            "first_change_witness": {
+              "tick": 1,
+              "ready": [
+                [
+                  8,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  8,
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "starts": [
+                8,
+                8
+              ],
+              "pass_ns": 116237405,
+              "narrow_ns": 8116058.572916667,
+              "wide_ns": 10323973.597222222
+            },
+            "first_changed_tick_just_above": 1,
+            "extended_price_sensitivity": {
+              "scale": 5.728761267834359,
+              "witness": {
+                "tick": 1,
+                "ready": [
+                  [
+                    8,
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    8,
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                "starts": [
+                  8,
+                  8
+                ],
+                "pass_ns": 116237405,
+                "narrow_ns": 8116058.572916667,
+                "wide_ns": 10323973.597222222
+              },
+              "tick": 1
+            }
+          },
+          "trace_sha256": "4ffbc6b2b90e3a6e29c65fad5657dd57f7ec233d69f9218e674a64a7ce6698dc",
+          "commits": 30,
+          "paid_by_visit": [
+            193,
+            34,
+            30,
+            30
+          ],
+          "dropped_by_visit": [
+            163,
+            4,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              101,
+              0,
+              0,
+              0
+            ],
+            [
+              31,
+              3,
+              0,
+              0
+            ],
+            [
+              26,
+              1,
+              0,
+              0
+            ],
+            [
+              5,
+              0,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0141342756183747,
+          "readouts": 124,
+          "passes": 30,
+          "elapsed_ns": 3763160929,
+          "tokens_per_s": 7.972021544125678,
+          "cold_ms": 0.0,
+          "itl_ns": {
+            "50": 164691219,
+            "95": 677112950
+          },
+          "indexed_history_positions_per_physical_layer": 55359,
+          "attention_calls_per_physical_layer": 55,
+          "throughput_over_cdb": 0.6613121444852246
+        },
+        {
+          "policy": "eoq",
+          "width": 3,
+          "layout": "width_groups",
+          "order": 1,
+          "clients": [
+            {
+              "row": 14114,
+              "deadline_ns": 217572628,
+              "intervals": 15,
+              "first_gap_ns": 430858292,
+              "p95_ns": 430858292,
+              "max_ns": 430858292,
+              "late": 3
+            },
+            {
+              "row": 14099,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 433602864,
+              "p95_ns": 433602864,
+              "max_ns": 433602864,
+              "late": 9
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 9,
+              "pipeline": 21
+            },
+            "contested_passes": 20,
+            "unpriced_passes": 6,
+            "maximum_share_when_wait_possible": 0.09053696107434923,
+            "first_dispatch_change_price_scale": null,
+            "first_change_witness": null
+          },
+          "installed_price_prefix": {
+            "earliest_unknown_tick": 24,
+            "completed": [
+              15,
+              11
+            ],
+            "lower_elapsed_ns": 2518865917,
+            "already_failed": [
+              true,
+              true
+            ],
+            "upper_clients": 0
+          },
+          "repriced": {
+            "first_different_dispatch": null,
+            "first_unpriced_possible_change": null,
+            "unpriced_passes_seen": 0
+          },
+          "trace_sha256": "d865fd2ddbcc4386e8d00255bba7c06702a2d89bd821433d388972cfda2f5d16",
+          "commits": 30,
+          "paid_by_visit": [
+            99,
+            34,
+            30,
+            30
+          ],
+          "dropped_by_visit": [
+            69,
+            4,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              32,
+              0,
+              0,
+              0
+            ],
+            [
+              21,
+              3,
+              0,
+              0
+            ],
+            [
+              12,
+              1,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0211640211640212,
+          "readouts": 124,
+          "passes": 30,
+          "elapsed_ns": 2837440821,
+          "tokens_per_s": 10.57290773360591,
+          "cold_ms": 0.0,
+          "itl_ns": {
+            "50": 133460404,
+            "95": 430858292
+          },
+          "indexed_history_positions_per_physical_layer": 55268,
+          "attention_calls_per_physical_layer": 54,
+          "throughput_over_cdb": 0.8770664063129019,
+          "same_dispatches_and_screening_as_pipeline": true
+        },
+        {
+          "policy": "pipeline",
+          "width": 3,
+          "layout": "width_groups",
+          "order": 1,
+          "clients": [
+            {
+              "row": 14114,
+              "deadline_ns": 217572628,
+              "intervals": 15,
+              "first_gap_ns": 430946873,
+              "p95_ns": 430946873,
+              "max_ns": 430946873,
+              "late": 3
+            },
+            {
+              "row": 14099,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 433721280,
+              "p95_ns": 433721280,
+              "max_ns": 433721280,
+              "late": 9
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 9,
+              "pipeline": 21
+            },
+            "contested_passes": 20,
+            "unpriced_passes": 0,
+            "maximum_share_when_wait_possible": 0.0,
+            "first_dispatch_change_price_scale": 4.423245494191893,
+            "first_change_witness": {
+              "tick": 1,
+              "ready": [
+                [
+                  3,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  3,
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "starts": [
+                3,
+                3
+              ],
+              "pass_ns": 67114378,
+              "narrow_ns": 6069242.875,
+              "wide_ns": 10256155.75
+            },
+            "first_changed_tick_just_above": 1,
+            "extended_price_sensitivity": {
+              "scale": 4.423245494191893,
+              "witness": {
+                "tick": 1,
+                "ready": [
+                  [
+                    3,
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    3,
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                "starts": [
+                  3,
+                  3
+                ],
+                "pass_ns": 67114378,
+                "narrow_ns": 6069242.875,
+                "wide_ns": 10256155.75
+              },
+              "tick": 1
+            }
+          },
+          "trace_sha256": "d865fd2ddbcc4386e8d00255bba7c06702a2d89bd821433d388972cfda2f5d16",
+          "commits": 30,
+          "paid_by_visit": [
+            99,
+            34,
+            30,
+            30
+          ],
+          "dropped_by_visit": [
+            69,
+            4,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              32,
+              0,
+              0,
+              0
+            ],
+            [
+              21,
+              3,
+              0,
+              0
+            ],
+            [
+              12,
+              1,
+              0,
+              0
+            ],
+            [
+              4,
+              0,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0211640211640212,
+          "readouts": 124,
+          "passes": 30,
+          "elapsed_ns": 2837773709,
+          "tokens_per_s": 10.571667467654306,
+          "cold_ms": 0.0,
+          "itl_ns": {
+            "50": 133411673,
+            "95": 430946873
+          },
+          "indexed_history_positions_per_physical_layer": 55268,
+          "attention_calls_per_physical_layer": 54,
+          "throughput_over_cdb": 0.8769635211247917
+        },
+        {
+          "policy": "cdb",
+          "width": 1,
+          "layout": "width_groups",
+          "order": 1,
+          "clients": [
+            {
+              "row": 14114,
+              "deadline_ns": 217572628,
+              "intervals": 15,
+              "first_gap_ns": 165064991,
+              "p95_ns": 167086440,
+              "max_ns": 167086440,
+              "late": 0
+            },
+            {
+              "row": 14099,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 166814374,
+              "p95_ns": 167062710,
+              "max_ns": 167062710,
+              "late": 15
+            }
+          ],
+          "all_gaps_passing": 1,
+          "control": {},
+          "trace_sha256": "ffa20c5bd8cd1965d6202fa6a0493be407d29160161a4eb9a69ae49a2428a135",
+          "commits": 30,
+          "paid_by_visit": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "dropped_by_visit": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0,
+          "readouts": 30,
+          "passes": 60,
+          "elapsed_ns": 2488624024,
+          "tokens_per_s": 12.0548542932494,
+          "cold_ms": 0.0,
+          "itl_ns": {
+            "50": 166431162,
+            "95": 167062710
+          },
+          "indexed_history_positions_per_physical_layer": 48720,
+          "attention_calls_per_physical_layer": 60,
+          "throughput_over_cdb": 1.0
+        }
+      ]
+    },
+    {
+      "file": "hold3-service.jsonl",
+      "sha256": "0b79907eaf59f5a35b20196a2d00e609d6883da966e991c6d4d29866f1ed6599",
+      "panel": "hold3",
+      "probe": false,
+      "peak_reserved": 12863930368,
+      "arms": [
+        {
+          "policy": "cdb",
+          "width": 1,
+          "layout": "width_groups",
+          "order": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 459398511,
+              "p95_ns": 459398511,
+              "max_ns": 459398511,
+              "late": 15
+            },
+            {
+              "row": 16116,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 461196376,
+              "p95_ns": 461196376,
+              "max_ns": 461196376,
+              "late": 15
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {},
+          "trace_sha256": "ef5ab43badbc808c5a45f8d1744036c18ffc48220aa97ab3e362ce4e24663efc",
+          "commits": 30,
+          "paid_by_visit": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "dropped_by_visit": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0,
+          "readouts": 30,
+          "passes": 60,
+          "elapsed_ns": 2846233730,
+          "tokens_per_s": 10.540244704358837,
+          "cold_ms": 136.3760270178318,
+          "itl_ns": {
+            "50": 171081759,
+            "95": 459398511
+          },
+          "indexed_history_positions_per_physical_layer": 59640,
+          "attention_calls_per_physical_layer": 60,
+          "throughput_over_cdb": 1.0
+        },
+        {
+          "policy": "pipeline",
+          "width": 3,
+          "layout": "width_groups",
+          "order": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 698420465,
+              "p95_ns": 698420465,
+              "max_ns": 698420465,
+              "late": 6
+            },
+            {
+              "row": 16116,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 700683379,
+              "p95_ns": 700683379,
+              "max_ns": 700683379,
+              "late": 9
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 11,
+              "pipeline": 25
+            },
+            "contested_passes": 24,
+            "unpriced_passes": 0,
+            "maximum_share_when_wait_possible": 0.0,
+            "first_dispatch_change_price_scale": 7.816855458781098,
+            "first_change_witness": {
+              "tick": 20,
+              "ready": [
+                [
+                  0,
+                  0,
+                  2,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0,
+                  1
+                ]
+              ],
+              "starts": [
+                0,
+                1
+              ],
+              "pass_ns": 136692162.5942707,
+              "narrow_ns": 6994739.166666667,
+              "wide_ns": 11639639.833333334
+            },
+            "first_changed_tick_just_above": 20,
+            "extended_price_sensitivity": {
+              "scale": 7.816855458781098,
+              "witness": {
+                "tick": 20,
+                "ready": [
+                  [
+                    0,
+                    0,
+                    2,
+                    0
+                  ],
+                  [
+                    1,
+                    1,
+                    0,
+                    1
+                  ]
+                ],
+                "starts": [
+                  0,
+                  1
+                ],
+                "pass_ns": 136692162.5942707,
+                "narrow_ns": 6994739.166666667,
+                "wide_ns": 11639639.833333334
+              },
+              "tick": 20
+            }
+          },
+          "trace_sha256": "12c9964174d665a41a63e6b9e6222140d419a8e201ea8ac91d63c08e86603483",
+          "commits": 30,
+          "paid_by_visit": [
+            83,
+            33,
+            30,
+            30
+          ],
+          "dropped_by_visit": [
+            53,
+            3,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              19,
+              0,
+              0,
+              0
+            ],
+            [
+              13,
+              0,
+              0,
+              0
+            ],
+            [
+              18,
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0173410404624277,
+          "readouts": 123,
+          "passes": 36,
+          "elapsed_ns": 3567980057,
+          "tokens_per_s": 8.408118745266854,
+          "cold_ms": 666.3012886419892,
+          "itl_ns": {
+            "50": 133252725,
+            "95": 698420465
+          },
+          "indexed_history_positions_per_physical_layer": 62740,
+          "attention_calls_per_physical_layer": 56,
+          "throughput_over_cdb": 0.7977157059541267
+        },
+        {
+          "policy": "eoq",
+          "width": 3,
+          "layout": "width_groups",
+          "order": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 684657790,
+              "p95_ns": 684657790,
+              "max_ns": 684657790,
+              "late": 6
+            },
+            {
+              "row": 16116,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 686908105,
+              "p95_ns": 686908105,
+              "max_ns": 686908105,
+              "late": 9
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 11,
+              "pipeline": 25
+            },
+            "contested_passes": 24,
+            "unpriced_passes": 14,
+            "maximum_share_when_wait_possible": 0.05116250202669667,
+            "first_dispatch_change_price_scale": null,
+            "first_change_witness": null
+          },
+          "installed_price_prefix": {
+            "earliest_unknown_tick": 22,
+            "completed": [
+              15,
+              7
+            ],
+            "lower_elapsed_ns": 2677236949,
+            "already_failed": [
+              true,
+              true
+            ],
+            "upper_clients": 0
+          },
+          "repriced": {
+            "first_different_dispatch": null,
+            "first_unpriced_possible_change": null,
+            "unpriced_passes_seen": 0
+          },
+          "trace_sha256": "12c9964174d665a41a63e6b9e6222140d419a8e201ea8ac91d63c08e86603483",
+          "commits": 30,
+          "paid_by_visit": [
+            83,
+            33,
+            30,
+            30
+          ],
+          "dropped_by_visit": [
+            53,
+            3,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              19,
+              0,
+              0,
+              0
+            ],
+            [
+              13,
+              0,
+              0,
+              0
+            ],
+            [
+              18,
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0173410404624277,
+          "readouts": 123,
+          "passes": 36,
+          "elapsed_ns": 3560132184,
+          "tokens_per_s": 8.42665340765336,
+          "cold_ms": 673.7580723129213,
+          "itl_ns": {
+            "50": 133755778,
+            "95": 684657790
+          },
+          "indexed_history_positions_per_physical_layer": 62740,
+          "attention_calls_per_physical_layer": 56,
+          "throughput_over_cdb": 0.7994741719960812,
+          "same_dispatches_and_screening_as_pipeline": true
+        },
+        {
+          "policy": "pipeline",
+          "width": 8,
+          "layout": "width_groups",
+          "order": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 1211665487,
+              "p95_ns": 1211665487,
+              "max_ns": 1211665487,
+              "late": 9
+            },
+            {
+              "row": 16116,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 1213955318,
+              "p95_ns": 1213955318,
+              "max_ns": 1213955318,
+              "late": 10
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 13,
+              "pipeline": 23
+            },
+            "contested_passes": 22,
+            "unpriced_passes": 0,
+            "maximum_share_when_wait_possible": 0.0,
+            "first_dispatch_change_price_scale": 9.616053632717001,
+            "first_change_witness": {
+              "tick": 20,
+              "ready": [
+                [
+                  0,
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  1,
+                  0,
+                  1
+                ]
+              ],
+              "starts": [
+                0,
+                1
+              ],
+              "pass_ns": 218009572.61975232,
+              "narrow_ns": 9068567.25,
+              "wide_ns": 11639639.833333334
+            },
+            "first_changed_tick_just_above": 20,
+            "extended_price_sensitivity": {
+              "scale": 9.616053632717001,
+              "witness": {
+                "tick": 20,
+                "ready": [
+                  [
+                    0,
+                    0,
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    1,
+                    0,
+                    1
+                  ]
+                ],
+                "starts": [
+                  0,
+                  1
+                ],
+                "pass_ns": 218009572.61975232,
+                "narrow_ns": 9068567.25,
+                "wide_ns": 11639639.833333334
+              },
+              "tick": 20
+            }
+          },
+          "trace_sha256": "d5a5af8109bb045836fcfde119483194725de89767c7c836bc0d64abe274dd96",
+          "commits": 30,
+          "paid_by_visit": [
+            126,
+            33,
+            30,
+            30
+          ],
+          "dropped_by_visit": [
+            96,
+            3,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              50,
+              0,
+              0,
+              0
+            ],
+            [
+              13,
+              0,
+              0,
+              0
+            ],
+            [
+              30,
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0138888888888888,
+          "readouts": 123,
+          "passes": 36,
+          "elapsed_ns": 4561468441,
+          "tokens_per_s": 6.576829454819854,
+          "cold_ms": 1244.1099709831178,
+          "itl_ns": {
+            "50": 166059341,
+            "95": 1211665487
+          },
+          "indexed_history_positions_per_physical_layer": 60328,
+          "attention_calls_per_physical_layer": 57,
+          "throughput_over_cdb": 0.6239731276921927
+        },
+        {
+          "policy": "eoq",
+          "width": 8,
+          "layout": "width_groups",
+          "order": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 1213646835,
+              "p95_ns": 1213646835,
+              "max_ns": 1213646835,
+              "late": 9
+            },
+            {
+              "row": 16116,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 1215877793,
+              "p95_ns": 1215877793,
+              "max_ns": 1215877793,
+              "late": 10
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 13,
+              "pipeline": 23
+            },
+            "contested_passes": 22,
+            "unpriced_passes": 15,
+            "maximum_share_when_wait_possible": 0.04153035697317689,
+            "first_dispatch_change_price_scale": null,
+            "first_change_witness": null
+          },
+          "installed_price_prefix": {
+            "earliest_unknown_tick": 22,
+            "completed": [
+              15,
+              7
+            ],
+            "lower_elapsed_ns": 3620011269,
+            "already_failed": [
+              true,
+              true
+            ],
+            "upper_clients": 0
+          },
+          "repriced": {
+            "first_different_dispatch": null,
+            "first_unpriced_possible_change": 22,
+            "unpriced_passes_seen": 15
+          },
+          "trace_sha256": "d5a5af8109bb045836fcfde119483194725de89767c7c836bc0d64abe274dd96",
+          "commits": 30,
+          "paid_by_visit": [
+            126,
+            33,
+            30,
+            30
+          ],
+          "dropped_by_visit": [
+            96,
+            3,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              50,
+              0,
+              0,
+              0
+            ],
+            [
+              13,
+              0,
+              0,
+              0
+            ],
+            [
+              30,
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0138888888888888,
+          "readouts": 123,
+          "passes": 36,
+          "elapsed_ns": 4573930859,
+          "tokens_per_s": 6.558909814075963,
+          "cold_ms": 1248.2895595021546,
+          "itl_ns": {
+            "50": 166218102,
+            "95": 1213646835
+          },
+          "indexed_history_positions_per_physical_layer": 60328,
+          "attention_calls_per_physical_layer": 57,
+          "throughput_over_cdb": 0.6222730114950344,
+          "same_dispatches_and_screening_as_pipeline": true
+        },
+        {
+          "policy": "eoq",
+          "width": 8,
+          "layout": "width_groups",
+          "order": 1,
+          "clients": [
+            {
+              "row": 16122,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 699453374,
+              "p95_ns": 699453374,
+              "max_ns": 699453374,
+              "late": 5
+            },
+            {
+              "row": 16116,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 701739121,
+              "p95_ns": 701739121,
+              "max_ns": 701739121,
+              "late": 7
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 13,
+              "pipeline": 23
+            },
+            "contested_passes": 22,
+            "unpriced_passes": 15,
+            "maximum_share_when_wait_possible": 0.0661461706493408,
+            "first_dispatch_change_price_scale": null,
+            "first_change_witness": null
+          },
+          "installed_price_prefix": {
+            "earliest_unknown_tick": 22,
+            "completed": [
+              15,
+              7
+            ],
+            "lower_elapsed_ns": 2424634934,
+            "already_failed": [
+              true,
+              true
+            ],
+            "upper_clients": 0
+          },
+          "repriced": {
+            "first_different_dispatch": null,
+            "first_unpriced_possible_change": 22,
+            "unpriced_passes_seen": 15
+          },
+          "trace_sha256": "d5a5af8109bb045836fcfde119483194725de89767c7c836bc0d64abe274dd96",
+          "commits": 30,
+          "paid_by_visit": [
+            126,
+            33,
+            30,
+            30
+          ],
+          "dropped_by_visit": [
+            96,
+            3,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              50,
+              0,
+              0,
+              0
+            ],
+            [
+              13,
+              0,
+              0,
+              0
+            ],
+            [
+              30,
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0138888888888888,
+          "readouts": 123,
+          "passes": 36,
+          "elapsed_ns": 3216480462,
+          "tokens_per_s": 9.326964784777854,
+          "cold_ms": 0.0,
+          "itl_ns": {
+            "50": 120591374,
+            "95": 699453374
+          },
+          "indexed_history_positions_per_physical_layer": 60328,
+          "attention_calls_per_physical_layer": 57,
+          "throughput_over_cdb": 0.7809302729102043,
+          "same_dispatches_and_screening_as_pipeline": true
+        },
+        {
+          "policy": "pipeline",
+          "width": 8,
+          "layout": "width_groups",
+          "order": 1,
+          "clients": [
+            {
+              "row": 16122,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 698051162,
+              "p95_ns": 698051162,
+              "max_ns": 698051162,
+              "late": 5
+            },
+            {
+              "row": 16116,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 700308213,
+              "p95_ns": 700308213,
+              "max_ns": 700308213,
+              "late": 7
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 13,
+              "pipeline": 23
+            },
+            "contested_passes": 22,
+            "unpriced_passes": 0,
+            "maximum_share_when_wait_possible": 0.0,
+            "first_dispatch_change_price_scale": 6.031919304580693,
+            "first_change_witness": {
+              "tick": 20,
+              "ready": [
+                [
+                  0,
+                  0,
+                  0,
+                  2
+                ],
+                [
+                  1,
+                  1,
+                  0,
+                  1
+                ]
+              ],
+              "starts": [
+                0,
+                1
+              ],
+              "pass_ns": 136752164.65040812,
+              "narrow_ns": 9068567.25,
+              "wide_ns": 11639639.833333334
+            },
+            "first_changed_tick_just_above": 20,
+            "extended_price_sensitivity": {
+              "scale": 6.031919304580693,
+              "witness": {
+                "tick": 20,
+                "ready": [
+                  [
+                    0,
+                    0,
+                    0,
+                    2
+                  ],
+                  [
+                    1,
+                    1,
+                    0,
+                    1
+                  ]
+                ],
+                "starts": [
+                  0,
+                  1
+                ],
+                "pass_ns": 136752164.65040812,
+                "narrow_ns": 9068567.25,
+                "wide_ns": 11639639.833333334
+              },
+              "tick": 20
+            }
+          },
+          "trace_sha256": "d5a5af8109bb045836fcfde119483194725de89767c7c836bc0d64abe274dd96",
+          "commits": 30,
+          "paid_by_visit": [
+            126,
+            33,
+            30,
+            30
+          ],
+          "dropped_by_visit": [
+            96,
+            3,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              50,
+              0,
+              0,
+              0
+            ],
+            [
+              13,
+              0,
+              0,
+              0
+            ],
+            [
+              30,
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0138888888888888,
+          "readouts": 123,
+          "passes": 36,
+          "elapsed_ns": 3209660208,
+          "tokens_per_s": 9.346783788896323,
+          "cold_ms": 0.0,
+          "itl_ns": {
+            "50": 120419083,
+            "95": 698051162
+          },
+          "indexed_history_positions_per_physical_layer": 60328,
+          "attention_calls_per_physical_layer": 57,
+          "throughput_over_cdb": 0.7825896830883476
+        },
+        {
+          "policy": "eoq",
+          "width": 3,
+          "layout": "width_groups",
+          "order": 1,
+          "clients": [
+            {
+              "row": 16122,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 403221916,
+              "p95_ns": 403221916,
+              "max_ns": 403221916,
+              "late": 5
+            },
+            {
+              "row": 16116,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 405477238,
+              "p95_ns": 405477238,
+              "max_ns": 405477238,
+              "late": 7
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 11,
+              "pipeline": 25
+            },
+            "contested_passes": 24,
+            "unpriced_passes": 14,
+            "maximum_share_when_wait_possible": 0.08202280112898716,
+            "first_dispatch_change_price_scale": null,
+            "first_change_witness": null
+          },
+          "installed_price_prefix": {
+            "earliest_unknown_tick": 22,
+            "completed": [
+              15,
+              7
+            ],
+            "lower_elapsed_ns": 2062598636,
+            "already_failed": [
+              true,
+              true
+            ],
+            "upper_clients": 0
+          },
+          "repriced": {
+            "first_different_dispatch": null,
+            "first_unpriced_possible_change": null,
+            "unpriced_passes_seen": 0
+          },
+          "trace_sha256": "12c9964174d665a41a63e6b9e6222140d419a8e201ea8ac91d63c08e86603483",
+          "commits": 30,
+          "paid_by_visit": [
+            83,
+            33,
+            30,
+            30
+          ],
+          "dropped_by_visit": [
+            53,
+            3,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              19,
+              0,
+              0,
+              0
+            ],
+            [
+              13,
+              0,
+              0,
+              0
+            ],
+            [
+              18,
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0173410404624277,
+          "readouts": 123,
+          "passes": 36,
+          "elapsed_ns": 2787429021,
+          "tokens_per_s": 10.762605890225464,
+          "cold_ms": 0.0,
+          "itl_ns": {
+            "50": 112539023,
+            "95": 403221916
+          },
+          "indexed_history_positions_per_physical_layer": 62740,
+          "attention_calls_per_physical_layer": 56,
+          "throughput_over_cdb": 0.9011339646951319,
+          "same_dispatches_and_screening_as_pipeline": true
+        },
+        {
+          "policy": "pipeline",
+          "width": 3,
+          "layout": "width_groups",
+          "order": 1,
+          "clients": [
+            {
+              "row": 16122,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 402220427,
+              "p95_ns": 402220427,
+              "max_ns": 402220427,
+              "late": 5
+            },
+            {
+              "row": 16116,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 404446925,
+              "p95_ns": 404446925,
+              "max_ns": 404446925,
+              "late": 7
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 11,
+              "pipeline": 25
+            },
+            "contested_passes": 24,
+            "unpriced_passes": 0,
+            "maximum_share_when_wait_possible": 0.0,
+            "first_dispatch_change_price_scale": 4.864844165952449,
+            "first_change_witness": {
+              "tick": 1,
+              "ready": [
+                [
+                  3,
+                  1,
+                  0,
+                  0
+                ],
+                [
+                  1,
+                  1,
+                  0,
+                  0
+                ]
+              ],
+              "starts": [
+                3,
+                1
+              ],
+              "pass_ns": 83856909,
+              "narrow_ns": 6894930.743055556,
+              "wide_ns": 11490440.569444444
+            },
+            "first_changed_tick_just_above": 1,
+            "extended_price_sensitivity": {
+              "scale": 4.864844165952449,
+              "witness": {
+                "tick": 1,
+                "ready": [
+                  [
+                    3,
+                    1,
+                    0,
+                    0
+                  ],
+                  [
+                    1,
+                    1,
+                    0,
+                    0
+                  ]
+                ],
+                "starts": [
+                  3,
+                  1
+                ],
+                "pass_ns": 83856909,
+                "narrow_ns": 6894930.743055556,
+                "wide_ns": 11490440.569444444
+              },
+              "tick": 1
+            }
+          },
+          "trace_sha256": "12c9964174d665a41a63e6b9e6222140d419a8e201ea8ac91d63c08e86603483",
+          "commits": 30,
+          "paid_by_visit": [
+            83,
+            33,
+            30,
+            30
+          ],
+          "dropped_by_visit": [
+            53,
+            3,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              19,
+              0,
+              0,
+              0
+            ],
+            [
+              13,
+              0,
+              0,
+              0
+            ],
+            [
+              18,
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0173410404624277,
+          "readouts": 123,
+          "passes": 36,
+          "elapsed_ns": 2785606677,
+          "tokens_per_s": 10.769646787431217,
+          "cold_ms": 0.0,
+          "itl_ns": {
+            "50": 112326777,
+            "95": 402220427
+          },
+          "indexed_history_positions_per_physical_layer": 62740,
+          "attention_calls_per_physical_layer": 56,
+          "throughput_over_cdb": 0.9017234865710368
+        },
+        {
+          "policy": "cdb",
+          "width": 1,
+          "layout": "width_groups",
+          "order": 1,
+          "clients": [
+            {
+              "row": 16122,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 165683995,
+              "p95_ns": 168738747,
+              "max_ns": 168738747,
+              "late": 15
+            },
+            {
+              "row": 16116,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 167410302,
+              "p95_ns": 168747380,
+              "max_ns": 168747380,
+              "late": 15
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {},
+          "trace_sha256": "ef5ab43badbc808c5a45f8d1744036c18ffc48220aa97ab3e362ce4e24663efc",
+          "commits": 30,
+          "paid_by_visit": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "dropped_by_visit": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0,
+          "readouts": 30,
+          "passes": 60,
+          "elapsed_ns": 2511846965,
+          "tokens_per_s": 11.943402770160402,
+          "cold_ms": 0.0,
+          "itl_ns": {
+            "50": 168073314,
+            "95": 168738747
+          },
+          "indexed_history_positions_per_physical_layer": 59640,
+          "attention_calls_per_physical_layer": 60,
+          "throughput_over_cdb": 1.0
+        }
+      ]
+    },
+    {
+      "file": "hold3-priced-tail.jsonl",
+      "sha256": "7411930c9e3c15fe9edd411c7e25f123ffd0a587a9d34998b16b54151ea3d756",
+      "panel": "hold3",
+      "probe": false,
+      "peak_reserved": 6194987008,
+      "arms": [
+        {
+          "policy": "cdb",
+          "width": 1,
+          "layout": "width_groups",
+          "order": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 226358575,
+              "p95_ns": 226358575,
+              "max_ns": 226358575,
+              "late": 15
+            },
+            {
+              "row": 16116,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 228125159,
+              "p95_ns": 228125159,
+              "max_ns": 228125159,
+              "late": 15
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {},
+          "trace_sha256": "ef5ab43badbc808c5a45f8d1744036c18ffc48220aa97ab3e362ce4e24663efc",
+          "commits": 30,
+          "paid_by_visit": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "dropped_by_visit": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0,
+          "readouts": 30,
+          "passes": 60,
+          "elapsed_ns": 2614370720,
+          "tokens_per_s": 11.475036715527475,
+          "cold_ms": 80.22436173632741,
+          "itl_ns": {
+            "50": 170947612,
+            "95": 226358575
+          },
+          "indexed_history_positions_per_physical_layer": 59640,
+          "attention_calls_per_physical_layer": 60,
+          "throughput_over_cdb": 1.0
+        },
+        {
+          "policy": "eoq",
+          "width": 3,
+          "layout": "width_groups",
+          "order": 0,
+          "clients": [
+            {
+              "row": 16122,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 679442086,
+              "p95_ns": 679442086,
+              "max_ns": 679442086,
+              "late": 6
+            },
+            {
+              "row": 16116,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 681846707,
+              "p95_ns": 681846707,
+              "max_ns": 681846707,
+              "late": 9
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 11,
+              "pipeline": 25
+            },
+            "contested_passes": 24,
+            "unpriced_passes": 0,
+            "maximum_share_when_wait_possible": 0.051376355295612235,
+            "first_dispatch_change_price_scale": null,
+            "first_change_witness": null
+          },
+          "installed_price_prefix": null,
+          "repriced": {
+            "first_different_dispatch": null,
+            "first_unpriced_possible_change": null,
+            "unpriced_passes_seen": 0
+          },
+          "trace_sha256": "12c9964174d665a41a63e6b9e6222140d419a8e201ea8ac91d63c08e86603483",
+          "commits": 30,
+          "paid_by_visit": [
+            83,
+            33,
+            30,
+            30
+          ],
+          "dropped_by_visit": [
+            53,
+            3,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              19,
+              0,
+              0,
+              0
+            ],
+            [
+              13,
+              0,
+              0,
+              0
+            ],
+            [
+              18,
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0173410404624277,
+          "readouts": 123,
+          "passes": 36,
+          "elapsed_ns": 3545972669,
+          "tokens_per_s": 8.460302094900326,
+          "cold_ms": 663.3987333625555,
+          "itl_ns": {
+            "50": 133517367,
+            "95": 679442086
+          },
+          "indexed_history_positions_per_physical_layer": 62740,
+          "attention_calls_per_physical_layer": 56,
+          "throughput_over_cdb": 0.7372788693087358
+        },
+        {
+          "policy": "eoq",
+          "width": 3,
+          "layout": "width_groups",
+          "order": 1,
+          "clients": [
+            {
+              "row": 16122,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 402439872,
+              "p95_ns": 402439872,
+              "max_ns": 402439872,
+              "late": 5
+            },
+            {
+              "row": 16116,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 404684132,
+              "p95_ns": 404684132,
+              "max_ns": 404684132,
+              "late": 7
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {
+            "reasons": {
+              "empty": 11,
+              "pipeline": 25
+            },
+            "contested_passes": 24,
+            "unpriced_passes": 0,
+            "maximum_share_when_wait_possible": 0.08215082605964229,
+            "first_dispatch_change_price_scale": null,
+            "first_change_witness": null
+          },
+          "installed_price_prefix": null,
+          "repriced": {
+            "first_different_dispatch": null,
+            "first_unpriced_possible_change": null,
+            "unpriced_passes_seen": 0
+          },
+          "trace_sha256": "12c9964174d665a41a63e6b9e6222140d419a8e201ea8ac91d63c08e86603483",
+          "commits": 30,
+          "paid_by_visit": [
+            83,
+            33,
+            30,
+            30
+          ],
+          "dropped_by_visit": [
+            53,
+            3,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              19,
+              0,
+              0,
+              0
+            ],
+            [
+              13,
+              0,
+              0,
+              0
+            ],
+            [
+              18,
+              2,
+              0,
+              0
+            ],
+            [
+              3,
+              1,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0173410404624277,
+          "readouts": 123,
+          "passes": 36,
+          "elapsed_ns": 2784086513,
+          "tokens_per_s": 10.775527218683093,
+          "cold_ms": 0.0,
+          "itl_ns": {
+            "50": 112243234,
+            "95": 402439872
+          },
+          "indexed_history_positions_per_physical_layer": 62740,
+          "attention_calls_per_physical_layer": 56,
+          "throughput_over_cdb": 0.902211654799967
+        },
+        {
+          "policy": "cdb",
+          "width": 1,
+          "layout": "width_groups",
+          "order": 1,
+          "clients": [
+            {
+              "row": 16122,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 166103507,
+              "p95_ns": 168616993,
+              "max_ns": 168616993,
+              "late": 15
+            },
+            {
+              "row": 16116,
+              "deadline_ns": 135982893,
+              "intervals": 15,
+              "first_gap_ns": 167839001,
+              "p95_ns": 168628158,
+              "max_ns": 168628158,
+              "late": 15
+            }
+          ],
+          "all_gaps_passing": 0,
+          "control": {},
+          "trace_sha256": "ef5ab43badbc808c5a45f8d1744036c18ffc48220aa97ab3e362ce4e24663efc",
+          "commits": 30,
+          "paid_by_visit": [
+            30,
+            30,
+            30,
+            30
+          ],
+          "dropped_by_visit": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "rejected_work_by_screening_visit_then_paid_visit": [
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ],
+            [
+              0,
+              0,
+              0,
+              0
+            ]
+          ],
+          "visit_count_ratio_if_all_post_shallow_waste_removed": 1.0,
+          "readouts": 30,
+          "passes": 60,
+          "elapsed_ns": 2511835300,
+          "tokens_per_s": 11.943458235498163,
+          "cold_ms": 0.0,
+          "itl_ns": {
+            "50": 168002426,
+            "95": 168616993
+          },
+          "indexed_history_positions_per_physical_layer": 59640,
+          "attention_calls_per_physical_layer": 60,
+          "throughput_over_cdb": 1.0
+        }
+      ]
+    }
+  ]
+}
