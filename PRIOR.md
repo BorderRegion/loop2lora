@@ -1,5 +1,34 @@
 # 已查先例
 
+<a id="elasticloop-prior"></a>
+
+## ElasticLoop 多请求精确服务　截至 2026-11-27
+
+核对了下列 arXiv 正文、作者材料及本机归档。检索同时覆盖 looped serving、concurrency、row packing、speculative admission、confidence、SLO 和 KV replay。下表用于决定 E207 必须复现什么。作者报告的倍率均属于各自的模型、数值参照、硬件及负载。[E207 对照与停止条件](experiments/207-elastic-core-slots/protocol.md)
+
+| 工作 | 与本课题实际重合之处 | E207 的处理 |
+|---|---|---|
+| **PackLoop**，2611.30205，11 月 23 日提交 | 同请求同循环的多个位置共读一条 KV 历史，深轮攒块，浅轮行内加复制草稿。根据实测代价、拒绝率和负载调准入。已经测过开放 Poisson 到达、低→高→低阶跃、CDB 和常规波前。164 个负载点中 161 个胜过逐点最佳既有排程。Ouro 是实机，Huginn-32 是校验过的回放。FP32 实测同词，BF16 记录了近分歧。 | 必比同引擎的行内打包＋EOQ 准入。分别计 GEMM 位置数与独立 KV 读行数。并发投机、随负载切换和波峰波谷实验本身均已有先例。[§§3–5、附录 E 的阶跃与精度实验](https://arxiv.org/html/2611.30205) |
+| CDB，2608.09444 | 循环间连续合批、循环及前后段联合调度、异步准备批和循环 KV 管理。覆盖 Ouro 与 Huginn，文中另比较跨轮 KV 共享。 | 基线复用所有可就绪的真轮，保留所选原生目标的逐轮 KV、Prelude/Coda 和读出费用。[§4 与附录 KV 实验](https://arxiv.org/html/2608.09444v2) |
+| WaveFront，2609.23033 | 在同一共享 Core 派发中同时执行浅草拟与深验证。已分析用户批宽、KV 流量、图捕获及数学精确性。 | 复用对角混深波前。目标侧保留逐轮 KV，单列共享 KV 的实验语义。其高并发趋势不能代替 S4000 实测。[§3、附录 B](https://arxiv.org/html/2609.23033v2) |
+| LoopSpec，2609.17184 | 浅草拟与目标流水重合、较深第二次提议及门控、贪心和采样验证、按批形建图。 | 普通波前可使用付费的中途反馈。采样逐串参照和控制读出成本均须固定。[方法、实现及附录门控实验](https://arxiv.org/html/2609.17184) |
+| LoopAhead，2610.21594 | 训练轻量多词预测头，用更深的反馈继续或暂停分支，最终深度决定输出。 | 抢占低价值分支已有先例。要证明的是同一拍释放的槽给另一请求或到期 KV 后能产生净收益。[方法与门控消融](https://arxiv.org/html/2610.21594) |
+| LoopFill，2611.19649 | 后缀与浅层草稿合树，在共享块内挑选候选。Huginn 每请求预算 16→64，作者报告 B=1 快 19.5%，B=16 吞吐降 43%。 | 必须让普通策略调每请求预算，复核固定强波前在各并发的交叉。发现批宽交叉一项已有直接实证。[图 5 及附录](https://arxiv.org/html/2611.19649) |
+| LoopCache，2611.24301 | 置信分差更新飞行中的草稿，周期调循环 KV，在对应深度精确验证，草拟侧可选留浅层 KV。 | 分差和按循环聚类 KV 访问都有先例。额外的跨请求机会成本、到期时间与读量要单列。[§3 与图 6–7](https://arxiv.org/html/2611.24301) |
+| Late Entry，2611.24576 | 候选晚入与已提交位置的全深 Wake 在同一静态图推进，历史深 KV 延后补齐。τ=0 是其贪心核验配置，作者另测了多请求连续合批并指出 BF16 归约差异。 | 纳入 Wake/最近可读真 KV 强对照。注明论文使用的训练配置、贪心范围、本地移植和原生参照。有容差的提交另列。[方法、局限及附录 I](https://arxiv.org/html/2611.24576) |
+| What Sets the Serving Speed of Looped Language Models，2611.05150 | 实测循环提交、小内核、图缓存、预填准入、缓存复用及精确性分级，GPU 全缓存命中亦可偏离数值参照。 | 授予各臂相同融合、静态图与缓存底座，计入首次编译和 eager 回落，对原生单行另外逐项核验。[原文及精确性评测](https://arxiv.org/html/2611.05150) |
+| LoopDuet，2611.07211 | 按阶段选预填和解码深度，按队龄调节预填，实测到达轨迹上的 TTFT 与答案质量。 | 负载感知调度已存在。E207 对同一请求的预填和输出深度固定，只调执行时序。[方法与轨迹实验](https://arxiv.org/html/2611.07211) |
+| LoopKV，2611.04137 | 逐循环、逐层规划 KV 位宽或复用，融合按需补读低位，测了同图基线和 SLO goodput。 | 以同一原生 KV 精度对照。可借用其内存与 goodput 记账，量化结果另属质量预算。[系统与评测](https://arxiv.org/html/2611.04137) |
+| AnchorKV，2611.00117 | 残差锚点按需精确重建 KV，已有存储和重放的盈亏条件及级联重算。 | 明确每笔债的生产者、首次真读和实付工时。将延后既有生产与从存储锚点重新生产分别计价。[方法与逐位重放实验](https://arxiv.org/html/2611.00117) |
+| LoopSkim / CopyLoop / Loop Behind | 逐深度检查复制草稿、按位置固定采样随机数、浅筛上下文复制，以及将较旧词的深 KV 计算移到关键路径之外均已有材料。 | 优先给 PackLoop 对照同样的行内复制和拒绝机会。有损的后补读出只能作机制对照。[LoopSkim](https://arxiv.org/abs/2611.19896) · [CopyLoop](https://arxiv.org/abs/2610.38822) · [Loop Behind 作者说明，11 月 24 日](https://huggingface.co/blog/XijieGong/loop-behind-rethinking-where-extra-loops-pay-off-i) |
+| 通用自适应投机服务 | TurboSpec（早版 SmartSpec）按负载、硬件和成功率闭环调投机量。AdaServe 按各请求的时限和硬件成本定制树。AdaSpec 按负载和配置调策略。 | 至少在同一可行行集合上加入按成功率和时限分配的普通策略。与其比较循环真实读依赖所带来的增量。[TurboSpec](https://arxiv.org/abs/2406.14066) · [AdaServe](https://arxiv.org/abs/2501.12162) · [AdaSpec](https://arxiv.org/abs/2503.05096) |
+
+**本机的直接重叠。** `~/loooop` 对应私有 `BorderRegion/loop-decode-lab`，核到 `3e187c855c07c7101981d62ba397b695ebb0ebff`。TaH2 利用剩余混合概率可证贪心词提前交付，在固定计算图上计算吞吐上界为 1.00×。更接近本提案的是该库 E132–134，已将新词真轮与旧词 KV 补算同批，也记录了积极补齐普通调度及单行 BF16 失配。E139 在既有两条波前上将分差选中的废行跨请求转用，较只借本请求的乐观 p95 分别再省 1.02% / 1.43%，预知真词时为 6.04% / 6.98%。这限制了直接重复该排程的价值。到达、使用的图、期限与可行控制不同，倍率须重测。[阶段审计](https://github.com/BorderRegion/loop-decode-lab/blob/3e187c855c07c7101981d62ba397b695ebb0ebff/STATE.md) · [真轮与补算](https://github.com/BorderRegion/loop-decode-lab/blob/3e187c855c07c7101981d62ba397b695ebb0ebff/experiments/132-ouro-confirmed-pass-batch/review.md) · [废行跨请求分配](https://github.com/BorderRegion/loop-decode-lab/blob/3e187c855c07c7101981d62ba397b695ebb0ebff/experiments/139-dead-visit-donation/review.md)
+
+**可检验的剩余问题。** 在原生单行等价、KV 行内打包、普通调度能积极补债、也能根据负载及接受率调准入时，浅层观测能否帮助调度器把一笔开销用在更接近违约、且能从中受益的请求上？需用同一真实突发时钟分别量出跨请求分配与移动首次读取前工作量的增量。仅改善同图交付、移除 Python 开销或战胜固定宽波前，都不能独自支持这个贡献。[E146 的强对照](experiments/146-verified-longer/review.md) · [E147 的原生数值反例](experiments/147-native-margin/review.md)
+
+## 第一阶段查重记录　E001–E206
+
 2026-11-27 补查多保真模型管理、对比解码、循环内对比和词表树。部署比较采用相同冻结模型、因果历史和同质量下的原生低位推理。
 
 | 工作 | 已覆盖的机制及本实验的对照 |
