@@ -1,0 +1,160 @@
+{
+  "domains": {
+    "wiki_test": {
+      "block8": {
+        "n": 384,
+        "high_matches": 347,
+        "cheap_matches": 281,
+        "high_only": 74,
+        "cheap_only": 8,
+        "min_full_hits_only": 66,
+        "hit_only_speed_ceiling": 1.1582476621620827,
+        "max_cheap_kl_only": 49.30041094658919,
+        "kl_only_speed_ceiling": 1.0216399960223053,
+        "max_cheap_joint_relaxed": 49.08905038483273,
+        "dual_multipliers": [
+          34.243201245698444,
+          0.2523166126984087,
+          0.0
+        ],
+        "certified_cheap_upper_numerator": "121538601923763674312267296153",
+        "certified_cheap_upper_denominator": "2475880078570760549798248448",
+        "certified_integer_upper": 49,
+        "achieved_integer_cheap": 49,
+        "achieved_integer_full": 335,
+        "integer_optimal_proved": true,
+        "solver_status": 0,
+        "quality_sum_deltas": [
+          -0.0020819603578274837,
+          -0.07037744016997749,
+          -1.0
+        ],
+        "integer_mean_cost": 11036046380.0,
+        "integer_lower_cost_bound": 11036046380.0,
+        "relaxed_speed_ceiling": 1.0215452222453274,
+        "integer_speed": 1.021505297443304,
+        "integer_speed_ceiling": 1.021505297443304
+      },
+      "native6": {
+        "n": 384,
+        "high_matches": 347,
+        "cheap_matches": 314,
+        "high_only": 43,
+        "cheap_only": 10,
+        "min_full_hits_only": 33,
+        "hit_only_speed_ceiling": 1.1769877823826695,
+        "max_cheap_kl_only": 74.81675448989084,
+        "kl_only_speed_ceiling": 1.0331139750833214,
+        "max_cheap_joint_relaxed": 74.42506654024976,
+        "dual_multipliers": [
+          47.42585264942453,
+          0.2320583926206663,
+          0.0
+        ],
+        "certified_cheap_upper_numerator": "46066884898326918197812651805",
+        "certified_cheap_upper_denominator": "618970019642690137449562112",
+        "certified_integer_upper": 74,
+        "achieved_integer_cheap": 74,
+        "achieved_integer_full": 310,
+        "integer_optimal_proved": true,
+        "solver_status": 0,
+        "quality_sum_deltas": [
+          -0.0008131307604344329,
+          -0.0028018304801662453,
+          -1.0
+        ],
+        "integer_mean_cost": 10915983520.0,
+        "integer_lower_cost_bound": 10915983520.0,
+        "relaxed_speed_ceiling": 1.0329349039359168,
+        "integer_speed": 1.0327406430529313,
+        "integer_speed_ceiling": 1.0327406430529313
+      },
+      "vs_native_six_or_eight_upper": 0.9891208449234516
+    },
+    "pg19": {
+      "block8": {
+        "n": 512,
+        "high_matches": 461,
+        "cheap_matches": 336,
+        "high_only": 140,
+        "cheap_only": 15,
+        "min_full_hits_only": 125,
+        "hit_only_speed_ceiling": 1.1424708842812967,
+        "max_cheap_kl_only": 2.6533543835836677,
+        "kl_only_speed_ceiling": 1.000855729989399,
+        "max_cheap_joint_relaxed": 2.6533543835836677,
+        "dual_multipliers": [
+          2588.6321994244395,
+          0.0,
+          0.0
+        ],
+        "certified_cheap_upper_numerator": "400963577862744325465009",
+        "certified_cheap_upper_denominator": "151115727451828646838272",
+        "certified_integer_upper": 2,
+        "achieved_integer_cheap": 2,
+        "achieved_integer_full": 510,
+        "integer_optimal_proved": true,
+        "solver_status": 0,
+        "quality_sum_deltas": [
+          -0.0002105020103044808,
+          -0.004689734196290374,
+          0.0
+        ],
+        "integer_mean_cost": 11266114530.0,
+        "integer_lower_cost_bound": 11266114530.0,
+        "relaxed_speed_ceiling": 1.000855729989399,
+        "integer_speed": 1.0006448816032052,
+        "integer_speed_ceiling": 1.0006448816032052
+      },
+      "native6": {
+        "n": 512,
+        "high_matches": 461,
+        "cheap_matches": 392,
+        "high_only": 85,
+        "cheap_only": 16,
+        "min_full_hits_only": 69,
+        "hit_only_speed_ceiling": 1.1659642023341281,
+        "max_cheap_kl_only": 26.250575224538746,
+        "kl_only_speed_ceiling": 1.0085063439420767,
+        "max_cheap_joint_relaxed": 26.250575224538746,
+        "dual_multipliers": [
+          185.46608850897775,
+          0.0,
+          0.0
+        ],
+        "certified_cheap_upper_numerator": "15867499084340490375497227",
+        "certified_cheap_upper_denominator": "604462909807314587353088",
+        "certified_integer_upper": 26,
+        "achieved_integer_cheap": 26,
+        "achieved_integer_full": 486,
+        "integer_optimal_proved": true,
+        "solver_status": 0,
+        "quality_sum_deltas": [
+          -0.0013510568242054433,
+          -2.298618887318298,
+          -1.0
+        ],
+        "integer_mean_cost": 11179201080.0,
+        "integer_lower_cost_bound": 11179201080.0,
+        "relaxed_speed_ceiling": 1.0085063439420767,
+        "integer_speed": 1.0084244624750949,
+        "integer_speed_ceiling": 1.0084244624750949
+      },
+      "vs_native_six_or_eight_upper": 0.9922854103987171
+    }
+  },
+  "costs": {
+    "block8": 9413460480,
+    "native6": 9418782720,
+    "native8": 11273379840
+  },
+  "scipy": "1.18.1",
+  "within_gate": false,
+  "hashes": {
+    "evidence/198/positions.npz": "938dd56fd26f3789accacf1ad00226ac17bbfa87a3225cf486907da6b1f42ee7",
+    "evidence/198/summary.json": "bef6c421cc91f28d5164039c1602230878abcf732143f5d51fe863d2e2e1b96d",
+    "experiments/199-block-fallback-bound/protocol.md": "081fc8d673dd9dea567e28d3f459f2cf1f30c5a8db5b540343e8b397f5fcacb9",
+    "evidence/199/policies.npz": "3c8506c08597b2d85e7d21dec25bc4558e40200c944e496c4df02b1e65d15ee3",
+    "/home/jiu/loop2lora/scripts/block_fallback_bound.py": "b356bc09561a508878c375122edc9d48742dc69c6831dc053b89fc705318c1a7"
+  }
+}
