@@ -1,0 +1,12 @@
+--- a/scripts/anchor_jacobian_capture.py
++++ b/scripts/anchor_jacobian_capture.py
+@@ -14 +14 @@
+-from anchor_jacobian import LocalCore, folded_direction, probabilities, relative
++from anchor_jacobian import LocalCore, folded_direction, relative
+@@ -47,3 +47,3 @@
+-    lhs = jv.double().square().sum()
+-    rhs = (grad.double()*direction.double()).sum()
+-    transpose_error = float((lhs-rhs).abs()/lhs.clamp_min(1e-12))
++    lhs = float(jv.cpu().double().square().sum())
++    rhs = float((grad.cpu().double()*direction.cpu().double()).sum())
++    transpose_error = abs(lhs-rhs)/max(lhs,1e-12)
