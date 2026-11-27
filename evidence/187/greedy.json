@@ -1,0 +1,184 @@
+{
+  "domains": {
+    "wiki_test": {
+      "positions": 384,
+      "ordinary_teacher_hits": {
+        "q4_4": 264,
+        "q4_6": 314,
+        "q4_8": 347,
+        "q3_8": 311,
+        "merged_q4_phase": 293
+      },
+      "actions": {
+        "top2": {
+          "max_fixed_teacher_hits": 329,
+          "max_unbounded_teacher_hits": 331,
+          "kl_action_teacher_hits": 290,
+          "kl_action_text_hits": 145,
+          "kl_action_corrected": 32,
+          "kl_action_regressed": 6
+        },
+        "top4": {
+          "max_fixed_teacher_hits": 351,
+          "max_unbounded_teacher_hits": 356,
+          "kl_action_teacher_hits": 299,
+          "kl_action_text_hits": 146,
+          "kl_action_corrected": 42,
+          "kl_action_regressed": 7
+        },
+        "top8": {
+          "max_fixed_teacher_hits": 354,
+          "max_unbounded_teacher_hits": 366,
+          "kl_action_teacher_hits": 302,
+          "kl_action_text_hits": 147,
+          "kl_action_corrected": 47,
+          "kl_action_regressed": 9
+        },
+        "top16": {
+          "max_fixed_teacher_hits": 357,
+          "max_unbounded_teacher_hits": 372,
+          "kl_action_teacher_hits": 299,
+          "kl_action_text_hits": 149,
+          "kl_action_corrected": 46,
+          "kl_action_regressed": 11
+        },
+        "top32": {
+          "max_fixed_teacher_hits": 357,
+          "max_unbounded_teacher_hits": 379,
+          "kl_action_teacher_hits": 297,
+          "kl_action_text_hits": 149,
+          "kl_action_corrected": 46,
+          "kl_action_regressed": 13
+        },
+        "top64": {
+          "max_fixed_teacher_hits": 357,
+          "max_unbounded_teacher_hits": 381,
+          "kl_action_teacher_hits": 301,
+          "kl_action_text_hits": 150,
+          "kl_action_corrected": 49,
+          "kl_action_regressed": 12
+        },
+        "top128": {
+          "max_fixed_teacher_hits": 357,
+          "max_unbounded_teacher_hits": 383,
+          "kl_action_teacher_hits": 301,
+          "kl_action_text_hits": 150,
+          "kl_action_corrected": 51,
+          "kl_action_regressed": 14
+        },
+        "top256": {
+          "max_fixed_teacher_hits": 357,
+          "max_unbounded_teacher_hits": 384,
+          "kl_action_teacher_hits": 304,
+          "kl_action_text_hits": 149,
+          "kl_action_corrected": 53,
+          "kl_action_regressed": 13
+        },
+        "full": {
+          "max_fixed_teacher_hits": 357,
+          "max_unbounded_teacher_hits": 384,
+          "kl_action_teacher_hits": 309,
+          "kl_action_text_hits": 151,
+          "kl_action_corrected": 55,
+          "kl_action_regressed": 10
+        }
+      }
+    },
+    "pg19": {
+      "positions": 512,
+      "ordinary_teacher_hits": {
+        "q4_4": 320,
+        "q4_6": 392,
+        "q4_8": 461,
+        "q3_8": 411,
+        "merged_q4_phase": 348
+      },
+      "actions": {
+        "top2": {
+          "max_fixed_teacher_hits": 436,
+          "max_unbounded_teacher_hits": 439,
+          "kl_action_teacher_hits": 379,
+          "kl_action_text_hits": 184,
+          "kl_action_corrected": 69,
+          "kl_action_regressed": 10
+        },
+        "top4": {
+          "max_fixed_teacher_hits": 451,
+          "max_unbounded_teacher_hits": 459,
+          "kl_action_teacher_hits": 392,
+          "kl_action_text_hits": 189,
+          "kl_action_corrected": 85,
+          "kl_action_regressed": 13
+        },
+        "top8": {
+          "max_fixed_teacher_hits": 463,
+          "max_unbounded_teacher_hits": 479,
+          "kl_action_teacher_hits": 400,
+          "kl_action_text_hits": 189,
+          "kl_action_corrected": 94,
+          "kl_action_regressed": 14
+        },
+        "top16": {
+          "max_fixed_teacher_hits": 468,
+          "max_unbounded_teacher_hits": 498,
+          "kl_action_teacher_hits": 400,
+          "kl_action_text_hits": 188,
+          "kl_action_corrected": 95,
+          "kl_action_regressed": 15
+        },
+        "top32": {
+          "max_fixed_teacher_hits": 468,
+          "max_unbounded_teacher_hits": 504,
+          "kl_action_teacher_hits": 407,
+          "kl_action_text_hits": 191,
+          "kl_action_corrected": 102,
+          "kl_action_regressed": 15
+        },
+        "top64": {
+          "max_fixed_teacher_hits": 468,
+          "max_unbounded_teacher_hits": 511,
+          "kl_action_teacher_hits": 405,
+          "kl_action_text_hits": 192,
+          "kl_action_corrected": 100,
+          "kl_action_regressed": 15
+        },
+        "top128": {
+          "max_fixed_teacher_hits": 468,
+          "max_unbounded_teacher_hits": 512,
+          "kl_action_teacher_hits": 407,
+          "kl_action_text_hits": 190,
+          "kl_action_corrected": 99,
+          "kl_action_regressed": 12
+        },
+        "top256": {
+          "max_fixed_teacher_hits": 468,
+          "max_unbounded_teacher_hits": 512,
+          "kl_action_teacher_hits": 401,
+          "kl_action_text_hits": 189,
+          "kl_action_corrected": 96,
+          "kl_action_regressed": 15
+        },
+        "full": {
+          "max_fixed_teacher_hits": 468,
+          "max_unbounded_teacher_hits": 512,
+          "kl_action_teacher_hits": 398,
+          "kl_action_text_hits": 188,
+          "kl_action_corrected": 95,
+          "kl_action_regressed": 17
+        }
+      }
+    }
+  },
+  "directly_checked": 216,
+  "seconds": 6.962038771715015,
+  "peak_bytes": 92442624,
+  "hashes": {
+    "evidence/183/capture.jsonl": "7d9b070c78190c1dd5cd57e4058e1836c5c73fcabfecc7bfd8aa7a25bf8845ab",
+    "evidence/183/metrics.npz": "6df49ad9d80684de22b859653b7308608f1fc6c3519ee481ee805a76368b2ced",
+    "evidence/187/positions.npz": "597dac1f3ef7169a7e9d12822a26c07c24bb51a6e0fd7e087f5889debbc9f838",
+    "evidence/187/summary.json": "9debdc9c02d3f9544acc4c9a3e80fbcdb3719c45efe21c9fa819777c286fba0b",
+    "experiments/187-shortlist-membership/greedy-probe.md": "e5c9395fb873f5742a7b04cd4c9f0f73eb76ebdd8ccf0ec744cf8dd1f3f1882e",
+    "evidence/187/greedy.npz": "23809ab4592bee4decd456dbfdc36a49584254db007fe81817c5af3b850bef1e",
+    "/root/autodl-tmp/loop2lora/scripts/shortlist_greedy_reach.py": "0c54f2bf67bfce5aa1e07993a88ca100bd14d7292e05880f5638ad53d4fb4cf3"
+  }
+}
