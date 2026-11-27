@@ -1,0 +1,18 @@
+{
+  "full_weight_sha": "57bd1000dbe35755916284f373658d4720f5bbae56333e654539164ce06cf5e2",
+  "compact_sha": "37a13a42daeb8eb843d2c41518c7200d768e615ec715555f991fa829c016453d",
+  "grouped_bf16_bytes": 3051842,
+  "shapes": {
+    "current": [
+      55,
+      288,
+      96
+    ],
+    "bias": [
+      55,
+      96
+    ],
+    "scale": []
+  },
+  "fit_sha": "15616f780075728746fdc347c67633c416b68564b38e7fc63b72baa35ab90f6b"
+}

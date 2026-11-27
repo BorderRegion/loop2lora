@@ -1,9 +1,10 @@
 # 已查先例
 
-2026-11-27 补查预测状态表示、方程自由多尺度方法及连续两步到一步的扩散蒸馏。冻结主干、跨轮替代、上下文/KV 依赖及等成本原生推理仍是部署对照。
+2026-11-27 补查训练时的后续预测、跨层值混合、部分 RMSNorm 与两步到一步的扩散蒸馏。部署比较采用相同冻结模型、因果历史和同质量下的原生低位推理。
 
 | 工作 | 已覆盖的机制及本实验的对照 |
 |---|---|
+| [EAGLE-3](https://arxiv.org/abs/2503.01840) · [渐进蒸馏](https://arxiv.org/abs/2202.00512) · [Depth-Attention](https://arxiv.org/abs/2606.05014) · [部分 RMSNorm](https://proceedings.neurips.cc/paper_files/paper/2019/hash/1e8a19426224ca89e83cef47f1e7f53b-Abstract.html) | 多步草拟的训练期模拟、跨步蒸馏、跨层混合 V 和用部分坐标估计 RMS 均有先例。E196 在冻结循环主干上比较真实的后续输出损失及同形状的历史对照。E197 在实现范数近似之前，直接给予最早可算出的完整真实 V，查明了它在 PG-19 的固定采用效果与逐词择优上限。[E196](experiments/196-future-trained-step/review.md) · [E197](experiments/197-first-value-decision/review.md) |
 | [预测状态表示](https://proceedings.neurips.cc/paper/2001/hash/1e4d36177d71bbb3558e43af9577d70e-Abstract.html) · [粗尺度数值步与微观延续](https://aiichironakano.github.io/cs653/Kevrekidis-EqFree-AIChE04.pdf) · [扩散模型渐进蒸馏](https://arxiv.org/abs/2202.00512) | 多个后续试验定义状态、在近似状态后接真实动力学、训练一步模拟两步均有先例。E193 在真实的量化合并状态上对比同价正反序及匹配深度的共同延续，E194 为同一实测目标定价，E195 干预严格历史与当前词。后续有待证明的贡献在于便宜的因果历史写入及可延续的状态校正达到原生低位成本前沿以上，并取得同质量单卡实速。 |
 | [Hammersley 与 Morton 的对偶变量](https://doi.org/10.1017/S0305004100031455) · [LoopFold](https://arxiv.org/abs/2610.35556) · [Huginn 原始实现](https://huggingface.co/tomg-group-umd/huginn-0125/blob/bb6621b65e90b6a4b9b29ef88dc83866d450470c/raven_modeling_minimal.py) | 对称采样的方差缩减和多路循环合批均非新方法。E190 对冻结模型自身的随机初态取反，分清四到八轮候选误差中的奇偶分量，给独立双路和反号双路相同的完整词表凸混合权限，检查同种子与独立种子八轮目标。 |
 | [FFN 在词表上推进候选](https://aclanthology.org/2022.emnlp-main.3/) · [非线性词表读出](https://arxiv.org/abs/1711.03953) · [二阶 Volterra 时序辨识](https://www.sciencedirect.com/science/article/pii/S0165168411003677) | 从真支路投影到词表、用非线性分数与二阶时序交互均已有。E188 实测候选点积内部的通道分量及错配二次模型。E189 面向冻结循环 Core 的 32 次实际写入，在相同候选词、训练集、贪心目标及读取门槛上，交叉核对时间、候选、当前与前词的对齐，并与简单提名第二名同获逐处取舍权比较。 |

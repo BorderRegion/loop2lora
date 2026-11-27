@@ -1,0 +1,263 @@
+{
+  "domains": {
+    "wiki_test": {
+      "stats": {
+        "old": {
+          "matches": 326,
+          "independent_matches": 320,
+          "text_matches": 153,
+          "stable_repaired": 36,
+          "stable_harmed": 7,
+          "other_repaired": 4,
+          "other_harmed": 0,
+          "stable_net_per_all_ci95": [
+            0.03125,
+            0.13020833333333334
+          ],
+          "kl": 0.15201901133264073,
+          "nll": 3.4143409431918976,
+          "vs_old_kl_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "first": {
+          "matches": 325,
+          "independent_matches": 321,
+          "text_matches": 150,
+          "stable_repaired": 35,
+          "stable_harmed": 7,
+          "other_repaired": 4,
+          "other_harmed": 0,
+          "stable_net_per_all_ci95": [
+            0.0390625,
+            0.11197916666666667
+          ],
+          "kl": 0.14764836404068168,
+          "nll": 3.413052402884015,
+          "vs_old_kl_ci95": [
+            -0.0061065852742009,
+            -0.0027373813445118835
+          ]
+        },
+        "others": {
+          "matches": 327,
+          "independent_matches": 327,
+          "text_matches": 150,
+          "stable_repaired": 46,
+          "stable_harmed": 12,
+          "other_repaired": 2,
+          "other_harmed": 2,
+          "stable_net_per_all_ci95": [
+            0.049479166666666664,
+            0.140625
+          ],
+          "kl": 0.12845393045894107,
+          "nll": 3.4189223062940073,
+          "vs_old_kl_ci95": [
+            -0.028136719602615063,
+            -0.019157804691506186
+          ]
+        },
+        "all": {
+          "matches": 329,
+          "independent_matches": 329,
+          "text_matches": 150,
+          "stable_repaired": 48,
+          "stable_harmed": 13,
+          "other_repaired": 3,
+          "other_harmed": 2,
+          "stable_net_per_all_ci95": [
+            0.049479166666666664,
+            0.140625
+          ],
+          "kl": 0.12495617557448213,
+          "nll": 3.4187750777605665,
+          "vs_old_kl_ci95": [
+            -0.0321506125397543,
+            -0.022383704230177177
+          ]
+        }
+      },
+      "zero_cost_threshold": {
+        "side_bytes": 0,
+        "comparison_budget": 8698813440.0,
+        "required_kl": 0.162636506150107,
+        "required_matches": 319.8009309105365,
+        "fixed_policy_integer_matches": 320,
+        "same_cost_reference_nll": 3.5367386918592154,
+        "kl_hit_nll_recovery": [
+          0.6913836569195546,
+          0.670023272763413,
+          0.027011252657900366
+        ],
+        "minimum_common_fraction": 0.6913836569195546
+      },
+      "true_first_passes": true,
+      "first_fraction_of_all_value_gain": 0.16149997476304537,
+      "factors": {
+        "arms": [
+          "old",
+          "first",
+          "others",
+          "all"
+        ],
+        "first_alone": 0.004370647291959055,
+        "second_alone": 0.023565080873699646,
+        "joint": 0.0270628357581586,
+        "interaction": -0.0008728924075001032,
+        "first_shapley": 0.0039342010882090035,
+        "second_shapley": 0.023128634669949594,
+        "first_vs_second_ci95": [
+          -0.023617602056219766,
+          -0.014664230494956835
+        ]
+      },
+      "binary_oracle": {
+        "first_repairs": 2,
+        "first_harms": 3,
+        "max_matches": 328,
+        "kl_at_max_matches": 0.14551286447287262,
+        "nll_at_max_matches": 3.4091791885625375,
+        "min_kl": 0.14550557625284455,
+        "best_kl_with_hit_nll_constraints": 0.14550557625284455,
+        "simultaneous_feasible": true
+      }
+    },
+    "pg19": {
+      "stats": {
+        "old": {
+          "matches": 391,
+          "independent_matches": 385,
+          "text_matches": 193,
+          "stable_repaired": 60,
+          "stable_harmed": 18,
+          "other_repaired": 3,
+          "other_harmed": 2,
+          "stable_net_per_all_ci95": [
+            0.056640625,
+            0.107421875
+          ],
+          "kl": 0.1905583708194456,
+          "nll": 3.3008078970470933,
+          "vs_old_kl_ci95": [
+            0.0,
+            0.0
+          ]
+        },
+        "first": {
+          "matches": 385,
+          "independent_matches": 383,
+          "text_matches": 193,
+          "stable_repaired": 56,
+          "stable_harmed": 18,
+          "other_repaired": 3,
+          "other_harmed": 4,
+          "stable_net_per_all_ci95": [
+            0.0390625,
+            0.111328125
+          ],
+          "kl": 0.18365780198939774,
+          "nll": 3.2995183789753355,
+          "vs_old_kl_ci95": [
+            -0.009212554752565438,
+            -0.004436707652985206
+          ]
+        },
+        "others": {
+          "matches": 393,
+          "independent_matches": 389,
+          "text_matches": 188,
+          "stable_repaired": 67,
+          "stable_harmed": 23,
+          "other_repaired": 5,
+          "other_harmed": 4,
+          "stable_net_per_all_ci95": [
+            0.037109375,
+            0.1328125
+          ],
+          "kl": 0.14607209581367897,
+          "nll": 3.282600858333069,
+          "vs_old_kl_ci95": [
+            -0.05348738099234751,
+            -0.03519764432787653
+          ]
+        },
+        "all": {
+          "matches": 397,
+          "independent_matches": 392,
+          "text_matches": 192,
+          "stable_repaired": 69,
+          "stable_harmed": 22,
+          "other_repaired": 4,
+          "other_harmed": 2,
+          "stable_net_per_all_ci95": [
+            0.05078125,
+            0.1328125
+          ],
+          "kl": 0.14323556429073392,
+          "nll": 3.2902195719458973,
+          "vs_old_kl_ci95": [
+            -0.05821007335924833,
+            -0.03677058521230947
+          ]
+        }
+      },
+      "zero_cost_threshold": {
+        "side_bytes": 0,
+        "comparison_budget": 8698813440.0,
+        "required_kl": 0.18500168334931633,
+        "required_matches": 395.5896042802008,
+        "fixed_policy_integer_matches": 396,
+        "same_cost_reference_nll": 3.458008453344674,
+        "kl_hit_nll_recovery": [
+          0.6950971794184746,
+          0.7102926011970265,
+          0.0021704239067090155
+        ],
+        "minimum_common_fraction": 0.7102926011970265
+      },
+      "true_first_passes": false,
+      "first_fraction_of_all_value_gain": 0.14581909519379727,
+      "factors": {
+        "arms": [
+          "old",
+          "first",
+          "others",
+          "all"
+        ],
+        "first_alone": 0.00690056883004786,
+        "second_alone": 0.04448627500576663,
+        "joint": 0.04732280652871168,
+        "interaction": -0.004064037307102808,
+        "first_shapley": 0.004868550176496456,
+        "second_shapley": 0.042454256352215225,
+        "first_vs_second_ci95": [
+          -0.045443758135036205,
+          -0.028487877445584786
+        ]
+      },
+      "binary_oracle": {
+        "first_repairs": 5,
+        "first_harms": 11,
+        "max_matches": 396,
+        "kl_at_max_matches": 0.17998578247184582,
+        "nll_at_max_matches": 3.295095366814735,
+        "min_kl": 0.17988744491427155,
+        "best_kl_with_hit_nll_constraints": 0.17997058200811492,
+        "simultaneous_feasible": true
+      }
+    }
+  },
+  "passes_both": false,
+  "max_value_relative": 0.0,
+  "baseline_error": 0.0,
+  "hashes": {
+    "evidence/197/capture.jsonl": "12f0144091f9dced648863190274947f1be31d2614921b32d6212946e9a14ff0",
+    "evidence/197/positions.npz": "7659d2c19ae92bb87e147d3501781db8fe56d3fb6244fac274131e75bf8a4a76",
+    "evidence/192/positions.npz": "1a8d08e055a83c0c0146a0ea933bdfdb9d121b5d0ce700b145ff890dd0af0f64",
+    "evidence/194/summary.json": "f8f06151ab1ec43f083e445e7a2f6b07ec3ba655f7fd78eb06970a18b3e4d192",
+    "experiments/197-first-value-decision/protocol.md": "26d85352047a68bab277b403722d6a5b7caf006944080744cc8e00c1fecb17ba",
+    "/home/jiu/loop2lora/scripts/first_value_report.py": "8f9fbcf46a94042546f3840afe99842370212f0bed0e8dc3a6aabbc0c8bcd14d"
+  }
+}
