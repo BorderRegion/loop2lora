@@ -4,6 +4,8 @@
 
 | 工作 | 已覆盖的机制及本实验的对照 |
 |---|---|
+| [受控机械系统的输入整形](https://doi.org/10.1115/1.2894142) · [Huginn](https://arxiv.org/html/2502.05171v2) · [循环模型的正交输入注入与已有方案对照](https://arxiv.org/html/2610.06833v1#S5.SS3) | 按时间调节外部驱动、在循环中持续输入和训练注入结构都有先例。E180 固定原始与已合并普通 LoRA 的两种权重，以完整输出 Fisher 校准四个注入标量，实际核对同一组系数的正序和倒序。它对简单时序的等质收益未到线。 |
+| [PABEE](https://arxiv.org/abs/2006.04152) · [CALM](https://research.google/pubs/confident-adaptive-language-modeling/) · [DeLTa](https://aclanthology.org/2025.uncertainlp-main.26/) · [Look Before You Leap](https://aclanthology.org/2026.eacl-long.367/) | 按预测历史早退、用跨层 logit 轨迹和候选前瞻检验都有先例。E178 在完全相同的浅轮分差内检查同一候选对的运动与随机细分，E179 让候选在不继续运行 Core 的条件下以自身的首层注意力读取真实或错配前文。两个部署读数都没有越过普通对照。 |
 | [自适应精度几何谓词](https://www.cs.cmu.edu/~quake/robust.html) · [CALM](https://research.google/pubs/confident-adaptive-language-modeling/) | 通过误差界判断符号、置信早退与为后继补历史已有先例。E177 对两种精度做有限样本上的精确可辨识性检验，求出任何只依赖浅轮第一、二名分差的确定性零分歧规则最多可以接受多少，以及该观测与理想逐词先知之间的差额。 |
 | [Send-on-delta](https://www.mdpi.com/1424-8220/6/1/49) · [FLUTE](https://aclanthology.org/2024.findings-emnlp.724/) · [LUT-GEMM](https://proceedings.iclr.cc/paper_files/paper/2024/hash/a4f98ce85f440ee269b0df57b4368719-Abstract-Conference.html) | 传感器用最近实际报告值作为更新基点已有理论，离线重排和专用码表乘已有高效 GPU 实现。E173 同时实测普通四位、两位全读加稀疏细位和原生 BF16。E174 用原生十二轮的强对照与逐项回放给出系统改进必须达到的条件。 |
 | [Delta Networks](https://proceedings.mlr.press/v70/neil17a.html) · [DeltaDEQ](https://papers.neurips.cc/paper_files/paper/2024/file/69f5b860d6dc469ac6e52f03866b73c4-Paper-Conference.pdf) · [Any-Precision LLM](https://proceedings.mlr.press/v235/park24e.html) · [TEAL](https://arxiv.org/abs/2408.14690) | 上次更新坐标的差分稀疏乘、隐式网络迭代内的差分缓存、共享细位的多精度码本、按当前幅值跳过输入通道各有先例。E172 测一份常规四位码的稠密两位基座与按循环增量逐列补读的细位，并同时与直接幅值选列、周期全细读及普通位宽深度前沿比较。登记为一种待确认系统贡献的特定组合。 |

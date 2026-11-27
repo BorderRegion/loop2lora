@@ -1,0 +1,542 @@
+{
+  "revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+  "wiki_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "pg19_panel_sha256": "df092833f5f1497441d38f6a9866bb23d836607b30f396411db1d2c0d2664d56",
+  "hashes": {
+    "panel": "0897d19dd22c0abcdf83c3a678eea74fee1d22c4876b3c725bcaf9018b23125a",
+    "capture": "616bf710e8ba353c4dcf20bf05620cf8b8a916466200d4ed5beb0313c764bf1e",
+    "observed": "f64199c5babd600e7b508b6b9f2110543087a6a9d1beae3686ef20c831a2cd84",
+    "envelope": "aa316222f552ac47ea31197c75f31c9a08b38e13c410a845c2b76884f4653873",
+    "packing": "2ee580010f5ba2e98515f128bf96471ee8d31fbd24794f982dc2b9bd42040cf6",
+    "prices": "9865788e17ea39880eb22d129e65384e07e61028e6a2781f02a8b94abde45ac5",
+    "boundary": "b29a491337212dd0781704947b960a24d0f176734b10f6e20f1f106d9b1b7d1e",
+    "protocol": "f9bf59926b1ee0f97b89c23899fd54e03005ba183ac98988813f23d4f555a4c5",
+    "rows": "e565cf632e57a6e811c534868643dd1437c609fd41c179e330fb7bb0f9546e6c"
+  },
+  "script_sha256": "7d2ad1d693a8706dae5817aa2b20b20007f41eacc20a885399eedec82fabee2c",
+  "prices": [
+    16952770560,
+    30050549760,
+    2273525760
+  ],
+  "extra_old_pair": 1581486720,
+  "domains": {
+    "wiki_test": {
+      "n": 1536,
+      "fixed": 85,
+      "directions": {
+        "motion": {
+          "all": {
+            "auc": 0.4951297465946275,
+            "pairs": 13141,
+            "document_ci": [
+              0.4624728221431589,
+              0.532421821042184
+            ]
+          },
+          "fixed": {
+            "auc": 0.620920745920746,
+            "pairs": 1716,
+            "document_ci": [
+              0.5230895429159318,
+              0.7028435846560847
+            ]
+          },
+          "fixed_signs": [
+            {
+              "sign": -1,
+              "n": 44,
+              "first": 12,
+              "second": 13
+            },
+            {
+              "sign": 0,
+              "n": 5,
+              "first": 2,
+              "second": 1
+            },
+            {
+              "sign": 1,
+              "n": 36,
+              "first": 19,
+              "second": 6
+            }
+          ]
+        },
+        "new_query": {
+          "all": {
+            "auc": 0.5338634807092306,
+            "pairs": 13141,
+            "document_ci": [
+              0.48879862145775027,
+              0.5764530969554529
+            ]
+          },
+          "fixed": {
+            "auc": 0.5693473193473193,
+            "pairs": 1716,
+            "document_ci": [
+              0.43110637626262627,
+              0.7040815746753244
+            ]
+          },
+          "fixed_signs": [
+            {
+              "sign": -1,
+              "n": 52,
+              "first": 20,
+              "second": 15
+            },
+            {
+              "sign": 0,
+              "n": 1,
+              "first": 0,
+              "second": 1
+            },
+            {
+              "sign": 1,
+              "n": 32,
+              "first": 13,
+              "second": 4
+            }
+          ]
+        },
+        "past_query": {
+          "all": {
+            "auc": 0.478502397077848,
+            "pairs": 13141,
+            "document_ci": [
+              0.43769048201316946,
+              0.5143178617187026
+            ]
+          },
+          "fixed": {
+            "auc": 0.479020979020979,
+            "pairs": 1716,
+            "document_ci": [
+              0.36366734055041083,
+              0.59451875771782
+            ]
+          },
+          "fixed_signs": [
+            {
+              "sign": -1,
+              "n": 29,
+              "first": 13,
+              "second": 4
+            },
+            {
+              "sign": 0,
+              "n": 1,
+              "first": 0,
+              "second": 1
+            },
+            {
+              "sign": 1,
+              "n": 55,
+              "first": 20,
+              "second": 15
+            }
+          ]
+        },
+        "reversed": {
+          "all": {
+            "auc": 0.46248382923674,
+            "pairs": 13141,
+            "document_ci": [
+              0.4329213494750408,
+              0.49842472710729513
+            ]
+          },
+          "fixed": {
+            "auc": 0.391025641025641,
+            "pairs": 1716,
+            "document_ci": [
+              0.24878474814231416,
+              0.49829545454545454
+            ]
+          },
+          "fixed_signs": [
+            {
+              "sign": -1,
+              "n": 49,
+              "first": 21,
+              "second": 11
+            },
+            {
+              "sign": 0,
+              "n": 1,
+              "first": 0,
+              "second": 1
+            },
+            {
+              "sign": 1,
+              "n": 35,
+              "first": 12,
+              "second": 8
+            }
+          ]
+        }
+      },
+      "bounds": {
+        "sign": {
+          "real": 315,
+          "same_gap_shuffled_mean": 324.1796875,
+          "shuffled_interval": [
+            304.0,
+            350.65
+          ],
+          "price": {
+            "free": 1.0981589208799254,
+            "paid": 0.9771505704030473
+          }
+        },
+        "exact": {
+          "real": 877,
+          "same_gap_shuffled_mean": 877.640625,
+          "shuffled_interval": [
+            858.175,
+            896.825
+          ],
+          "price": {
+            "free": 1.3313082436479498,
+            "paid": 1.1958462804969525
+          }
+        }
+      },
+      "cross_domain": {
+        "ordinary_0": {
+          "alpha": 0,
+          "threshold": 3.5625,
+          "train_accepted": 88,
+          "accepted": 103,
+          "errors": 2,
+          "conditional_error": 0.019417475728155338,
+          "price": {
+            "free": 1.0301074361901357,
+            "paid": 0.9602864834518484
+          }
+        },
+        "motion_0": {
+          "alpha": 0,
+          "threshold": 3.5625,
+          "train_accepted": 88,
+          "accepted": 103,
+          "errors": 2,
+          "conditional_error": 0.019417475728155338,
+          "price": {
+            "free": 1.0301074361901357,
+            "paid": 0.9602864834518484
+          }
+        },
+        "ordinary_0.01": {
+          "alpha": 0,
+          "threshold": 3.0625,
+          "train_accepted": 123,
+          "accepted": 129,
+          "errors": 2,
+          "conditional_error": 0.015503875968992248,
+          "price": {
+            "free": 1.0379961397446715,
+            "paid": 0.9683378233482819
+          }
+        },
+        "motion_0.01": {
+          "alpha": 0,
+          "threshold": 3.0625,
+          "train_accepted": 123,
+          "accepted": 129,
+          "errors": 2,
+          "conditional_error": 0.015503875968992248,
+          "price": {
+            "free": 1.0379961397446715,
+            "paid": 0.9683378233482819
+          }
+        },
+        "ordinary_0.05": {
+          "alpha": 0,
+          "threshold": 2.0,
+          "train_accepted": 307,
+          "accepted": 271,
+          "errors": 11,
+          "conditional_error": 0.04059040590405904,
+          "price": {
+            "free": 1.0833056228464097,
+            "paid": 1.0148070917607002
+          }
+        },
+        "motion_0.05": {
+          "alpha": 0,
+          "threshold": 2.0,
+          "train_accepted": 307,
+          "accepted": 271,
+          "errors": 11,
+          "conditional_error": 0.04059040590405904,
+          "price": {
+            "free": 1.0833056228464097,
+            "paid": 1.0148070917607002
+          }
+        }
+      }
+    },
+    "pg19": {
+      "n": 2048,
+      "fixed": 121,
+      "directions": {
+        "motion": {
+          "all": {
+            "auc": 0.538631467484573,
+            "pairs": 27387,
+            "document_ci": [
+              0.5135499735964647,
+              0.5588176899966331
+            ]
+          },
+          "fixed": {
+            "auc": 0.5356526739505463,
+            "pairs": 3478,
+            "document_ci": [
+              0.46106144436521035,
+              0.5994501769632331
+            ]
+          },
+          "fixed_signs": [
+            {
+              "sign": -1,
+              "n": 58,
+              "first": 21,
+              "second": 15
+            },
+            {
+              "sign": 0,
+              "n": 5,
+              "first": 2,
+              "second": 0
+            },
+            {
+              "sign": 1,
+              "n": 58,
+              "first": 24,
+              "second": 16
+            }
+          ]
+        },
+        "new_query": {
+          "all": {
+            "auc": 0.5067367729214591,
+            "pairs": 27387,
+            "document_ci": [
+              0.4754297291233272,
+              0.5297129167039453
+            ]
+          },
+          "fixed": {
+            "auc": 0.5539102932719954,
+            "pairs": 3478,
+            "document_ci": [
+              0.49203831307621143,
+              0.6202374474789915
+            ]
+          },
+          "fixed_signs": [
+            {
+              "sign": -1,
+              "n": 52,
+              "first": 19,
+              "second": 13
+            },
+            {
+              "sign": 0,
+              "n": 0,
+              "first": 0,
+              "second": 0
+            },
+            {
+              "sign": 1,
+              "n": 69,
+              "first": 28,
+              "second": 18
+            }
+          ]
+        },
+        "past_query": {
+          "all": {
+            "auc": 0.5012962354401723,
+            "pairs": 27387,
+            "document_ci": [
+              0.46997542472486376,
+              0.5296101398703736
+            ]
+          },
+          "fixed": {
+            "auc": 0.4933870040253019,
+            "pairs": 3478,
+            "document_ci": [
+              0.3529934063921365,
+              0.6205128205128205
+            ]
+          },
+          "fixed_signs": [
+            {
+              "sign": -1,
+              "n": 65,
+              "first": 25,
+              "second": 16
+            },
+            {
+              "sign": 0,
+              "n": 0,
+              "first": 0,
+              "second": 0
+            },
+            {
+              "sign": 1,
+              "n": 56,
+              "first": 22,
+              "second": 15
+            }
+          ]
+        },
+        "reversed": {
+          "all": {
+            "auc": 0.47338153138350314,
+            "pairs": 27387,
+            "document_ci": [
+              0.4516924612962592,
+              0.4978334774305058
+            ]
+          },
+          "fixed": {
+            "auc": 0.4886428982173663,
+            "pairs": 3478,
+            "document_ci": [
+              0.358766328011611,
+              0.5681511470985156
+            ]
+          },
+          "fixed_signs": [
+            {
+              "sign": -1,
+              "n": 61,
+              "first": 24,
+              "second": 11
+            },
+            {
+              "sign": 0,
+              "n": 0,
+              "first": 0,
+              "second": 0
+            },
+            {
+              "sign": 1,
+              "n": 60,
+              "first": 23,
+              "second": 20
+            }
+          ]
+        }
+      },
+      "bounds": {
+        "sign": {
+          "real": 321,
+          "same_gap_shuffled_mean": 310.4140625,
+          "shuffled_interval": [
+            283.0,
+            342.0
+          ],
+          "price": {
+            "free": 1.0733249088191632,
+            "paid": 0.9540980685245347
+          }
+        },
+        "exact": {
+          "real": 992,
+          "same_gap_shuffled_mean": 973.2734375,
+          "shuffled_interval": [
+            950.0,
+            1000.825
+          ],
+          "price": {
+            "free": 1.267618031142368,
+            "paid": 1.1356935614541304
+          }
+        }
+      },
+      "cross_domain": {
+        "ordinary_0": {
+          "alpha": 0,
+          "threshold": 7.6875,
+          "train_accepted": 7,
+          "accepted": 3,
+          "errors": 0,
+          "conditional_error": 0.0,
+          "price": {
+            "free": 1.0006388720898958,
+            "paid": 0.9303126761532626
+          }
+        },
+        "motion_0": {
+          "alpha": 1,
+          "threshold": 4.9375,
+          "train_accepted": 66,
+          "accepted": 67,
+          "errors": 3,
+          "conditional_error": 0.04477611940298507,
+          "price": {
+            "free": 1.0144652947671162,
+            "paid": 0.8996445376361338
+          }
+        },
+        "ordinary_0.01": {
+          "alpha": 0,
+          "threshold": 7.6875,
+          "train_accepted": 7,
+          "accepted": 3,
+          "errors": 0,
+          "conditional_error": 0.0,
+          "price": {
+            "free": 1.0006388720898958,
+            "paid": 0.9303126761532626
+          }
+        },
+        "motion_0.01": {
+          "alpha": 1,
+          "threshold": 4.9375,
+          "train_accepted": 66,
+          "accepted": 67,
+          "errors": 3,
+          "conditional_error": 0.04477611940298507,
+          "price": {
+            "free": 1.0144652947671162,
+            "paid": 0.8996445376361338
+          }
+        },
+        "ordinary_0.05": {
+          "alpha": 0,
+          "threshold": 1.5625,
+          "train_accepted": 398,
+          "accepted": 465,
+          "errors": 33,
+          "conditional_error": 0.07096774193548387,
+          "price": {
+            "free": 1.1098310442003987,
+            "paid": 1.042191186519139
+          }
+        },
+        "motion_0.05": {
+          "alpha": 0,
+          "threshold": 1.5625,
+          "train_accepted": 398,
+          "accepted": 465,
+          "errors": 33,
+          "conditional_error": 0.07096774193548387,
+          "price": {
+            "free": 1.1098310442003987,
+            "paid": 1.042191186519139
+          }
+        }
+      }
+    }
+  },
+  "seconds": 0.4478965741582215
+}

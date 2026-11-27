@@ -1,0 +1,230 @@
+{
+  "revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+  "hashes": {
+    "capture": "edbc098b35e98176caf263aa46a18009f2460dc0fbf4c0f4e39749a19790d5d9",
+    "prices": "9865788e17ea39880eb22d129e65384e07e61028e6a2781f02a8b94abde45ac5",
+    "protocol": "507edbec5f0e361e05b7ae5d2f7db1f8b09fbd6ba0f092cfa0ff2f28702a085d",
+    "ceiling": "38b0d8f604ba885e2d2a68219892e0ee5cac12291e2b34af37201fd40bf865a4",
+    "full_capture": "65c304e89619ff057a5dca885e38651a3a193ca5f38b2ec6b237cb06b6ec3be6",
+    "rows": "0e8836eb619650adc2681d6dd002616e7451fd561f41e97599b5e7c91e8d43ce",
+    "fit": "dc707a9ee5920b6a42a50f43773334c93fcf79d2a8e9967cce46cbfd8641dae8"
+  },
+  "script_sha256": "841494634a7420de00e8784ecb0ad3456bbfe982e5801ac813e020ead00f54ab",
+  "table_bytes": 2768240640,
+  "offline_fit": {
+    "ordinary": {
+      "max_gradient": 1.2415103443201185e-06,
+      "iterations": 34,
+      "training_loss": -0.00042916272094138794
+    },
+    "lexical": {
+      "max_gradient": 4.786602933375429e-05,
+      "iterations": 100,
+      "training_loss": -0.004779419142917088
+    },
+    "swapped": {
+      "max_gradient": 0.0003414220379197534,
+      "iterations": 100,
+      "training_loss": -0.009239222474542388
+    },
+    "real": {
+      "max_gradient": 0.000123795482349018,
+      "iterations": 100,
+      "training_loss": -0.010072536718458912
+    }
+  },
+  "full_audit": {
+    "positions": 896,
+    "max_kl_error": 7.527716870292522e-06,
+    "real_top_disagreements": 0
+  },
+  "old_native_error": 5.960464477539063e-08,
+  "different_topk_tie_convention_max_kl": 0.004240396725373102,
+  "domains": {
+    "wiki_test": {
+      "metrics": {
+        "native4": {
+          "kl": 0.3832041323184967,
+          "nll": 3.8691651821136475,
+          "matches": 1073
+        },
+        "native5": {
+          "kl": 0.2228536605834961,
+          "nll": 3.702827215194702,
+          "matches": 1149
+        },
+        "native6": {
+          "kl": 0.1187535747885704,
+          "nll": 3.6004276275634766,
+          "matches": 1247
+        },
+        "native8": {
+          "kl": 0.0,
+          "nll": 3.4674179553985596,
+          "matches": 1536
+        },
+        "ordinary": {
+          "kl": 0.3829403195103222,
+          "nll": 3.8684754828140497,
+          "matches": 1072
+        },
+        "lexical": {
+          "kl": 0.38220345506436515,
+          "nll": 3.8637211843992922,
+          "matches": 1064
+        },
+        "swapped": {
+          "kl": 0.3851762570459069,
+          "nll": 3.866806241495086,
+          "matches": 1062
+        },
+        "real": {
+          "kl": 0.3855949298910264,
+          "nll": 3.869415005329463,
+          "matches": 1056
+        },
+        "oracle": {
+          "kl": 0.20618827316319158,
+          "nll": 3.7003474872951156,
+          "matches": 1456
+        }
+      },
+      "costs": {
+        "native4": 16952770560,
+        "native5": 20227215360,
+        "native6": 23501660160,
+        "native8": 30050549760,
+        "ordinary": 16952770688,
+        "lexical": 16952775968,
+        "swapped": 16953434648.0,
+        "real": 16953434648.0
+      },
+      "on_demand_cost": 17176303448.0,
+      "same_kl_vs_native": 0.9999608287044018,
+      "same_kl_vs_controls": 0.9999608287044018,
+      "same_kl_on_demand": 0.986985972349829,
+      "high_precision_oracle_vs_controls": 1.2240246183895303,
+      "paid_history_bytes": 311520.0,
+      "same_gap": {
+        "ordinary": {
+          "auc_stays": 0.3315850815850816,
+          "first": 33,
+          "fixed_positions": 85
+        },
+        "lexical": {
+          "auc_stays": 0.40675990675990675,
+          "first": 28,
+          "fixed_positions": 85
+        },
+        "swapped": {
+          "auc_stays": 0.4586247086247086,
+          "first": 34,
+          "fixed_positions": 85
+        },
+        "real": {
+          "auc_stays": 0.4388111888111888,
+          "first": 28,
+          "fixed_positions": 85
+        },
+        "oracle": {
+          "auc_stays": 0.9114219114219114,
+          "first": 72,
+          "fixed_positions": 85
+        }
+      }
+    },
+    "pg19": {
+      "metrics": {
+        "native4": {
+          "kl": 0.41567590832710266,
+          "nll": 3.6704485416412354,
+          "matches": 1319
+        },
+        "native5": {
+          "kl": 0.2434476912021637,
+          "nll": 3.512646198272705,
+          "matches": 1460
+        },
+        "native6": {
+          "kl": 0.12963178753852844,
+          "nll": 3.409430503845215,
+          "matches": 1616
+        },
+        "native8": {
+          "kl": 0.0,
+          "nll": 3.2779340744018555,
+          "matches": 2048
+        },
+        "ordinary": {
+          "kl": 0.4160217047978147,
+          "nll": 3.6707868352618616,
+          "matches": 1319
+        },
+        "lexical": {
+          "kl": 0.4183012985713546,
+          "nll": 3.6752386086797424,
+          "matches": 1306
+        },
+        "swapped": {
+          "kl": 0.42349755958568647,
+          "nll": 3.681512318946436,
+          "matches": 1288
+        },
+        "real": {
+          "kl": 0.4262990759703146,
+          "nll": 3.6847855064232893,
+          "matches": 1305
+        },
+        "oracle": {
+          "kl": 0.22459897715181915,
+          "nll": 3.4990430564736017,
+          "matches": 1936
+        }
+      },
+      "costs": {
+        "native4": 16952770560,
+        "native5": 20227215360,
+        "native6": 23501660160,
+        "native8": 30050549760,
+        "ordinary": 16952770688,
+        "lexical": 16952775968,
+        "swapped": 16953451148.0,
+        "real": 16953451148.0
+      },
+      "on_demand_cost": 17176319948.0,
+      "same_kl_vs_native": 0.9999598554893597,
+      "same_kl_vs_controls": 0.9999598554893597,
+      "same_kl_on_demand": 0.9869850242265643,
+      "high_precision_oracle_vs_controls": 1.2250889960343323,
+      "paid_history_bytes": 328020.0,
+      "same_gap": {
+        "ordinary": {
+          "auc_stays": 0.42006900517538814,
+          "first": 47,
+          "fixed_positions": 121
+        },
+        "lexical": {
+          "auc_stays": 0.5943070730304773,
+          "first": 46,
+          "fixed_positions": 121
+        },
+        "swapped": {
+          "auc_stays": 0.5293271995399655,
+          "first": 42,
+          "fixed_positions": 121
+        },
+        "real": {
+          "auc_stays": 0.4778608395629672,
+          "first": 44,
+          "fixed_positions": 121
+        },
+        "oracle": {
+          "auc_stays": 0.8849913743530765,
+          "first": 107,
+          "fixed_positions": 121
+        }
+      }
+    }
+  },
+  "seconds": 10.107728797011077
+}
