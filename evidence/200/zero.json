@@ -1,0 +1,62 @@
+{
+  "checks": [
+    {
+      "domain": "wiki_test",
+      "arm": "edge_delta",
+      "positions": 9,
+      "native_equal": true,
+      "stream_equal": true,
+      "cache_bytes": 3421440,
+      "rewrites": 96
+    },
+    {
+      "domain": "wiki_test",
+      "arm": "aligned_delta",
+      "positions": 9,
+      "native_equal": true,
+      "stream_equal": true,
+      "cache_bytes": 3421440,
+      "rewrites": 0
+    },
+    {
+      "domain": "wiki_test",
+      "arm": "edge_value",
+      "positions": 9,
+      "native_equal": true,
+      "stream_equal": true,
+      "cache_bytes": 3421440,
+      "rewrites": 96
+    },
+    {
+      "domain": "pg19",
+      "arm": "edge_delta",
+      "positions": 9,
+      "native_equal": true,
+      "stream_equal": true,
+      "cache_bytes": 3421440,
+      "rewrites": 96
+    },
+    {
+      "domain": "pg19",
+      "arm": "aligned_delta",
+      "positions": 9,
+      "native_equal": true,
+      "stream_equal": true,
+      "cache_bytes": 3421440,
+      "rewrites": 0
+    },
+    {
+      "domain": "pg19",
+      "arm": "edge_value",
+      "positions": 9,
+      "native_equal": true,
+      "stream_equal": true,
+      "cache_bytes": 3421440,
+      "rewrites": 96
+    }
+  ],
+  "seconds": 22.431289102882147,
+  "peak_bytes": 13705198080,
+  "source_sha": "ccc3c54b4d4737ed33ce93160229a90dcdf48d182a266eb47e4d0879acf9e1df",
+  "protocol_sha": "9bba6e8ff76ac2eb519d36c7ccce81575a58f68b8ffa1466193189f109700fbc"
+}
