@@ -1,0 +1,170 @@
+{
+  "wiki_test": {
+    "anchor_6": {
+      "source": 8234987520,
+      "extra_history": 10248700.0,
+      "tree_allowance": 12582912,
+      "paid": 8257819132.0,
+      "separate_read": 10531344892.0,
+      "perfect": {
+        "bytes": 8257819132.0,
+        "kl_ratio": 1.3651764055129707,
+        "hit_ratio": 1.3371863868039977,
+        "same_cost_best_kl": {
+          "kl": 0.19757765262093055,
+          "nll": 3.4719628688007473,
+          "arms": [
+            "200_aligned_delta",
+            "193_M4U_5"
+          ],
+          "second_weight": 0.7479116168622116
+        },
+        "passes": true,
+        "minimum_matches": 334,
+        "maximum_kl": 0.11230798046378153
+      },
+      "free_postprocessing": {
+        "bytes": 8234987520,
+        "kl_ratio": 1.3689613751837235,
+        "hit_ratio": 1.3408937537770553,
+        "same_cost_best_kl": {
+          "kl": 0.19966789053742814,
+          "nll": 3.4740330467279015,
+          "arms": [
+            "200_aligned_delta",
+            "193_M4U_5"
+          ],
+          "second_weight": 0.7232798428959795
+        },
+        "passes": true,
+        "minimum_matches": 334,
+        "maximum_kl": 0.11341560510901531
+      }
+    },
+    "q4_6": {
+      "source": 9418782720,
+      "extra_history": 10248700.0,
+      "tree_allowance": 12582912,
+      "paid": 9441614332.0,
+      "separate_read": 11715140092.0,
+      "perfect": {
+        "bytes": 9441614332.0,
+        "kl_ratio": 1.1940097787929853,
+        "hit_ratio": 1.1695291652164896,
+        "same_cost_best_kl": {
+          "kl": 0.11462299571709834,
+          "nll": 3.415211567739944,
+          "arms": [
+            "193_M4U_6",
+            "183_q4_8"
+          ],
+          "second_weight": 0.012310820368361189
+        },
+        "passes": true,
+        "minimum_matches": 346,
+        "maximum_kl": 0.05487880119998256
+      },
+      "free_postprocessing": {
+        "bytes": 9418782720,
+        "kl_ratio": 1.196904119686498,
+        "hit_ratio": 1.1723641638481288,
+        "same_cost_best_kl": {
+          "kl": 0.11558614758251906,
+          "nll": 3.4155245360105178,
+          "arms": [
+            "193_M4U_6",
+            "193_M4U_6"
+          ],
+          "second_weight": 0.0
+        },
+        "passes": true,
+        "minimum_matches": 346,
+        "maximum_kl": 0.055986425845216355
+      }
+    }
+  },
+  "pg19": {
+    "anchor_6": {
+      "source": 8234987520,
+      "extra_history": 27142912.5,
+      "tree_allowance": 12582912,
+      "paid": 8274713344.5,
+      "separate_read": 10548239104.5,
+      "perfect": {
+        "bytes": 8274713344.5,
+        "kl_ratio": 1.3623134630093872,
+        "hit_ratio": 1.3623891693472547,
+        "same_cost_best_kl": {
+          "kl": 0.23131432216421244,
+          "nll": 3.387880039649356,
+          "arms": [
+            "183_q3_6",
+            "193_M4U_5"
+          ],
+          "second_weight": 0.16240232056613152
+        },
+        "passes": true,
+        "minimum_matches": 418,
+        "maximum_kl": 0.11698375499247192
+      },
+      "free_postprocessing": {
+        "bytes": 8234987520,
+        "kl_ratio": 1.3688853036362323,
+        "hit_ratio": 1.3689613751837235,
+        "same_cost_best_kl": {
+          "kl": 0.2363843584687138,
+          "nll": 3.396865271566553,
+          "arms": [
+            "183_q3_6",
+            "193_M4U_5"
+          ],
+          "second_weight": 0.008902605495875127
+        },
+        "passes": true,
+        "minimum_matches": 417,
+        "maximum_kl": 0.11942471110242948
+      }
+    },
+    "q4_6": {
+      "source": 9418782720,
+      "extra_history": 27142912.5,
+      "tree_allowance": 12582912,
+      "paid": 9458508544.5,
+      "separate_read": 11732034304.5,
+      "perfect": {
+        "bytes": 9458508544.5,
+        "kl_ratio": 1.1918108799839,
+        "hit_ratio": 1.191877111170484,
+        "same_cost_best_kl": {
+          "kl": 0.12005129606597194,
+          "nll": 3.2602515323570946,
+          "arms": [
+            "193_M4U_6",
+            "183_q4_7"
+          ],
+          "second_weight": 0.04284038195853555
+        },
+        "passes": true,
+        "minimum_matches": 452,
+        "maximum_kl": 0.04673846924732926
+      },
+      "free_postprocessing": {
+        "bytes": 9418782720,
+        "kl_ratio": 1.196837609155059,
+        "hit_ratio": 1.196904119686498,
+        "same_cost_best_kl": {
+          "kl": 0.12217386659636986,
+          "nll": 3.25984878081789,
+          "arms": [
+            "193_M4U_6",
+            "193_M4U_6"
+          ],
+          "second_weight": 0.0
+        },
+        "passes": true,
+        "minimum_matches": 451,
+        "maximum_kl": 0.048965013633811116
+      }
+    }
+  }
+}
