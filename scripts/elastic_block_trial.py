@@ -78,13 +78,14 @@ class TinyDraft:
         return draft
 
 
-def decode(model, source, bank, programs, cohort, prompts, arm, layout, stops, tiny, replay):
+def decode(model, source, bank, programs, cohort, prompts, arm, layout, stops, tiny, replay,
+           *, bucket_factory=OuroBucket, clear_tail=poison_tail):
     # Published native words enter only the ideal proposer. Timed CDB/copy receive
     # ordinary serving inputs, the original sampling state, and the output budget.
     lanes = []
     for slot, info in cohort:
         prompt = prompts[slot]
-        poison_tail(bank, slot, len(prompt))
+        clear_tail(bank, slot, len(prompt))
         lanes.append(dict(slot=slot, length=len(prompt), mode=info["mode"], rng=info["rng"],
                           limit=info["limit"], history=prompt + [info["first"]],
                           serial_priority=info["serial_priority"],
@@ -137,8 +138,8 @@ def decode(model, source, bank, programs, cohort, prompts, arm, layout, stops, t
         width = len(tokens)
         key = (width, layout)
         if key not in programs:
-            programs[key] = OuroBucket(model, source, bank, width, max_attention_graphs=32,
-                                       attention_layout=layout)
+            programs[key] = bucket_factory(model, source, bank, width, max_attention_graphs=32,
+                                           attention_layout=layout)
         bucket = programs[key]
         ids = torch.tensor(tokens, device="musa", dtype=torch.long)[:, None]
         states = list(model.model.embed_tokens(ids).split(1))
