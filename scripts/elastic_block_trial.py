@@ -87,6 +87,7 @@ def decode(model, source, bank, programs, cohort, prompts, arm, layout, stops, t
         poison_tail(bank, slot, len(prompt))
         lanes.append(dict(slot=slot, length=len(prompt), mode=info["mode"], rng=info["rng"],
                           limit=info["limit"], history=prompt + [info["first"]],
+                          serial_priority=info["serial_priority"],
                           clocks=[0], scores=[], assistant=TinyDraft(tiny) if arm == "tiny4" else None,
                           oracle=info["words"] if arm.startswith("oracle") else None))
     cold_before = sum(p.cold_ms for p in programs.values())
@@ -97,12 +98,14 @@ def decode(model, source, bank, programs, cohort, prompts, arm, layout, stops, t
         active = []
         tokens = []
         addresses = []
-        for lane in lanes:
+        ready = [lane for lane in lanes if len(lane["history"]) - lane["length"] < lane["limit"]
+                 and lane["history"][-1] not in stops]
+        if arm == "serial" and ready:
+            ready = [min(ready, key=lambda lane: lane["serial_priority"])]
+        for lane in ready:
             history = lane["history"]
             count = len(history) - lane["length"]
             remaining = lane["limit"] - count
-            if not remaining or history[-1] in stops:
-                continue
             draft_ns = 0
             if arm in ("tiny4", "tiny_free4"):
                 address = (lane["slot"], tuple(history))
@@ -115,7 +118,14 @@ def decode(model, source, bank, programs, cohort, prompts, arm, layout, stops, t
                 else:
                     proposal = replay[address]
             else:
-                proposal = propose(arm, history, remaining, stops, (lane["oracle"], count))
+                source_arm = arm
+                if arm == "serial":
+                    source_arm = "cdb"
+                elif arm == "oracle24":
+                    source_arm = ("oracle2", "oracle4")[lane["slot"]]
+                elif arm == "oracle42":
+                    source_arm = ("oracle4", "oracle2")[lane["slot"]]
+                proposal = propose(source_arm, history, remaining, stops, (lane["oracle"], count))
             offset = len(tokens)
             first = len(history) - 1
             inputs = [history[-1], *proposal]
@@ -218,6 +228,7 @@ def main(args):
                 if token_sha(prompt) != row["models"]["ouro"]["sha256"]:
                     raise ValueError("input changed")
                 info = prepare(model, row, prompt, row["mode"], limit, retain_kv_reference=True)
+                info["serial_priority"] = (row["slo"] != "relaxed", len(prompt), row["row"])
                 bank.seed(slot, info.pop("prefix"), len(prompt))
                 infos.append((slot, info))
                 emit(kind="reference", panel=panel, row=row["row"], mode=row["mode"], length=len(prompt),
@@ -244,7 +255,8 @@ if __name__ == "__main__":
         p.add_argument(arg, type=Path)
     p.add_argument("--batch", type=int, required=True, choices=(1, 2))
     p.add_argument("--panels", nargs="+", choices=("dev", "hold2", "hold3"), default=["dev"])
-    p.add_argument("--arms", nargs="+", choices=("cdb", "oracle2", "copy4", "oracle4", "tiny4", "tiny_free4"),
+    p.add_argument("--arms", nargs="+", choices=("cdb", "serial", "oracle2", "copy4", "oracle4",
+                                                  "oracle24", "oracle42", "tiny4", "tiny_free4"),
                    default=["cdb", "oracle2", "copy4", "oracle4"])
     p.add_argument("--tiny-dir", type=Path, default=Path("scratch/210-assistant/tiny"))
     p.add_argument("--layout", choices=("causal_block", "shared_gather"), default="causal_block")
