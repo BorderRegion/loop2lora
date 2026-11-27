@@ -1,0 +1,84 @@
+--- scripts/residual_transport_eval.py
++++ scripts/residual_transport_eval.py
+@@ -31,48 +30,0 @@
+-def short_double(model,data,points,freq):
+-    """Rebuild the full additive solution by dense host FP64 products, including normalization and rounding."""
+-    n = 9
+-    def host(x):
+-        return x[0,:n].cpu().double().numpy()
+-    d = data["h5"].shape[-1]
+-    diag = np.ones(d)
+-    for block in model.transformer.core_block:
+-        for layer in (block.norm_2,block.norm_4):
+-            diag *= layer.weight.cpu().double().numpy()
+-    adapter = model.transformer.adapter.weight
+-    channel = np.ascontiguousarray(adapter[:,:d].cpu().double().numpy().T*diag[None,:])
+-    injection = (host(data["e"])@adapter[:,d:].cpu().double().numpy().T)*diag[None,:]
+-    h4,h5 = host(data["h4"]),host(data["h5"])
+-    s5,a5,f5 = [host(points[5][key]) for key in ("s","a","f")]
+-    def action(v):
+-        return (v@channel)*s5
+-    previous = h4
+-    free = h5.copy()
+-    corr = {g:np.zeros_like(h5) for g in GROUPS}
+-    for t in (5,6,7,8):
+-        s,a,f,out = [host(points[t][key]) for key in ("s","a","f","h")]
+-        base = previous@channel+injection
+-        rounding = out-s*base-a-f
+-        if t==5:
+-            round5 = rounding
+-        else:
+-            free = h5+action(free-h4)
+-            corr["A"] = action(corr["A"])+a-a5
+-            corr["F"] = action(corr["F"])+f-f5
+-            corr["N"] = action(corr["N"])+(s-s5)*base+rounding-round5
+-        previous = out
+-    total = free+corr["A"]+corr["F"]+corr["N"]
+-    relative = float(np.linalg.norm(total-previous)/np.linalg.norm(previous))
+-    teacher = scores(model,data["h8"][:,:n],freq[:,:n])
+-    def compare(values):
+-        h = torch.from_numpy(values).bfloat16().to("musa")[None]
+-        pred = scores(model,h,freq[:,:n])
+-        return dict(bf16_hidden_differences=int((h!=data["h8"][:,:n]).sum()),top_differences=int((pred.argmax(-1)!=teacher.argmax(-1)).sum()),
+-                    maximum_logit_difference=float((pred-teacher).abs().max()))
+-    raw = compare(total)
+-    # Exact zeros can retain FP64 addition noise; also disclose the unsnapped readout above.
+-    snapped = compare(np.where(np.abs(total)<1e-12,0.,total))
+-    if relative>1e-11 or snapped["maximum_logit_difference"]!=0.:
+-        raise ValueError(f"Independent double reconstruction failed: {relative}, {snapped}")
+-    return dict(positions=n,state_relative=relative,raw=raw,zero_tolerance=1e-12,with_numeric_zeros=snapped)
+-
+-
+@@ -197 +148,0 @@
+-            audits = {5:fifth} if i==0 else {}
+@@ -200,2 +150,0 @@
+-                if i==0:
+-                    audits[t] = cur
+@@ -215,2 +163,0 @@
+-                    rebuilt = free+corr["A"]+corr["F"]+corr["N"]
+-                    worst_total = max(worst_total,norm(rebuilt-cur["h"].float())/norm(cur["h"]))
+@@ -218,11 +165,4 @@
+-                        if mask&4:
+-                            # N contains rounding. Remove precisely the omitted writes from the native BF16 endpoint.
+-                            state = cur["h"].float()
+-                            for j,g in enumerate(("A","F")):
+-                                if not mask&(1<<j):
+-                                    state = state-corr[g]
+-                        else:
+-                            state = free
+-                            for j,g in enumerate(("A","F")):
+-                                if mask&(1<<j):
+-                                    state = state+corr[g]
++                        state = free
++                        for j,g in enumerate(GROUPS):
++                            if mask&(1<<j):
++                                state = state+corr[g]
+@@ -229,0 +170 @@
++                    worst_total = max(worst_total,norm(state-cur["h"].float())/norm(cur["h"]))
+@@ -255,3 +195,0 @@
+-            double = short_double(model,d,audits,freq) if i==0 else None
+-            if any(v["top_differences"] or v["max_kl_difference"] for v in restored.values()):
+-                raise ValueError("Native-anchored intervention changed the full endpoint")
+@@ -262 +200 @@
+-                 total_relative=worst_total,lookup_round=lookup_round,cache=cache,double=double,elapsed=perf_counter()-start)
++                 total_relative=worst_total,lookup_round=lookup_round,cache=cache,elapsed=perf_counter()-start)

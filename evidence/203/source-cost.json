@@ -1,0 +1,132 @@
+{
+  "domains": {
+    "wiki_test": {
+      "single": {
+        "extra_bytes_lower": 1086472767.991466,
+        "extra_bytes_upper": 1087355880.0,
+        "lower_num": "10759905128718811692591960486799364185",
+        "lower_den": "9903520314283042199192993792",
+        "upper_num": "1087355880",
+        "upper_den": "1",
+        "counts": {
+          "native5": 53,
+          "true0_8": 19,
+          "trueN_8": 27,
+          "trueA_8": 38,
+          "trueAN_8": 40,
+          "trueF_8": 84,
+          "trueFN_8": 123
+        },
+        "kl": 0.09502721567328838,
+        "nll": 3.443976369534918,
+        "teacher_hits": 338
+      },
+      "both": {
+        "extra_bytes_lower": 658850122.7928268,
+        "extra_bytes_upper": 658906080.0,
+        "lower_num": "104398969202346188696113803495291561595",
+        "lower_den": "158456325028528675187087900672",
+        "upper_num": "658906080",
+        "upper_den": "1",
+        "counts": {
+          "native5": 123,
+          "true0_8": 53,
+          "trueN_8": 63,
+          "trueA_8": 18,
+          "trueAN_8": 27,
+          "trueF_8": 12,
+          "trueFN_8": 21,
+          "trueAF_8": 20,
+          "trueAFN_8": 47
+        },
+        "kl": 0.09503504776508483,
+        "nll": 3.4438052755662434,
+        "teacher_hits": 338
+      },
+      "native": {
+        "extra_bytes_lower": 765731440.8710208,
+        "extra_bytes_upper": 767919120.0,
+        "lower_num": "91001242559416543583200426309069970855",
+        "lower_den": "118842243771396506390315925504",
+        "upper_num": "767919120",
+        "upper_den": "1",
+        "counts": {
+          "native5": 204,
+          "native6": 81,
+          "native7": 60,
+          "native8": 39
+        },
+        "kl": 0.09487691233967628,
+        "nll": 3.445851874344347,
+        "teacher_hits": 338
+      },
+      "maximum_native_to_joint_total_ratio": 1.0119196735153464,
+      "minimum_joint_acquisition_compression_at_fold_cost": 5.385972903397538
+    },
+    "pg19": {
+      "single": {
+        "extra_bytes_lower": 1281684844.81378,
+        "extra_bytes_upper": 1284184710.0,
+        "lower_num": "25386383794243957226097043432517557275",
+        "lower_den": "19807040628566084398385987584",
+        "upper_num": "1284184710",
+        "upper_den": "1",
+        "counts": {
+          "native5": 37,
+          "true0_8": 10,
+          "trueN_8": 24,
+          "trueA_8": 41,
+          "trueAN_8": 69,
+          "trueF_8": 118,
+          "trueFN_8": 213
+        },
+        "kl": 0.09610463626302135,
+        "nll": 3.2797800676344195,
+        "teacher_hits": 428
+      },
+      "both": {
+        "extra_bytes_lower": 748790335.8356434,
+        "extra_bytes_upper": 749116980.0,
+        "lower_num": "14831320604174231774692326512408024205",
+        "lower_den": "19807040628566084398385987584",
+        "upper_num": "749116980",
+        "upper_den": "1",
+        "counts": {
+          "native5": 146,
+          "true0_8": 60,
+          "trueN_8": 84,
+          "trueA_8": 31,
+          "trueAN_8": 45,
+          "trueF_8": 11,
+          "trueFN_8": 27,
+          "trueAF_8": 50,
+          "trueAFN_8": 58
+        },
+        "kl": 0.09611638216517804,
+        "nll": 3.2817781576304697,
+        "teacher_hits": 436
+      },
+      "native": {
+        "extra_bytes_lower": 859038704.536836,
+        "extra_bytes_upper": 860286750.0,
+        "lower_num": "17015014522271887325409401091979239035",
+        "lower_den": "19807040628566084398385987584",
+        "upper_num": "860286750",
+        "upper_den": "1",
+        "counts": {
+          "native5": 245,
+          "native6": 113,
+          "native7": 100,
+          "native8": 54
+        },
+        "kl": 0.09603094498186238,
+        "nll": 3.2790166114025396,
+        "teacher_hits": 432
+      },
+      "maximum_native_to_joint_total_ratio": 1.0120663530303786,
+      "minimum_joint_acquisition_compression_at_fold_cost": 6.121216828557639
+    }
+  },
+  "certificate_sha": "11082a430baa0f7fb0f2839a56eb7b33a6420c3f8750d589b1289a3da69767ee",
+  "source_sha": "036ddffa9f61b7257310a1170594af00136d22b0e82b567b6717c82d453d4771"
+}
