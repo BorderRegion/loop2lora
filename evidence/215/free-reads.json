@@ -1,0 +1,306 @@
+{
+  "entry_sha256": "4c2d10b5b4351dd38f5fc4b72288d7c7a02b76a063c82197900637d4392db398",
+  "sources": {
+    "evidence/213/hold2-service.jsonl": "43937eb474048b3f54eb3fbb34fa0cec3e224343dc3805c4f3e9f64cb7cd9ab0",
+    "evidence/213/hold3-service.jsonl": "0b79907eaf59f5a35b20196a2d00e609d6883da966e991c6d4d29866f1ed6599"
+  },
+  "results": [
+    {
+      "panel": "hold2",
+      "width": 3,
+      "order": 0,
+      "clients": [
+        {
+          "row": 14114,
+          "itl_ns": 217572628,
+          "ttft_ns": 448170306,
+          "first_gap_ns": 270945611,
+          "worst_gap_ns": 270945611,
+          "violations": 2,
+          "first_gap_last_pass_free_ns": 201703294,
+          "free_last_worst_ns": 201703294,
+          "violations_with_last_pass_free": 0,
+          "head_start_needed_ns": 53372983
+        },
+        {
+          "row": 14099,
+          "itl_ns": 135982893,
+          "ttft_ns": 280106442,
+          "first_gap_ns": 270945611,
+          "worst_gap_ns": 270945611,
+          "violations": 5,
+          "first_gap_last_pass_free_ns": 201703294,
+          "free_last_worst_ns": 201703294,
+          "violations_with_last_pass_free": 3,
+          "head_start_needed_ns": 134962718
+        }
+      ],
+      "passes": 30,
+      "actual_ns": 3795472531,
+      "cdb_ns": 2590642119,
+      "all_core_only_ns": 1783288273,
+      "cdb_to_core_only_ratio": 1.4527332222298532,
+      "required_removal_ns_for_115": 1542740254
+    },
+    {
+      "panel": "hold2",
+      "width": 8,
+      "order": 0,
+      "clients": [
+        {
+          "row": 14114,
+          "itl_ns": 217572628,
+          "ttft_ns": 448170306,
+          "first_gap_ns": 450428852,
+          "worst_gap_ns": 450428852,
+          "violations": 3,
+          "first_gap_last_pass_free_ns": 348476880,
+          "free_last_worst_ns": 348476880,
+          "violations_with_last_pass_free": 2,
+          "head_start_needed_ns": 283238284
+        },
+        {
+          "row": 14099,
+          "itl_ns": 135982893,
+          "ttft_ns": 280106442,
+          "first_gap_ns": 450428852,
+          "worst_gap_ns": 450428852,
+          "violations": 9,
+          "first_gap_last_pass_free_ns": 348476880,
+          "free_last_worst_ns": 348476880,
+          "violations_with_last_pass_free": 4,
+          "head_start_needed_ns": 714641011
+        }
+      ],
+      "passes": 30,
+      "actual_ns": 5426230819,
+      "cdb_ns": 2590642119,
+      "all_core_only_ns": 2460556672,
+      "cdb_to_core_only_ratio": 1.0528682994707306,
+      "required_removal_ns_for_115": 3173498542
+    },
+    {
+      "panel": "hold2",
+      "width": 8,
+      "order": 1,
+      "clients": [
+        {
+          "row": 14114,
+          "itl_ns": 217572628,
+          "ttft_ns": 448170306,
+          "first_gap_ns": 450428852,
+          "worst_gap_ns": 450428852,
+          "violations": 3,
+          "first_gap_last_pass_free_ns": 348476880,
+          "free_last_worst_ns": 348476880,
+          "violations_with_last_pass_free": 2,
+          "head_start_needed_ns": 283238284
+        },
+        {
+          "row": 14099,
+          "itl_ns": 135982893,
+          "ttft_ns": 280106442,
+          "first_gap_ns": 450428852,
+          "worst_gap_ns": 450428852,
+          "violations": 9,
+          "first_gap_last_pass_free_ns": 348476880,
+          "free_last_worst_ns": 348476880,
+          "violations_with_last_pass_free": 4,
+          "head_start_needed_ns": 714641011
+        }
+      ],
+      "passes": 30,
+      "actual_ns": 3763160929,
+      "cdb_ns": 2488624024,
+      "all_core_only_ns": 2460556672,
+      "cdb_to_core_only_ratio": 1.0114069114194335,
+      "required_removal_ns_for_115": 1599140039
+    },
+    {
+      "panel": "hold2",
+      "width": 3,
+      "order": 1,
+      "clients": [
+        {
+          "row": 14114,
+          "itl_ns": 217572628,
+          "ttft_ns": 448170306,
+          "first_gap_ns": 270945611,
+          "worst_gap_ns": 270945611,
+          "violations": 2,
+          "first_gap_last_pass_free_ns": 201703294,
+          "free_last_worst_ns": 201703294,
+          "violations_with_last_pass_free": 0,
+          "head_start_needed_ns": 53372983
+        },
+        {
+          "row": 14099,
+          "itl_ns": 135982893,
+          "ttft_ns": 280106442,
+          "first_gap_ns": 270945611,
+          "worst_gap_ns": 270945611,
+          "violations": 5,
+          "first_gap_last_pass_free_ns": 201703294,
+          "free_last_worst_ns": 201703294,
+          "violations_with_last_pass_free": 3,
+          "head_start_needed_ns": 134962718
+        }
+      ],
+      "passes": 30,
+      "actual_ns": 2837773709,
+      "cdb_ns": 2488624024,
+      "all_core_only_ns": 1783288273,
+      "cdb_to_core_only_ratio": 1.3955253683205262,
+      "required_removal_ns_for_115": 673752819
+    },
+    {
+      "panel": "hold3",
+      "width": 3,
+      "order": 0,
+      "clients": [
+        {
+          "row": 16122,
+          "itl_ns": 135982893,
+          "ttft_ns": 280106442,
+          "first_gap_ns": 259194594,
+          "worst_gap_ns": 259194594,
+          "violations": 4,
+          "first_gap_last_pass_free_ns": 189952277,
+          "free_last_worst_ns": 189952277,
+          "violations_with_last_pass_free": 2,
+          "head_start_needed_ns": 123211701
+        },
+        {
+          "row": 16116,
+          "itl_ns": 135982893,
+          "ttft_ns": 280106442,
+          "first_gap_ns": 259194594,
+          "worst_gap_ns": 259194594,
+          "violations": 6,
+          "first_gap_last_pass_free_ns": 189952277,
+          "free_last_worst_ns": 189952277,
+          "violations_with_last_pass_free": 3,
+          "head_start_needed_ns": 361565860
+        }
+      ],
+      "passes": 36,
+      "actual_ns": 3567980057,
+      "cdb_ns": 2846233730,
+      "all_core_only_ns": 1778720518,
+      "cdb_to_core_only_ratio": 1.6001579231796998,
+      "required_removal_ns_for_115": 1092994205
+    },
+    {
+      "panel": "hold3",
+      "width": 8,
+      "order": 0,
+      "clients": [
+        {
+          "row": 16122,
+          "itl_ns": 135982893,
+          "ttft_ns": 280106442,
+          "first_gap_ns": 469770557,
+          "worst_gap_ns": 469770557,
+          "violations": 5,
+          "first_gap_last_pass_free_ns": 367818585,
+          "free_last_worst_ns": 367818585,
+          "violations_with_last_pass_free": 3,
+          "head_start_needed_ns": 333787664
+        },
+        {
+          "row": 16116,
+          "itl_ns": 135982893,
+          "ttft_ns": 280106442,
+          "first_gap_ns": 469770557,
+          "worst_gap_ns": 469770557,
+          "violations": 6,
+          "first_gap_last_pass_free_ns": 367818585,
+          "free_last_worst_ns": 367818585,
+          "violations_with_last_pass_free": 4,
+          "head_start_needed_ns": 663661404
+        }
+      ],
+      "passes": 36,
+      "actual_ns": 4561468441,
+      "cdb_ns": 2846233730,
+      "all_core_only_ns": 2074487974,
+      "cdb_to_core_only_ratio": 1.3720174643923966,
+      "required_removal_ns_for_115": 2086482589
+    },
+    {
+      "panel": "hold3",
+      "width": 8,
+      "order": 1,
+      "clients": [
+        {
+          "row": 16122,
+          "itl_ns": 135982893,
+          "ttft_ns": 280106442,
+          "first_gap_ns": 469770557,
+          "worst_gap_ns": 469770557,
+          "violations": 5,
+          "first_gap_last_pass_free_ns": 367818585,
+          "free_last_worst_ns": 367818585,
+          "violations_with_last_pass_free": 3,
+          "head_start_needed_ns": 333787664
+        },
+        {
+          "row": 16116,
+          "itl_ns": 135982893,
+          "ttft_ns": 280106442,
+          "first_gap_ns": 469770557,
+          "worst_gap_ns": 469770557,
+          "violations": 6,
+          "first_gap_last_pass_free_ns": 367818585,
+          "free_last_worst_ns": 367818585,
+          "violations_with_last_pass_free": 4,
+          "head_start_needed_ns": 663661404
+        }
+      ],
+      "passes": 36,
+      "actual_ns": 3209660208,
+      "cdb_ns": 2511846965,
+      "all_core_only_ns": 2074487974,
+      "cdb_to_core_only_ratio": 1.2108274410271418,
+      "required_removal_ns_for_115": 1025445456
+    },
+    {
+      "panel": "hold3",
+      "width": 3,
+      "order": 1,
+      "clients": [
+        {
+          "row": 16122,
+          "itl_ns": 135982893,
+          "ttft_ns": 280106442,
+          "first_gap_ns": 259194594,
+          "worst_gap_ns": 259194594,
+          "violations": 4,
+          "first_gap_last_pass_free_ns": 189952277,
+          "free_last_worst_ns": 189952277,
+          "violations_with_last_pass_free": 2,
+          "head_start_needed_ns": 123211701
+        },
+        {
+          "row": 16116,
+          "itl_ns": 135982893,
+          "ttft_ns": 280106442,
+          "first_gap_ns": 259194594,
+          "worst_gap_ns": 259194594,
+          "violations": 6,
+          "first_gap_last_pass_free_ns": 189952277,
+          "free_last_worst_ns": 189952277,
+          "violations_with_last_pass_free": 3,
+          "head_start_needed_ns": 361565860
+        }
+      ],
+      "passes": 36,
+      "actual_ns": 2785606677,
+      "cdb_ns": 2511846965,
+      "all_core_only_ns": 1778720518,
+      "cdb_to_core_only_ratio": 1.4121650588617092,
+      "required_removal_ns_for_115": 601391925
+    }
+  ],
+  "scope": "Fixed dispatch, measured width-only bare-Core price model. Every vocabulary read, sampler, host dispatch and rejected read is free. Last-pass gift also allows intra-dispatch delivery."
+}

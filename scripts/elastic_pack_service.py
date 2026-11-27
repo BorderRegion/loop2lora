@@ -98,7 +98,7 @@ class PackedRequest:
 
 
 def execute_tick(model, source, store, programs, tasks, policy, layout, slots, fixed, epoch,
-                 *, bucket_factory=OuroBucket, max_physical_width=16):
+                 *, bucket_factory=OuroBucket, max_physical_width=16, optional_reads=None):
     if not tasks:
         raise ValueError("live hypothesis has no executable cell")
     for lane, visit, index, cell in tasks:
@@ -127,6 +127,8 @@ def execute_tick(model, source, store, programs, tasks, policy, layout, slots, f
     for lane,visit,i,cell in sorted(tasks,key=lambda t:(t[0].slot,t[2])):
         terminal = visit == len(lane.front)-1
         if i >= lane.tail:
+            continue
+        if not terminal and optional_reads is not None and (lane.slot,visit,i) not in optional_reads:
             continue
         if not terminal and policy in ("static","binary2","cdb") and not (fixed and visit==0):
             continue
