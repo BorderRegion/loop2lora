@@ -76,17 +76,20 @@ def collect(model, row, ids, state, limit, emit):
         raise ValueError("wrong number of native words, states or random draws")
     # Preserve native-generated IDs if projection or a watchdog fails later.
     emit(kind="prefix",row=rid,words=words)
-    row_reads, hashes = [], []
+    row_reads, row_margins, hashes = [], [], []
     for i, (word,official) in enumerate(zip(words[len(first):],out.logits,strict=True)):
-        choices = []
+        choices, margins = [], []
         for visit in range(depth):
             logits = model.lm_head(states[i*depth+visit])[:,-1]
             choices.append(sample_logits(logits,row["mode"],rng[i]))
+            top = logits.float().topk(2).values[0].tolist()
+            margins.append(top[0]-top[1])
         if choices[-1] != word or not torch.equal(logits,official):
             raise ValueError(f"terminal logits or draw differ for {rid} at {i+len(first)}")
         hashes.append(tensor_sha(official.float()))
         if i+len(first) > 0:
             row_reads.append(choices)
+            row_margins.append(margins)
     kv = kv_digest(cache,len(ids),len(ids)+len(words)-1)
     if state is not None and (hashes != state["suffix_logits_sha"] or words != state["words"]
                               or kv != state["suffix_kv_sha"]):
@@ -96,7 +99,7 @@ def collect(model, row, ids, state, limit, emit):
     if len(words) < count and not eos:
         raise ValueError("unexpected early termination of published generation")
     emit(kind="native",row=rid,depth=depth,mode=row["mode"],seed=row["seed"],prompt_sha=token_sha(ids),
-         words=words,reads=row_reads,first_logits_sha=state["first_logits_sha"] if first else hashes[0],
+         words=words,reads=row_reads,margins=row_margins,first_logits_sha=state["first_logits_sha"] if first else hashes[0],
          suffix_logits_sha256=sha256("".join(hashes if first else hashes[1:]).encode()).hexdigest(),
          suffix_kv_sha=kv,snapshot_verified=state is not None,terminal_logits_and_draws=len(hashes),
          stop="eos" if eos else "cap" if len(words)==row["output_budget"] else "lower_bound",
