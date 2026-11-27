@@ -1,0 +1,2828 @@
+{
+  "revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+  "wiki_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "domains": {
+    "wiki_test": {
+      "all_held": {
+        "positions": 1536,
+        "base_matches": 1128,
+        "max_matches": 1459,
+        "base_text_matches": 566,
+        "policies": {
+          "score": {
+            "matches": 1125,
+            "text_matches": 565,
+            "corrected": 11,
+            "regressed": 14,
+            "changed": 39,
+            "oracle_veto_matches": 1303,
+            "kl": 0.28787038517801494,
+            "nll": 3.654355059917424,
+            "threshold_bounds": {
+              "increasing": 1130,
+              "decreasing": 1128,
+              "per_position": 1303
+            }
+          },
+          "linear": {
+            "matches": 1128,
+            "text_matches": 566,
+            "corrected": 0,
+            "regressed": 0,
+            "changed": 0,
+            "oracle_veto_matches": 1300,
+            "kl": 0.28167576473002026,
+            "nll": 3.6490108227649123,
+            "threshold_bounds": {
+              "increasing": 1132,
+              "decreasing": 1128,
+              "per_position": 1300
+            }
+          },
+          "mean": {
+            "matches": 1129,
+            "text_matches": 565,
+            "corrected": 3,
+            "regressed": 2,
+            "changed": 7,
+            "oracle_veto_matches": 1300,
+            "kl": 0.2825933239040643,
+            "nll": 3.6509461073472935,
+            "threshold_bounds": {
+              "increasing": 1130,
+              "decreasing": 1128,
+              "per_position": 1300
+            }
+          },
+          "last": {
+            "matches": 1128,
+            "text_matches": 566,
+            "corrected": 0,
+            "regressed": 0,
+            "changed": 0,
+            "oracle_veto_matches": 1299,
+            "kl": 0.28167576473002026,
+            "nll": 3.6490108227649123,
+            "threshold_bounds": {
+              "increasing": 1130,
+              "decreasing": 1128,
+              "per_position": 1299
+            }
+          },
+          "aligned": {
+            "matches": 1123,
+            "text_matches": 565,
+            "corrected": 16,
+            "regressed": 21,
+            "changed": 55,
+            "oracle_veto_matches": 1297,
+            "kl": 0.28897167700465637,
+            "nll": 3.6583226952412606,
+            "threshold_bounds": {
+              "increasing": 1128,
+              "decreasing": 1129,
+              "per_position": 1297
+            }
+          },
+          "time": {
+            "matches": 1128,
+            "text_matches": 566,
+            "corrected": 0,
+            "regressed": 0,
+            "changed": 0,
+            "oracle_veto_matches": 1298,
+            "kl": 0.28167576473002026,
+            "nll": 3.6490108227649123,
+            "threshold_bounds": {
+              "increasing": 1128,
+              "decreasing": 1128,
+              "per_position": 1298
+            }
+          },
+          "previous": {
+            "matches": 1124,
+            "text_matches": 564,
+            "corrected": 15,
+            "regressed": 19,
+            "changed": 51,
+            "oracle_veto_matches": 1298,
+            "kl": 0.28742110592234943,
+            "nll": 3.6554964757839534,
+            "threshold_bounds": {
+              "increasing": 1129,
+              "decreasing": 1128,
+              "per_position": 1298
+            }
+          },
+          "candidate": {
+            "matches": 1121,
+            "text_matches": 553,
+            "corrected": 23,
+            "regressed": 30,
+            "changed": 84,
+            "oracle_veto_matches": 1299,
+            "kl": 0.29443172654811217,
+            "nll": 3.666273641401796,
+            "threshold_bounds": {
+              "increasing": 1130,
+              "decreasing": 1128,
+              "per_position": 1299
+            }
+          }
+        },
+        "runner_up": {
+          "increasing": 1128,
+          "decreasing": 1128,
+          "per_position": 1303
+        }
+      },
+      "matched": {
+        "positions": 384,
+        "base_matches": 293,
+        "max_matches": 370,
+        "base_text_matches": 151,
+        "policies": {
+          "score": {
+            "matches": 288,
+            "text_matches": 150,
+            "corrected": 1,
+            "regressed": 6,
+            "changed": 8,
+            "oracle_veto_matches": 335,
+            "kl": 0.27628309216677144,
+            "nll": 3.54793432451106,
+            "threshold_bounds": {
+              "increasing": 293,
+              "decreasing": 293,
+              "per_position": 335
+            },
+            "price": 7564185600,
+            "ratio": 0.984497317519204,
+            "oracle_threshold_ratio": 0.9973251809057727,
+            "oracle_veto_ratio": 1.3654805792720515
+          },
+          "linear": {
+            "matches": 293,
+            "text_matches": 151,
+            "corrected": 0,
+            "regressed": 0,
+            "changed": 0,
+            "oracle_veto_matches": 334,
+            "kl": 0.2680419705566237,
+            "nll": 3.54010373199795,
+            "threshold_bounds": {
+              "increasing": 295,
+              "decreasing": 293,
+              "per_position": 334
+            },
+            "price": 7564185600,
+            "ratio": 0.9974306595636107,
+            "oracle_threshold_ratio": 1.0088278929320222,
+            "oracle_veto_ratio": 1.3565642621135505
+          },
+          "mean": {
+            "matches": 293,
+            "text_matches": 151,
+            "corrected": 0,
+            "regressed": 0,
+            "changed": 0,
+            "oracle_veto_matches": 333,
+            "kl": 0.2680419705566237,
+            "nll": 3.54010373199795,
+            "threshold_bounds": {
+              "increasing": 295,
+              "decreasing": 293,
+              "per_position": 333
+            },
+            "price": 7564465600,
+            "ratio": 0.9973937394955654,
+            "oracle_threshold_ratio": 1.0088278929320222,
+            "oracle_veto_ratio": 1.34764794495505
+          },
+          "last": {
+            "matches": 293,
+            "text_matches": 151,
+            "corrected": 0,
+            "regressed": 0,
+            "changed": 0,
+            "oracle_veto_matches": 333,
+            "kl": 0.2680419705566237,
+            "nll": 3.54010373199795,
+            "threshold_bounds": {
+              "increasing": 294,
+              "decreasing": 293,
+              "per_position": 333
+            },
+            "price": 7564185600,
+            "ratio": 0.9974306595636107,
+            "oracle_threshold_ratio": 0.9999115757735216,
+            "oracle_veto_ratio": 1.34764794495505
+          },
+          "aligned": {
+            "matches": 291,
+            "text_matches": 150,
+            "corrected": 1,
+            "regressed": 3,
+            "changed": 8,
+            "oracle_veto_matches": 333,
+            "kl": 0.27259326273772455,
+            "nll": 3.547587898859654,
+            "threshold_bounds": {
+              "increasing": 293,
+              "decreasing": 293,
+              "per_position": 333
+            },
+            "price": 7564985600,
+            "ratio": 0.9921523911702749,
+            "oracle_threshold_ratio": 0.9973251809057727,
+            "oracle_veto_ratio": 1.34764794495505
+          },
+          "time": {
+            "matches": 293,
+            "text_matches": 151,
+            "corrected": 0,
+            "regressed": 0,
+            "changed": 0,
+            "oracle_veto_matches": 335,
+            "kl": 0.2680419705566237,
+            "nll": 3.54010373199795,
+            "threshold_bounds": {
+              "increasing": 296,
+              "decreasing": 293,
+              "per_position": 335
+            },
+            "price": 7564185600,
+            "ratio": 0.9974306595636107,
+            "oracle_threshold_ratio": 1.0177442100905232,
+            "oracle_veto_ratio": 1.3654805792720515
+          },
+          "previous": {
+            "matches": 293,
+            "text_matches": 151,
+            "corrected": 3,
+            "regressed": 3,
+            "changed": 11,
+            "oracle_veto_matches": 331,
+            "kl": 0.2732939994303362,
+            "nll": 3.5416847287064415,
+            "threshold_bounds": {
+              "increasing": 293,
+              "decreasing": 293,
+              "per_position": 331
+            },
+            "price": 7564985600,
+            "ratio": 0.9973251809057727,
+            "oracle_threshold_ratio": 0.9973251809057727,
+            "oracle_veto_ratio": 1.3298153106380486
+          },
+          "candidate": {
+            "matches": 291,
+            "text_matches": 147,
+            "corrected": 7,
+            "regressed": 9,
+            "changed": 23,
+            "oracle_veto_matches": 336,
+            "kl": 0.2824309820857135,
+            "nll": 3.561521666602792,
+            "threshold_bounds": {
+              "increasing": 296,
+              "decreasing": 293,
+              "per_position": 336
+            },
+            "price": 7564985600,
+            "ratio": 0.9921523911702749,
+            "oracle_threshold_ratio": 1.0177442100905232,
+            "oracle_veto_ratio": 1.3743968964305522
+          }
+        },
+        "runner_up": {
+          "increasing": 293,
+          "decreasing": 293,
+          "per_position": 335
+        },
+        "required_matches": 311,
+        "threshold_fractional_matches": 310.8330064485633,
+        "full_action_price": 7564985600
+      },
+      "documents": {
+        "0": {
+          "positions": 96,
+          "base_matches": 70,
+          "max_matches": 94,
+          "base_text_matches": 41,
+          "policies": {
+            "score": {
+              "matches": 70,
+              "text_matches": 41,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 1,
+              "oracle_veto_matches": 84,
+              "kl": 0.2308620006558344,
+              "nll": 3.2482300594729048
+            },
+            "linear": {
+              "matches": 70,
+              "text_matches": 41,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 83,
+              "kl": 0.2288983724298911,
+              "nll": 3.24559075110786
+            },
+            "mean": {
+              "matches": 70,
+              "text_matches": 41,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 84,
+              "kl": 0.2288983724298911,
+              "nll": 3.24559075110786
+            },
+            "last": {
+              "matches": 70,
+              "text_matches": 41,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 84,
+              "kl": 0.2288983724298911,
+              "nll": 3.24559075110786
+            },
+            "aligned": {
+              "matches": 67,
+              "text_matches": 40,
+              "corrected": 0,
+              "regressed": 3,
+              "changed": 3,
+              "oracle_veto_matches": 82,
+              "kl": 0.23780302882193385,
+              "nll": 3.261564384438317
+            },
+            "time": {
+              "matches": 70,
+              "text_matches": 41,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 82,
+              "kl": 0.2288983724298911,
+              "nll": 3.24559075110786
+            },
+            "previous": {
+              "matches": 66,
+              "text_matches": 39,
+              "corrected": 0,
+              "regressed": 4,
+              "changed": 5,
+              "oracle_veto_matches": 84,
+              "kl": 0.24059469781517487,
+              "nll": 3.2713596551418695
+            },
+            "candidate": {
+              "matches": 67,
+              "text_matches": 39,
+              "corrected": 1,
+              "regressed": 4,
+              "changed": 6,
+              "oracle_veto_matches": 83,
+              "kl": 0.2415088248179388,
+              "nll": 3.2739559185988654
+            }
+          }
+        },
+        "1": {
+          "positions": 96,
+          "base_matches": 69,
+          "max_matches": 93,
+          "base_text_matches": 26,
+          "policies": {
+            "score": {
+              "matches": 69,
+              "text_matches": 26,
+              "corrected": 1,
+              "regressed": 1,
+              "changed": 4,
+              "oracle_veto_matches": 82,
+              "kl": 0.2638030088350383,
+              "nll": 4.129812899135764
+            },
+            "linear": {
+              "matches": 69,
+              "text_matches": 26,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 82,
+              "kl": 0.2581807129463414,
+              "nll": 4.121253803673123
+            },
+            "mean": {
+              "matches": 69,
+              "text_matches": 26,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 82,
+              "kl": 0.2581807129463414,
+              "nll": 4.121253803673123
+            },
+            "last": {
+              "matches": 69,
+              "text_matches": 26,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 82,
+              "kl": 0.2581807129463414,
+              "nll": 4.121253803673123
+            },
+            "aligned": {
+              "matches": 69,
+              "text_matches": 26,
+              "corrected": 1,
+              "regressed": 1,
+              "changed": 4,
+              "oracle_veto_matches": 82,
+              "kl": 0.2624731786309629,
+              "nll": 4.127745960602688
+            },
+            "time": {
+              "matches": 69,
+              "text_matches": 26,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 83,
+              "kl": 0.2581807129463414,
+              "nll": 4.121253803673123
+            },
+            "previous": {
+              "matches": 70,
+              "text_matches": 26,
+              "corrected": 1,
+              "regressed": 0,
+              "changed": 2,
+              "oracle_veto_matches": 80,
+              "kl": 0.2606736736841816,
+              "nll": 4.125640273363307
+            },
+            "candidate": {
+              "matches": 66,
+              "text_matches": 24,
+              "corrected": 1,
+              "regressed": 4,
+              "changed": 11,
+              "oracle_veto_matches": 81,
+              "kl": 0.28111748567618444,
+              "nll": 4.164730739052282
+            }
+          }
+        },
+        "2": {
+          "positions": 96,
+          "base_matches": 64,
+          "max_matches": 90,
+          "base_text_matches": 22,
+          "policies": {
+            "score": {
+              "matches": 63,
+              "text_matches": 22,
+              "corrected": 0,
+              "regressed": 1,
+              "changed": 1,
+              "oracle_veto_matches": 73,
+              "kl": 0.28244587414404815,
+              "nll": 4.8062113008042955
+            },
+            "linear": {
+              "matches": 64,
+              "text_matches": 22,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 73,
+              "kl": 0.28181885708666715,
+              "nll": 4.805042527652404
+            },
+            "mean": {
+              "matches": 64,
+              "text_matches": 22,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 74,
+              "kl": 0.28181885708666715,
+              "nll": 4.805042527652404
+            },
+            "last": {
+              "matches": 64,
+              "text_matches": 22,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 74,
+              "kl": 0.28181885708666715,
+              "nll": 4.805042527652404
+            },
+            "aligned": {
+              "matches": 63,
+              "text_matches": 22,
+              "corrected": 2,
+              "regressed": 3,
+              "changed": 7,
+              "oracle_veto_matches": 75,
+              "kl": 0.2910147772725264,
+              "nll": 4.821843764166187
+            },
+            "time": {
+              "matches": 64,
+              "text_matches": 22,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 73,
+              "kl": 0.28181885708666715,
+              "nll": 4.805042527652404
+            },
+            "previous": {
+              "matches": 64,
+              "text_matches": 22,
+              "corrected": 1,
+              "regressed": 1,
+              "changed": 4,
+              "oracle_veto_matches": 73,
+              "kl": 0.2878881801351583,
+              "nll": 4.8139851593267045
+            },
+            "candidate": {
+              "matches": 65,
+              "text_matches": 22,
+              "corrected": 2,
+              "regressed": 1,
+              "changed": 4,
+              "oracle_veto_matches": 73,
+              "kl": 0.2875614100137452,
+              "nll": 4.814947344210827
+            }
+          }
+        },
+        "3": {
+          "positions": 96,
+          "base_matches": 74,
+          "max_matches": 94,
+          "base_text_matches": 36,
+          "policies": {
+            "score": {
+              "matches": 74,
+              "text_matches": 37,
+              "corrected": 1,
+              "regressed": 1,
+              "changed": 4,
+              "oracle_veto_matches": 83,
+              "kl": 0.23983526708111225,
+              "nll": 3.040711415331479
+            },
+            "linear": {
+              "matches": 74,
+              "text_matches": 36,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 81,
+              "kl": 0.23061368970077942,
+              "nll": 3.042845917919294
+            },
+            "mean": {
+              "matches": 74,
+              "text_matches": 36,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 1,
+              "oracle_veto_matches": 84,
+              "kl": 0.23157698750444544,
+              "nll": 3.0438394331108385
+            },
+            "last": {
+              "matches": 74,
+              "text_matches": 36,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 82,
+              "kl": 0.23061368970077942,
+              "nll": 3.042845917919294
+            },
+            "aligned": {
+              "matches": 73,
+              "text_matches": 36,
+              "corrected": 0,
+              "regressed": 1,
+              "changed": 3,
+              "oracle_veto_matches": 84,
+              "kl": 0.23697441569707545,
+              "nll": 3.0525465632686593
+            },
+            "time": {
+              "matches": 74,
+              "text_matches": 36,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 83,
+              "kl": 0.23061368970077942,
+              "nll": 3.042845917919294
+            },
+            "previous": {
+              "matches": 74,
+              "text_matches": 36,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 1,
+              "oracle_veto_matches": 82,
+              "kl": 0.23157698750444544,
+              "nll": 3.0438394331108385
+            },
+            "candidate": {
+              "matches": 73,
+              "text_matches": 37,
+              "corrected": 1,
+              "regressed": 2,
+              "changed": 6,
+              "oracle_veto_matches": 82,
+              "kl": 0.24378343860654908,
+              "nll": 3.0501354303041666
+            }
+          }
+        },
+        "4": {
+          "positions": 96,
+          "base_matches": 77,
+          "max_matches": 88,
+          "base_text_matches": 44,
+          "policies": {
+            "score": {
+              "matches": 77,
+              "text_matches": 43,
+              "corrected": 1,
+              "regressed": 1,
+              "changed": 2,
+              "oracle_veto_matches": 86,
+              "kl": 0.26845687224533626,
+              "nll": 2.8728400672991996
+            },
+            "linear": {
+              "matches": 77,
+              "text_matches": 44,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 86,
+              "kl": 0.2625676422806767,
+              "nll": 2.862752077548066
+            },
+            "mean": {
+              "matches": 77,
+              "text_matches": 44,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 86,
+              "kl": 0.2625676422806767,
+              "nll": 2.862752077548066
+            },
+            "last": {
+              "matches": 77,
+              "text_matches": 44,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 86,
+              "kl": 0.2625676422806767,
+              "nll": 2.862752077548066
+            },
+            "aligned": {
+              "matches": 77,
+              "text_matches": 46,
+              "corrected": 1,
+              "regressed": 1,
+              "changed": 2,
+              "oracle_veto_matches": 86,
+              "kl": 0.26217276187679417,
+              "nll": 2.838967248767419
+            },
+            "time": {
+              "matches": 77,
+              "text_matches": 44,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 86,
+              "kl": 0.2625676422806767,
+              "nll": 2.862752077548066
+            },
+            "previous": {
+              "matches": 78,
+              "text_matches": 45,
+              "corrected": 1,
+              "regressed": 0,
+              "changed": 1,
+              "oracle_veto_matches": 86,
+              "kl": 0.2594150516050717,
+              "nll": 2.8510198385863568
+            },
+            "candidate": {
+              "matches": 76,
+              "text_matches": 43,
+              "corrected": 1,
+              "regressed": 2,
+              "changed": 3,
+              "oracle_veto_matches": 86,
+              "kl": 0.2729609772928665,
+              "nll": 2.8815601250231406
+            }
+          }
+        },
+        "5": {
+          "positions": 96,
+          "base_matches": 63,
+          "max_matches": 93,
+          "base_text_matches": 32,
+          "policies": {
+            "score": {
+              "matches": 61,
+              "text_matches": 31,
+              "corrected": 1,
+              "regressed": 3,
+              "changed": 5,
+              "oracle_veto_matches": 82,
+              "kl": 0.23937292607059502,
+              "nll": 4.155138298731421
+            },
+            "linear": {
+              "matches": 63,
+              "text_matches": 32,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 81,
+              "kl": 0.21918394191986104,
+              "nll": 4.128814748454412
+            },
+            "mean": {
+              "matches": 63,
+              "text_matches": 32,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 1,
+              "oracle_veto_matches": 81,
+              "kl": 0.2227309823444595,
+              "nll": 4.132568592435659
+            },
+            "last": {
+              "matches": 63,
+              "text_matches": 32,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 81,
+              "kl": 0.21918394191986104,
+              "nll": 4.128814748454412
+            },
+            "aligned": {
+              "matches": 65,
+              "text_matches": 32,
+              "corrected": 3,
+              "regressed": 1,
+              "changed": 6,
+              "oracle_veto_matches": 80,
+              "kl": 0.23612664217478252,
+              "nll": 4.155985223740763
+            },
+            "time": {
+              "matches": 63,
+              "text_matches": 32,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 80,
+              "kl": 0.21918394191986104,
+              "nll": 4.128814748454412
+            },
+            "previous": {
+              "matches": 65,
+              "text_matches": 32,
+              "corrected": 3,
+              "regressed": 1,
+              "changed": 5,
+              "oracle_veto_matches": 81,
+              "kl": 0.22794703834432192,
+              "nll": 4.146747338441629
+            },
+            "candidate": {
+              "matches": 61,
+              "text_matches": 29,
+              "corrected": 3,
+              "regressed": 5,
+              "changed": 11,
+              "oracle_veto_matches": 83,
+              "kl": 0.2565805029936245,
+              "nll": 4.189542367167425
+            }
+          }
+        },
+        "6": {
+          "positions": 96,
+          "base_matches": 69,
+          "max_matches": 88,
+          "base_text_matches": 31,
+          "policies": {
+            "score": {
+              "matches": 69,
+              "text_matches": 31,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 1,
+              "oracle_veto_matches": 79,
+              "kl": 0.36338977562239205,
+              "nll": 4.37276622489747
+            },
+            "linear": {
+              "matches": 69,
+              "text_matches": 31,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 79,
+              "kl": 0.3616565820696754,
+              "nll": 4.3705405937010555
+            },
+            "mean": {
+              "matches": 68,
+              "text_matches": 30,
+              "corrected": 0,
+              "regressed": 1,
+              "changed": 1,
+              "oracle_veto_matches": 77,
+              "kl": 0.3649732451727301,
+              "nll": 4.378683069102915
+            },
+            "last": {
+              "matches": 69,
+              "text_matches": 31,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 78,
+              "kl": 0.3616565820696754,
+              "nll": 4.3705405937010555
+            },
+            "aligned": {
+              "matches": 68,
+              "text_matches": 30,
+              "corrected": 1,
+              "regressed": 2,
+              "changed": 3,
+              "oracle_veto_matches": 79,
+              "kl": 0.3652574378651578,
+              "nll": 4.389870019396534
+            },
+            "time": {
+              "matches": 69,
+              "text_matches": 31,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 79,
+              "kl": 0.3616565820696754,
+              "nll": 4.3705405937010555
+            },
+            "previous": {
+              "matches": 67,
+              "text_matches": 29,
+              "corrected": 0,
+              "regressed": 2,
+              "changed": 3,
+              "oracle_veto_matches": 78,
+              "kl": 0.3693805907839606,
+              "nll": 4.385181079055958
+            },
+            "candidate": {
+              "matches": 68,
+              "text_matches": 31,
+              "corrected": 0,
+              "regressed": 1,
+              "changed": 2,
+              "oracle_veto_matches": 79,
+              "kl": 0.3721599831285846,
+              "nll": 4.384087318220311
+            }
+          }
+        },
+        "7": {
+          "positions": 96,
+          "base_matches": 75,
+          "max_matches": 92,
+          "base_text_matches": 45,
+          "policies": {
+            "score": {
+              "matches": 72,
+              "text_matches": 45,
+              "corrected": 0,
+              "regressed": 3,
+              "changed": 5,
+              "oracle_veto_matches": 83,
+              "kl": 0.25170935449366444,
+              "nll": 2.7497610943224955
+            },
+            "linear": {
+              "matches": 75,
+              "text_matches": 45,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 84,
+              "kl": 0.23051311110672637,
+              "nll": 2.735454288398614
+            },
+            "mean": {
+              "matches": 75,
+              "text_matches": 45,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 83,
+              "kl": 0.23051311110672637,
+              "nll": 2.735454288398614
+            },
+            "last": {
+              "matches": 75,
+              "text_matches": 45,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 83,
+              "kl": 0.23051311110672637,
+              "nll": 2.735454288398614
+            },
+            "aligned": {
+              "matches": 75,
+              "text_matches": 44,
+              "corrected": 1,
+              "regressed": 1,
+              "changed": 4,
+              "oracle_veto_matches": 85,
+              "kl": 0.24232948706116988,
+              "nll": 2.75463411625395
+            },
+            "time": {
+              "matches": 75,
+              "text_matches": 45,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 85,
+              "kl": 0.23051311110672637,
+              "nll": 2.735454288398614
+            },
+            "previous": {
+              "matches": 75,
+              "text_matches": 45,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 2,
+              "oracle_veto_matches": 87,
+              "kl": 0.23450750575239152,
+              "nll": 2.74147967544744
+            },
+            "candidate": {
+              "matches": 74,
+              "text_matches": 43,
+              "corrected": 0,
+              "regressed": 1,
+              "changed": 4,
+              "oracle_veto_matches": 84,
+              "kl": 0.24226110972052892,
+              "nll": 2.7540982299441006
+            }
+          }
+        },
+        "8": {
+          "positions": 96,
+          "base_matches": 72,
+          "max_matches": 86,
+          "base_text_matches": 34,
+          "policies": {
+            "score": {
+              "matches": 72,
+              "text_matches": 34,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 79,
+              "kl": 0.3658283650353648,
+              "nll": 4.136845754563789
+            },
+            "linear": {
+              "matches": 72,
+              "text_matches": 34,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 79,
+              "kl": 0.3658283650353648,
+              "nll": 4.136845754563789
+            },
+            "mean": {
+              "matches": 72,
+              "text_matches": 34,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 79,
+              "kl": 0.3658283650353648,
+              "nll": 4.136845754563789
+            },
+            "last": {
+              "matches": 72,
+              "text_matches": 34,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 79,
+              "kl": 0.3658283650353648,
+              "nll": 4.136845754563789
+            },
+            "aligned": {
+              "matches": 71,
+              "text_matches": 33,
+              "corrected": 0,
+              "regressed": 1,
+              "changed": 1,
+              "oracle_veto_matches": 79,
+              "kl": 0.36742208979674357,
+              "nll": 4.140537400980681
+            },
+            "time": {
+              "matches": 72,
+              "text_matches": 34,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 78,
+              "kl": 0.3658283650353648,
+              "nll": 4.136845754563789
+            },
+            "previous": {
+              "matches": 68,
+              "text_matches": 34,
+              "corrected": 0,
+              "regressed": 4,
+              "changed": 4,
+              "oracle_veto_matches": 79,
+              "kl": 0.37575913412615486,
+              "nll": 4.137138065548378
+            },
+            "candidate": {
+              "matches": 73,
+              "text_matches": 34,
+              "corrected": 1,
+              "regressed": 0,
+              "changed": 2,
+              "oracle_veto_matches": 79,
+              "kl": 0.3685905466234362,
+              "nll": 4.141484917871257
+            }
+          }
+        },
+        "9": {
+          "positions": 96,
+          "base_matches": 70,
+          "max_matches": 88,
+          "base_text_matches": 43,
+          "policies": {
+            "score": {
+              "matches": 72,
+              "text_matches": 43,
+              "corrected": 2,
+              "regressed": 0,
+              "changed": 3,
+              "oracle_veto_matches": 79,
+              "kl": 0.3781742700698538,
+              "nll": 3.321344682189894
+            },
+            "linear": {
+              "matches": 70,
+              "text_matches": 43,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 79,
+              "kl": 0.37962296939561685,
+              "nll": 3.3255877995300884
+            },
+            "mean": {
+              "matches": 70,
+              "text_matches": 43,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 78,
+              "kl": 0.37962296939561685,
+              "nll": 3.3255877995300884
+            },
+            "last": {
+              "matches": 70,
+              "text_matches": 43,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 78,
+              "kl": 0.37962296939561685,
+              "nll": 3.3255877995300884
+            },
+            "aligned": {
+              "matches": 71,
+              "text_matches": 44,
+              "corrected": 1,
+              "regressed": 0,
+              "changed": 2,
+              "oracle_veto_matches": 79,
+              "kl": 0.3844655639313596,
+              "nll": 3.3181600255271895
+            },
+            "time": {
+              "matches": 70,
+              "text_matches": 43,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 78,
+              "kl": 0.37962296939561685,
+              "nll": 3.3255877995300884
+            },
+            "previous": {
+              "matches": 71,
+              "text_matches": 42,
+              "corrected": 2,
+              "regressed": 1,
+              "changed": 5,
+              "oracle_veto_matches": 77,
+              "kl": 0.3812018470112979,
+              "nll": 3.341298024976467
+            },
+            "candidate": {
+              "matches": 70,
+              "text_matches": 42,
+              "corrected": 1,
+              "regressed": 1,
+              "changed": 4,
+              "oracle_veto_matches": 78,
+              "kl": 0.38321824280405165,
+              "nll": 3.3407106948378664
+            }
+          }
+        },
+        "10": {
+          "positions": 96,
+          "base_matches": 76,
+          "max_matches": 92,
+          "base_text_matches": 35,
+          "policies": {
+            "score": {
+              "matches": 77,
+              "text_matches": 35,
+              "corrected": 1,
+              "regressed": 0,
+              "changed": 1,
+              "oracle_veto_matches": 85,
+              "kl": 0.3817920987711565,
+              "nll": 3.4762203118222015
+            },
+            "linear": {
+              "matches": 76,
+              "text_matches": 35,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 85,
+              "kl": 0.38113836587338784,
+              "nll": 3.4738267003134147
+            },
+            "mean": {
+              "matches": 76,
+              "text_matches": 35,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 85,
+              "kl": 0.38113836587338784,
+              "nll": 3.4738267003134147
+            },
+            "last": {
+              "matches": 76,
+              "text_matches": 35,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 85,
+              "kl": 0.38113836587338784,
+              "nll": 3.4738267003134147
+            },
+            "aligned": {
+              "matches": 76,
+              "text_matches": 36,
+              "corrected": 1,
+              "regressed": 1,
+              "changed": 2,
+              "oracle_veto_matches": 84,
+              "kl": 0.3840831404194108,
+              "nll": 3.461152687929642
+            },
+            "time": {
+              "matches": 76,
+              "text_matches": 35,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 85,
+              "kl": 0.38113836587338784,
+              "nll": 3.4738267003134147
+            },
+            "previous": {
+              "matches": 74,
+              "text_matches": 37,
+              "corrected": 0,
+              "regressed": 2,
+              "changed": 2,
+              "oracle_veto_matches": 85,
+              "kl": 0.3864329701562687,
+              "nll": 3.445448582982165
+            },
+            "candidate": {
+              "matches": 75,
+              "text_matches": 36,
+              "corrected": 1,
+              "regressed": 2,
+              "changed": 4,
+              "oracle_veto_matches": 84,
+              "kl": 0.3905154361417769,
+              "nll": 3.470018521374883
+            }
+          }
+        },
+        "11": {
+          "positions": 96,
+          "base_matches": 66,
+          "max_matches": 92,
+          "base_text_matches": 38,
+          "policies": {
+            "score": {
+              "matches": 64,
+              "text_matches": 39,
+              "corrected": 1,
+              "regressed": 3,
+              "changed": 6,
+              "oracle_veto_matches": 79,
+              "kl": 0.28999263089160165,
+              "nll": 3.397080637237623
+            },
+            "linear": {
+              "matches": 66,
+              "text_matches": 38,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 79,
+              "kl": 0.2688977569535685,
+              "nll": 3.399145974816444
+            },
+            "mean": {
+              "matches": 67,
+              "text_matches": 38,
+              "corrected": 1,
+              "regressed": 0,
+              "changed": 1,
+              "oracle_veto_matches": 79,
+              "kl": 0.2700578439433018,
+              "nll": 3.401418932103882
+            },
+            "last": {
+              "matches": 66,
+              "text_matches": 38,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 79,
+              "kl": 0.2688977569535685,
+              "nll": 3.399145974816444
+            },
+            "aligned": {
+              "matches": 65,
+              "text_matches": 38,
+              "corrected": 0,
+              "regressed": 1,
+              "changed": 4,
+              "oracle_veto_matches": 76,
+              "kl": 0.27739371414477154,
+              "nll": 3.4098707843045744
+            },
+            "time": {
+              "matches": 66,
+              "text_matches": 38,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 78,
+              "kl": 0.2688977569535685,
+              "nll": 3.399145974816444
+            },
+            "previous": {
+              "matches": 67,
+              "text_matches": 37,
+              "corrected": 1,
+              "regressed": 0,
+              "changed": 3,
+              "oracle_veto_matches": 76,
+              "kl": 0.27497715018340557,
+              "nll": 3.41139596691006
+            },
+            "candidate": {
+              "matches": 66,
+              "text_matches": 37,
+              "corrected": 2,
+              "regressed": 2,
+              "changed": 6,
+              "oracle_veto_matches": 78,
+              "kl": 0.2823406438595484,
+              "nll": 3.418348380172395
+            }
+          }
+        },
+        "12": {
+          "positions": 96,
+          "base_matches": 77,
+          "max_matches": 89,
+          "base_text_matches": 47,
+          "policies": {
+            "score": {
+              "matches": 77,
+              "text_matches": 47,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 84,
+              "kl": 0.30280681065050885,
+              "nll": 2.901235803726498
+            },
+            "linear": {
+              "matches": 77,
+              "text_matches": 47,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 84,
+              "kl": 0.30280681065050885,
+              "nll": 2.901235803726498
+            },
+            "mean": {
+              "matches": 77,
+              "text_matches": 47,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 84,
+              "kl": 0.30280681065050885,
+              "nll": 2.901235803726498
+            },
+            "last": {
+              "matches": 77,
+              "text_matches": 47,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 84,
+              "kl": 0.30280681065050885,
+              "nll": 2.901235803726498
+            },
+            "aligned": {
+              "matches": 75,
+              "text_matches": 47,
+              "corrected": 0,
+              "regressed": 2,
+              "changed": 2,
+              "oracle_veto_matches": 83,
+              "kl": 0.30813707290535697,
+              "nll": 2.9092144775561195
+            },
+            "time": {
+              "matches": 77,
+              "text_matches": 47,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 84,
+              "kl": 0.30280681065050885,
+              "nll": 2.901235803726498
+            },
+            "previous": {
+              "matches": 78,
+              "text_matches": 47,
+              "corrected": 1,
+              "regressed": 0,
+              "changed": 1,
+              "oracle_veto_matches": 84,
+              "kl": 0.30499874803125154,
+              "nll": 2.904870697713477
+            },
+            "candidate": {
+              "matches": 77,
+              "text_matches": 45,
+              "corrected": 1,
+              "regressed": 1,
+              "changed": 4,
+              "oracle_veto_matches": 84,
+              "kl": 0.31098062602310844,
+              "nll": 2.913249711711373
+            }
+          }
+        },
+        "13": {
+          "positions": 96,
+          "base_matches": 70,
+          "max_matches": 95,
+          "base_text_matches": 29,
+          "policies": {
+            "score": {
+              "matches": 71,
+              "text_matches": 28,
+              "corrected": 1,
+              "regressed": 0,
+              "changed": 2,
+              "oracle_veto_matches": 84,
+              "kl": 0.21731203861482454,
+              "nll": 3.8697798604256364
+            },
+            "linear": {
+              "matches": 70,
+              "text_matches": 29,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 84,
+              "kl": 0.21419961852492028,
+              "nll": 3.86149065757733
+            },
+            "mean": {
+              "matches": 70,
+              "text_matches": 29,
+              "corrected": 1,
+              "regressed": 1,
+              "changed": 2,
+              "oracle_veto_matches": 84,
+              "kl": 0.21711027135687266,
+              "nll": 3.871313199620712
+            },
+            "last": {
+              "matches": 70,
+              "text_matches": 29,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 84,
+              "kl": 0.21419961852492028,
+              "nll": 3.86149065757733
+            },
+            "aligned": {
+              "matches": 70,
+              "text_matches": 29,
+              "corrected": 1,
+              "regressed": 1,
+              "changed": 3,
+              "oracle_veto_matches": 84,
+              "kl": 0.21979745573024342,
+              "nll": 3.8748548798991123
+            },
+            "time": {
+              "matches": 70,
+              "text_matches": 29,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 84,
+              "kl": 0.21419961852492028,
+              "nll": 3.86149065757733
+            },
+            "previous": {
+              "matches": 71,
+              "text_matches": 30,
+              "corrected": 1,
+              "regressed": 0,
+              "changed": 4,
+              "oracle_veto_matches": 85,
+              "kl": 0.2213147793919857,
+              "nll": 3.856354600523538
+            },
+            "candidate": {
+              "matches": 73,
+              "text_matches": 29,
+              "corrected": 4,
+              "regressed": 1,
+              "changed": 6,
+              "oracle_veto_matches": 84,
+              "kl": 0.22674943950824825,
+              "nll": 3.8593434232622497
+            }
+          }
+        },
+        "14": {
+          "positions": 96,
+          "base_matches": 73,
+          "max_matches": 94,
+          "base_text_matches": 33,
+          "policies": {
+            "score": {
+              "matches": 72,
+              "text_matches": 33,
+              "corrected": 0,
+              "regressed": 1,
+              "changed": 1,
+              "oracle_veto_matches": 84,
+              "kl": 0.24493627790167224,
+              "nll": 3.790166469623966
+            },
+            "linear": {
+              "matches": 73,
+              "text_matches": 33,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 84,
+              "kl": 0.24125783434343853,
+              "nll": 3.7839325631769802
+            },
+            "mean": {
+              "matches": 73,
+              "text_matches": 33,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 84,
+              "kl": 0.24125783434343853,
+              "nll": 3.7839325631769802
+            },
+            "last": {
+              "matches": 73,
+              "text_matches": 33,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 84,
+              "kl": 0.24125783434343853,
+              "nll": 3.7839325631769802
+            },
+            "aligned": {
+              "matches": 71,
+              "text_matches": 33,
+              "corrected": 0,
+              "regressed": 2,
+              "changed": 3,
+              "oracle_veto_matches": 83,
+              "kl": 0.2530233590600113,
+              "nll": 3.8001220035426964
+            },
+            "time": {
+              "matches": 73,
+              "text_matches": 33,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 84,
+              "kl": 0.24125783434343853,
+              "nll": 3.7839325631769802
+            },
+            "previous": {
+              "matches": 71,
+              "text_matches": 33,
+              "corrected": 0,
+              "regressed": 2,
+              "changed": 2,
+              "oracle_veto_matches": 83,
+              "kl": 0.24752621613309955,
+              "nll": 3.79592345214915
+            },
+            "candidate": {
+              "matches": 72,
+              "text_matches": 33,
+              "corrected": 2,
+              "regressed": 3,
+              "changed": 7,
+              "oracle_veto_matches": 85,
+              "kl": 0.2620360911926681,
+              "nll": 3.7987792475342856
+            }
+          }
+        },
+        "15": {
+          "positions": 96,
+          "base_matches": 63,
+          "max_matches": 91,
+          "base_text_matches": 30,
+          "policies": {
+            "score": {
+              "matches": 65,
+              "text_matches": 30,
+              "corrected": 2,
+              "regressed": 0,
+              "changed": 3,
+              "oracle_veto_matches": 77,
+              "kl": 0.28520859176523566,
+              "nll": 4.201536079094144
+            },
+            "linear": {
+              "matches": 63,
+              "text_matches": 30,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 77,
+              "kl": 0.2796276053628996,
+              "nll": 4.189813202079222
+            },
+            "mean": {
+              "matches": 64,
+              "text_matches": 30,
+              "corrected": 1,
+              "regressed": 0,
+              "changed": 1,
+              "oracle_veto_matches": 76,
+              "kl": 0.2824108109945993,
+              "nll": 4.195792421491853
+            },
+            "last": {
+              "matches": 63,
+              "text_matches": 30,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 76,
+              "kl": 0.2796276053628996,
+              "nll": 4.189813202079222
+            },
+            "aligned": {
+              "matches": 67,
+              "text_matches": 29,
+              "corrected": 4,
+              "regressed": 0,
+              "changed": 6,
+              "oracle_veto_matches": 76,
+              "kl": 0.295072706686202,
+              "nll": 4.216093583485644
+            },
+            "time": {
+              "matches": 63,
+              "text_matches": 30,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 76,
+              "kl": 0.2796276053628996,
+              "nll": 4.189813202079222
+            },
+            "previous": {
+              "matches": 65,
+              "text_matches": 30,
+              "corrected": 4,
+              "regressed": 2,
+              "changed": 7,
+              "oracle_veto_matches": 78,
+              "kl": 0.2945431240994203,
+              "nll": 4.2162617692659135
+            },
+            "candidate": {
+              "matches": 65,
+              "text_matches": 29,
+              "corrected": 2,
+              "regressed": 0,
+              "changed": 4,
+              "oracle_veto_matches": 76,
+              "kl": 0.28854286636693505,
+              "nll": 4.205385893143309
+            }
+          }
+        }
+      }
+    },
+    "pg19": {
+      "all_held": {
+        "positions": 2048,
+        "base_matches": 1396,
+        "max_matches": 1945,
+        "base_text_matches": 685,
+        "policies": {
+          "score": {
+            "matches": 1398,
+            "text_matches": 687,
+            "corrected": 24,
+            "regressed": 22,
+            "changed": 69,
+            "oracle_veto_matches": 1686,
+            "kl": 0.3255558202713954,
+            "nll": 3.556888569389386,
+            "threshold_bounds": {
+              "increasing": 1399,
+              "decreasing": 1396,
+              "per_position": 1686
+            }
+          },
+          "linear": {
+            "matches": 1396,
+            "text_matches": 685,
+            "corrected": 0,
+            "regressed": 0,
+            "changed": 0,
+            "oracle_veto_matches": 1685,
+            "kl": 0.31976391498176326,
+            "nll": 3.5505497921677147,
+            "threshold_bounds": {
+              "increasing": 1402,
+              "decreasing": 1396,
+              "per_position": 1685
+            }
+          },
+          "mean": {
+            "matches": 1396,
+            "text_matches": 687,
+            "corrected": 8,
+            "regressed": 8,
+            "changed": 26,
+            "oracle_veto_matches": 1679,
+            "kl": 0.3225409380397721,
+            "nll": 3.5539567343009777,
+            "threshold_bounds": {
+              "increasing": 1405,
+              "decreasing": 1396,
+              "per_position": 1679
+            }
+          },
+          "last": {
+            "matches": 1396,
+            "text_matches": 685,
+            "corrected": 0,
+            "regressed": 0,
+            "changed": 0,
+            "oracle_veto_matches": 1686,
+            "kl": 0.31976391498176326,
+            "nll": 3.5505497921677147,
+            "threshold_bounds": {
+              "increasing": 1403,
+              "decreasing": 1396,
+              "per_position": 1686
+            }
+          },
+          "aligned": {
+            "matches": 1403,
+            "text_matches": 688,
+            "corrected": 44,
+            "regressed": 37,
+            "changed": 116,
+            "oracle_veto_matches": 1681,
+            "kl": 0.33012426142682083,
+            "nll": 3.5595550914039538,
+            "threshold_bounds": {
+              "increasing": 1408,
+              "decreasing": 1396,
+              "per_position": 1681
+            }
+          },
+          "time": {
+            "matches": 1396,
+            "text_matches": 685,
+            "corrected": 0,
+            "regressed": 0,
+            "changed": 0,
+            "oracle_veto_matches": 1682,
+            "kl": 0.31976391498176326,
+            "nll": 3.5505497921677147,
+            "threshold_bounds": {
+              "increasing": 1399,
+              "decreasing": 1396,
+              "per_position": 1682
+            }
+          },
+          "previous": {
+            "matches": 1387,
+            "text_matches": 684,
+            "corrected": 28,
+            "regressed": 37,
+            "changed": 94,
+            "oracle_veto_matches": 1685,
+            "kl": 0.3289565015826281,
+            "nll": 3.558184723020686,
+            "threshold_bounds": {
+              "increasing": 1397,
+              "decreasing": 1397,
+              "per_position": 1685
+            }
+          },
+          "candidate": {
+            "matches": 1369,
+            "text_matches": 679,
+            "corrected": 33,
+            "regressed": 60,
+            "changed": 132,
+            "oracle_veto_matches": 1685,
+            "kl": 0.33535512935828937,
+            "nll": 3.5663953159328585,
+            "threshold_bounds": {
+              "increasing": 1401,
+              "decreasing": 1396,
+              "per_position": 1685
+            }
+          }
+        },
+        "runner_up": {
+          "increasing": 1398,
+          "decreasing": 1396,
+          "per_position": 1686
+        }
+      },
+      "matched": {
+        "positions": 512,
+        "base_matches": 348,
+        "max_matches": 484,
+        "base_text_matches": 180,
+        "policies": {
+          "score": {
+            "matches": 351,
+            "text_matches": 179,
+            "corrected": 9,
+            "regressed": 6,
+            "changed": 19,
+            "oracle_veto_matches": 417,
+            "kl": 0.3333552965430219,
+            "nll": 3.4632475340112197,
+            "threshold_bounds": {
+              "increasing": 351,
+              "decreasing": 348,
+              "per_position": 417
+            },
+            "price": 7564185600,
+            "ratio": 0.9960246906326121,
+            "oracle_threshold_ratio": 0.9959193606565041,
+            "oracle_veto_ratio": 1.2801758247894086
+          },
+          "linear": {
+            "matches": 348,
+            "text_matches": 180,
+            "corrected": 0,
+            "regressed": 0,
+            "changed": 0,
+            "oracle_veto_matches": 416,
+            "kl": 0.3282323629825896,
+            "nll": 3.458439479344406,
+            "threshold_bounds": {
+              "increasing": 351,
+              "decreasing": 348,
+              "per_position": 416
+            },
+            "price": 7564185600,
+            "ratio": 0.9862462403635053,
+            "oracle_threshold_ratio": 0.9959193606565041,
+            "oracle_veto_ratio": 1.2754024330198328
+          },
+          "mean": {
+            "matches": 348,
+            "text_matches": 180,
+            "corrected": 4,
+            "regressed": 4,
+            "changed": 11,
+            "oracle_veto_matches": 414,
+            "kl": 0.3332100280133429,
+            "nll": 3.464617605238197,
+            "threshold_bounds": {
+              "increasing": 352,
+              "decreasing": 348,
+              "per_position": 414
+            },
+            "price": 7564465600,
+            "ratio": 0.9862097342886674,
+            "oracle_threshold_ratio": 1.0000234612813168,
+            "oracle_veto_ratio": 1.2658556494806812
+          },
+          "last": {
+            "matches": 348,
+            "text_matches": 180,
+            "corrected": 0,
+            "regressed": 0,
+            "changed": 0,
+            "oracle_veto_matches": 415,
+            "kl": 0.3282323629825896,
+            "nll": 3.458439479344406,
+            "threshold_bounds": {
+              "increasing": 350,
+              "decreasing": 348,
+              "per_position": 415
+            },
+            "price": 7564185600,
+            "ratio": 0.9862462403635053,
+            "oracle_threshold_ratio": 0.9918152600316913,
+            "oracle_veto_ratio": 1.270629041250257
+          },
+          "aligned": {
+            "matches": 350,
+            "text_matches": 180,
+            "corrected": 12,
+            "regressed": 10,
+            "changed": 35,
+            "oracle_veto_matches": 418,
+            "kl": 0.3390344582844447,
+            "nll": 3.46764201537986,
+            "threshold_bounds": {
+              "increasing": 352,
+              "decreasing": 349,
+              "per_position": 418
+            },
+            "price": 7564985600,
+            "ratio": 0.9918152600316913,
+            "oracle_threshold_ratio": 1.0000234612813168,
+            "oracle_veto_ratio": 1.2849492165589846
+          },
+          "time": {
+            "matches": 348,
+            "text_matches": 180,
+            "corrected": 0,
+            "regressed": 0,
+            "changed": 0,
+            "oracle_veto_matches": 415,
+            "kl": 0.3282323629825896,
+            "nll": 3.458439479344406,
+            "threshold_bounds": {
+              "increasing": 348,
+              "decreasing": 348,
+              "per_position": 415
+            },
+            "price": 7564185600,
+            "ratio": 0.9862462403635053,
+            "oracle_threshold_ratio": 0.9861419444620972,
+            "oracle_veto_ratio": 1.270629041250257
+          },
+          "previous": {
+            "matches": 345,
+            "text_matches": 181,
+            "corrected": 8,
+            "regressed": 11,
+            "changed": 27,
+            "oracle_veto_matches": 417,
+            "kl": 0.3406310181325882,
+            "nll": 3.4657047731756925,
+            "threshold_bounds": {
+              "increasing": 350,
+              "decreasing": 348,
+              "per_position": 417
+            },
+            "price": 7564985600,
+            "ratio": 0.9776319711077059,
+            "oracle_threshold_ratio": 0.9918152600316913,
+            "oracle_veto_ratio": 1.2801758247894086
+          },
+          "candidate": {
+            "matches": 339,
+            "text_matches": 182,
+            "corrected": 11,
+            "regressed": 20,
+            "changed": 40,
+            "oracle_veto_matches": 418,
+            "kl": 0.34586078039950785,
+            "nll": 3.4744288658222473,
+            "threshold_bounds": {
+              "increasing": 350,
+              "decreasing": 348,
+              "per_position": 418
+            },
+            "price": 7564985600,
+            "ratio": 0.9606120243989236,
+            "oracle_threshold_ratio": 0.9918152600316913,
+            "oracle_veto_ratio": 1.2849492165589846
+          }
+        },
+        "runner_up": {
+          "increasing": 351,
+          "decreasing": 348,
+          "per_position": 417
+        },
+        "required_matches": 389,
+        "threshold_fractional_matches": 388.5430949260717,
+        "full_action_price": 7564985600
+      },
+      "documents": {
+        "0": {
+          "positions": 256,
+          "base_matches": 186,
+          "max_matches": 244,
+          "base_text_matches": 92,
+          "policies": {
+            "score": {
+              "matches": 184,
+              "text_matches": 95,
+              "corrected": 2,
+              "regressed": 4,
+              "changed": 7,
+              "oracle_veto_matches": 223,
+              "kl": 0.29551591136902955,
+              "nll": 3.2575568535910584
+            },
+            "linear": {
+              "matches": 186,
+              "text_matches": 92,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 223,
+              "kl": 0.2896653283937667,
+              "nll": 3.2605324250462218
+            },
+            "mean": {
+              "matches": 184,
+              "text_matches": 94,
+              "corrected": 1,
+              "regressed": 3,
+              "changed": 5,
+              "oracle_veto_matches": 223,
+              "kl": 0.2947294986455161,
+              "nll": 3.2598694952603506
+            },
+            "last": {
+              "matches": 186,
+              "text_matches": 92,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 223,
+              "kl": 0.2896653283937667,
+              "nll": 3.2605324250462218
+            },
+            "aligned": {
+              "matches": 185,
+              "text_matches": 97,
+              "corrected": 6,
+              "regressed": 7,
+              "changed": 14,
+              "oracle_veto_matches": 223,
+              "kl": 0.30006983985547714,
+              "nll": 3.252502838894433
+            },
+            "time": {
+              "matches": 186,
+              "text_matches": 92,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 222,
+              "kl": 0.2896653283937667,
+              "nll": 3.2605324250462218
+            },
+            "previous": {
+              "matches": 183,
+              "text_matches": 94,
+              "corrected": 2,
+              "regressed": 5,
+              "changed": 10,
+              "oracle_veto_matches": 223,
+              "kl": 0.29889788640992576,
+              "nll": 3.2600581557456128
+            },
+            "candidate": {
+              "matches": 185,
+              "text_matches": 99,
+              "corrected": 7,
+              "regressed": 8,
+              "changed": 17,
+              "oracle_veto_matches": 222,
+              "kl": 0.30060100659208405,
+              "nll": 3.2412534695096533
+            }
+          }
+        },
+        "1": {
+          "positions": 256,
+          "base_matches": 157,
+          "max_matches": 234,
+          "base_text_matches": 81,
+          "policies": {
+            "score": {
+              "matches": 157,
+              "text_matches": 80,
+              "corrected": 4,
+              "regressed": 4,
+              "changed": 12,
+              "oracle_veto_matches": 204,
+              "kl": 0.30500199397543626,
+              "nll": 3.641998034487103
+            },
+            "linear": {
+              "matches": 157,
+              "text_matches": 81,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 202,
+              "kl": 0.2946099638029409,
+              "nll": 3.63633456145908
+            },
+            "mean": {
+              "matches": 157,
+              "text_matches": 82,
+              "corrected": 1,
+              "regressed": 1,
+              "changed": 5,
+              "oracle_veto_matches": 203,
+              "kl": 0.29911362473740843,
+              "nll": 3.6378532731194424
+            },
+            "last": {
+              "matches": 157,
+              "text_matches": 81,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 201,
+              "kl": 0.2946099638029409,
+              "nll": 3.63633456145908
+            },
+            "aligned": {
+              "matches": 160,
+              "text_matches": 79,
+              "corrected": 6,
+              "regressed": 3,
+              "changed": 17,
+              "oracle_veto_matches": 200,
+              "kl": 0.3059613660864887,
+              "nll": 3.6480479375957415
+            },
+            "time": {
+              "matches": 157,
+              "text_matches": 81,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 201,
+              "kl": 0.2946099638029409,
+              "nll": 3.63633456145908
+            },
+            "previous": {
+              "matches": 163,
+              "text_matches": 82,
+              "corrected": 8,
+              "regressed": 2,
+              "changed": 15,
+              "oracle_veto_matches": 203,
+              "kl": 0.3012957175958665,
+              "nll": 3.6369931722405173
+            },
+            "candidate": {
+              "matches": 156,
+              "text_matches": 82,
+              "corrected": 3,
+              "regressed": 4,
+              "changed": 14,
+              "oracle_veto_matches": 203,
+              "kl": 0.30746399026600685,
+              "nll": 3.6379549666168547
+            }
+          }
+        },
+        "2": {
+          "positions": 256,
+          "base_matches": 160,
+          "max_matches": 241,
+          "base_text_matches": 81,
+          "policies": {
+            "score": {
+              "matches": 161,
+              "text_matches": 81,
+              "corrected": 2,
+              "regressed": 1,
+              "changed": 8,
+              "oracle_veto_matches": 201,
+              "kl": 0.33492733668629227,
+              "nll": 3.594905647101519
+            },
+            "linear": {
+              "matches": 160,
+              "text_matches": 81,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 201,
+              "kl": 0.3291863866793392,
+              "nll": 3.585078642558983
+            },
+            "mean": {
+              "matches": 160,
+              "text_matches": 80,
+              "corrected": 1,
+              "regressed": 1,
+              "changed": 3,
+              "oracle_veto_matches": 200,
+              "kl": 0.33341637154884646,
+              "nll": 3.5916387612785363
+            },
+            "last": {
+              "matches": 160,
+              "text_matches": 81,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 201,
+              "kl": 0.3291863866793392,
+              "nll": 3.585078642558983
+            },
+            "aligned": {
+              "matches": 161,
+              "text_matches": 78,
+              "corrected": 7,
+              "regressed": 6,
+              "changed": 19,
+              "oracle_veto_matches": 200,
+              "kl": 0.34438741511657645,
+              "nll": 3.603987731846697
+            },
+            "time": {
+              "matches": 160,
+              "text_matches": 81,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 198,
+              "kl": 0.3291863866793392,
+              "nll": 3.585078642558983
+            },
+            "previous": {
+              "matches": 156,
+              "text_matches": 77,
+              "corrected": 4,
+              "regressed": 8,
+              "changed": 18,
+              "oracle_veto_matches": 199,
+              "kl": 0.34596066146889204,
+              "nll": 3.600319809071719
+            },
+            "candidate": {
+              "matches": 161,
+              "text_matches": 80,
+              "corrected": 6,
+              "regressed": 5,
+              "changed": 17,
+              "oracle_veto_matches": 200,
+              "kl": 0.3433234716068117,
+              "nll": 3.6042058899776865
+            }
+          }
+        },
+        "3": {
+          "positions": 256,
+          "base_matches": 172,
+          "max_matches": 248,
+          "base_text_matches": 80,
+          "policies": {
+            "score": {
+              "matches": 173,
+              "text_matches": 80,
+              "corrected": 3,
+              "regressed": 2,
+              "changed": 6,
+              "oracle_veto_matches": 208,
+              "kl": 0.35847617754379335,
+              "nll": 3.5700211319502113
+            },
+            "linear": {
+              "matches": 172,
+              "text_matches": 80,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 207,
+              "kl": 0.35300390961492667,
+              "nll": 3.560768192914111
+            },
+            "mean": {
+              "matches": 172,
+              "text_matches": 80,
+              "corrected": 1,
+              "regressed": 1,
+              "changed": 5,
+              "oracle_veto_matches": 209,
+              "kl": 0.35655437693032976,
+              "nll": 3.567753688252309
+            },
+            "last": {
+              "matches": 172,
+              "text_matches": 80,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 209,
+              "kl": 0.35300390961492667,
+              "nll": 3.560768192914111
+            },
+            "aligned": {
+              "matches": 175,
+              "text_matches": 80,
+              "corrected": 9,
+              "regressed": 6,
+              "changed": 21,
+              "oracle_veto_matches": 207,
+              "kl": 0.3614569733842104,
+              "nll": 3.5798707431384713
+            },
+            "time": {
+              "matches": 172,
+              "text_matches": 80,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 210,
+              "kl": 0.35300390961492667,
+              "nll": 3.560768192914111
+            },
+            "previous": {
+              "matches": 172,
+              "text_matches": 78,
+              "corrected": 5,
+              "regressed": 5,
+              "changed": 16,
+              "oracle_veto_matches": 206,
+              "kl": 0.3658474890990524,
+              "nll": 3.57910459749288
+            },
+            "candidate": {
+              "matches": 164,
+              "text_matches": 77,
+              "corrected": 3,
+              "regressed": 11,
+              "changed": 16,
+              "oracle_veto_matches": 207,
+              "kl": 0.3691371602439967,
+              "nll": 3.5861476812468815
+            }
+          }
+        },
+        "4": {
+          "positions": 256,
+          "base_matches": 168,
+          "max_matches": 234,
+          "base_text_matches": 75,
+          "policies": {
+            "score": {
+              "matches": 167,
+              "text_matches": 74,
+              "corrected": 1,
+              "regressed": 2,
+              "changed": 5,
+              "oracle_veto_matches": 196,
+              "kl": 0.4266301880491891,
+              "nll": 4.2391835988444155
+            },
+            "linear": {
+              "matches": 168,
+              "text_matches": 75,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 196,
+              "kl": 0.42113989709105226,
+              "nll": 4.230179146097726
+            },
+            "mean": {
+              "matches": 168,
+              "text_matches": 75,
+              "corrected": 1,
+              "regressed": 1,
+              "changed": 2,
+              "oracle_veto_matches": 192,
+              "kl": 0.42292358541064023,
+              "nll": 4.232970209890587
+            },
+            "last": {
+              "matches": 168,
+              "text_matches": 75,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 196,
+              "kl": 0.42113989709105226,
+              "nll": 4.230179146097726
+            },
+            "aligned": {
+              "matches": 166,
+              "text_matches": 74,
+              "corrected": 1,
+              "regressed": 3,
+              "changed": 9,
+              "oracle_veto_matches": 195,
+              "kl": 0.4305876527549556,
+              "nll": 4.243597349241689
+            },
+            "time": {
+              "matches": 168,
+              "text_matches": 75,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 194,
+              "kl": 0.42113989709105226,
+              "nll": 4.230179146097726
+            },
+            "previous": {
+              "matches": 165,
+              "text_matches": 74,
+              "corrected": 0,
+              "regressed": 3,
+              "changed": 6,
+              "oracle_veto_matches": 196,
+              "kl": 0.4263038423981905,
+              "nll": 4.2386451944836585
+            },
+            "candidate": {
+              "matches": 159,
+              "text_matches": 72,
+              "corrected": 1,
+              "regressed": 10,
+              "changed": 18,
+              "oracle_veto_matches": 196,
+              "kl": 0.445016317968629,
+              "nll": 4.265081430705477
+            }
+          }
+        },
+        "5": {
+          "positions": 256,
+          "base_matches": 185,
+          "max_matches": 249,
+          "base_text_matches": 97,
+          "policies": {
+            "score": {
+              "matches": 184,
+              "text_matches": 95,
+              "corrected": 3,
+              "regressed": 4,
+              "changed": 7,
+              "oracle_veto_matches": 218,
+              "kl": 0.3070071732390298,
+              "nll": 3.243227204521694
+            },
+            "linear": {
+              "matches": 185,
+              "text_matches": 97,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 220,
+              "kl": 0.3045683691589147,
+              "nll": 3.2364479446709993
+            },
+            "mean": {
+              "matches": 185,
+              "text_matches": 97,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 217,
+              "kl": 0.3045683691589147,
+              "nll": 3.2364479446709993
+            },
+            "last": {
+              "matches": 185,
+              "text_matches": 97,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 219,
+              "kl": 0.3045683691589147,
+              "nll": 3.2364479446709993
+            },
+            "aligned": {
+              "matches": 189,
+              "text_matches": 96,
+              "corrected": 5,
+              "regressed": 1,
+              "changed": 6,
+              "oracle_veto_matches": 219,
+              "kl": 0.30775873363030865,
+              "nll": 3.2473836891624535
+            },
+            "time": {
+              "matches": 185,
+              "text_matches": 97,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 220,
+              "kl": 0.3045683691589147,
+              "nll": 3.2364479446709993
+            },
+            "previous": {
+              "matches": 181,
+              "text_matches": 96,
+              "corrected": 1,
+              "regressed": 5,
+              "changed": 7,
+              "oracle_veto_matches": 219,
+              "kl": 0.3118302875434462,
+              "nll": 3.2425888886206415
+            },
+            "candidate": {
+              "matches": 181,
+              "text_matches": 93,
+              "corrected": 2,
+              "regressed": 6,
+              "changed": 11,
+              "oracle_veto_matches": 218,
+              "kl": 0.31487261882417783,
+              "nll": 3.2526444528207903
+            }
+          }
+        },
+        "6": {
+          "positions": 256,
+          "base_matches": 194,
+          "max_matches": 250,
+          "base_text_matches": 84,
+          "policies": {
+            "score": {
+              "matches": 195,
+              "text_matches": 85,
+              "corrected": 2,
+              "regressed": 1,
+              "changed": 6,
+              "oracle_veto_matches": 226,
+              "kl": 0.28130778878812274,
+              "nll": 3.586465272493748
+            },
+            "linear": {
+              "matches": 194,
+              "text_matches": 84,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 225,
+              "kl": 0.2763099074636557,
+              "nll": 3.5789320527692325
+            },
+            "mean": {
+              "matches": 196,
+              "text_matches": 84,
+              "corrected": 2,
+              "regressed": 0,
+              "changed": 2,
+              "oracle_veto_matches": 226,
+              "kl": 0.2761449382413271,
+              "nll": 3.582543065913546
+            },
+            "last": {
+              "matches": 194,
+              "text_matches": 84,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 226,
+              "kl": 0.2763099074636557,
+              "nll": 3.5789320527692325
+            },
+            "aligned": {
+              "matches": 193,
+              "text_matches": 88,
+              "corrected": 4,
+              "regressed": 5,
+              "changed": 14,
+              "oracle_veto_matches": 227,
+              "kl": 0.287051607464364,
+              "nll": 3.5777047987306654
+            },
+            "time": {
+              "matches": 194,
+              "text_matches": 84,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 227,
+              "kl": 0.2763099074636557,
+              "nll": 3.5789320527692325
+            },
+            "previous": {
+              "matches": 189,
+              "text_matches": 85,
+              "corrected": 2,
+              "regressed": 7,
+              "changed": 12,
+              "oracle_veto_matches": 228,
+              "kl": 0.28800839268248923,
+              "nll": 3.5937678802371673
+            },
+            "candidate": {
+              "matches": 189,
+              "text_matches": 82,
+              "corrected": 4,
+              "regressed": 9,
+              "changed": 18,
+              "oracle_veto_matches": 227,
+              "kl": 0.2991303039768817,
+              "nll": 3.6117489839699832
+            }
+          }
+        },
+        "7": {
+          "positions": 256,
+          "base_matches": 174,
+          "max_matches": 245,
+          "base_text_matches": 95,
+          "policies": {
+            "score": {
+              "matches": 177,
+              "text_matches": 97,
+              "corrected": 7,
+              "regressed": 4,
+              "changed": 18,
+              "oracle_veto_matches": 210,
+              "kl": 0.2955799925202698,
+              "nll": 3.3217508121253374
+            },
+            "linear": {
+              "matches": 174,
+              "text_matches": 95,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 211,
+              "kl": 0.28962755764951,
+              "nll": 3.3161253718253647
+            },
+            "mean": {
+              "matches": 174,
+              "text_matches": 95,
+              "corrected": 1,
+              "regressed": 1,
+              "changed": 4,
+              "oracle_veto_matches": 209,
+              "kl": 0.2928767396451938,
+              "nll": 3.322577436022052
+            },
+            "last": {
+              "matches": 174,
+              "text_matches": 95,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 211,
+              "kl": 0.28962755764951,
+              "nll": 3.3161253718253647
+            },
+            "aligned": {
+              "matches": 174,
+              "text_matches": 96,
+              "corrected": 6,
+              "regressed": 6,
+              "changed": 16,
+              "oracle_veto_matches": 210,
+              "kl": 0.3037205031221857,
+              "nll": 3.32334564262148
+            },
+            "time": {
+              "matches": 174,
+              "text_matches": 95,
+              "corrected": 0,
+              "regressed": 0,
+              "changed": 0,
+              "oracle_veto_matches": 210,
+              "kl": 0.28962755764951,
+              "nll": 3.3161253718253647
+            },
+            "previous": {
+              "matches": 178,
+              "text_matches": 98,
+              "corrected": 6,
+              "regressed": 2,
+              "changed": 10,
+              "oracle_veto_matches": 211,
+              "kl": 0.29350773546316233,
+              "nll": 3.31400008627329
+            },
+            "candidate": {
+              "matches": 174,
+              "text_matches": 94,
+              "corrected": 7,
+              "regressed": 7,
+              "changed": 21,
+              "oracle_veto_matches": 212,
+              "kl": 0.30329616538772686,
+              "nll": 3.33212565261554
+            }
+          }
+        }
+      }
+    }
+  },
+  "fits": {
+    "score": {
+      "loss": 0.7270328828894296,
+      "iterations": 24,
+      "status": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "max_abs_gradient": 1.3871980022366797e-05,
+      "parameters": 13,
+      "threshold": -0.34193896182417644,
+      "validation_matches": 547,
+      "training_matches": 5419
+    },
+    "linear": {
+      "loss": 0.722865059400891,
+      "iterations": 45,
+      "status": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+      "max_abs_gradient": 5.0050116119158394e-05,
+      "parameters": 45,
+      "threshold": null,
+      "validation_matches": 546,
+      "training_matches": 5404
+    },
+    "mean": {
+      "loss": 0.7231672259563032,
+      "iterations": 36,
+      "status": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "max_abs_gradient": 1.2201881142163452e-05,
+      "parameters": 85,
+      "threshold": -0.1684193270768271,
+      "validation_matches": 547,
+      "training_matches": 5425
+    },
+    "last": {
+      "loss": 0.7231253425400187,
+      "iterations": 38,
+      "status": "CONVERGENCE: NORM OF PROJECTED GRADIENT <= PGTOL",
+      "max_abs_gradient": 5.283345349345431e-06,
+      "parameters": 85,
+      "threshold": null,
+      "validation_matches": 546,
+      "training_matches": 5404
+    },
+    "aligned": {
+      "loss": 0.708513815325236,
+      "iterations": 45,
+      "status": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+      "max_abs_gradient": 0.00016116259449307658,
+      "parameters": 1069,
+      "threshold": -0.2673540001582807,
+      "validation_matches": 548,
+      "training_matches": 5482
+    },
+    "time": {
+      "loss": 0.7078518378788116,
+      "iterations": 45,
+      "status": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+      "max_abs_gradient": 0.00018022768673414636,
+      "parameters": 1069,
+      "threshold": null,
+      "validation_matches": 546,
+      "training_matches": 5404
+    },
+    "previous": {
+      "loss": 0.7046671432634617,
+      "iterations": 45,
+      "status": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+      "max_abs_gradient": 0.00010922234744649342,
+      "parameters": 1069,
+      "threshold": -0.17522013055038027,
+      "validation_matches": 550,
+      "training_matches": 5476
+    },
+    "candidate": {
+      "loss": 0.7147819517241272,
+      "iterations": 45,
+      "status": "STOP: TOTAL NO. OF ITERATIONS REACHED LIMIT",
+      "max_abs_gradient": 9.163549724118829e-05,
+      "parameters": 1069,
+      "threshold": -0.38318655231459625,
+      "validation_matches": 549,
+      "training_matches": 5459
+    }
+  },
+  "reachable_train": 7302,
+  "validation_base": 546,
+  "seconds": 1.892268291208893,
+  "peak_bytes": 1469771776,
+  "hashes": {
+    "scratch/candidate-branches-189/fields.npz": "d12cd02e05f00f5b5e082b34ad94c9c54165d19e6319bfa67703dd3136379fbf",
+    "evidence/189/capture.json": "f0b6a4fd10767f525f4d5be960fafcc2cd7a781d47ad2ce7a8cc33d54c7554c4",
+    "evidence/183/summary.json": "a4d53b464b08e5898ddeefc6f4b4bdb32a34f498834eb2def4750471c9b105d4",
+    "evidence/183/metrics.npz": "6df49ad9d80684de22b859653b7308608f1fc6c3519ee481ee805a76368b2ced",
+    "evidence/185/summary.json": "1b5d3f578114ac323a85b7ff79c22bc70934c8028996e4557933c1c358b30e13",
+    "evidence/186/summary.json": "7cbb78252c67c581bc6f04e1b952299c2a908155a1b164ffb8b2d7acf39e6baa",
+    "evidence/188/summary.json": "e8803e06cebcd79f067da7f3a9fa4dd187a8e88451cdbbcd4a5707152bd5cf3c",
+    "experiments/189-candidate-branch-trajectories/protocol.md": "7cd047a54b2fc9d6b8f2b9034d87b112c3fedccfd347bcee48aafa1cca19de35",
+    "evidence/189/positions.npz": "fd6b8d4f4c8077ead57d3f26760af9fe2dba100e65b1922bcc8046f9e112cc6a",
+    "evidence/189/weights.npz": "97cb508e8a5618bc395d8ff34f4979077918d34e873a0d8302bc6fa4ed158d71",
+    "/root/autodl-tmp/loop2lora/scripts/candidate_branch_policy.py": "abf6f2a93a0a508ecc4566e39744d36bd44d307fc13831ade8a3e44327674efc",
+    "/root/autodl-tmp/loop2lora/scripts/candidate_channel_policy.py": "5a03b926154a27a9f16f0129236f911c158b18402cd38e9de2adc270fe8a610e"
+  }
+}
