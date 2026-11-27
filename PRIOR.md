@@ -4,6 +4,7 @@
 
 | 工作 | 已覆盖的机制及本实验的对照 |
 |---|---|
+| [自适应精度几何谓词](https://www.cs.cmu.edu/~quake/robust.html) · [CALM](https://research.google/pubs/confident-adaptive-language-modeling/) | 通过误差界判断符号、置信早退与为后继补历史已有先例。E177 对两种精度做有限样本上的精确可辨识性检验，求出任何只依赖浅轮第一、二名分差的确定性零分歧规则最多可以接受多少，以及该观测与理想逐词先知之间的差额。 |
 | [Send-on-delta](https://www.mdpi.com/1424-8220/6/1/49) · [FLUTE](https://aclanthology.org/2024.findings-emnlp.724/) · [LUT-GEMM](https://proceedings.iclr.cc/paper_files/paper/2024/hash/a4f98ce85f440ee269b0df57b4368719-Abstract-Conference.html) | 传感器用最近实际报告值作为更新基点已有理论，离线重排和专用码表乘已有高效 GPU 实现。E173 同时实测普通四位、两位全读加稀疏细位和原生 BF16。E174 用原生十二轮的强对照与逐项回放给出系统改进必须达到的条件。 |
 | [Delta Networks](https://proceedings.mlr.press/v70/neil17a.html) · [DeltaDEQ](https://papers.neurips.cc/paper_files/paper/2024/file/69f5b860d6dc469ac6e52f03866b73c4-Paper-Conference.pdf) · [Any-Precision LLM](https://proceedings.mlr.press/v235/park24e.html) · [TEAL](https://arxiv.org/abs/2408.14690) | 上次更新坐标的差分稀疏乘、隐式网络迭代内的差分缓存、共享细位的多精度码本、按当前幅值跳过输入通道各有先例。E172 测一份常规四位码的稠密两位基座与按循环增量逐列补读的细位，并同时与直接幅值选列、周期全细读及普通位宽深度前沿比较。登记为一种待确认系统贡献的特定组合。 |
 | [LoopQuant](https://arxiv.org/abs/2610.16368) · [Feedback Exposure and Calibration Blindness](https://arxiv.org/abs/2609.30820) · [Q-Diffusion](https://openaccess.thecvf.com/content/ICCV2023/papers/Li_Q-Diffusion_Quantizing_Diffusion_Models_ICCV_2023_paper.pdf) | 跨步分布校准、循环混合位宽及误差积累已有研究。E171 在 Huginn 上实际检验共用两个物理比特、另外两面随循环交替、均值等于四位可加参数的编码，并对固定分区建立单相误差下界。仅有正确均值不足以保持循环输出。 |

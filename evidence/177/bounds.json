@@ -1,0 +1,320 @@
+{
+  "revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+  "wiki_revision": "b08601e04326c79dfdd32d625aee71d232d685c3",
+  "panel_sha256": "0897d19dd22c0abcdf83c3a678eea74fee1d22c4876b3c725bcaf9018b23125a",
+  "prices_sha256": "9865788e17ea39880eb22d129e65384e07e61028e6a2781f02a8b94abde45ac5",
+  "protocol_sha256": "356f77ff07d82ac898edf247dadf67980d122c9d28e90b15a150b857f6933ad9",
+  "script_sha256": "ef9c3959f3d03d4f18dd2daa87f014978551acc72f054c3e2ee8b478c96a78aa",
+  "results": {
+    "bf4": {
+      "wiki_test": {
+        "positions": 1536,
+        "required_accepts_for_15pct": 460,
+        "unique_gaps": 101,
+        "max_changed_gap": 7.375,
+        "with_high_gap": 257,
+        "changed_with_high_gap": 9,
+        "mixed_gap_examples": [
+          {
+            "gap": 0.125,
+            "correct": 33,
+            "changed": 52
+          },
+          {
+            "gap": 0.1875,
+            "correct": 35,
+            "changed": 49
+          },
+          {
+            "gap": 0.0625,
+            "correct": 21,
+            "changed": 51
+          }
+        ],
+        "policies": {
+          "any_gap_function": {
+            "accepted": 226,
+            "fraction": 0.14713541666666666,
+            "ideal_read_ratio": 1.0685246813890503,
+            "extra_budget_for_15pct": -1992489725.2173882
+          },
+          "monotone": {
+            "accepted": 7,
+            "fraction": 0.004557291666666667,
+            "ideal_read_ratio": 1.0019902864163877,
+            "extra_budget_for_15pct": -3859946525.217388
+          },
+          "high_gap_with_oracle": {
+            "accepted": 248,
+            "fraction": 0.16145833333333334,
+            "ideal_read_ratio": 1.0757001870391119,
+            "extra_budget_for_15pct": -1804891325.2173882
+          },
+          "oracle_unchanged": {
+            "accepted": 1073,
+            "fraction": 0.6985677083333334,
+            "ideal_read_ratio": 1.43776589953207,
+            "extra_budget_for_15pct": 5230048674.782612
+          }
+        }
+      },
+      "pg19": {
+        "positions": 2048,
+        "required_accepts_for_15pct": 613,
+        "unique_gaps": 104,
+        "max_changed_gap": 3.5,
+        "with_high_gap": 287,
+        "changed_with_high_gap": 12,
+        "mixed_gap_examples": [
+          {
+            "gap": 0.125,
+            "correct": 47,
+            "changed": 74
+          },
+          {
+            "gap": 0.25,
+            "correct": 54,
+            "changed": 62
+          },
+          {
+            "gap": 0.0625,
+            "correct": 46,
+            "changed": 58
+          }
+        ],
+        "policies": {
+          "any_gap_function": {
+            "accepted": 216,
+            "fraction": 0.10546875,
+            "ideal_read_ratio": 1.0481844323931693,
+            "extra_budget_for_15pct": -2538230525.217388
+          },
+          "monotone": {
+            "accepted": 88,
+            "fraction": 0.04296875,
+            "ideal_read_ratio": 1.0190857258681687,
+            "extra_budget_for_15pct": -3356841725.217388
+          },
+          "high_gap_with_oracle": {
+            "accepted": 275,
+            "fraction": 0.13427734375,
+            "ideal_read_ratio": 1.0621640928628786,
+            "extra_budget_for_15pct": -2160901925.217388
+          },
+          "oracle_unchanged": {
+            "accepted": 1319,
+            "fraction": 0.64404296875,
+            "ideal_read_ratio": 1.3902625909365691,
+            "extra_budget_for_15pct": 4515895674.782612
+          }
+        }
+      },
+      "pooled": {
+        "positions": 3584,
+        "required_accepts_for_15pct": 1073,
+        "unique_gaps": 120,
+        "max_changed_gap": 7.375,
+        "with_high_gap": 544,
+        "changed_with_high_gap": 21,
+        "mixed_gap_examples": [
+          {
+            "gap": 0.125,
+            "correct": 80,
+            "changed": 126
+          },
+          {
+            "gap": 0.1875,
+            "correct": 80,
+            "changed": 107
+          },
+          {
+            "gap": 0.25,
+            "correct": 91,
+            "changed": 94
+          }
+        ],
+        "policies": {
+          "any_gap_function": {
+            "accepted": 341,
+            "fraction": 0.09514508928571429,
+            "ideal_read_ratio": 1.0432639140261213,
+            "extra_budget_for_15pct": -2673447553.7888184
+          },
+          "monotone": {
+            "accepted": 13,
+            "fraction": 0.003627232142857143,
+            "ideal_read_ratio": 1.0015834623429225,
+            "extra_budget_for_15pct": -3872128239.5031013
+          },
+          "high_gap_with_oracle": {
+            "accepted": 523,
+            "fraction": 0.14592633928571427,
+            "ideal_read_ratio": 1.0679233360145064,
+            "extra_budget_for_15pct": -2008325953.7888184
+          },
+          "oracle_unchanged": {
+            "accepted": 2392,
+            "fraction": 0.6674107142857143,
+            "ideal_read_ratio": 1.410231265254595,
+            "extra_budget_for_15pct": 4821961246.211182
+          }
+        }
+      }
+    },
+    "q4": {
+      "wiki_test": {
+        "positions": 1536,
+        "required_accepts_for_15pct": 609,
+        "unique_gaps": 106,
+        "max_changed_gap": 3.5,
+        "with_high_gap": 249,
+        "changed_with_high_gap": 10,
+        "mixed_gap_examples": [
+          {
+            "gap": 0.125,
+            "correct": 29,
+            "changed": 59
+          },
+          {
+            "gap": 0.1875,
+            "correct": 33,
+            "changed": 37
+          },
+          {
+            "gap": 0.25,
+            "correct": 32,
+            "changed": 37
+          }
+        ],
+        "policies": {
+          "any_gap_function": {
+            "accepted": 207,
+            "fraction": 0.134765625,
+            "ideal_read_ratio": 1.0463982466858455,
+            "extra_budget_for_15pct": -970568968.695652
+          },
+          "monotone": {
+            "accepted": 98,
+            "fraction": 0.06380208333333333,
+            "ideal_read_ratio": 1.021442439568797,
+            "extra_budget_for_15pct": -1233786528.695652
+          },
+          "high_gap_with_oracle": {
+            "accepted": 239,
+            "fraction": 0.15559895833333334,
+            "ideal_read_ratio": 1.0539579453517294,
+            "extra_budget_for_15pct": -893294088.695652
+          },
+          "oracle_unchanged": {
+            "accepted": 1071,
+            "fraction": 0.697265625,
+            "ideal_read_ratio": 1.2977170457914875,
+            "extra_budget_for_15pct": 1115852791.304348
+          }
+        }
+      },
+      "pg19": {
+        "positions": 2048,
+        "required_accepts_for_15pct": 812,
+        "unique_gaps": 103,
+        "max_changed_gap": 2.5,
+        "with_high_gap": 293,
+        "changed_with_high_gap": 11,
+        "mixed_gap_examples": [
+          {
+            "gap": 0.25,
+            "correct": 53,
+            "changed": 69
+          },
+          {
+            "gap": 0.0625,
+            "correct": 45,
+            "changed": 71
+          },
+          {
+            "gap": 0.125,
+            "correct": 43,
+            "changed": 69
+          }
+        ],
+        "policies": {
+          "any_gap_function": {
+            "accepted": 183,
+            "fraction": 0.08935546875,
+            "ideal_read_ratio": 1.0302904875747823,
+            "extra_budget_for_15pct": -1139004058.695652
+          },
+          "monotone": {
+            "accepted": 183,
+            "fraction": 0.08935546875,
+            "ideal_read_ratio": 1.0302904875747823,
+            "extra_budget_for_15pct": -1139004058.695652
+          },
+          "high_gap_with_oracle": {
+            "accepted": 282,
+            "fraction": 0.1376953125,
+            "ideal_read_ratio": 1.047454769833737,
+            "extra_budget_for_15pct": -959702188.695652
+          },
+          "oracle_unchanged": {
+            "accepted": 1313,
+            "fraction": 0.64111328125,
+            "ideal_read_ratio": 1.2673317376598376,
+            "extra_budget_for_15pct": 907572841.304348
+          }
+        }
+      },
+      "pooled": {
+        "positions": 3584,
+        "required_accepts_for_15pct": 1421,
+        "unique_gaps": 120,
+        "max_changed_gap": 3.5,
+        "with_high_gap": 542,
+        "changed_with_high_gap": 21,
+        "mixed_gap_examples": [
+          {
+            "gap": 0.125,
+            "correct": 72,
+            "changed": 128
+          },
+          {
+            "gap": 0.25,
+            "correct": 85,
+            "changed": 106
+          },
+          {
+            "gap": 0.0625,
+            "correct": 67,
+            "changed": 111
+          }
+        ],
+        "policies": {
+          "any_gap_function": {
+            "accepted": 309,
+            "fraction": 0.08621651785714286,
+            "ideal_read_ratio": 1.0291953530646876,
+            "extra_budget_for_15pct": -1150647037.2670803
+          },
+          "monotone": {
+            "accepted": 190,
+            "fraction": 0.053013392857142856,
+            "ideal_read_ratio": 1.0177522376172963,
+            "extra_budget_for_15pct": -1273803877.2670803
+          },
+          "high_gap_with_oracle": {
+            "accepted": 521,
+            "fraction": 0.14536830357142858,
+            "ideal_read_ratio": 1.0502319921846623,
+            "extra_budget_for_15pct": -931241574.4099369
+          },
+          "oracle_unchanged": {
+            "accepted": 2384,
+            "fraction": 0.6651785714285714,
+            "ideal_read_ratio": 1.2801780126417257,
+            "extra_budget_for_15pct": 996835677.0186329
+          }
+        }
+      }
+    }
+  }
+}

@@ -139,7 +139,7 @@ def main(args):
                 raise MemoryError("exceeded the experimental card limit")
         sync("musa")
         sizes = {f: sum(byte_count(getattr(m, f)) for m in matrices)
-                 for f in ("packed", "high", "low", "scales", "norm", "last", "residual", "mask", "partial", "extra")}
+                 for f in ("packed", "high", "low", "scales", "norm", "last", "residual", "next_residual", "mask", "partial", "extra")}
         emit(kind="prepared", seconds=perf_counter() - began, sizes=sizes, peak=torch.musa.max_memory_allocated())
         for i, row in enumerate(docs):
             if token_digest(torch.tensor(row["tokens"])) != row["token_sha256"]:

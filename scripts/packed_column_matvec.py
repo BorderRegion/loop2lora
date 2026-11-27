@@ -56,7 +56,7 @@ def _products(upper, lower, scales, fine, coarse, x, dx, selected, partial, extr
 
 
 @triton.jit
-def _finish(partial, extra, residual, out, m, padded_m, groups,
+def _finish(partial, extra, previous, updated, out, m, padded_m, groups,
             G: tl.constexpr, R: tl.constexpr, MODE: tl.constexpr):
     row = tl.program_id(0) * R + tl.arange(0, R)
     group = tl.arange(0, G)
@@ -71,9 +71,9 @@ def _finish(partial, extra, residual, out, m, padded_m, groups,
             r = add - base
             result = add
         else:
-            r = tl.load(residual + row, row < m, 0) + add
+            r = tl.load(previous + row, row < m, 0) + add
             result = base + r
-        tl.store(residual + row, r, row < m)
+        tl.store(updated + row, r, row < m)
     tl.store(out + row, result, row < m)
 
 
@@ -134,6 +134,7 @@ class PackedMatrix:
         self.norm = (norm / norm.mean()).half()
         self.last = empty(self.n, torch.bfloat16)
         self.residual = empty(self.m, torch.float32)
+        self.next_residual = torch.empty_like(self.residual)
         self.mask = empty(self.n, torch.bool)
         self.partial = empty((self.groups, self.padded_m), torch.float32)
         self.extra = torch.empty_like(self.partial)
@@ -147,8 +148,10 @@ class PackedMatrix:
             x, dx, mask, self.partial, self.extra, self.n, self.padded_m, self.groups,
             MODE=mode, R=ROWS, K=32, num_warps=4)
         _finish[(triton.cdiv(self.m, 16),)](
-            self.partial, self.extra, self.residual, out, self.m, self.padded_m, self.groups,
+            self.partial, self.extra, self.residual, self.next_residual, out, self.m, self.padded_m, self.groups,
             G=triton.next_power_of_2(self.groups), R=16, MODE=mode, num_warps=4)
+        if mode != 0:
+            self.residual, self.next_residual = self.next_residual, self.residual
         return out
 
     def select(self, x):
