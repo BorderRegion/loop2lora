@@ -263,3 +263,51 @@ PackLoop 的行内复制值得作为直接对照。按已提交的真实前缀�
 另在原速运行普通 CDB 的分层预填对照。开发段三项在官方预填中实际让出 34 次，三条续写均通过原生核验。保留窗 2 以原到达和相同 EDF 接入规则运行时有 72 次让出、286 拍真轮插入，接入 14099、14100、14123 共 181 词，三条均通过原生核验。14099 的最坏 ITL 从整体预填时的 1,768 ms 降至 405 ms，期限为 136 ms；14100 的首词从 746 ms 推迟到 3,671 ms，期限为 1,010 ms。三个请求都错过首词，完整达标数仍为 0。层间让路明确改变了延迟分布和准入结果，单独靠这条让路规则尚没有达标收益。既有留存文件仍附整体预填对照。[开发交错](../../evidence/207/ouro-layered-cdb-smoke.jsonl) · [原速实付](../../evidence/207/ouro-layered-cdb-hold2.jsonl) · [根据真实中断重新切分的阻塞区间](../../evidence/207/raw-open-summary.json)
 
 拉伸命令在单槽原生服务上加 `--quarters 2 --scale 20 --admission evidence/207/ouro-admission-rule.json`。分层普通臂使用 `elastic_cdb_open.py` 的 `--prefill-layers 4 --slots 3`，开发 `--quarters 0 --smoke`，保留 `--quarters 2`。57 个互斥设备进程总计 5,295.448 / 7,200 秒，突发分项剩余 217.101 秒。[设备账本](../../evidence/207/device-time.json)
+
+## 三请求竞争与首次能改变交付的时刻
+
+同一物理 Ouro Core 的 4/8 轮配置共享了已通过见证的阶段行价。长度 2,048 的菜单只有 1、8、32 行。在三个真请求上，菜单中三次单行约 71.9 ms，一次八行约 74.5 ms，按 5% 容限会放出五格。服务里的普通臂也能用恰好三行的图。分差命中率只由另外三条开发续写估计，训练样本没有这次的三个请求。两个置信度臂对未知分差都取 0.5，并使用相同的祖先联合接受估计、时限和边际行价。分差抢占臂多一条规则，已经看到某个祖先的浅轮分差 ≤0.5 时暂停其后继。概率只影响派发，最终每词仍由固定目标深度决定。[所用原始计时与分档样本数](../../evidence/207/slot-prices.json)
+
+开发竞争的三条请求是 6638（401 词，贪心）、2702（1,033 词，采样）、6617（1,431 词，贪心）。每臂各交付 45 个预填之后的新词，目标为四轮，同一预填的 36 份逐请求核验全部通过。下表计入实际读出、撤销、控制与捕获。正反序各一次，每个请求 15 个 ITL，适合筛除这组策略，无法据此做总体尾延迟推断。[两轮完整派发](../../evidence/207/ouro4-three-slot-competition.jsonl) · [独立复算](../../evidence/207/three-slot-comparison.json)
+
+| 三请求策略 | 正序 / 反序有效词/秒 | 反序 p95 ITL（ms） | 已付循环行 | 词表读出 |
+|---|---:|---:|---:|---:|
+| CDB | 9.77 / 10.10 | 299 | 180 | 45 |
+| 两请求及以下开波前 | 10.11 / 10.11 | 298 | 180 | 45 |
+| 固定早启双位置波前 | 6.59 / 7.92 | 743 | 235 | 109 |
+| 均分 | 8.31 / 8.45 | 753 | 216 | 170 |
+| 通用置信度与成本调度 | 8.73 / 8.73 | 745 | 207 | 168 |
+| 分差抢占 | 8.69 / 8.78 | 755 | 212 | 161 |
+
+均分、通用和分差臂分别把额外循环行按 39/43/41、44/32/40、33/34/43 分给三个请求，确有跨请求竞争。反序中，三条流均活动时，用相邻两次发生交付的拍之间的客户端实耗除以派发拍数，CDB 为 74.2 ms，均分 192.9 ms，通用 189.9 ms，分差 172.7 ms。这里含读出、捕获和控制。按 Core 孤立计时放宽 5% 不能保证完整服务拍也在 5% 内。各臂均为 0/3 请求全程 ITL 达标，分差臂相对通用臂的吞吐差在两次顺序中均小于 1%。
+
+**原速保留窗改变了派发，也暴露了派发的时间限制。** 混深开发哨点中有 25 个真正额外派发的行和 6 次分差记录，三条原生 4/8 轮后缀均通过。保留窗 2 对相同的 48 项真实到达开放三槽，CDB、均分和分差臂恰好都接入 14099、14100、14102，三项都是四轮。三臂都完整交付 223 词，去除三个预填首词为 220 个词、880 个必做循环行。各臂逐请求实际词、全词表 logits 与有效新 KV 均与发布代码从本次实际预填续写的参照相同，跨臂的三份结果也分别相同。[混深哨点](../../evidence/207/ouro-margin-open-smoke.jsonl) · [普通 CDB](../../evidence/207/ouro-cdb-hold2.jsonl) · [均分](../../evidence/207/ouro-uniform-open-hold2.jsonl) · [分差抢占](../../evidence/207/ouro-margin-open-hold2.jsonl)
+
+| 原速三槽服务 | 派发拍数 | 额外派发行 | 已付循环行 / 撤销行 | 词表读出 | 排空（秒） | 完整达标 |
+|---|---:|---:|---:|---:|---:|---:|
+| CDB | 404 | 0 | 880 / 0 | 220 | 25.942 | 0/48 |
+| 均分 | 339 | 419 | 962 / 82 | 669 | 27.825 | 0/48 |
+| 分差抢占 | 388 | 293 | 911 / 31 | 557 | 27.236 | 0/48 |
+
+419 和 293 含提前执行、后来成为必做真轮的行。两臂付出的总行数减去撤销数都恰好为 880。均分给三个请求 132/144/143 行，分差给 39/89/165 行。均分和分差臂首次额外派发前的时钟下界分别是 2.179 和 2.196 秒。此时 14099 与 14102 已错过首词，14100 已错过词间隔。因此，固定这次准入名单与首次分槽前已发生的交付，后续调度即使免费也至多使 0 个请求完整达标。仅抹掉分差臂当次所有废行，循环行计数最多改善 911/880=1.035 倍。改变准入可改变人数上界，改变猜测或读出可改变行数和排空时长。相同准入的实付排空时长，分差比均分缩短 2.12%，仍比 CDB 长 4.99%。[逐拍重建、已违约原因与完整散列](../../evidence/207/slot-open-work.json) · [逐请求时限](../../evidence/207/raw-open-summary.json)
+
+用原 CDB 的时钟还可检查其他窗口。分层预填的窗 2 到 15.248 秒才首次许可额外派发，最后一个首词期限到 14.603 秒已过。此刻起即便任意改准入且一切免费，上界仍是 0。窗 3 在现有菜单上始终没有一次开槽机会，零余量时弹性臂执行原 CDB。长度超过 2,048 的物理行价未知，当前实现不在该长度开槽。整体预填窗 2 的事前机会界为 44，实付检验后才得到上表的结果。[按首次机会计算的上界](../../evidence/207/slot-cut.json)
+
+**独立提示能带来多少跨请求的历史 KV 升深机会。** 以每个 48 项窗口独立启动，哪怕此前所有浅请求在到达时就将整段输入状态免费交给深请求，也只能覆盖此前一个浅输入与当前输入的最长公共前缀。再赠予普通调度所有此前深请求的状态，浅缓存最多额外贡献浅匹配长超出深匹配长的正部乘浅深度。所有早到提示在这两个保留窗都没有整段嵌入一个较长的后到深提示，早到请求的生成后缀因此不会延长这些匹配。两个保留窗合计，Ouro 的毛上界为 252/542,432 个预填循环位置，增量为 32 个，最长浅匹配 10 词。Huginn 的对应值为 928/2,168,224、128 个、9 词。计数假定缓存免费、就绪、逐位兼容，仅约束当前互异会话的跨请求前缀来源。多轮同一会话和单请求自身的迟付工作要另建依赖账。[输入散列与各深请求的匹配见证](../../evidence/207/prefix-debt.json)
+
+设备端沿用本实验固定权重、版本、到达文件和原生生成配置。以下命令中 `MODEL` 为 `assets/ouro`，`D` 为 `evidence/207`，`IDS` 为 `scratch/207-inputs/request-token-ids.json`。保留窗分别以 `uniform`、`margin` 运行一次，开发哨点用 `margin --quarters 0 --smoke` 取代保留窗参数。原始记录保留运行时的来源散列与真实交付，CPU 复算无需设备。
+
+```bash
+python3 scripts/elastic_pack_service.py "$MODEL" "$D/trace-prompts.json" "$IDS" "$OUT" \
+  --prices "$D/slot-prices.json" --bounds "$D/ouro-prefill-deadline-bound.json"
+python3 scripts/elastic_cdb_open.py "$MODEL" "$D/trace-prompts.json" "$IDS" \
+  "$D/ouro-prefill-deadline-bound.json" "$OUT" --slots 3 --quarters 2 --allocation "$POLICY" --prices "$D/slot-prices.json"
+python3 scripts/elastic_competition_report.py "$D/ouro4-three-slot-competition.jsonl" "$D/slot-prices.json" "$REPORT"
+python3 scripts/elastic_slot_cut.py "$D/slot-prices.json" "$REPORT" \
+  "$D/ouro-cdb-hold2.jsonl" "$D/ouro-layered-cdb-hold2.jsonl" "$D/ouro-cdb-hold3.jsonl"
+python3 scripts/elastic_open_work.py "$D/trace-prompts.json" "$D/slot-prices.json" "$REPORT" \
+  "$D/ouro-cdb-hold2.jsonl" "$D/ouro-uniform-open-hold2.jsonl" "$D/ouro-margin-open-hold2.jsonl"
+python3 scripts/elastic_prefix_debt.py "$D/trace-prompts.json" "$IDS" "$REPORT"
+```
+
+各条命令的输出路径分别取新的文件名。价格表由 `elastic_slot_prices.py OUT --curves FILES --calibration evidence/207/ouro-reference-service-dev.jsonl --exclude 6638 2702 6617` 产生，FILES 依表中的八项来源顺序传入。新增并发进程 91.358 秒，语义 27.850 秒，两次原速突发 76.092、78.300 秒。61 项累计 5,569.048 / 7,200 秒，突发分项余 62.709 秒。三请求和原速实测均未达到继续门槛，停止在该路径上调阈值或扩大窗口。完整 PackLoop 自适应 EOQ、改变拉伸流量准入和 Huginn 的异深开放服务尚无同口径实测成绩。[分项账本](../../evidence/207/device-time.json) · [预注册判据](protocol.md)

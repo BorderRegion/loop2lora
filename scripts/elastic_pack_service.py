@@ -14,6 +14,8 @@ from elastic_copy_verify import compare, poison_tail
 from elastic_ouro_bucket import OuroBucket, OuroStore
 from elastic_ouro_reference import select_requests
 from elastic_ouro_serve import draw, prepare
+from elastic_slot_allocation import SlotAllocator
+from elastic_slot_prices import SlotPrices
 from elastic_trace_prompts import token_sha
 from ouro_frontier import load_ouro
 
@@ -25,6 +27,7 @@ class Cell:
     hidden: object = None
     prediction: int | None = None
     after: object = None
+    margin: float | None = None
 
 
 class PackedRequest:
@@ -94,7 +97,61 @@ class PackedRequest:
         return rejected, dropped
 
 
-def run_arm(model, source, store, programs, cohort, stops, policy, layout, emit):
+def execute_tick(model, source, store, programs, tasks, policy, layout, slots, fixed, epoch):
+    if not tasks:
+        raise ValueError("live hypothesis has no executable cell")
+    for lane, visit, index, cell in tasks:
+        if visit == 0:
+            cell.hidden = model.model.embed_tokens(torch.tensor([[cell.token]],device="musa"))
+        if cell.hidden is None:
+            raise ValueError("uninitialized hidden state in a deep backlog")
+    widths = []
+    for begin in range(0, len(tasks), 16):
+        chunk = tasks[begin:begin+16]
+        width = len(chunk)
+        widths.append(width)
+        if width not in programs:
+            programs[width] = OuroBucket(model,source,store,width)
+        jobs = [(lane.slot,visit,len(lane.ids)+i,cell.hidden) for lane,visit,i,cell in chunk]
+        hidden = programs[width].run(jobs,attention_layout=layout)
+        for (lane,visit,i,cell),state in zip(chunk,hidden,strict=True):
+            if lane.front[visit] != i:
+                raise ValueError("gap inside a causal row")
+            cell.hidden = state
+            lane.front[visit] = i+1
+    # The oldest still-live input screens first, so an already invalidated
+    # suffix needs neither a vocabulary read nor any target RNG advance.
+    decisions, margins = [], []
+    dropped = [0]*store.depth
+    for lane,visit,i,cell in sorted(tasks,key=lambda t:(t[0].slot,t[2])):
+        terminal = visit == len(lane.front)-1
+        if i >= lane.tail:
+            continue
+        if not terminal and policy in ("static","binary2","cdb") and not (fixed and visit==0):
+            continue
+        if not terminal and slots is not None and not slots["price_allows_expansion"] and lane.tail==lane.head+1:
+            continue
+        scores = model.lm_head(cell.hidden)[:, -1]
+        if slots is not None and policy!="uniform" and visit==0:
+            top = scores.float().topk(2).values[0].tolist()
+            cell.margin = top[0]-top[1]
+            margins.append([lane.slot,i,cell.margin])
+        rng = lane.rng if terminal else cell.rng
+        if lane.info["mode"] == "sampling" and rng is None:
+            raise ValueError("missing per-request sampling state")
+        word,after = draw(scores,lane.info["mode"],rng)
+        if terminal:
+            lane.deliveries.append(perf_counter_ns()-epoch)
+            lane.scores.append(scores)
+        rejection, lost = lane.screen(i,visit,word,after)
+        for d,n in enumerate(lost):
+            dropped[d] += n
+        decisions.append([lane.slot,visit,i,word,rejection])
+    return dict(rows=[[l.slot,v,i] for l,v,i,_ in tasks],physical_widths=widths,
+                readouts=decisions,discarded_visits=dropped,shallow_margins=margins)
+
+
+def run_arm(model, source, store, programs, cohort, stops, policy, layout, emit, *, prices=None):
     lanes = [PackedRequest(slot, ids, info, store.depth, stops) for slot,(ids,info) in enumerate(cohort)]
     for lane in lanes:
         poison_tail(store,lane.slot,len(lane.ids))
@@ -102,64 +159,41 @@ def run_arm(model, source, store, programs, cohort, stops, policy, layout, emit)
     torch.musa.synchronize()
     start = perf_counter_ns()
     ticks, readouts = [], 0
+    allocator = SlotAllocator(prices,policy) if policy in ("uniform","margin","generic") else None
+    if allocator is not None and prices is None:
+        raise ValueError("missing physical price menu")
     while active := [lane for lane in lanes if not lane.done()]:
-        if policy == "cdb":
-            issued = [lane.extend(int(lane.head == lane.tail)) for lane in active]
+        slots = None
+        fixed = policy=="static" or (policy=="binary2" and len(active)<=2)
+        if allocator is not None:
+            tasks,slots = allocator.choose(active,perf_counter_ns()-start,Cell)
+            issued = slots["starts"]
+            first_deep = sum(lane.backlog(1) for lane in active)
+            admit = True
         else:
-            issued = [lane.extend(8) for lane in active]
-        first_deep = sum(lane.backlog(1) for lane in active)
-        admit = policy != "blocks2" or first_deep >= 2*len(active) or not any(issued)
-        tasks = []
-        for lane in active:
-            for visit in range(store.depth):
-                if visit == 1 and not admit:
-                    continue
-                end = lane.front[visit] + min(8, lane.backlog(visit))
-                tasks.extend((lane, visit, i, lane.cells[i]) for i in range(lane.front[visit],end))
-        if not tasks:
-            raise ValueError("live hypothesis has no executable cell")
-        for lane, visit, index, cell in tasks:
-            if visit == 0:
-                cell.hidden = model.model.embed_tokens(torch.tensor([[cell.token]],device="musa"))
-            if cell.hidden is None:
-                raise ValueError("uninitialized hidden state in a deep backlog")
-        widths = []
-        for begin in range(0, len(tasks), 16):
-            chunk = tasks[begin:begin+16]
-            width = len(chunk)
-            widths.append(width)
-            if width not in programs:
-                programs[width] = OuroBucket(model,source,store,width)
-            jobs = [(lane.slot,visit,len(lane.ids)+i,cell.hidden) for lane,visit,i,cell in chunk]
-            hidden = programs[width].run(jobs,attention_layout=layout)
-            for (lane,visit,i,cell),state in zip(chunk,hidden,strict=True):
-                if lane.front[visit] != i:
-                    raise ValueError("gap inside a causal row")
-                cell.hidden = state
-                lane.front[visit] = i+1
-        # The oldest still-live input screens first, so an already invalidated
-        # suffix needs neither a vocabulary read nor any target RNG advance.
-        decisions = []
-        dropped = [0]*store.depth
-        for lane,visit,i,cell in sorted(tasks,key=lambda t:(t[0].slot,t[2])):
-            if i >= lane.tail or (policy == "cdb" and visit < store.depth-1):
-                continue
-            scores = model.lm_head(cell.hidden)[:, -1]
-            terminal = visit == store.depth-1
-            rng = lane.rng if terminal else cell.rng
-            if lane.info["mode"] == "sampling" and rng is None:
-                raise ValueError("missing per-request sampling state")
-            word,after = draw(scores,lane.info["mode"],rng)
-            if terminal:
-                lane.deliveries.append(perf_counter_ns()-start)
-                lane.scores.append(scores)
-            rejection, lost = lane.screen(i,visit,word,after)
-            dropped = [a+b for a,b in zip(dropped,lost,strict=True)]
-            decisions.append([lane.slot,visit,i,word,rejection])
-        readouts += len(decisions)
-        ticks.append(dict(rows=[[l.slot,v,i] for l,v,i,_ in tasks], physical_widths=widths,
-                          starts=issued, first_deep_backlog=first_deep, first_deep_admitted=admit,
-                          readouts=decisions, discarded_visits=dropped))
+            if fixed:
+                issued = [lane.extend(int(lane.tail-lane.head<3)) for lane in active]
+            elif policy in ("cdb","binary2"):
+                issued = [lane.extend(int(lane.head == lane.tail)) for lane in active]
+            elif policy in ("pipeline","blocks2"):
+                issued = [lane.extend(8) for lane in active]
+            else:
+                raise ValueError("unknown serving policy")
+            first_deep = sum(lane.backlog(1) for lane in active)
+            admit = policy != "blocks2" or first_deep >= 2*len(active) or not any(issued)
+            tasks = []
+            for lane in active:
+                for visit in range(store.depth):
+                    if visit == 1 and not admit:
+                        continue
+                    end = lane.front[visit] + min(8, lane.backlog(visit))
+                    tasks.extend((lane, visit, i, lane.cells[i]) for i in range(lane.front[visit],end))
+        tick = execute_tick(model,source,store,programs,tasks,policy,layout,slots,fixed,start)
+        readouts += len(tick["readouts"])
+        tick.update(starts=issued,first_deep_backlog=first_deep,first_deep_admitted=admit)
+        if slots is not None:
+            tick["allocation"]=slots
+        ticks.append(tick)
     torch.musa.synchronize()
     elapsed = perf_counter_ns()-start
     emit(kind="service",policy=policy,layout=layout,elapsed_ns=elapsed,ticks=ticks,readouts=readouts,
@@ -186,8 +220,37 @@ def main(args):
     if hashlib.sha256(payload).hexdigest() != manifest["token_cache_sha256"]:
         raise ValueError("unexpected token cache")
     ids = json.loads(payload)
-    rows = [r for _,r in select_requests(manifest["requests"],[512]) if r["ouro_depth"] == 4]
-    if [r["row"] for r in rows] != [6638,6626]:
+    prices=None
+    config={}
+    if args.prices:
+        if not args.bounds:
+            raise ValueError("missing original SLO table")
+        raw_prices=args.prices.read_bytes()
+        data=json.loads(raw_prices)
+        prices=SlotPrices(data)
+        raw_bounds=args.bounds.read_bytes()
+        bounds=json.loads(raw_bounds)
+        if bounds["manifest_sha256"]!=hashlib.sha256(raw).hexdigest():
+            raise ValueError("SLO table uses different requests")
+        table={(c["depth"],c["upper"],c["slo"]):c for p in bounds["panels"] if p["model"]=="ouro"
+               for c in p["deadline_table"]}
+        rows=[]
+        for length,mode in ((512,"greedy"),(1024,"sampling"),(2048,"greedy")):
+            pool=[r for r in manifest["requests"] if r["split"]=="development" and r["ouro_depth"]==4
+                  and r["mode"]==mode and r not in rows and r["models"]["ouro"]["tokens"]+16<=2048]
+            rows.append(min(pool,key=lambda r:(abs(r["models"]["ouro"]["tokens"]-length),r["row"])))
+        wanted=[6638,2702,6617]
+        if set(data["shallow"]["excluded"])!=set(wanted):
+            raise ValueError("evaluation requests must be excluded from the acceptance calibration")
+        config=dict(slot_prices_sha256=hashlib.sha256(raw_prices).hexdigest(),
+                    bounds_sha256=hashlib.sha256(raw_bounds).hexdigest())
+        arms=("cdb","binary2","static","uniform","generic","margin")
+        rounds=(arms,tuple(reversed(arms)))
+    else:
+        rows=[r for _,r in select_requests(manifest["requests"],[512]) if r["ouro_depth"]==4]
+        wanted=[6638,6626]
+        rounds=(("cdb","pipeline","blocks2"),)
+    if [r["row"] for r in rows] != wanted:
         raise ValueError("registered requests changed")
     torch.musa.set_per_process_memory_fraction(42*2**30/torch.musa.get_device_properties(0).total_memory)
     with args.output.open("x",buffering=1) as out:
@@ -198,6 +261,7 @@ def main(args):
              limit=16, max_shallow_width=8, max_deep_width=8, max_physical_width=16,
              torch=str(torch.__version__),torch_musa=str(torch_musa.__version__),transformers=transformers.__version__,
              device=torch.musa.get_device_name(0), attention_layout=args.attention_layout,
+             rounds=rounds,**config,
              scope="Closed decode; each arm starts after the same actual native prefills. Audits after timing.")
         model,_,source = load_ouro(args.model_dir,"musa")
         model.config.total_ut_steps = model.model.total_ut_steps = 4
@@ -210,15 +274,21 @@ def main(args):
             if token_sha(prompt) != row["models"]["ouro"]["sha256"]:
                 raise ValueError("unexpected native prompt")
             info = prepare(model,row,prompt,row["mode"],16,retain_kv_reference=True)
+            if prices is not None:
+                upper=next(n for n in (512,1024,2048,4096) if len(prompt)<=n)
+                info["itl_ns"]=table[4,upper,row["slo"]]["itl_ns"]
             bank.seed(slot,info.pop("prefix"),len(prompt))
             cohort.append((prompt,info))
             emit(kind="reference",row=row["row"],length=len(prompt),mode=row["mode"],seed=row["seed"],
-                 native_prefill_ms=info["prefill_ttft_ms"],eos=sorted(stops),
+                 native_prefill_ms=info["prefill_ttft_ms"],eos=sorted(stops),itl_ns=info.get("itl_ns"),
                  words=info["words"],logits=info["logits"],kv=info["kv"])
         programs = {}
-        for arm in ("cdb","pipeline","blocks2"):
-            if not run_arm(model,source,bank,programs,cohort,stops,arm,args.attention_layout,emit):
-                raise ValueError(f"{arm} changed native state")
+        for block,order in enumerate(rounds):
+            def emit_arm(**fields):
+                emit(block=block,**fields)
+            for arm in order:
+                if not run_arm(model,source,bank,programs,cohort,stops,arm,args.attention_layout,emit_arm,prices=prices):
+                    raise ValueError(f"{arm} changed native state")
         emit(kind="complete", peak_reserved_bytes=torch.musa.max_memory_reserved())
 
 
@@ -227,4 +297,6 @@ if __name__ == "__main__":
     for name in ("model_dir","manifest","tokens","output"):
         p.add_argument(name,type=Path)
     p.add_argument("--attention-layout",choices=("shared_gather","causal_block"),default="causal_block")
+    p.add_argument("--prices",type=Path)
+    p.add_argument("--bounds",type=Path)
     main(p.parse_args())

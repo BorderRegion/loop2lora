@@ -15,7 +15,10 @@ from elastic_native_open import TimedArrivals
 from elastic_ouro_bucket import OuroBucket, OuroStore
 from elastic_ouro_reference import Deliveries, fresh_cache, tensor_sha
 from elastic_ouro_serve import draw
+from elastic_pack_service import Cell, PackedRequest, execute_tick
 from elastic_slo_native import generate
+from elastic_slot_allocation import SlotAllocator
+from elastic_slot_prices import SlotPrices
 from elastic_trace_prompts import token_sha
 from ouro_frontier import load_ouro
 
@@ -44,6 +47,7 @@ class Stream:
     hidden: object = None
     logits: list = field(default_factory=list)
     archived: list | None = None
+    hypothesis: PackedRequest | None = None
 
     @property
     def length(self):
@@ -160,7 +164,42 @@ def decode_tick(model,source,store,programs,active,attention_layout):
     return [[s,d,p] for s,d,p,_ in jobs]
 
 
-def replay(model,source,store,programs,rows,tokens,table,args,emit):
+def elastic_tick(model,source,store,programs,active,allocator,stops):
+    prices=allocator.prices
+    roots=len(active)
+    length=prices.length(max(s.length+len(s.words) for s in active))
+    base=prices.cost(length,roots,roots) if length is not None else None
+    possible=base is not None and 100*prices.cost(length,roots,roots+1)<=105*base
+    if not possible and all(s.hypothesis is None for s in active):
+        work=decode_tick(model,source,store,programs,active,"native")
+        return dict(work=work,allocation=dict(roots=roots,length_ceiling=length,base_ns=base,
+                    estimated_ns=base,price_allows_expansion=False,optional=[],native_fast_path=True))
+    for s in active:
+        if s.hypothesis is None:
+            info=dict(first=s.words[0],rng=s.rng,limit=s.offer.row["output_budget"],
+                      mode=s.offer.row["mode"],row=s.offer.row["row"],itl_ns=s.offer.itl)
+            lane=PackedRequest(s.slot,s.offer.ids,info,s.depth,stops)
+            lane.words,lane.deliveries,lane.scores=s.words,s.delivery,s.logits
+            lane.head=lane.tail=len(s.words)-1
+            lane.front=[lane.head]*s.depth
+            if s.visit:
+                lane.cells[lane.head]=Cell(s.words[-1],s.rng,s.hidden)
+                lane.tail+=1
+                lane.front[:s.visit]=[lane.tail]*s.visit
+            s.hypothesis=lane
+    tasks,slots=allocator.choose([s.hypothesis for s in active],perf_counter_ns(),Cell)
+    tick=execute_tick(model,source,store,programs,tasks,allocator.policy,"causal_block",slots,False,0)
+    for s in active:
+        lane=s.hypothesis
+        s.rng=lane.rng
+        s.visit=sum(end>lane.head for end in lane.front)
+        s.hidden=lane.cells[lane.head].hidden if lane.head<lane.tail else None
+    tick.pop("rows")
+    tick.update(work=[[lane.slot,v,len(lane.ids)+i] for lane,v,i,_ in tasks],allocation=slots)
+    return tick
+
+
+def replay(model,source,store,programs,rows,tokens,table,args,emit,prices=None):
     stream=TimedArrivals(rows,args.scale)
     epoch=stream.epoch
     eos=model.generation_config.eos_token_id
@@ -175,6 +214,11 @@ def replay(model,source,store,programs,rows,tokens,table,args,emit):
     def decoding():
         return [s for s in slots if s is not None and s.words[-1] not in eos
                 and len(s.words)<s.offer.row["output_budget"]]
+    allocator=SlotAllocator(prices,args.allocation) if prices is not None else None
+    def dispatch(active):
+        if allocator is None:
+            return dict(work=decode_tick(model,source,store,programs,active,args.attention_layout))
+        return elastic_tick(model,source,store,programs,active,allocator,eos)
     while offers<len(rows) or waiting or any(slots):
         for row,when in stream.receive(not waiting and not any(slots) and offers<len(rows)):
             rid=row["row"]
@@ -235,10 +279,10 @@ def replay(model,source,store,programs,rows,tokens,table,args,emit):
                         for _ in range(max(s.depth-s.visit for s in active)):
                             if not active or (count and (args.smoke or not due(active))):
                                 break
-                            work=decode_tick(model,source,store,programs,active,args.attention_layout)
+                            tick=dispatch(active)
                             torch.musa.synchronize()
                             last=perf_counter_ns()
-                            event("tick",work=work,host_return_ns=last-epoch,during_prefill=offer.row["row"])
+                            event("tick",**tick,host_return_ns=last-epoch,during_prefill=offer.row["row"])
                             count+=1
                             active=decoding()
                     finally:
@@ -250,8 +294,8 @@ def replay(model,source,store,programs,rows,tokens,table,args,emit):
             previous[slot]=None
         active=decoding()
         if active:
-            tick=decode_tick(model,source,store,programs,active,args.attention_layout)
-            event("tick",work=tick,host_return_ns=perf_counter_ns()-epoch)
+            tick=dispatch(active)
+            event("tick",**tick,host_return_ns=perf_counter_ns()-epoch)
         for i,s in enumerate(slots):
             if s is None or (s.words[-1] not in eos and len(s.words)<s.offer.row["output_budget"]):
                 continue
@@ -284,6 +328,10 @@ def replay(model,source,store,programs,rows,tokens,table,args,emit):
 def main(args):
     if args.attention_layout == "batched" and not args.smoke:
         raise ValueError("the padded batched attention layout differed from native KV on development request 2693")
+    if bool(args.prices)!=(args.allocation!="cdb") or (args.prices and args.attention_layout!="native"):
+        raise ValueError("elastic service requires the shared price menu and native singleton fallback")
+    price_data=args.prices.read_bytes() if args.prices else None
+    prices=SlotPrices(json.loads(price_data)) if price_data else None
     import torch_musa
     raw=args.manifest.read_bytes()
     ids=args.tokens.read_bytes()
@@ -320,15 +368,19 @@ def main(args):
         emit(kind="setup",model="ouro",torch=str(torch.__version__),torch_musa=str(torch_musa.__version__),
              device=torch.musa.get_device_name(0),slots=args.slots,scale=args.scale,smoke=args.smoke,quarters=args.quarters,
              attention_layout=args.attention_layout,eos=model.generation_config.eos_token_id,
+             packed_attention_layout="causal_block" if prices is not None else None,
              prefill_layers=args.prefill_layers,force_development_interleave=bool(args.smoke and args.prefill_layers),
+             allocation=args.allocation,slot_prices_sha256=hashlib.sha256(price_data).hexdigest() if price_data else None,
              manifest_sha256=hashlib.sha256(raw).hexdigest(),bounds_sha256=hashlib.sha256(args.bounds.read_bytes()).hexdigest(),
-             policy="EDF native prefill, at most one admission per outer decode tick, all mandatory visits, exact live width")
+             policy=("EDF native prefill, at most one admission per outer decode tick, "
+                     + ("mandatory roots and price-eligible speculative descendants"
+                        if prices is not None else "mandatory visits at exact live width")))
         warm=next(r for r in manifest["requests"] if r["split"]=="development")
         emit(kind="warmup",**generate(model,"ouro",warm,tokens[str(warm["row"])]["ouro"][:64],2))
         bank=OuroStore(model,[capacity]*args.slots,8)
         programs={}
         for rows in windows:
-            replay(model,source,bank,programs,rows,tokens,table,args,emit)
+            replay(model,source,bank,programs,rows,tokens,table,args,emit,prices)
         emit(kind="complete",peak_reserved_bytes=torch.musa.max_memory_reserved())
 
 
@@ -341,5 +393,7 @@ if __name__=="__main__":
     p.add_argument("--slots",type=int,choices=(1,2,3),default=3)
     p.add_argument("--attention-layout",choices=("native","batched"),default="native")
     p.add_argument("--prefill-layers",type=int,choices=(0,4),default=0)
+    p.add_argument("--allocation",choices=("cdb","uniform","generic","margin"),default="cdb")
+    p.add_argument("--prices",type=Path)
     p.add_argument("--smoke",action="store_true")
     main(p.parse_args())

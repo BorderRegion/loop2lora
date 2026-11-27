@@ -1,12 +1,12 @@
 {
-  "last_completed_job": "ouro-layered-cdb-hold2",
+  "last_completed_job": "ouro-margin-open-hold2",
   "source": "One external elapsed clock per exclusive S4000 process, including startup, capture, warmup, failure and teardown. Source files on the device host are scratch/207-<job>-time.txt. No overlapping jobs.",
-  "total_device_ms": 5295448,
+  "total_device_ms": 5569048,
   "total_cap_seconds": 7200,
   "sections": {
     "semantics": {
       "cap_seconds": 1200,
-      "device_ms": 407823,
+      "device_ms": 435673,
       "jobs_ms": {
         "huginn": 32683,
         "huginn-bmm": 37216,
@@ -17,6 +17,7 @@
         "ouro-cdb-native-smoke": 27288,
         "ouro-cdb-open-smoke": 26499,
         "ouro-layered-cdb-smoke": 28823,
+        "ouro-margin-open-smoke": 27850,
         "ouro-reference": 22987,
         "ouro-tiles": 22915,
         "ouro4-copy-blocks": 50338,
@@ -49,7 +50,7 @@
     },
     "concurrency": {
       "cap_seconds": 2700,
-      "device_ms": 1808627,
+      "device_ms": 1899985,
       "jobs_ms": {
         "huginn16-real-b1": 31462,
         "huginn16-real-b8": 79882,
@@ -64,13 +65,14 @@
         "ouro4-real-b8": 55438,
         "ouro4-tail-b1": 501065,
         "ouro4-tail-b2": 481807,
+        "ouro4-three-slot-competition": 91358,
         "ouro8-fork-2714": 113238,
         "ouro8-repeat-2714": 68053
       }
     },
     "trace": {
       "cap_seconds": 1500,
-      "device_ms": 1282899,
+      "device_ms": 1437291,
       "jobs_ms": {
         "huginn-native-hold3": 197889,
         "huginn-native-slo": 161512,
@@ -81,8 +83,10 @@
         "ouro-cdb-hold3": 165876,
         "ouro-edf-stretch2": 184050,
         "ouro-layered-cdb-hold2": 67441,
+        "ouro-margin-open-hold2": 78300,
         "ouro-native-slo": 72696,
-        "ouro-raw-native-open": 54875
+        "ouro-raw-native-open": 54875,
+        "ouro-uniform-open-hold2": 76092
       }
     }
   }
