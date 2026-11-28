@@ -78,19 +78,21 @@ def load_drafter(args):
     return dr.eval().requires_grad_(False)
 
 
-def collect(dr, row, prompt, ref, snapshot, emit):
+def collect(dr, row, prompt, ref, snapshot, emit, context_model=None):
     words = ref["words"]
     rid = row["row"]
     assert ref["complete"] and 1 < len(words) <= row["output_budget"]
     dr.ouro.R = row["ouro_depth"]
     assert dr.ouro.R == ref["depth"]
+    target = dr.ouro if context_model is None else context_model
+    target.R = dr.ouro.R
     # The padded length is known on arrival, including for an early native EOS.
     public_length = len(prompt) + row["output_budget"] - 1
     ids = torch.zeros((1, public_length), dtype=torch.long)
     visible = prompt + words[:-1]
     ids[0, :len(visible)] = torch.tensor(visible)
     start = perf_counter_ns()
-    _, cache = dr.ouro.forward_context(ids, logits=False)
+    _, cache = target.forward_context(ids, logits=False)
     context_ns = perf_counter_ns() - start
     emit(kind="context", row=rid, depth=dr.ouro.R, prompt=len(prompt), words=len(words),
          public_length=public_length, mode=row["mode"], seed=row["seed"], context_ns=context_ns)
@@ -109,7 +111,7 @@ def collect(dr, row, prompt, ref, snapshot, emit):
         cut = len(prompt) + anchor
         changed = ids.clone()
         changed[:, cut:] = (changed[:, cut:] + 1) % dr.V
-        _, other = dr.ouro.forward_context(changed, logits=False)
+        _, other = target.forward_context(changed, logits=False)
         assert all(torch.equal(a[:, :, :cut], b[:, :, :cut])
                    for first, second in zip(cache, other, strict=True) for a, b in zip(first, second, strict=True))
         cuts = [cut] * ANCHORS
