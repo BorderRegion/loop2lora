@@ -311,3 +311,30 @@ python3 scripts/elastic_prefix_debt.py "$D/trace-prompts.json" "$IDS" "$REPORT"
 ```
 
 各条命令的输出路径分别取新的文件名。价格表由 `elastic_slot_prices.py OUT --curves FILES --calibration evidence/207/ouro-reference-service-dev.jsonl --exclude 6638 2702 6617` 产生，FILES 依表中的八项来源顺序传入。新增并发进程 91.358 秒，语义 27.850 秒，两次原速突发 76.092、78.300 秒。61 项累计 5,569.048 / 7,200 秒，突发分项余 62.709 秒。三请求和原速实测均未达到继续门槛，停止在该路径上调阈值或扩大窗口。完整 PackLoop 自适应 EOQ、改变拉伸流量准入和 Huginn 的异深开放服务尚无同口径实测成绩。[分项账本](../../evidence/207/device-time.json) · [预注册判据](protocol.md)
+
+<a id="fixed-bucket-check"></a>
+
+## 固定图桶能否容纳第四条请求
+
+11 月 28 日用 E218 已封存的十二个到达、已在途的 14119 和 28.317617 秒的归还期限补核。每请求至多两个在途位置，沿用各自原生目标深度、首词与逐词期限。14123 按 E216 实付首词计价，其余预填沿用开发中位数。三组只改变可购买的 Core 图宽。每种图宽取已有最便宜的裸 Core 价，允许填充和拆批，读出仍可用全部宽度，预填、Core、读出按原模型串行计价。图捕获、页管理和调度开销均赠送。表内人数是这个价格模型中的结果。同一窗口在卡上已记录的服务成绩是 1/12。[登记](https://github.com/BorderRegion/loop2lora/blob/4a28be3/experiments/207-elastic-core-slots/protocol.md) · [实付客户端时钟](../../evidence/216/service.json)
+
+| 可用 Core 宽度 | 已有普通排程完整达标 | 免费给齐未来输入的人数上界 | E218 同一条事后排程完成时间 |
+|---|---:|---:|---:|
+| 全部已测宽度 | 3/12 | 4/12，已有可行排程 | 28.263 秒 |
+| 1、4、8、16、32 | 2/12 | 3/12 | 32.949 秒 |
+| 再加宽 2 | 3/12 | 4/12，尚缺四条可行排程 | 30.079 秒 |
+
+在完整价格表上，E217 已把可能完成四条的组合缩到三组。限制图宽只会抬高价格。对这三组分别赠送全部未来输入并放宽至任意跨请求混排，逐一核对从释放到期限可供给的计算与所需原生位置轮数。固定桶三组的需求均严格大于供给，有理数证书可独立复算。E218 的 619 拍有 224 拍用两行。两行最便宜的价格从 30.635 毫秒升到 43.450 毫秒，四行填充比连续两次单行还便宜。加回宽 2 可省下 2.870 秒，这条排程仍晚 1.761 秒。其余图宽也有代价。[逐图宽价格、三份证书和逐请求交付](../../evidence/207/fixed-bucket-bound.json)
+
+三槽普通期限调度直接沿用 E218 的开发准入和读出规则。固定桶下它错过在途请求的时限。另用普通 CDB 构造可行下界，在两槽中只接同一目标深度、同一开发提示长度档的请求，用到达时已知的信息决策，14119 和 14124 均守约并于 26.889 秒前完成。这一对照在检查三槽失败后补入，只用于证明两条可行。固定桶还有从两条到三条的未决空间。就本窗口来说，原固定桶即使预知全部后继，最多也只能追平已经可用小图宽的普通期限调度。换后端、增加每请求在途位置或更换到达窗后，人数界均须重算。
+
+复算使用 Ouro `574fa66c` 的既有原生词和 S4000 价格、Azure `79092101` 到达与 ShareGPT `192ab218` 提示。输入 SHA256 随证书保存。此次新增占卡为零，累计仍为 118.569/120 卡分钟。[输入与环境](../218-entry-sources/review.md) · [设备账本](../../evidence/218/device-time.json)
+
+```bash
+bucket_output=$(mktemp -d)
+cpu_id=$(python3 -c 'import os; print(min(os.sched_getaffinity(0)))')
+env PYTHONDONTWRITEBYTECODE=1 OMP_NUM_THREADS=1 OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 \
+  timeout 180s taskset -c "$cpu_id" /tmp/attention-reader-venv/bin/python \
+  scripts/elastic_bucket_gate.py "$bucket_output/fixed-bucket-bound.json"
+cmp "$bucket_output/fixed-bucket-bound.json" evidence/207/fixed-bucket-bound.json
+```
