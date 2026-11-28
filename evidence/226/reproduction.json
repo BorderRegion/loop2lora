@@ -1,0 +1,213 @@
+{
+  "command": "python experiments/226-early-draft-inputs/replay.py <empty-output-directory>",
+  "acquisition": "python experiments/226-early-draft-inputs/collect.py scripts/elastic_deadline_drafts.py <fresh-drafts.jsonl> <fresh-clock.json>",
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "cpu_budget_s": 240,
+  "per_solver_wall_limit_s": 40,
+  "timed_process_cpu_seconds": 128.29,
+  "timed_processes": {
+    "audit": {
+      "wall_s": 5.27,
+      "user_s": 4.6,
+      "system_s": 0.52,
+      "max_rss_kib": 629220
+    },
+    "compile": {
+      "wall_s": 0.13,
+      "user_s": 0.11,
+      "system_s": 0.02,
+      "max_rss_kib": 55772
+    },
+    "detached": {
+      "wall_s": 6.07,
+      "user_s": 4.9,
+      "system_s": 1.02,
+      "max_rss_kib": 602392
+    },
+    "extra": {
+      "wall_s": 2.26,
+      "user_s": 2.17,
+      "system_s": 0.03,
+      "max_rss_kib": 83980
+    },
+    "frontier": {
+      "wall_s": 40.01,
+      "user_s": 36.76,
+      "system_s": 3.22,
+      "max_rss_kib": 720452
+    },
+    "graph-build": {
+      "wall_s": 0.2,
+      "user_s": 0.16,
+      "system_s": 0.02,
+      "max_rss_kib": 60540
+    },
+    "head-probe": {
+      "wall_s": 1.94,
+      "user_s": 1.44,
+      "system_s": 0.31,
+      "max_rss_kib": 602044
+    },
+    "measure-full": {
+      "wall_s": 1.07,
+      "user_s": 0.98,
+      "system_s": 0.08,
+      "max_rss_kib": 148608
+    },
+    "measure": {
+      "wall_s": 0.33,
+      "user_s": 0.29,
+      "system_s": 0.04,
+      "max_rss_kib": 84432
+    },
+    "paged-build": {
+      "wall_s": 0.43,
+      "user_s": 0.26,
+      "system_s": 0.03,
+      "max_rss_kib": 76836
+    },
+    "physics": {
+      "wall_s": 11.62,
+      "user_s": 7.9,
+      "system_s": 4.02,
+      "max_rss_kib": 727160
+    },
+    "probe": {
+      "wall_s": 1.26,
+      "user_s": 0.68,
+      "system_s": 0.28,
+      "max_rss_kib": 734036
+    },
+    "prune-build": {
+      "wall_s": 0.38,
+      "user_s": 0.2,
+      "system_s": 0.03,
+      "max_rss_kib": 62756
+    },
+    "pruned-full": {
+      "wall_s": 8.27,
+      "user_s": 4.69,
+      "system_s": 3.35,
+      "max_rss_kib": 739204
+    },
+    "replay": {
+      "wall_s": 41.13,
+      "user_s": 34.89,
+      "system_s": 5.59,
+      "max_rss_kib": 867736
+    },
+    "reverse-build": {
+      "wall_s": 0.25,
+      "user_s": 0.19,
+      "system_s": 0.03,
+      "max_rss_kib": 65100
+    },
+    "sensitivity": {
+      "wall_s": 9.6,
+      "user_s": 8.06,
+      "system_s": 1.42,
+      "max_rss_kib": 603356
+    }
+  },
+  "failed_attempts": {
+    "measure": "Copy archive contained extra positions; re-ran using the registered prefix.",
+    "frontier": "First unpruned search reached 40 s. Final admissible per-stream time bounds and lazy backpointer allocation completed it."
+  },
+  "reproduced_sha256": {
+    "audit.json": "17dbe5f2d8441585854e96a50b10dacfe4289198a6f6c3049ba39dac7855ca7b",
+    "clock.json": "05c303714afab7a89b343368ae8a6bb5123d047100c7a169bc0b214173766024",
+    "drafts.jsonl": "fd17730b7fdbddf5c44fb6185545b808f7d1d0a37234add6742b3ffd555eee63",
+    "extra.json": "1235235880b84d8fa440f65bbfd8caef2313762b081ea9f25f37b2685b420253",
+    "frontier.json": "7c637733d27c81b19ecb902545a84ea4443eeceb474b4850471d26a9d4356f7f",
+    "measure.json": "9dd042b6c2fa25a306aee105cc88b781548fdf69938a71efcd78f9d7cb536f99",
+    "physics.json": "ec39d1596bf719202682e0d34b89e05100bb6426b2f8e1b8de03c6af89261a0a",
+    "readouts.json": "29a7bb2555f1199e182c31174ae5dd2e18e809eb0a61a9bad1ef47d6e87001df",
+    "sensitivity.json": "f05336f8a0d20402d9868bf202e1ca31b68bea99dc5df07412bbf7f34ad75f08"
+  },
+  "inputs": {
+    "evidence/207/trace-prompts.json": "a3ecfce5a5a6d03c36d3b5a8b71ae6ca33da88b9bf45fefa9fad45dbfb940a31",
+    "evidence/207/ouro-prefill-deadline-bound.json": "71bb5e57a9d8234810b661221cc38a391f5931c70fe86a14aeaf39301947974d",
+    "evidence/216/service.json": "8a34596077d959c3d1108c646c504b43624b2ab3ad2f0e3dad0c65d7326965ad",
+    "evidence/207/ouro-admission-rule.json": "a5adc1e5c8ebc77c77edf1c5010158ffcf2379fe3530db66426842e2599f57be",
+    "evidence/220/native-index.json": "97aa1126908d7cc6493d2c54ca783b22ddeed8660d286cee9d41ab435a9c8e27",
+    "evidence/220/merged.jsonl": "a0758ab2e2120785d47e243e88d5b1648c4cd400ab68d3c056def289fc693fe2",
+    "evidence/207/capacity.json": "f3841cebf08b7e9638d7ac22676c9245511ae21709211caa73ef65d73a1ef613",
+    "evidence/214/entry-clocks.json": "4c2d10b5b4351dd38f5fc4b72288d7c7a02b76a063c82197900637d4392db398",
+    "evidence/215/schedule-budget.json": "036eeab90249d3e39409095e48d5102bfbb313ebe0aa6755e80142eb2f511024",
+    "evidence/207/slot-prices.json": "5d62fefae3bce779fd6ce2976e7c811a317b1291a3856ca023a5554c2eeb73da",
+    "evidence/207/ouro-edf-stretch2.jsonl": "b9d5be7e07b8b3a6d8d19761db63284742b28bd92e663f38238887768b5be35b",
+    "evidence/207/ouro-raw-native-open.jsonl": "b90a068f76d6433b5403a33b4aa712d0814618f7ca3cbb7dc0c15f52bde73fa7",
+    "evidence/207/ouro-admission-hold3.jsonl": "bdb6282a358884ecec224f0810d7da396c3134a4bb9c0c29c40c4398c0d11e2c",
+    "evidence/207/ouro-cdb-hold2.jsonl": "66c09fb31df819b351633532ed9c14b22ae3c284bb2a687030e39a37a09c1195",
+    "evidence/207/ouro-cdb-hold3.jsonl": "245ee68bf917c06a856eab65b3b5da4dcc5fba2c5cff69dc37d2740f4ed9ae12",
+    "evidence/210/hold-b2.jsonl": "3b0c9100bbd303fcef613ba09d667f32034e328691e2e06749808fbf6797ff0a",
+    "evidence/211/two-clients.jsonl": "bef69eb04dd7c4dc4cf764b978264455b6e94040a6731aee3fd5446b81b7ad1c",
+    "evidence/223/native.jsonl": "0496ec2568519fa5a47f1dc2d63c3d4601687f1fd8473947ffd59f55d6a1f6f2",
+    "evidence/223/controls.json": "3d27596f019a8e998d56fd743efa069c823d5c01018216593e78554c10404b62",
+    "evidence/223/cases.json": "73c00cd37261a0039e1485b91657fdcbf125ea0976dd635ec848e32bbb09ae23",
+    "evidence/223/capacity.json": "aea9545709e7f003716e7c136240d2dc1eb973aa29c6f26c8ff93d545ae70d59",
+    "evidence/224/clock.json": "94ba0f3838747429804e49a2f4e35c802fce90784035ac0df07c9bdc6c31b6a4",
+    "evidence/224/boundary-audit.json": "d80e4e131280d0a933900c2da5c88761e1f6c0e3930c343a3ee8ac1fbaf74db0",
+    "evidence/224/notice.json": "13335a515413b872055244e6ae264342c8e6bb2b4af8fed2cca46fbeb7d9f04b",
+    "evidence/224/notice-actions.jsonl.gz": "c23db745b5e9365e2cfd2e55c6f7e08efb45c8fee402300e398dbeea57b5701e",
+    "evidence/224/reproduction.json": "7d646562a4e2e6c7c85a64e5e80073536223686fa03f56e1c60a76d789aa54d1",
+    "evidence/220/prices.json": "4827175bd7b0dd8adef0a8cdc8b0d8d49b94b6c5c22ab99cef3957aaf7971979",
+    "evidence/225/critical.json": "db08860de1f1e67c260da38ae5683731847fb378e7a9a2aa0eeed83934af4e4a",
+    "evidence/225/cutoff.json": "3e23e8c1f76cb9a24ab4da112e868790fbf8b6d2d686fcd9ef1f5b1f2c0f01b6",
+    "evidence/225/prices.json": "3a7cf615bf13b98c96df8bed0ca69a5a03ba787866f27a042152b2bf6c2a674e",
+    "evidence/225/reproduction.json": "1635bfc9fc26ea48e77df25944222be3ed5ae20b7f117038a7595e02b4fd02dd"
+  },
+  "code_sha256": {
+    "scripts/elastic_deadline_audit.py": "26c567a0e415ff4ead91ac05d57a472aee07482d2647d6f01c0c22490d78cc9f",
+    "scripts/elastic_deadline_calendar.cpp": "24d41f5271f226477041df801d470be058bf9faaa8241ee1a6c223625038afba",
+    "scripts/elastic_deadline_choices.cpp": "2eeb21e7a7e69cc3df59852a9e6cbf83ce6368fe6af5f42c236dc623bccb22fb",
+    "scripts/elastic_deadline_drafts.py": "1dd07d0e087729af20805594c0f6f07e1d2564dbb18194d96962324e36d16ecd",
+    "scripts/elastic_deadline_extra.py": "006419965eefaa36d4d1f328b60a4c50cebeeb9050a08db2af5e7a641dcf10e3",
+    "scripts/elastic_deadline_frontier.py": "8c3c8728d59073cdf1b39565bade6fdd0509c7a3046a7fd39b6fb43f56e0221b",
+    "scripts/elastic_deadline_graph.py": "62f65a46b2fd7ed02a909e71de00c2a72e1716badf2b72b424924a33451216dd",
+    "scripts/elastic_deadline_measure.py": "181399c666aaaf89e5739d01a39333b60bcc6c38c4777dfe0da15550f17cecc4",
+    "scripts/elastic_deadline_physics.py": "8be789e02808109a9ced178f5d45407e6dd7a9b01ac66f6274c2f96d1376c00f",
+    "scripts/elastic_deadline_programs.py": "b3df9a58fc03b85fca7e9dc9c0e258ea6082538efb639be66e932e39c0305b2f",
+    "scripts/elastic_deadline_readouts.py": "435fa2a618b9f2d9af50582b90fc5265417ab0748e26aeb869caf8f846cf65ff",
+    "scripts/elastic_deadline_reverse.cpp": "a8584f2b1bb4ad1e4ea65def22c0222343a6a6d7a40dee2b4263dfbd7127c745",
+    "scripts/elastic_deadline_sensitivity.py": "96326fa66b156d7ccbf7d77089069086862893a77a2d3749575c7c66d84396ee",
+    "experiments/226-early-draft-inputs/collect.py": "f22a77f6932644d0c10de57b3f28c4066c2439319f87b08270c493c6f46400ea",
+    "experiments/226-early-draft-inputs/replay.py": "076d6713927dcd767707e218d86631d62913191ddcdd624edd6e719eeb325ea4",
+    "scripts/elastic_matched_prices.py": "95a127b9d189970d13516e31d8e0f169a27b8d66d3aea4fc52faffa9cd759394",
+    "scripts/elastic_merged_drafts.py": "affd1085f6e2129527f4d5e7d46f0a771108b4ac78f7cff059e4148b8824ecfb",
+    "scripts/elastic_public_drafts.py": "34b469b41b9ff05740042165301fa57d06648209224ab2a4b234102b74b13ee3",
+    "scripts/elastic_source_program.py": "f7fbe364154569517b51fd24ecbc45dc0304c0602561897e3162711e2c37f03c"
+  },
+  "acquisition_provenance": {
+    "kind": "setup",
+    "torch": "2.11.0.post1",
+    "model_sha256": "58872a72616c736595b8b7662079c5b12c5a162ec16eae94f21c348dfa9885af",
+    "author_code": "351b77a66f18b7e0bd1eee1c651e49345e34fe04",
+    "author_weights": "da3c33bd03573f846e53186e7c37e9ef6c438229",
+    "author_files": {
+      "ouro_min.py": "5fb3b11b3d2aee68d9cd16d8d61a4167e172f43972db1cf89497c48bea42806c",
+      "drafter.py": "95cfc98b94123f7386d4a000391ba4807e459bf4191ff36fdbaf67dbcda556e1",
+      "args.json": "fbb69b308c92802f24f619a68d1bbd6d5f49e19cd4d5100b8de3c801aefa214a",
+      "drafter.pt": "09ad7071f8fb6dd0c133c92967159730df2773e9c3e653de7b50241f2fb1533a"
+    },
+    "merged_projection_bytes": 2466250752,
+    "manifest_sha256": "a3ecfce5a5a6d03c36d3b5a8b71ae6ca33da88b9bf45fefa9fad45dbfb940a31",
+    "cache_sha256": "7da201ef4e813cb468f818d7fca685788b1065750199c1d874fbc939b4620f54",
+    "threads": 4,
+    "source_sha256": {
+      "evidence/223/native.jsonl": "0496ec2568519fa5a47f1dc2d63c3d4601687f1fd8473947ffd59f55d6a1f6f2",
+      "evidence/220/native-index.json": "97aa1126908d7cc6493d2c54ca783b22ddeed8660d286cee9d41ab435a9c8e27",
+      "evidence/220/merged.jsonl": "a0758ab2e2120785d47e243e88d5b1648c4cd400ab68d3c056def289fc693fe2"
+    },
+    "horizons": {
+      "16122": 37,
+      "16125": 21,
+      "16134": 18,
+      "16150": 8
+    }
+  },
+  "accounting": "Clean replay copies only existing model acquisition and its clock. It regenerates and compares all seven analytical outputs. Compiler, stopped runs and full clean replay are included in the local time ledger."
+}

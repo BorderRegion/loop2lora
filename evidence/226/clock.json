@@ -1,0 +1,27 @@
+{
+  "command": [
+    "/usr/bin/python",
+    "-u",
+    "scratch/226-early-inputs.1PHoWq66/scripts/elastic_deadline_drafts.py",
+    "assets/ouro",
+    "scratch/219-floodgates",
+    "scratch/226-early-inputs.1PHoWq66/drafts.jsonl"
+  ],
+  "exit": 0,
+  "stopped_by": null,
+  "elapsed_ns": 39992857161,
+  "user_s": 95.30518000000001,
+  "system_s": 13.062293,
+  "max_rss_kib": 9683480,
+  "cores": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "cpu_limit_s": 360,
+  "wall_limit_s": 120,
+  "rss_limit_kib": 12582912,
+  "cuda_visible": "",
+  "musa_visible": ""
+}
