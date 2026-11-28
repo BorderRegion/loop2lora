@@ -15,22 +15,28 @@ from elastic_whole_audit import public_clock
 from elastic_whole_inputs import CAPACITY, event_writer, full_window, outcome, prices
 
 
-def audit_actions(panel, order, lengths, actions, quantum):
+def audit_actions(panel, order, lengths, actions, quantum, openings=None):
     issued,ready={},{}
     resident=set()
     costs={d["depth"]:d for d in panel.capacity["models"]["ouro"]}
     now=peak=0
     for tag,start,end,who in actions:
         assert now<=start<end
-        if tag=="prefill":
+        if tag in ("prefill","opening"):
+            if tag=="opening":
+                who,first,extra=who
+                before,after,expected=openings[who]
+                assert first==start+panel.pref[who]+before and end==first+after and extra==expected
+            else:
+                first,extra=end,0
+                assert end-start==panel.pref[who]
             assert who in order and who not in issued and start>=panel.by[who].release
-            assert end-start==panel.pref[who]
-            issued[who],ready[who]=0,[end]
+            issued[who],ready[who]=extra*panel.by[who].depth,[first]+[end]*extra
             resident.add(who)
             peak=max(peak,costs[4]["bf16_known_resident_weight_bytes"]+sum(
                 (panel.by[r].prompt+panel.by[r].cap)*costs[panel.by[r].depth]["full_kv_bytes_per_position"]
                 for r in resident))
-            if lengths[who]==1:
+            if lengths[who]==1+extra:
                 resident.remove(who)
         else:
             assert len(who)==len(set(who)) and all(r in resident for r in who)
@@ -54,7 +60,7 @@ def audit_actions(panel, order, lengths, actions, quantum):
     return dict(clients=clients,drain_ns=now,weight_and_reserved_kv_bytes=peak)
 
 
-def search(panel, refs, candidates, solve, target, quantum):
+def search(panel, refs, candidates, solve, target, quantum, openings=None):
     by, pref = panel.by, panel.pref
     lengths = {r:outcome(by[r],refs,"cap") for r in candidates}
     core = np.asarray(panel.core, dtype=np.int64)
@@ -62,6 +68,16 @@ def search(panel, refs, candidates, solve, target, quantum):
     empty=np.empty(0,dtype=np.int64)
     record = {r:(r,by[r].release,by[r].first_due,by[r].gap,pref[r],by[r].depth,lengths[r]) for r in candidates}
     solo = {r:pref[r]+(lengths[r]-1)*(by[r].depth*core[1]+head[1]) for r in candidates}
+    if openings is not None:
+        for r,(before,after,extra) in openings.items():
+            if r in solo:
+                solo[r]+=before+after-extra*(by[r].depth*core[1]+head[1])
+
+    def simulate(order, packed, late, capacity, trace):
+        if openings is None:
+            return solve(packed,len(order),core,head,late,quantum,capacity,trace)
+        start=np.ascontiguousarray([openings[r] for r in order],dtype=np.int64)
+        return solve(packed,len(order),start,core,head,late,quantum,capacity,trace)
 
     @lru_cache(maxsize=None)
     def screen(group):
@@ -70,7 +86,7 @@ def search(panel, refs, candidates, solve, target, quantum):
         for order in orders:
             a=np.ascontiguousarray([record[r] for r in order],dtype=np.int64)
             for late in (0,1):
-                end=solve(a,len(a),core,head,late,quantum,0,empty)
+                end=simulate(order,a,late,0,empty)
                 if end>=0:
                     return end,order,bool(late)
         return None
@@ -109,7 +125,7 @@ def search(panel, refs, candidates, solve, target, quantum):
     packed=np.ascontiguousarray([record[r] for r in order],dtype=np.int64)
     cap=len(order)+sum((selected[r]-1)*by[r].depth//quantum for r in order)
     trace=np.zeros((cap,2),dtype=np.int64)
-    assert solve(packed,len(order),core,head,late,quantum,cap,trace)==end
+    assert simulate(order,packed,late,cap,trace)==end
     levels_paid=defaultdict(int)
     actions=[]
     for action,at in trace.tolist():
@@ -117,7 +133,11 @@ def search(panel, refs, candidates, solve, target, quantum):
             break
         if action<0:
             r=order[-action-1]
-            actions.append(["prefill",at-pref[r],at,r])
+            if openings is None or openings[r]==(0,0,0):
+                actions.append(["prefill",at-pref[r],at,r])
+            else:
+                before,after,extra=openings[r]
+                actions.append(["opening",at-after-before-pref[r],at,[r,at-after,extra]])
         else:
             rows=[r for i,r in enumerate(order) if action&(1<<i)]
             for r in rows:
@@ -126,8 +146,8 @@ def search(panel, refs, candidates, solve, target, quantum):
             charge=quantum*panel.core[len(rows)]+panel.head[heads]
             actions.append(["core",at-charge,at,rows])
     assert actions[-1][2]==end
-    clocks=audit_actions(panel,order,selected,actions,quantum)
-    if quantum==4:
+    clocks=audit_actions(panel,order,selected,actions,quantum,openings)
+    if quantum==4 and openings is None:
         legacy=booked_order(panel,order,by,selected,late)
         assert legacy is not None and client_clock(legacy,panel,selected,by)==clocks
     assert all(c["passed"] for c in clocks["clients"].values())

@@ -87,6 +87,10 @@ Dechter、Meiri 和 Pearl 已给出时间差约束网络及其求解方法，Chr
 
 11 月 28 日再次对照 CDB 的预填规则。CDB 会把长提示切成有上限的段，各段按队列处理，最后一段完成才产生首词。Sarathi-Serve 也将分块预填和进行中的解码共同安排。E230 的七人排除只适用于已测、独占且不可中断的原生预填。若开放切块或混合预填，普通 CDB 与候选都获得同一原语，并重新计段开销、有效 KV 与首词时钟。用流图编码一拍所有合法装箱也有已有方法。E230 将这种计算用于核算给定真实价格和请求期限的可行性，系统贡献仍需实机证明。[CDB 的 chunked prefill](https://arxiv.org/html/2608.09444) · [Sarathi-Serve](https://www.usenix.org/conference/osdi24/presentation/agrawal) · [Brandão 与 Pedroso 的 arc-flow 方法](https://arxiv.org/abs/1310.6887) · [E230 的适用范围](experiments/230-seven-prefill-barriers/review.md)
 
+**同一提示能否顺带验证开头几个响应词。** Ouro 设备记录使用的 Transformers 4.55.0 有直接对照。启用 prompt lookup 后，第一次目标调用之前就会用整个提示取得候选，把提示和候选一起交给目标，并请求覆盖首词及候选的各位置读出。默认最长匹配为两词，取最早有后继的匹配，遇 EOS 截断。该版本的上游生成器支持单请求。E231 把相同的逐请求提议和验证权限交给普通多请求服务，分别计量读出和附加 Core。此项只回放调度，尚未在 S4000 上验证合并预填的数值与费用。[上游首次目标调用，第 4462–4502 行](https://github.com/huggingface/transformers/blob/06f8004e5cd9d06cfbffc3f47afb6c2b43bcb3d2/src/transformers/generation/utils.py#L4462-L4502) · [上游提示匹配，第 925–985 行](https://github.com/huggingface/transformers/blob/06f8004e5cd9d06cfbffc3f47afb6c2b43bcb3d2/src/transformers/generation/candidate_generator.py#L925-L985) · [E231](experiments/231-prefill-response-start/review.md)
+
+WaveFront 算法 1 在普通预填完成后才将首个目标词放入波前，遇错撤销所有后继。SPEED 已利用浅层预测在同一输入的深层计算期间启动后继词。LoopFill 附录 A.1 也已在连续合批中将 128 词的预填块与进行中的解码交错。对本研究仍有判别力的问题是，在普通调度也能使用这些执行动作时，哪些请求在错猜清空后还能按时得到下一词，最终能额外守住多少位客户。[WaveFront 算法 1](https://arxiv.org/html/2609.23033v2) · [SPEED](https://arxiv.org/abs/2310.12072) · [LoopFill 附录 A.1](https://arxiv.org/html/2611.19649)
+
 ### 到达前的前缀补算与缓存淘汰
 
 HCache 已使用中间隐藏态恢复 KV 并调度计算和传输。ShadowPrefill 已在代理应用的逐步模型路由中提前填充下一个模型，用空闲计算减轻切换时的冷预填。PPD 已将首次长预填与有历史的后续轮预填分开，Fairway 则随负载在前缀复用和队龄之间取舍。E208 给普通对照每个浅块的完整循环边界，也给积极对照提前补深的权利。可归因于共享循环权重的额外收益，须超过这些普通能力。[HCache](https://arxiv.org/abs/2410.05004) · [ShadowPrefill](https://arxiv.org/abs/2611.13176) · [PPD](https://arxiv.org/abs/2603.13358) · [Fairway](https://arxiv.org/abs/2611.02082)

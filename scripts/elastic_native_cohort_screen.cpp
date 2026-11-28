@@ -8,10 +8,11 @@ using Ns = std::int64_t;
 constexpr int limit = 20;
 constexpr Ns infinity = Ns{1} << 55;
 struct Offer { Ns id, release, due, gap, price, depth, length; };
+struct Opening { Ns before_first, after_first, successors; };
 struct Lane { Ns due=0, queued=0; int words=0, levels=0; };
 
-extern "C" Ns native_cohort(const Offer* jobs, int n, const Ns* core, const Ns* head,
-                            int late, int quantum, int capacity, Ns* trace) {
+static Ns calendar(const Offer* jobs, int n, const Opening* openings, const Ns* core, const Ns* head,
+                   int late, int quantum, int capacity, Ns* trace) {
     if (n <= 0 || n > limit || (quantum!=1 && quantum!=4)) return -1;
     int used=0;
     bool overflow=false;
@@ -26,7 +27,10 @@ extern "C" Ns native_cohort(const Offer* jobs, int n, const Ns* core, const Ns* 
     std::array<Ns,limit> last_start{}, tail{}, deadline{};
     Ns next=infinity;
     for (int i=n-1; i>=0; --i) {
-        next=std::min(next,jobs[i].due)-jobs[i].price;
+        const Opening start=openings ? openings[i] : Opening{};
+        if (start.before_first<0 || start.after_first<0 || start.successors<0 ||
+            start.successors>=jobs[i].length) return -1;
+        next=std::min(next-start.after_first,jobs[i].due)-jobs[i].price-start.before_first;
         if (next < jobs[i].release) return -1;
         last_start[i]=next;
         lanes[i].due=jobs[i].due;
@@ -80,13 +84,23 @@ extern "C" Ns native_cohort(const Offer* jobs, int n, const Ns* core, const Ns* 
             if (now>last_start[admitted]) return -1;
             const bool can_decode=picked && finish<=last_start[admitted];
             if (now<o.release && (!m || !can_decode)) now=o.release;
-            const Ns stop=now+o.price;
+            const Opening opening=openings ? openings[admitted] : Opening{};
+            const Ns first=now+o.price+opening.before_first;
+            const Ns stop=first+opening.after_first;
             bool safe=now>=o.release && (!late || !can_decode);
             for (int j=0;safe && j<m;++j) {
                 int i=active[j];
                 safe=stop+tail[i]<=deadline[i];
             }
-            if (safe) { now=stop; record(-admitted-1,now); emit(admitted++,now); continue; }
+            if (safe) {
+                emit(admitted,first);
+                if (opening.successors && stop>lanes[admitted].due+lanes[admitted].queued*o.gap) return -1;
+                for (int j=0;j<opening.successors;++j) emit(admitted,stop);
+                now=stop;
+                record(-admitted-1,now);
+                ++admitted;
+                continue;
+            }
             if (!can_decode) return -1;
         }
         if (!picked) return -1;
@@ -100,4 +114,15 @@ extern "C" Ns native_cohort(const Offer* jobs, int n, const Ns* core, const Ns* 
         }
         record(mask,now);
     }
+}
+
+extern "C" Ns native_cohort(const Offer* jobs, int n, const Ns* core, const Ns* head,
+                            int late, int quantum, int capacity, Ns* trace) {
+    return calendar(jobs,n,nullptr,core,head,late,quantum,capacity,trace);
+}
+
+extern "C" Ns native_opening_cohort(const Offer* jobs, int n, const Opening* openings,
+                                    const Ns* core, const Ns* head, int late, int quantum,
+                                    int capacity, Ns* trace) {
+    return calendar(jobs,n,openings,core,head,late,quantum,capacity,trace);
 }

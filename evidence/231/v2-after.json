@@ -1,0 +1,1 @@
+{"quarter":2,"mode":"after","rows":[14102,14105,14110,14124,14138,14140,14143],"possible_vectors":0,"tested":16384,"covered_initial_positions":{"14102":3,"14105":1,"14110":2,"14124":2,"14138":2,"14140":1,"14143":1},"by_missing_positions":{},"individually_minimum":{},"witness":null}
