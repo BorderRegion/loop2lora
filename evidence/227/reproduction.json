@@ -1,0 +1,219 @@
+{
+  "command": "python experiments/227-seven-client-work/replay.py <empty-output-directory> [--token-cache <frozen-E207-token-ids>]",
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "timed_processes": {
+    "accounts": {
+      "wall_s": 0.66,
+      "user_s": 0.33,
+      "system_s": 0.05,
+      "max_rss_kib": 94268
+    },
+    "audit-archive": {
+      "wall_s": 1.08,
+      "user_s": 0.99,
+      "system_s": 0.07,
+      "max_rss_kib": 200276
+    },
+    "audit": {
+      "wall_s": 0.87,
+      "user_s": 0.77,
+      "system_s": 0.05,
+      "max_rss_kib": 111960
+    },
+    "clean-final": {
+      "wall_s": 11.66,
+      "user_s": 10.08,
+      "system_s": 1.05,
+      "max_rss_kib": 324400
+    },
+    "compile": {
+      "wall_s": 0.75,
+      "user_s": 0.3,
+      "system_s": 0.03,
+      "max_rss_kib": 80408
+    },
+    "detached-001": {
+      "wall_s": 0.34,
+      "user_s": 0.31,
+      "system_s": 0.02,
+      "max_rss_kib": 83816
+    },
+    "detached-010": {
+      "wall_s": 0.35,
+      "user_s": 0.3,
+      "system_s": 0.04,
+      "max_rss_kib": 83836
+    },
+    "detached-011": {
+      "wall_s": 0.35,
+      "user_s": 0.3,
+      "system_s": 0.04,
+      "max_rss_kib": 84848
+    },
+    "detached-100": {
+      "wall_s": 0.34,
+      "user_s": 0.3,
+      "system_s": 0.03,
+      "max_rss_kib": 83932
+    },
+    "detached-101": {
+      "wall_s": 0.34,
+      "user_s": 0.3,
+      "system_s": 0.04,
+      "max_rss_kib": 83716
+    },
+    "detached-110": {
+      "wall_s": 0.59,
+      "user_s": 0.53,
+      "system_s": 0.05,
+      "max_rss_kib": 131440
+    },
+    "detached-controls": {
+      "wall_s": 0.34,
+      "user_s": 0.29,
+      "system_s": 0.04,
+      "max_rss_kib": 84204
+    },
+    "detached-gift": {
+      "wall_s": 0.72,
+      "user_s": 0.68,
+      "system_s": 0.03,
+      "max_rss_kib": 109124
+    },
+    "detached-native": {
+      "wall_s": 0.35,
+      "user_s": 0.31,
+      "system_s": 0.03,
+      "max_rss_kib": 84200
+    },
+    "replay": {
+      "wall_s": 11.58,
+      "user_s": 9.88,
+      "system_s": 1.09,
+      "max_rss_kib": 324384
+    },
+    "reverse-build": {
+      "wall_s": 0.45,
+      "user_s": 0.2,
+      "system_s": 0.01,
+      "max_rss_kib": 63564
+    },
+    "terminal-001": {
+      "wall_s": 0.36,
+      "user_s": 0.31,
+      "system_s": 0.05,
+      "max_rss_kib": 84060
+    },
+    "terminal-010": {
+      "wall_s": 0.34,
+      "user_s": 0.3,
+      "system_s": 0.03,
+      "max_rss_kib": 83952
+    },
+    "terminal-011": {
+      "wall_s": 0.35,
+      "user_s": 0.31,
+      "system_s": 0.03,
+      "max_rss_kib": 83944
+    },
+    "terminal-100": {
+      "wall_s": 0.35,
+      "user_s": 0.31,
+      "system_s": 0.04,
+      "max_rss_kib": 84204
+    },
+    "terminal-101": {
+      "wall_s": 0.36,
+      "user_s": 0.32,
+      "system_s": 0.04,
+      "max_rss_kib": 84200
+    },
+    "terminal-110": {
+      "wall_s": 0.55,
+      "user_s": 0.5,
+      "system_s": 0.04,
+      "max_rss_kib": 120680
+    },
+    "terminal-controls": {
+      "wall_s": 0.34,
+      "user_s": 0.3,
+      "system_s": 0.03,
+      "max_rss_kib": 83932
+    },
+    "terminal-gift": {
+      "wall_s": 0.64,
+      "user_s": 0.59,
+      "system_s": 0.05,
+      "max_rss_kib": 109744
+    },
+    "terminal-native": {
+      "wall_s": 0.35,
+      "user_s": 0.32,
+      "system_s": 0.03,
+      "max_rss_kib": 83824
+    },
+    "windows-archive": {
+      "wall_s": 1.79,
+      "user_s": 1.67,
+      "system_s": 0.11,
+      "max_rss_kib": 331648
+    },
+    "windows": {
+      "wall_s": 2.09,
+      "user_s": 1.72,
+      "system_s": 0.1,
+      "max_rss_kib": 324220
+    }
+  },
+  "timed_process_cpu_seconds": 35.74,
+  "cpu_limit_s": 240,
+  "single_solve_wall_limit_s": 40,
+  "reproduced_sha256": {
+    "accounts.json": "4df2a219eb027b69f1c7c3a316c7e45dda4a54bc2046be75deeb860218ec6cdb",
+    "audit.json": "08c018190ac7fe8588d4fe8315921dff6f77305b24bb2786c10efaa0fe493035",
+    "detached-001.json": "c91a2dced8c8dc9d710c33c0e0e557f2567f4c5a408f44d75760a46162b45b60",
+    "detached-010.json": "17be1f999e612b690c1c443213df493aecfbcb34ea7dee7bd7b4db123e051694",
+    "detached-011.json": "b973ee47383d4010cf20ad33a33909383f34e5deb0240503c81e73349952b7d2",
+    "detached-100.json": "d8b94ad1feed3762a26b0bbec437aa778fad82a1c59e57c63984965c08750bab",
+    "detached-101.json": "e891011b952536ebb6d4923f908e16f327d0e4880cd51fe6be7c831e759edec7",
+    "detached-110.json": "e50698298af4940ed692d5ee25ce50a206901371d9b90897955251ae7edea296",
+    "detached-controls.json": "5022644f1cba50414d5150a035881c87ebe16287455a875ca74ef8031f139fde",
+    "detached-gift.json": "10a6af9345585459effd205b520fe4308e9b8c4233504ac1364b384d855cd013",
+    "detached-native.json": "37ea43a33c5b2db09b0d4bba1b97a21bc0727f0264263842f40e66afa2135e07",
+    "terminal-001.json": "b6a6794b6dc6f4d2d73af069937dc2e48e17c1217008239bd54aa3e090c61584",
+    "terminal-010.json": "8ccd9b42e4836a45642e2480940fa86c2ce1f404060056fff2273797a252f7e6",
+    "terminal-011.json": "bffdb6460146217410470ca92bf261aaffc06d1e10334c5cfc93d15dee00af77",
+    "terminal-100.json": "8ebb33782137c377a6e1d2579a159d64e842dfa541a31cd4cf4b551ce54f6a46",
+    "terminal-101.json": "8b59db341b5c08036ce517cacb859d854eed942b6894ed54f6801a41a60d87eb",
+    "terminal-110.json": "e82ba1bf650d5456f8e8cef1a323d13862c67f0ed044785bf7abb37981bfc628",
+    "terminal-controls.json": "c835e8e89287c4e576002f564fa85b5aca6589b3e416d996ab1b9a9c2ca98f7f",
+    "terminal-gift.json": "f7420c02f1e08cc314020b4644fce69e4267f963c385e2fac1c5a24ee26d93da",
+    "terminal-native.json": "8731ef13e3b8618b4df0eef6246fe5bbb156409dd2a4ad792feadb6d2aec3dd7",
+    "windows.json": "13dc4334d8c9439220c6e7ff8a1ae1757b193d7b4a29dc743a298e70d10a420c"
+  },
+  "source_sha256": {
+    "evidence/207/trace-prompts.json": "a3ecfce5a5a6d03c36d3b5a8b71ae6ca33da88b9bf45fefa9fad45dbfb940a31",
+    "evidence/226/physics.json": "ec39d1596bf719202682e0d34b89e05100bb6426b2f8e1b8de03c6af89261a0a",
+    "evidence/223/native.jsonl": "0496ec2568519fa5a47f1dc2d63c3d4601687f1fd8473947ffd59f55d6a1f6f2",
+    "evidence/220/native-index.json": "97aa1126908d7cc6493d2c54ca783b22ddeed8660d286cee9d41ab435a9c8e27",
+    "evidence/220/merged.jsonl": "a0758ab2e2120785d47e243e88d5b1648c4cd400ab68d3c056def289fc693fe2",
+    "evidence/226/reproduction.json": "7e3b2e2745a45f3be1f3d5f1c444dd2a8fed381fc20b8f0902e762319bc7bf3c",
+    "evidence/226/frontier.json": "7c637733d27c81b19ecb902545a84ea4443eeceb474b4850471d26a9d4356f7f",
+    "evidence/226/readouts.json": "29a7bb2555f1199e182c31174ae5dd2e18e809eb0a61a9bad1ef47d6e87001df",
+    "evidence/226/measure.json": "9dd042b6c2fa25a306aee105cc88b781548fdf69938a71efcd78f9d7cb536f99"
+  },
+  "script_sha256": {
+    "scripts/elastic_seven_audit.py": "83479c102fdecb883de4a969eab8ac90985dcc1cea48ef5c117b24e0b6c731ce",
+    "scripts/elastic_seven_calendar.cpp": "15f961375f2c96f198d99a66671f12878c9eceda91a0d4315d89f69d7b096e97",
+    "scripts/elastic_seven_case.py": "c884f2524491bf6e8dbf7a8351cff1b1c8936435c4deab1a3dd229b9e9b7bdcb",
+    "scripts/elastic_seven_inputs.py": "1e2c83a01045202226d8e27e7532111bc18b88c502754beada77148a41af05e4",
+    "scripts/elastic_seven_interleave.py": "6ce2c6597884a15da66e9b5eba55b5433191e4155f2ec7e9edb972b945beeff8",
+    "scripts/elastic_seven_reverse.cpp": "f946b464be4d191886e13d6d66a3bd12951bbc011030a533f7b7bfb3a744b339",
+    "scripts/elastic_seven_windows.py": "1bbc7ec840c9ee293f3022da881157f418d49ee7b4c77288dc364ed0eb5a66b4",
+    "experiments/227-seven-client-work/replay.py": "20df70d1c111af05d34d53d11abac1404231d858320e30ee8d92dff38b804147"
+  },
+  "scope": "Final clean replay rebuilt account inputs from the hashed token cache; the default replay can use the archived account table. Seven queried prefix IDs share one fixed prefill order, 41 other arrivals are refused."
+}
