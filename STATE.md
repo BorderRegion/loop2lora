@@ -8,6 +8,8 @@ E207 起研究共享循环 Core 在波动请求流中如何分配每一拍的计
 
 首次上卡前的 Gate 0 登记保存在 `7eec71c`。下面的结果按各自实测范围判读。11 月 28 日补核了 PackLoop 的采样参照和 VelServe 的尾延迟准入规则，两者影响“原生等价”和“分槽新增收益”各自需要什么证据。[初始协议](https://github.com/BorderRegion/loop2lora/blob/7eec71c8224e59a21b364b82dded57f333b6477d/experiments/207-elastic-core-slots/protocol.md) · [先例对照](PRIOR.md#elasticloop-prior)
 
+11 月 28 日复核共享派发的先例后，Gate 0 明确给通用调度器同一个草拟与验证混排内核。两种策略都能把请求 A 的草稿和请求 B 的真轮排进同一拍，在相同绝对期限上分别重排并付费。决定是否继续的差异，是利用逐轮 KV 首次读取期限能额外救回多少完整请求。已有分拍与理想混排之间的价差只用来定位哪些时段值得核验。此次协议补记新增 0 卡分钟。[同算子对照与草稿数值口径](experiments/207-elastic-core-slots/protocol.md#gate0-shared-dispatch) · [先例及原文](PRIOR.md#elasticloop-prior)
+
 阶段评审分别核对同一冻结深度的原生输出、低并发尾间隔与高并发吞吐的 1.5× 双向交叉，以及相对最强普通策略的 1.15× 整窗实付收益。两臂各自重新排程后，候选额外守住几条请求才决定是否继续。采样请求按自己的原生种子提交，跨请求转走草稿槽或触发回滚时同样核对已发词和有效 KV。11 月 28 日已把 DSpark 和 D-Cut 对采样时序的限制补入对照。截至 E225，原 120 卡分钟累计使用 119.545 分钟，四个分项合计余 27.289 秒，各分项独立计费。[门槛的整数判读](experiments/207-elastic-core-slots/protocol.md#gate0-count-check) · [采样与改派](experiments/207-elastic-core-slots/protocol.md#gate0-sampling-allocation) · [设备账本](evidence/225/device-time.json)
 
 **E225　第十个输出到期前，上下文复制留下 35.470 毫秒缺口。** Q3 固定七位客户改用各自实测首词价格后，普通合批仍能在价格回放中守住六位。七位要同时达标，在 1.504 秒内必须给三个客户预填，并给其中两位完成九个和三个后继。即使免去其他解码与读出，已有上下文复制仍短缺 35.470 毫秒。按同一 S4000 曲线给草拟计价、每包只用一个正确后继时，能否唯独靠跨请求混排守住这个局部期限，由请求 16122 的五个首猜决定。结束此窗的复制调参。该局部结论尚无对应的线上七人交付。新增 0 卡分钟。[E225 复盘](experiments/225-matched-cohort-prices/review.md) · [区间算式](evidence/225/window.json) · [独立复核](evidence/225/audit.json)
