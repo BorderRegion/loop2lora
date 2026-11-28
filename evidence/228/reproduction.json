@@ -1,0 +1,65 @@
+{
+  "command": "python experiments/228-historical-kv-ownership/replay.py <empty-output-dir> [--peer <loop-decode-lab checkout>]",
+  "python": "3.12.3",
+  "source_sha256": {
+    "evidence/207/ouro-cdb-hold2.jsonl": "66c09fb31df819b351633532ed9c14b22ae3c284bb2a687030e39a37a09c1195",
+    "evidence/207/ouro-cdb-hold3.jsonl": "245ee68bf917c06a856eab65b3b5da4dcc5fba2c5cff69dc37d2740f4ed9ae12",
+    "evidence/207/ouro-layered-cdb-hold2.jsonl": "a40aa917a6fc7bce74c2981a09f708b8e8442a01475bb22b5577bb5fcbd1eb80",
+    "evidence/207/ouro-uniform-open-hold2.jsonl": "e11ab383007ef48e1b2be49a143ad293feaf9d09cbda2a7cb619d4aac36e6c14",
+    "evidence/207/ouro-margin-open-hold2.jsonl": "d26409eb7355c079182c3aceddbd9167ddf3d24f785b7fd68981c4dd4dfd6c3d",
+    "evidence/207/ouro4-pack-screen.jsonl": "288e1f5def857ad10e9070997cffe35994897f7adc59745ba139c4e343ba9385",
+    "evidence/207/trace-prompts.json": "a3ecfce5a5a6d03c36d3b5a8b71ae6ca33da88b9bf45fefa9fad45dbfb940a31",
+    "evidence/207/input-audit.json": "86bcad5a65de69cbc255cbddfdaa12c8cb7231005e1da9acce58bc176d1f52d5"
+  },
+  "code_sha256": {
+    "scripts/elastic_kv_ownership.py": "5797b15a65c7f512f9084d39385bd71f9e639af2efd9f6539bfa58902088fef0",
+    "scripts/elastic_kv_ownership_audit.py": "6ca490487336cb5653452b70e46c3b5cc37a5fa258a8be764338d6a82b0d3faa",
+    "experiments/228-historical-kv-ownership/replay.py": "c43bed26c51cda798638b543fcd83e971b80ce7571eea75b3ee853b7a9701e2e",
+    "scripts/elastic_cdb_open.py": "2723cbc408f16db5b29f81ed36cd94f9c4ba9c6a5c97184a9ba372998d45b352",
+    "scripts/elastic_pack_service.py": "f3f9eba8a4fb44e954b9485012edc8f6b794c3dd99e2723ce45358e8c447f9bc"
+  },
+  "reproduced_sha256": {
+    "paired.json": "4abb9c1efbd827af93d54a279226f2841735b255c181d2954a4a7965fb3e65d9",
+    "peer-exits.json": "03c4d2fd13456b75d9d69c5ed7b7d747b2757a1cb2e9b8e445f2bd8d8c781270",
+    "fixed.json": "1bf09d7f5befa5d6a73721612e9933a9f54aa96a97565e5434ff015ee48ed116",
+    "positive.json": "2ed73935b42a9459d4ae6bf50fbf2dc939997721532bda5a92e69fe1b01f214a",
+    "audit.json": "afcd369a3cba3df2e0e3fca19005ee3725969736c5988c5b84f2fc6548ff33af"
+  },
+  "timed_processes": {
+    "audit": {
+      "wall_s": 0.04,
+      "user_s": 0.03,
+      "system_s": 0.0,
+      "max_rss_kib": 22272
+    },
+    "clean": {
+      "wall_s": 0.2,
+      "user_s": 0.12,
+      "system_s": 0.02,
+      "max_rss_kib": 22784
+    },
+    "field": {
+      "wall_s": 0.05,
+      "user_s": 0.04,
+      "system_s": 0.01,
+      "max_rss_kib": 22656
+    },
+    "paired": {
+      "wall_s": 0.05,
+      "user_s": 0.04,
+      "system_s": 0.0,
+      "max_rss_kib": 22784
+    },
+    "portable": {
+      "wall_s": 0.15,
+      "user_s": 0.1,
+      "system_s": 0.0,
+      "max_rss_kib": 22784
+    }
+  },
+  "timed_process_cpu_seconds": 0.36,
+  "cpu_limit_seconds": 45,
+  "individual_wall_limit_seconds": 15,
+  "peer_revision": "3e187c855c07c7101981d62ba397b695ebb0ebff",
+  "measured_inputs": "All five open device runs reuse two windows, all three packed arms reuse two development prompts. Totals count executions, not independent requests."
+}
