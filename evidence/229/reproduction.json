@@ -1,0 +1,75 @@
+{
+  "command": "python3 experiments/229-live-slot-decisions/replay.py <empty-output-directory>",
+  "python": "3.12.3",
+  "preregistration_commit": "da2d36bed8ce01ac1bf86e5d4f80dc778d1ea5f3",
+  "device_trace_commit": "623382b6adfe91b505a624407d994e489282c240",
+  "model_revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "dataset_revisions": {
+    "Azure LLM Inference Trace": "790921015d50dd6aae7f7e47f39ba0e235ad6b08",
+    "ShareGPT": "192ab2185289094fc556ec8ce5ce1e8e587154ca"
+  },
+  "source_sha256": {
+    "evidence/207/ouro4-three-slot-competition.jsonl": "a88c897e88c0ce53023c8a7cf269484d9015268015f7029be01ba2940f0dc8eb",
+    "evidence/207/slot-prices.json": "5d62fefae3bce779fd6ce2976e7c811a317b1291a3856ca023a5554c2eeb73da",
+    "evidence/207/trace-prompts.json": "a3ecfce5a5a6d03c36d3b5a8b71ae6ca33da88b9bf45fefa9fad45dbfb940a31"
+  },
+  "historical_source_sha256": {
+    "scripts/elastic_slot_allocation.py": "bfd1498c481e8b5b095ae227fcc9c591800abaf84883a3b26ba316adfa508545",
+    "scripts/elastic_pack_service.py": "5d869becef6a1913b86a7ebdc9f5593f699a0a1c5d38869513606e960cdbfb8c"
+  },
+  "code_sha256": {
+    "scripts/elastic_live_decisions.py": "11c08773455f5b024aa27f24c5827d030d0d5abd8228332718d9447692be727b",
+    "scripts/elastic_live_decisions_audit.py": "3e70f5ea1b025cd76f233b02203f71ea6da281fe102fcc84185749e360223542",
+    "scripts/elastic_kv_ownership.py": "5797b15a65c7f512f9084d39385bd71f9e639af2efd9f6539bfa58902088fef0",
+    "scripts/elastic_slot_prices.py": "492d79e037697c40ed8d24ba10935e7baf40ddb2208a7d2423cebfe0b946d0ca",
+    "scripts/elastic_slot_allocation.py": "bfd1498c481e8b5b095ae227fcc9c591800abaf84883a3b26ba316adfa508545",
+    "experiments/229-live-slot-decisions/replay.py": "f51e4a2289890018410b222d43cfe23367d05b12de5817af1824af4e676dc6b7"
+  },
+  "reproduced_sha256": {
+    "panels.json": "1ca6a4fec87038428466f1797ea986374b8c70966718130ccdaf93088710c399",
+    "first-divergence.json": "54550ea6027088a68e6b434ac1292783b877ccc1ca6682e1d44c1f77223c8b10",
+    "audit.json": "e2f168d7a485df6275f4567bfd4d09563faf45399b0a60b20e0c3dfe6d2a1a36"
+  },
+  "timed_processes": {
+    "audit": {
+      "wall_s": 0.04,
+      "user_s": 0.01,
+      "system_s": 0.0,
+      "max_rss_kib": 14844
+    },
+    "clean": {
+      "wall_s": 0.12,
+      "user_s": 0.07,
+      "system_s": 0.01,
+      "max_rss_kib": 22024
+    },
+    "inspect-menu": {
+      "wall_s": 0.02,
+      "user_s": 0.01,
+      "system_s": 0.0,
+      "max_rss_kib": 16768
+    },
+    "inspect": {
+      "wall_s": 0.02,
+      "user_s": 0.01,
+      "system_s": 0.0,
+      "max_rss_kib": 13360
+    },
+    "primary": {
+      "wall_s": 0.04,
+      "user_s": 0.04,
+      "system_s": 0.0,
+      "max_rss_kib": 22012
+    },
+    "verified": {
+      "wall_s": 0.12,
+      "user_s": 0.07,
+      "system_s": 0.01,
+      "max_rss_kib": 22048
+    }
+  },
+  "timed_process_cpu_seconds": 0.23,
+  "individual_wall_limit_seconds": 15,
+  "cpu_limit_seconds": 45,
+  "scope": "Three distinct native prefills, six policies, two reversed execution orders. Closed decode only; 36 client executions do not count as independent requests."
+}
