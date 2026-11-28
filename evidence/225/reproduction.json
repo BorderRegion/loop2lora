@@ -1,0 +1,202 @@
+{
+  "command": "python experiments/225-matched-cohort-prices/replay.py <empty-dir> [--token-cache <E207 request-token-ids.json>]",
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "cpu_affinity": [
+    0
+  ],
+  "timed_process_cpu_seconds": 23.72,
+  "timed_processes": {
+    "anchors": {
+      "wall_s": 0.7,
+      "user_s": 0.64,
+      "system_s": 0.05,
+      "max_rss_kib": 95388
+    },
+    "archived": {
+      "wall_s": 4.9,
+      "user_s": 4.22,
+      "system_s": 0.39,
+      "max_rss_kib": 147680
+    },
+    "audit": {
+      "wall_s": 0.49,
+      "user_s": 0.45,
+      "system_s": 0.04,
+      "max_rss_kib": 84248
+    },
+    "clean-final": {
+      "wall_s": 4.91,
+      "user_s": 4.23,
+      "system_s": 0.4,
+      "max_rss_kib": 147320
+    },
+    "clean": {
+      "wall_s": 5.01,
+      "user_s": 4.31,
+      "system_s": 0.39,
+      "max_rss_kib": 147328
+    },
+    "cutoff": {
+      "wall_s": 0.46,
+      "user_s": 0.4,
+      "system_s": 0.05,
+      "max_rss_kib": 95804
+    },
+    "evidence": {
+      "wall_s": 0.39,
+      "user_s": 0.34,
+      "system_s": 0.04,
+      "max_rss_kib": 94480
+    },
+    "pattern": {
+      "wall_s": 0.42,
+      "user_s": 0.39,
+      "system_s": 0.02,
+      "max_rss_kib": 85268
+    },
+    "portable": {
+      "wall_s": 4.85,
+      "user_s": 4.22,
+      "system_s": 0.39,
+      "max_rss_kib": 147688
+    },
+    "prefix-reverse": {
+      "wall_s": 0.65,
+      "user_s": 0.58,
+      "system_s": 0.07,
+      "max_rss_kib": 147772
+    },
+    "prefix": {
+      "wall_s": 0.42,
+      "user_s": 0.35,
+      "system_s": 0.06,
+      "max_rss_kib": 147276
+    },
+    "prices": {
+      "wall_s": 0.34,
+      "user_s": 0.31,
+      "system_s": 0.03,
+      "max_rss_kib": 83896
+    },
+    "rescue": {
+      "wall_s": 0.42,
+      "user_s": 0.38,
+      "system_s": 0.03,
+      "max_rss_kib": 84140
+    },
+    "service": {
+      "wall_s": 0.64,
+      "user_s": 0.6,
+      "system_s": 0.03,
+      "max_rss_kib": 86544
+    },
+    "window": {
+      "wall_s": 0.33,
+      "user_s": 0.28,
+      "system_s": 0.03,
+      "max_rss_kib": 84160
+    }
+  },
+  "cpu_budget_s": 240,
+  "per_solver_limit_s": 40,
+  "byte_identical": {
+    "audit.json": "95d6ce12fbcab49165a32191a908e2f5494732afea91f60f4e179eca8762b39b",
+    "critical.json": "db08860de1f1e67c260da38ae5683731847fb378e7a9a2aa0eeed83934af4e4a",
+    "cutoff.json": "3e23e8c1f76cb9a24ab4da112e868790fbf8b6d2d686fcd9ef1f5b1f2c0f01b6",
+    "prefix.json": "1ff174bb58e2128e1f192fc67ddb170d7b1fdc54fac9c6952d5b44c92b6943cb",
+    "prices.json": "3a7cf615bf13b98c96df8bed0ca69a5a03ba787866f27a042152b2bf6c2a674e",
+    "rescue.json": "a033b9a02c88698864e8dd44a703ceab1457d5335321af0bc8ae2285a86075ac",
+    "service-actions.jsonl.gz": "527e00fd09b126ecd48a87437b7d65f76e74a5a2771a426b8b491cb885459a62",
+    "service.json": "f7bc71d2bb0967ed02c08559f2f1262f10bc5fab1c384e2462f81822e07deb43",
+    "window.json": "55c585be8fe4aec0c6ccfe9c85308eda5264e23dfdbe8de33bcb51932df5cb8d"
+  },
+  "inputs": {
+    "evidence/207/trace-prompts.json": "a3ecfce5a5a6d03c36d3b5a8b71ae6ca33da88b9bf45fefa9fad45dbfb940a31",
+    "evidence/207/ouro-prefill-deadline-bound.json": "71bb5e57a9d8234810b661221cc38a391f5931c70fe86a14aeaf39301947974d",
+    "evidence/216/service.json": "8a34596077d959c3d1108c646c504b43624b2ab3ad2f0e3dad0c65d7326965ad",
+    "evidence/207/ouro-admission-rule.json": "a5adc1e5c8ebc77c77edf1c5010158ffcf2379fe3530db66426842e2599f57be",
+    "evidence/220/native-index.json": "97aa1126908d7cc6493d2c54ca783b22ddeed8660d286cee9d41ab435a9c8e27",
+    "evidence/220/merged.jsonl": "a0758ab2e2120785d47e243e88d5b1648c4cd400ab68d3c056def289fc693fe2",
+    "evidence/207/capacity.json": "f3841cebf08b7e9638d7ac22676c9245511ae21709211caa73ef65d73a1ef613",
+    "evidence/214/entry-clocks.json": "4c2d10b5b4351dd38f5fc4b72288d7c7a02b76a063c82197900637d4392db398",
+    "evidence/215/schedule-budget.json": "036eeab90249d3e39409095e48d5102bfbb313ebe0aa6755e80142eb2f511024",
+    "evidence/207/slot-prices.json": "5d62fefae3bce779fd6ce2976e7c811a317b1291a3856ca023a5554c2eeb73da",
+    "evidence/207/ouro-edf-stretch2.jsonl": "b9d5be7e07b8b3a6d8d19761db63284742b28bd92e663f38238887768b5be35b",
+    "evidence/207/ouro-raw-native-open.jsonl": "b90a068f76d6433b5403a33b4aa712d0814618f7ca3cbb7dc0c15f52bde73fa7",
+    "evidence/207/ouro-admission-hold3.jsonl": "bdb6282a358884ecec224f0810d7da396c3134a4bb9c0c29c40c4398c0d11e2c",
+    "evidence/207/ouro-cdb-hold2.jsonl": "66c09fb31df819b351633532ed9c14b22ae3c284bb2a687030e39a37a09c1195",
+    "evidence/207/ouro-cdb-hold3.jsonl": "245ee68bf917c06a856eab65b3b5da4dcc5fba2c5cff69dc37d2740f4ed9ae12",
+    "evidence/210/hold-b2.jsonl": "3b0c9100bbd303fcef613ba09d667f32034e328691e2e06749808fbf6797ff0a",
+    "evidence/211/two-clients.jsonl": "bef69eb04dd7c4dc4cf764b978264455b6e94040a6731aee3fd5446b81b7ad1c",
+    "evidence/223/native.jsonl": "0496ec2568519fa5a47f1dc2d63c3d4601687f1fd8473947ffd59f55d6a1f6f2",
+    "evidence/223/controls.json": "3d27596f019a8e998d56fd743efa069c823d5c01018216593e78554c10404b62",
+    "evidence/223/cases.json": "73c00cd37261a0039e1485b91657fdcbf125ea0976dd635ec848e32bbb09ae23",
+    "evidence/223/capacity.json": "aea9545709e7f003716e7c136240d2dc1eb973aa29c6f26c8ff93d545ae70d59",
+    "evidence/224/clock.json": "94ba0f3838747429804e49a2f4e35c802fce90784035ac0df07c9bdc6c31b6a4",
+    "evidence/224/boundary-audit.json": "d80e4e131280d0a933900c2da5c88761e1f6c0e3930c343a3ee8ac1fbaf74db0",
+    "evidence/224/notice.json": "13335a515413b872055244e6ae264342c8e6bb2b4af8fed2cca46fbeb7d9f04b",
+    "evidence/224/notice-actions.jsonl.gz": "c23db745b5e9365e2cfd2e55c6f7e08efb45c8fee402300e398dbeea57b5701e",
+    "evidence/224/reproduction.json": "7d646562a4e2e6c7c85a64e5e80073536223686fa03f56e1c60a76d789aa54d1",
+    "evidence/220/prices.json": "4827175bd7b0dd8adef0a8cdc8b0d8d49b94b6c5c22ab99cef3957aaf7971979",
+    "scratch/207-inputs/request-token-ids.json": "7da201ef4e813cb468f818d7fca685788b1065750199c1d874fbc939b4620f54"
+  },
+  "code_sha256": {
+    "experiments/225-matched-cohort-prices/replay.py": "b1735f98aa1496eb94df1de45b6c1ec76b11a03bc5b406268da7f7881b21564c",
+    "scripts/elastic_admission.py": "fd77d140c13b2c8fe6b9fa1962ff01b78b0b00ed389fe70fcec1256d0ab8646f",
+    "scripts/elastic_arrival_dual.py": "fa1816646288d56f927ef1686baeccf8481a196cf7fbe25ce6e0ae0be6d1609e",
+    "scripts/elastic_arrival_envelope.py": "167f3cc0ea8c43065ca2468786660a6f966548b0ea34fb8a4ee6762d454f7061",
+    "scripts/elastic_arrival_schedule.py": "69925ab15b8a437d2bd785a78cd404277f9ad5476290ea8218cbc57b5d8aba1e",
+    "scripts/elastic_copy_frontier.py": "51655bc7d1c58160b41a1099919f73adc93529a01a4bb390744807578f4a22f7",
+    "scripts/elastic_entry_sources.py": "7c0bac0c2e2f923bf503b86a5441661c09c5bd9ca713b583abe93d37a685e3e3",
+    "scripts/elastic_entry_wave.py": "7b80d54a183145bf5b4c482ccf79359177d6b7eab39c8d68b24607be39e2f0e0",
+    "scripts/elastic_flood_audit.py": "32477302efab9f786cadf60ee0781bb65ee664abb0b22373c538c1f8a4a024c0",
+    "scripts/elastic_flood_envelope.py": "8654b2bf0d98e2a8d77ea7b43f4094156c82c38cd6e6f3b7cabf0f2175e3c6e1",
+    "scripts/elastic_flood_service.py": "2fa257aceb17091b853f8ec8d5e3bc45f5d17b6476744afc84cc7660dd5bd47d",
+    "scripts/elastic_insertion_align.cpp": "1b4a73e9ed8d164f49e0e68f087f5873035ff4df321fddf541a1afed538851bc",
+    "scripts/elastic_insertion_align.py": "6947a0361e294a082ec3f4d1c67ef552baefe15769f14b839beda5dd15f6aeb1",
+    "scripts/elastic_insertion_audit.py": "533eb319b9a4d7aad2b0aadeac7227006f43d31e741ab3cdf9a905ccb5d6bab1",
+    "scripts/elastic_insertion_clock.py": "dcd082a8ffbd59409216610f69a5b3f9b12ba938d02f35a45941358d4d9941c2",
+    "scripts/elastic_insertion_clock_audit.py": "53a8e76292bc9b0dcf0c1d7128a2ba11de319d5603f64f85739802b9408f31b4",
+    "scripts/elastic_insertion_donor.py": "e440f0fc9cbb94ebc7480fab8f0bd5eb6b0e5375160d58471c28ccef5dd870f4",
+    "scripts/elastic_insertion_notice.py": "b1a47e92d9584012a449ae7cae56dc510e31f7da57130b5c88b789e469351c20",
+    "scripts/elastic_insertion_order_bounds.py": "2842b9b50ebe67c85b35ccfafb536c66b539ca3ecda2e6ffacad7d73ebb53c5e",
+    "scripts/elastic_insertion_prefix.py": "a3d1442f69d59e1549566787ec3356bb493c2f58c93cdbecd4e5dd3c0c7027de",
+    "scripts/elastic_insertion_relax.py": "e500a8737cf9fb902919ccfda96c1f3f19f4ba180f0859a17def68d46bc1777c",
+    "scripts/elastic_insertion_reorder.py": "caf73afc621e354c5d271db162c790cc5893259de3f357061298e2e3bb88401e",
+    "scripts/elastic_insertion_reverse.cpp": "01cd6aca90b8738e24633051e6bd12f6f12b917ad813383e03e23e6a0d5999a0",
+    "scripts/elastic_insertion_seventh.py": "ea3077c6ea65afeea16e4c728bbff126bed5a584e593bef92ccabeabc09dd041",
+    "scripts/elastic_last_visit.py": "a43a4c11fe0e0033857d9d85415883fa7a8382eaf08fd53f8fb579f1344d15d0",
+    "scripts/elastic_matched_audit.py": "f064622a372d222d9f63bbdcd11aacd48932ae7cef98fbbd9f6bbc85ac694583",
+    "scripts/elastic_matched_cutoff.py": "6dbbae48e95251ead4e22c5b57e5412bf547732e5d149ce2085a115597a97393",
+    "scripts/elastic_matched_evidence.py": "bdab76480e6098edf3982661d330cad7bcfb8db4130d2c6962943fe6967d7c2a",
+    "scripts/elastic_matched_prefix.cpp": "e6967a8a3570b80f50b85561d21bfcf889acf50dcfc620ddc91b4083ebaba661",
+    "scripts/elastic_matched_prefix.py": "9ef983dd3a45a61ba623b9b158ac59d05880bb7433333460bcfe7b88c9e321ab",
+    "scripts/elastic_matched_prices.py": "95a127b9d189970d13516e31d8e0f169a27b8d66d3aea4fc52faffa9cd759394",
+    "scripts/elastic_matched_rescue.py": "36bb644735a8737a91c272f629f17c3f5939d9c608847a7873e18b520e4c9441",
+    "scripts/elastic_matched_service.py": "7ac0a30190f56db2d8fdd21c8f4c596a5d2a9787cfcae3638011129ef2ff13c4",
+    "scripts/elastic_matched_window.py": "760b396237887cf5254c42a7a6b6113660445fcb5c844ff5dc8ad85b92964eb0",
+    "scripts/elastic_mixed_draft_bound.py": "e0282d35b5880cc142e7a3fd07ff02c899e4129ed0bb343019610bf9a6551e7b",
+    "scripts/elastic_role_audit.py": "8011a2dad4503871bb1cb93d8ed044632d77a17a345510eaab4a4b1d4dc3449b",
+    "scripts/elastic_role_clock.py": "7176bc385f00afb5a09f426f95b3aeb1ec23b998939cda07bcdced0ccfb32aef",
+    "scripts/elastic_role_inputs.py": "191aab77dc462e76c3ba2ae1f9accc73f149e8434c42541da8a81a30b6223218",
+    "scripts/elastic_role_prices.py": "4e725347e484291a3485fe6075e1caca20995b7f4cce226b63245dc246b2bc56",
+    "scripts/elastic_role_witness.py": "87c6cba84e10e52646a6906da7200a38123328efd79fdc606ff401192d67f38a",
+    "scripts/elastic_source_audit.py": "6202c884e47c1d740d22cdb41f0fc7e9dc1f1858eb424e6abd02467baf4738b9",
+    "scripts/elastic_source_bound.py": "49f30d38ff3de77903db03c9d15f082058151239a9dda100a76040703a96b928",
+    "scripts/elastic_source_information.py": "9231248563123234d473de8a1c25e810ef00dd434fcfb465d5db4214edf3abb0",
+    "scripts/elastic_source_intervals.py": "15cd6cf1b61c47be49278ef9652276d6d07571e1bd51f7298fc2e1b26048af32",
+    "scripts/elastic_source_program.py": "f7fbe364154569517b51fd24ecbc45dc0304c0602561897e3162711e2c37f03c",
+    "scripts/elastic_source_service.py": "6dc3487b13983dabf682c80e0afdf283abb3c632fac01a4a4ff8f4b1a0e9ee8d",
+    "scripts/elastic_source_tolerance.py": "663d19081c49f7dbd7287d5d7bfd69d1e44b7a6b0b0f462be715732547570a7b",
+    "scripts/elastic_stopping_windows.py": "7ca0306f575731beb0c7219b7a397207bac403414788790fb03bfe9a0d8edcac",
+    "scripts/elastic_whole_audit.py": "005fcb561906c39bd63eeb47234d0656f3ad95912edc0f4640ee9ee86253db62",
+    "scripts/elastic_whole_bound.py": "cc69ea5fcc7165e9d0dd9b052035acc4143a04838fdb0a5e1918a0a1e7fc03dd",
+    "scripts/elastic_whole_inputs.py": "350bc9f1ee2b35ba1bb1fc427e4f0ddaf03223beaa25aa2e2f58904407e0da45",
+    "scripts/elastic_whole_reserve.py": "679609644ace813d8428027b80e0bc186619173a06880ae14428d504929b73f3",
+    "scripts/elastic_whole_tight.py": "854e5e59dce425a3553b6565373a5c8c3a004c7ceec872f5cfae3902cce66c1d"
+  },
+  "scope": "All nine outputs byte-identical in two fresh directories with the E207 locally generated token-ID cache. Includes intermediate cost-model replays and clean recompilations in charged CPU time. Tokenizer cache regeneration and model collection were performed in earlier stages."
+}
