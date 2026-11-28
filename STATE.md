@@ -8,7 +8,7 @@ E207 起研究共享循环 Core 在波动请求流中如何分配每一拍的计
 
 首次上卡前的 Gate 0 登记保存在 `7eec71c`。下面的结果按各自实测范围判读。11 月 28 日补核了 PackLoop 的采样参照和 VelServe 的尾延迟准入规则，两者影响“原生等价”和“分槽新增收益”各自需要什么证据。[初始协议](https://github.com/BorderRegion/loop2lora/blob/7eec71c8224e59a21b364b82dded57f333b6477d/experiments/207-elastic-core-slots/protocol.md) · [先例对照](PRIOR.md#elasticloop-prior)
 
-阶段评审分别核对同一冻结深度的原生输出、低并发尾间隔与高并发吞吐的 1.5× 双向交叉，以及相对最强普通策略的 1.15× 整窗实付收益。固定派发时省出的毫秒可以定位机会。两臂各自重新排程后，候选额外守住几条请求才决定是否继续。接续使用 E207 起同一笔 120 卡分钟的分项余额。[原始门槛的整数判读](experiments/207-elastic-core-slots/protocol.md#gate0-count-check) · [设备账本](evidence/223/device-time.json)
+阶段评审分别核对同一冻结深度的原生输出、低并发尾间隔与高并发吞吐的 1.5× 双向交叉，以及相对最强普通策略的 1.15× 整窗实付收益。两臂各自重新排程后，候选额外守住几条请求才决定是否继续。采样请求按自己的原生种子提交，跨请求转走草稿槽或触发回滚时同样核对已发词和有效 KV。11 月 28 日已把 DSpark 和 D-Cut 对采样时序的限制补入对照。截至 E224，原 120 卡分钟累计使用 119.545 分钟，四个分项合计余 27.289 秒，各分项独立计费。[门槛的整数判读](experiments/207-elastic-core-slots/protocol.md#gate0-count-check) · [采样与改派](experiments/207-elastic-core-slots/protocol.md#gate0-sampling-allocation) · [设备账本](evidence/224/device-time.json)
 
 **E224　普通合批在第六人到达后仍有 443.350 毫秒可以改派。** Q3 原速 48 个到达、历史混合价格下，16145 实际只出两词。固定原五位及失败流 16122 的首词和最长间隔，普通真轮合批能付到六条全程守约。保持原派发及已公开词至 6.009081 秒再改变次序仍可实现，再发一拍首词必晚 30.664 毫秒。该排程使用事后准入名单及已知两词 EOS。两份六人普通日历在保留既定工作顺序时，余下 41 个新客即使任意切分预填、免去全部解码，也无人能成为第七位。Q2 同一真实草稿分开或理想混排均只能从九位候选中选择相同的两位追加。结束这两份日历上的新客补槽。历史上已迟的 16122 在更新的同请求价格下，实际预填已短于首词预算，值得按同一七人名单另核。实机双向交叉与整窗净收益仍待证。本轮新增 0 卡分钟。[E224 复盘](experiments/224-sixth-arrival/review.md) · [绝对期限与已发词审计](evidence/224/boundary-audit.json) · [设备账本](evidence/224/device-time.json)
 
