@@ -1,0 +1,117 @@
+{
+  "e222_prior_sha256": "ba1d8ec9205a207137b4113f868ce47cbd34eaac9109611a9362671bec166405",
+  "manifest_sha256": "a3ecfce5a5a6d03c36d3b5a8b71ae6ca33da88b9bf45fefa9fad45dbfb940a31",
+  "token_cache_sha256": "7da201ef4e813cb468f818d7fca685788b1065750199c1d874fbc939b4620f54",
+  "model_revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "model_weight_sha256": "58872a72616c736595b8b7662079c5b12c5a162ec16eae94f21c348dfa9885af",
+  "hard_process_seconds": 70,
+  "controls": [
+    {
+      "row": 14119,
+      "words": 2,
+      "depth": 4,
+      "prompt": 183,
+      "development_estimate_ns": 332871467,
+      "public_cap": 221,
+      "expected": [
+        198,
+        198
+      ]
+    },
+    {
+      "row": 14131,
+      "words": 2,
+      "depth": 8,
+      "prompt": 386,
+      "development_estimate_ns": 645868892,
+      "public_cap": 96,
+      "expected": [
+        30,
+        198
+      ]
+    }
+  ],
+  "queries": [
+    {
+      "row": 16125,
+      "words": 28,
+      "depth": 4,
+      "prompt": 388,
+      "development_estimate_ns": 3161315631,
+      "public_cap": 88
+    },
+    {
+      "row": 16134,
+      "words": 25,
+      "depth": 4,
+      "prompt": 183,
+      "development_estimate_ns": 2834956689,
+      "public_cap": 92
+    },
+    {
+      "row": 14118,
+      "words": 31,
+      "depth": 4,
+      "prompt": 397,
+      "development_estimate_ns": 3487674573,
+      "public_cap": 96
+    },
+    {
+      "row": 14110,
+      "words": 37,
+      "depth": 4,
+      "prompt": 205,
+      "development_estimate_ns": 4140392457,
+      "public_cap": 61
+    },
+    {
+      "row": 14101,
+      "words": 32,
+      "depth": 8,
+      "prompt": 40,
+      "development_estimate_ns": 6925452482,
+      "public_cap": 132
+    },
+    {
+      "row": 16122,
+      "words": 38,
+      "depth": 4,
+      "prompt": 489,
+      "development_estimate_ns": 4249178771,
+      "public_cap": 98
+    },
+    {
+      "row": 16153,
+      "words": 3,
+      "depth": 4,
+      "prompt": 1329,
+      "development_estimate_ns": 721478394,
+      "public_cap": 46
+    },
+    {
+      "row": 16114,
+      "words": 22,
+      "depth": 8,
+      "prompt": 471,
+      "development_estimate_ns": 4832257952,
+      "public_cap": 60
+    },
+    {
+      "row": 16142,
+      "words": 19,
+      "depth": 4,
+      "prompt": 1028,
+      "development_estimate_ns": 2454282554,
+      "public_cap": 645
+    },
+    {
+      "row": 16145,
+      "words": 17,
+      "depth": 4,
+      "prompt": 1016,
+      "development_estimate_ns": 2176713489,
+      "public_cap": 405
+    }
+  ],
+  "development_generation_estimate_ns": 35962443351
+}

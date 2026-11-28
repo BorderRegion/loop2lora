@@ -32,7 +32,7 @@ def choose(rows, model, depth):
     return selected
 
 
-def generate(model, family, row, ids, count, absolute=False, release_free=False):
+def generate(model, family, row, ids, count, absolute=False, release_free=False, *, stop_after=None):
     depth = row[family+"_depth"]
     opts = deepcopy(model.generation_config)
     opts.max_new_tokens = min(count,row["output_budget"])
@@ -49,6 +49,16 @@ def generate(model, family, row, ids, count, absolute=False, release_free=False)
     else:
         source = import_module(type(model).__module__)
         native = dict(past_key_values=source.HuginnDynamicCache(lookup_strategy="full"),num_steps=depth)
+    if stop_after is not None:
+        if not 1 <= stop_after <= opts.max_new_tokens:
+            raise ValueError("prefix collection must end within the request's public output budget")
+        if stop_after < opts.max_new_tokens:
+            from transformers.generation.stopping_criteria import StoppingCriteriaList
+
+            def collected(input_ids, scores, **kwargs):
+                return input_ids.shape[-1] >= len(ids) + stop_after
+
+            native["stopping_criteria"] = StoppingCriteriaList([collected])
     tensor = torch.tensor([ids],device="musa")
     sink = Deliveries(ids)
     torch.manual_seed(row["seed"])
