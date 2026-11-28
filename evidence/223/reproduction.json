@@ -1,0 +1,117 @@
+{
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "affinity_cpu": 0,
+  "threads_per_blas": 1,
+  "clean_replay": {
+    "wall_seconds": "19.54",
+    "user_seconds": "18.42",
+    "system_seconds": "0.80",
+    "max_rss_kib": 321056
+  },
+  "device_visibility": "empty on clean replay",
+  "byte_identical": {
+    "audit.json": {
+      "bytes": 3437,
+      "sha256": "96751bc4604325641752634d37fd82f48fbb22e4dcf9798aeb4de9efc643094d"
+    },
+    "capacity.json": {
+      "bytes": 88308,
+      "sha256": "aea9545709e7f003716e7c136240d2dc1eb973aa29c6f26c8ff93d545ae70d59"
+    },
+    "cases.json": {
+      "bytes": 92494,
+      "sha256": "73c00cd37261a0039e1485b91657fdcbf125ea0976dd635ec848e32bbb09ae23"
+    },
+    "controls.json": {
+      "bytes": 909208,
+      "sha256": "3d27596f019a8e998d56fd743efa069c823d5c01018216593e78554c10404b62"
+    },
+    "post.json": {
+      "bytes": 24702,
+      "sha256": "eadc7200020dd22d9b755d47ea494cee84d782f1bcc0b5dcd693227ba2f05c1c"
+    },
+    "prior.json": {
+      "bytes": 16565,
+      "sha256": "ba1d8ec9205a207137b4113f868ce47cbd34eaac9109611a9362671bec166405"
+    }
+  },
+  "e222_regression": {
+    "audit.json": {
+      "bytes": 3989,
+      "sha256": "b98602a3d4d065e485dddb78ac5ab9ad51faf78c5c9ac3bc164eadd3e9fa86c3"
+    },
+    "reserve-actions.jsonl.gz": {
+      "bytes": 457028,
+      "sha256": "c4c233392cfcb7df5ef068e2fb638e96c79ebfda6b66460b9bd2560b9e6922fb"
+    },
+    "reserve.json": {
+      "bytes": 313770,
+      "sha256": "98ae2ec6e9b00fa59ed2eac3683de00a46aadc32cd294f3c424eadd424b601a9"
+    }
+  },
+  "field_runs": {
+    "audit": {
+      "wall_seconds": "2.47",
+      "user_seconds": "2.41",
+      "system_seconds": "0.03",
+      "max_rss_kib": 85968
+    },
+    "audit2": {
+      "wall_seconds": "4.94",
+      "user_seconds": "4.88",
+      "system_seconds": "0.03",
+      "max_rss_kib": 86156
+    },
+    "capacity": {
+      "wall_seconds": "7.34",
+      "user_seconds": "6.77",
+      "system_seconds": "0.53",
+      "max_rss_kib": 274864
+    },
+    "cases": {
+      "wall_seconds": "1.31",
+      "user_seconds": "1.27",
+      "system_seconds": "0.02",
+      "max_rss_kib": 79308
+    },
+    "controls": {
+      "wall_seconds": "2.12",
+      "user_seconds": "2.06",
+      "system_seconds": "0.04",
+      "max_rss_kib": 79364
+    },
+    "initial": {
+      "wall_seconds": "0.40",
+      "user_seconds": "0.37",
+      "system_seconds": "0.03",
+      "max_rss_kib": 79316
+    },
+    "post": {
+      "wall_seconds": "0.48",
+      "user_seconds": "0.42",
+      "system_seconds": "0.04",
+      "max_rss_kib": 79576
+    }
+  },
+  "executable_sources": {
+    "scripts/elastic_stopping_windows.py": "7ca0306f575731beb0c7219b7a397207bac403414788790fb03bfe9a0d8edcac",
+    "scripts/elastic_stopping_cases.py": "4a68fe67a453eca8e559c50b12c44eb0a71d4dd9184ecc936461430e561ef170",
+    "scripts/elastic_stopping_controls.py": "d1946cec7d4d6b0e958d2ff517436a41af289bc666837836c597906bbf8952ee",
+    "scripts/elastic_stopping_capacity.py": "424a0553dd766a6e0203cfe6f7dc4839a350dc95d03d15d4f8301cd1a1053065",
+    "scripts/elastic_stopping_audit.py": "478d0c80313392a2c2f2174f3cb22226e9b609dc68cc1c198cdb6cb74fb8f57b",
+    "scripts/elastic_stopping_collect.py": "241a3c54872b9fa4409719aea193a3d6de0aee2d1096f66c99ecc07892e6261b",
+    "scripts/elastic_whole_reserve.py": "679609644ace813d8428027b80e0bc186619173a06880ae14428d504929b73f3",
+    "scripts/elastic_slo_native.py": "465e6b3cdbddf404dd7ba10148e17d402f13ec9270d0a11e49f39f4a5f42873f",
+    "experiments/223-native-stopping/run-device.py": "c16a31b938dc66294195a75e04d92dc08cccb2e1d81e60e5ce9dd5fcd22d7444"
+  },
+  "device_inputs": {
+    "plan.json": "4622957b2506693acc2fdef78e03ac44c6463fd24bbf078023b284000c6e878b",
+    "native.jsonl": "0496ec2568519fa5a47f1dc2d63c3d4601687f1fd8473947ffd59f55d6a1f6f2",
+    "clock.json": "15ba7a31d81f0272dc9a5defec1e17568fe0eb4ade30c6015937f2bd9c65f989",
+    "process.txt": "43785ef06270bc4e5e88c0ce41783a6350d924e32c4a713d161e21c223594eeb",
+    "device-time.json": "0eb6b17c06b1b06a9262379aad312ffdbfaa3c9d42b625c277992b0e20f87ae4"
+  },
+  "audit_note": "The first audit used the wrong expected IDs for the unfiltered reservation and was corrected using the stored calendar. The two independent completed runs matched all six outputs. No numerical run was repeated on the device."
+}

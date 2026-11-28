@@ -50,10 +50,15 @@ def readiness(actions, by_row, core, head):
     return ready
 
 
-def certificate(offers, refs, prefill, core, head, policy, capacity, cutoff):
+def certificate(offers, refs, prefill, core, head, policy, capacity, cutoff, *, domains=None, defer_idle=False,
+                prefill_guard=None, background_after_miss=False):
     by_row = {offer.row: offer for offer in offers}
-    lengths = {offer.row: outcome(offer, refs, "cap") for offer in offers}
-    rec = run(offers, lengths, prefill, core, head, policy, capacity, cutoff)
+    domains = domains or {}
+    intervals = {o.row: domains.get(o.row, (outcome(o, refs, "earliest"), outcome(o, refs, "cap")))
+                 for o in offers}
+    lengths = {row: high for row, (_, high) in intervals.items()}
+    rec = run(offers, lengths, prefill, core, head, policy, capacity, cutoff, defer_idle=defer_idle,
+              prefill_guard=prefill_guard, background_after_miss=background_after_miss)
     ready = readiness(rec["actions"], by_row, core, head)
     admitted = set(ready)
     violations = {}
@@ -72,13 +77,14 @@ def certificate(offers, refs, prefill, core, head, policy, capacity, cutoff):
     boundary = max(last_possible, last_prefill, *(v["ready_ns"] for v in violations.values()))
     needed, covered, missing = {}, {}, {}
     for row, times in ready.items():
-        if row in refs and refs[row]["complete"]:
+        if row not in domains and row in refs and refs[row]["complete"]:
             continue
         # A completion at the boundary cannot undo the preceding dispatch. If a
         # request survives cap-1 draws its length is already known to equal the cap.
-        count = min(by_row[row].cap - 1, bisect_left(times, boundary))
+        lower, upper = intervals[row]
+        count = min(upper - 1, bisect_left(times, boundary))
         needed[row] = count
-        covered[row] = len(refs[row]["words"]) if row in refs else 0
+        covered[row] = lower - 1
         if count > covered[row]:
             missing[row] = count
     return dict(admitted=sorted(admitted), passed=sorted(rec["passed"]), failures=violations,

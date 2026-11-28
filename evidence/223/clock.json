@@ -1,0 +1,25 @@
+{
+  "job": "native",
+  "charge": "semantics",
+  "command": [
+    "/usr/bin/python",
+    "-u",
+    "scratch/223-code/scripts/elastic_stopping_collect.py",
+    "assets/ouro",
+    "evidence/207/trace-prompts.json",
+    "scratch/207-inputs/request-token-ids.json",
+    "scratch/223-code/evidence/223/plan.json",
+    "evidence/223/native.jsonl"
+  ],
+  "environment": {
+    "OMP_NUM_THREADS": "4",
+    "OPENBLAS_NUM_THREADS": "1",
+    "TOKENIZERS_PARALLELISM": "false",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PYTHONPATH": "scratch/223-code/scripts:scripts:scratch/ouro-hf:../looped-rope-quant/hf4"
+  },
+  "elapsed_ns": 58584111304,
+  "hard_limit_s": 70,
+  "returncode": 0,
+  "timeout": false
+}

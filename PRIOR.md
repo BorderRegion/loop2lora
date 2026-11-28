@@ -71,6 +71,10 @@ E217 于 11 月 28 日重查了 PackLoop 的开放到达设计。图 7 使用自
 
 RECAP 的附录又明确了预填阶段已将合格提示词首次出现处的预测写入单词键表，验证阶段会刷新各级表。PackLoop 在复制匹配短于两词时已调用训练草稿头。E218 因此给普通臂同样的前缀来源、候选时间和浅层筛读。该窗新得到的证据是，即使免费扩大历史候选，原生目标到期前能够支付的额外词表投影仍然很少，且固定局部程序能交付的人数有跨请求任意混排的价格上界。可复用预测、阈值切换以及两种来源的组合都已有直接对照。[RECAP 方法与附录](https://arxiv.org/html/2611.05894) · [PackLoop 附录 E](https://arxiv.org/html/2611.30205) · [E218 的观测和价格条件](experiments/218-entry-sources/review.md)
 
+**普通调度可以等待新到达，也可以区别对待已经违约的流。** Scorpio 按首词期限重排和提前拒绝已无望守约的请求，用交付信用安排解码。VelServe 从迭代的尾延迟给预填留余量。Triton 的动态合批提供有上限的等待，也支持优先级队列。E223 给普通服务同样的调度权限，另外要求已接入的原生流即使降级也要占用 KV、返回到 EOS 并计入排空和最长停顿。这几类动作直接纳入强普通对照。[Scorpio §3–4](https://arxiv.org/html/2505.23022) · [VelServe](https://arxiv.org/abs/2611.18392) · [Triton 等待和优先级](https://docs.nvidia.com/deeplearning/triton-inference-server/user-guide/docs/user_guide/batcher.html#delayed-batching)
+
+Vidur 已按实测算子费用模拟服务负载。E223 进一步核对原始公开额度和采样种子下的 EOS 位置，因为它会改变后续准入。给未观测长度的每个可能整数建立相容区间，可以在尚未取回全部续写时判定指定普通策略的守约名单。按实测价格重放、实际生成结果、设备上整窗的客户端时钟各有独立证据。[Vidur](https://arxiv.org/abs/2405.05465) · [E223 决策边界与实例](experiments/223-native-stopping/review.md)
+
 ### 到达前的前缀补算与缓存淘汰
 
 HCache 已使用中间隐藏态恢复 KV 并调度计算和传输。ShadowPrefill 已在代理应用的逐步模型路由中提前填充下一个模型，用空闲计算减轻切换时的冷预填。PPD 已将首次长预填与有历史的后续轮预填分开，Fairway 则随负载在前缀复用和队龄之间取舍。E208 给普通对照每个浅块的完整循环边界，也给积极对照提前补深的权利。可归因于共享循环权重的额外收益，须超过这些普通能力。[HCache](https://arxiv.org/abs/2410.05004) · [ShadowPrefill](https://arxiv.org/abs/2611.13176) · [PPD](https://arxiv.org/abs/2603.13358) · [Fairway](https://arxiv.org/abs/2611.02082)

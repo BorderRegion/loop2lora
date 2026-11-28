@@ -1,0 +1,185 @@
+{
+  "native": {
+    "actual_words": 237,
+    "distinct_new_words": 213,
+    "control_words": 4,
+    "complete": 24,
+    "partial": 13,
+    "unseen": 59
+  },
+  "verified": {
+    "rational_bounds": 24,
+    "boxes": 542,
+    "verified_contraction_leaves": 276,
+    "full_control_calendars": 216
+  },
+  "identified_raw_immediate": {
+    "q2/dev/edf/immediate": [
+      14099,
+      14126
+    ],
+    "q2/dev/dev_edf/immediate": [
+      14099,
+      14126
+    ],
+    "q2/dev/reserve/immediate": [
+      14099,
+      14101,
+      14138
+    ],
+    "q2/dev/reserve_dev/immediate": [
+      14099,
+      14100,
+      14110
+    ],
+    "q2/paid/edf/immediate": [
+      14126
+    ],
+    "q2/paid/dev_edf/immediate": [
+      14126
+    ],
+    "q2/paid/reserve/immediate": [
+      14118
+    ],
+    "q2/paid/reserve_dev/immediate": [
+      14118
+    ],
+    "q2/fresh/edf/immediate": [
+      14126
+    ],
+    "q2/fresh/dev_edf/immediate": [
+      14126
+    ],
+    "q2/fresh/reserve/immediate": [
+      14118
+    ],
+    "q2/fresh/reserve_dev/immediate": [
+      14118
+    ],
+    "q3/dev/edf/immediate": [
+      16108
+    ],
+    "q3/dev/dev_edf/immediate": [
+      16110
+    ],
+    "q3/dev/reserve/immediate": [
+      16108,
+      16142,
+      16145,
+      16153
+    ],
+    "q3/dev/reserve_dev/immediate": [
+      16110,
+      16122,
+      16153
+    ],
+    "q3/paid/edf/immediate": [
+      16108
+    ],
+    "q3/paid/dev_edf/immediate": [
+      16110
+    ],
+    "q3/paid/reserve/immediate": [
+      16108,
+      16110,
+      16125,
+      16134
+    ],
+    "q3/paid/reserve_dev/immediate": [
+      16110,
+      16114
+    ],
+    "q3/fresh/edf/immediate": [
+      16108
+    ],
+    "q3/fresh/dev_edf/immediate": [
+      16110
+    ],
+    "q3/fresh/reserve/immediate": [
+      16108,
+      16110,
+      16125,
+      16134
+    ],
+    "q3/fresh/reserve_dev/immediate": [
+      16110,
+      16114,
+      16125,
+      16134,
+      16152
+    ]
+  },
+  "prefill_and_free_future_upper_by_price": {
+    "q2/x1/dev": [
+      21,
+      14,
+      9
+    ],
+    "q2/x1/paid": [
+      20,
+      15,
+      9
+    ],
+    "q2/x1/fresh": [
+      21,
+      15,
+      9
+    ],
+    "q2/x20/dev": [
+      47,
+      45,
+      33
+    ],
+    "q2/x20/paid": [
+      44,
+      42,
+      31
+    ],
+    "q2/x20/fresh": [
+      44,
+      42,
+      31
+    ],
+    "q3/x1/dev": [
+      17,
+      16,
+      9
+    ],
+    "q3/x1/paid": [
+      16,
+      16,
+      9
+    ],
+    "q3/x1/fresh": [
+      17,
+      16,
+      9
+    ],
+    "q3/x20/dev": [
+      40,
+      40,
+      29
+    ],
+    "q3/x20/paid": [
+      41,
+      41,
+      29
+    ],
+    "q3/x20/fresh": [
+      42,
+      42,
+      30
+    ]
+  },
+  "inputs": {
+    "prior.json": "ba1d8ec9205a207137b4113f868ce47cbd34eaac9109611a9362671bec166405",
+    "post.json": "eadc7200020dd22d9b755d47ea494cee84d782f1bcc0b5dcd693227ba2f05c1c",
+    "cases.json": "73c00cd37261a0039e1485b91657fdcbf125ea0976dd635ec848e32bbb09ae23",
+    "controls.json": "3d27596f019a8e998d56fd743efa069c823d5c01018216593e78554c10404b62",
+    "capacity.json": "aea9545709e7f003716e7c136240d2dc1eb973aa29c6f26c8ff93d545ae70d59",
+    "plan.json": "4622957b2506693acc2fdef78e03ac44c6463fd24bbf078023b284000c6e878b",
+    "native.jsonl": "0496ec2568519fa5a47f1dc2d63c3d4601687f1fd8473947ffd59f55d6a1f6f2",
+    "clock.json": "15ba7a31d81f0272dc9a5defec1e17568fe0eb4ade30c6015937f2bd9c65f989",
+    "process.txt": "43785ef06270bc4e5e88c0ce41783a6350d924e32c4a713d161e21c223594eeb"
+  }
+}

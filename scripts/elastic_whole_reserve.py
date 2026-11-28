@@ -85,19 +85,31 @@ def memory(live, o, capacity):
         (v.prompt+v.cap)*by_depth[v.depth]["full_kv_bytes_per_position"] for v in offers)
 
 
-def run(offers, lengths, pref, core, head, policy, capacity, cutoff):
+def run(offers, lengths, pref, core, head, policy, capacity, cutoff, *, defer_idle=False,
+        prefill_guard=None, background_after_miss=False):
     """Observe each offered length only at its EOS; admission always reserves the announced cap."""
     now = cursor = peak_bytes = 0
     live, waiting, ready, declined = {}, [], {}, {}
+    background = {}
     actions, admission = [], []
     order = deque()
-    while cursor < len(offers) or waiting or live:
-        if not live and not waiting:
+    while cursor < len(offers) or waiting or live or background:
+        if not live and not waiting and not background:
             now = max(now, offers[cursor].release)
         while cursor < len(offers) and offers[cursor].release <= now:
             waiting.append(offers[cursor])
             cursor += 1
         waiting.sort(key=lambda o: (o.first_due, o.row))
+        if defer_idle and not live:
+            eligible = [o for o in waiting if now + o.estimate <= o.first_due
+                        and (policy not in ("dev_edf", "reserve_dev") or o.announced_work <= cutoff)]
+            if len(eligible) == 1:
+                latest_start = eligible[0].first_due - eligible[0].estimate
+                if now < latest_start:
+                    # The timeout is precomputed. The arrival stream can wake an idle device early.
+                    next_arrival = offers[cursor].release if cursor < len(offers) else latest_start
+                    now = min(latest_start, next_arrival)
+                    continue
         issued = False
         for o in waiting[:]:
             r = o.row
@@ -106,9 +118,13 @@ def run(offers, lengths, pref, core, head, policy, capacity, cutoff):
                 declined[r] = "development_prefill_deadline" if predicted > o.first_due else "development_work"
                 waiting.remove(o)
                 continue
+            if live and prefill_guard is not None and now + prefill_guard[r] > o.first_due:
+                declined[r] = "development_tail_deadline"
+                waiting.remove(o)
+                continue
             if not policy.startswith("reserve") and live:
                 continue
-            needed = memory(live, o, capacity)
+            needed = memory({**background, **live} if background else live, o, capacity)
             if needed > capacity["memory_cap_bytes"]:
                 continue
             after = {**live, r: first(o, predicted)}
@@ -128,9 +144,22 @@ def run(offers, lengths, pref, core, head, policy, capacity, cutoff):
             waiting.remove(o)
             if lengths[r] == 1:
                 del live[r]
+            elif background_after_miss and now > o.first_due:
+                background[r] = live.pop(r)
             issued = True
             break
-        if issued or not live:
+        if issued:
+            continue
+        if not live:
+            if background:
+                row = next(iter(background))
+                finish = now + duration([row], background, core, head)
+                actions.append(["core", now, finish, [row]])
+                now = finish
+                if step(background[row], now):
+                    ready[row].append(now)
+                    if background[row].words == lengths[row]:
+                        del background[row]
             continue
         while order:
             group = [r for r in order.popleft() if r in live]
