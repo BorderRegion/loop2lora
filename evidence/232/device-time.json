@@ -1,0 +1,38 @@
+{
+  "processes": [],
+  "this_stage_charged_ns": {
+    "semantics": 0,
+    "curves": 0,
+    "concurrency": 0,
+    "trace": 0
+  },
+  "this_stage_ns": 0,
+  "combined_ns": 7172711141012,
+  "total_cap_seconds": 7200,
+  "remaining_sections_ns": {
+    "semantics": 14632185131,
+    "curves": 256554724,
+    "concurrency": 765925854,
+    "trace": 11634193279
+  },
+  "dataset_revisions": {
+    "Azure LLM Inference Trace": "790921015d50dd6aae7f7e47f39ba0e235ad6b08",
+    "ShareGPT": "192ab2185289094fc556ec8ce5ce1e8e587154ca"
+  },
+  "read_only_observation": {
+    "local_timestamp": "2026-11-28T14:35:09+08:00",
+    "name": "MTT S4000",
+    "total_mib": 49152,
+    "used_mib": 0,
+    "gpu_utilization_percent": 0,
+    "running_processes": 0,
+    "source": "mthreads-gmi"
+  },
+  "parent": "evidence/231/device-time.json",
+  "parent_sha256": "48079c53f605b01dc2452922e2c533ce58598928cbe83bb899eb15e2197cb273",
+  "scope": "Single-CPU capacity frontiers, ordinary native paid calendars, host-history reload, finite later native obligations.",
+  "latest_read_only_check": {
+    "timestamp": "2026-11-28T16:17:08+08:00",
+    "result": "SSH transport reset before remote execution. The last successful read-only telemetry is retained separately."
+  }
+}

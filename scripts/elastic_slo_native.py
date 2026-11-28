@@ -32,7 +32,8 @@ def choose(rows, model, depth):
     return selected
 
 
-def generate(model, family, row, ids, count, absolute=False, release_free=False, *, stop_after=None):
+def generate(model, family, row, ids, count, absolute=False, release_free=False, *, stop_after=None,
+             cache_storage="native"):
     depth = row[family+"_depth"]
     opts = deepcopy(model.generation_config)
     opts.max_new_tokens = min(count,row["output_budget"])
@@ -43,12 +44,15 @@ def generate(model, family, row, ids, count, absolute=False, release_free=False,
     if opts.pad_token_id is None:
         opts.pad_token_id = opts.eos_token_id[0] if isinstance(opts.eos_token_id,list) else opts.eos_token_id
     if family=="ouro":
+        if cache_storage!="native":
+            raise ValueError("Prefill-owned dynamic cache requires Huginn")
         model.config.total_ut_steps = model.model.total_ut_steps = depth
         native = dict(past_key_values=fresh_cache(depth,len(model.model.layers)),exit_at_step=depth-1,
                       logits_to_keep=1)
     else:
+        from elastic_huginn_cache import full_cache
         source = import_module(type(model).__module__)
-        native = dict(past_key_values=source.HuginnDynamicCache(lookup_strategy="full"),num_steps=depth)
+        native = dict(past_key_values=full_cache(source,cache_storage),num_steps=depth)
     if stop_after is not None:
         if not 1 <= stop_after <= opts.max_new_tokens:
             raise ValueError("prefix collection must end within the request's public output budget")
@@ -107,7 +111,8 @@ def main(args):
     if hashlib.sha256(raw).hexdigest()!=manifest["token_cache_sha256"]:
         raise ValueError("input cache disagrees with manifest")
     inputs = json.loads(raw)
-    model=load_native(args.family,args.model_dir)
+    if args.family!="huginn" and args.cache_storage!="native":
+        raise ValueError("Prefill-owned dynamic cache requires Huginn")
     depths=(4,8) if args.family=="ouro" else (16,32)
     groups = [choose(manifest["requests"],args.family,d) for d in depths]
     inherited={}
@@ -117,22 +122,25 @@ def main(args):
         parent_sha=hashlib.sha256(previous).hexdigest()
         records=[json.loads(s) for s in previous.splitlines()]
         header=records[0]
-        if (header["model"]!=args.family or header["rows"]!=[[r["row"] for _,r in g] for g in groups]
+        if (header["model"]!=args.family or header.get("cache_storage","native")!=args.cache_storage
+                or header["rows"]!=[[r["row"] for _,r in g] for g in groups]
                 or header["manifest_sha256"]!=hashlib.sha256(args.manifest.read_bytes()).hexdigest()):
             raise ValueError("calibration continuation differs from its source")
         inherited={r["row"]:r for r in records if r["kind"]=="request"}
+    model=load_native(args.family,args.model_dir)
     with args.output.open("x",buffering=1) as out:
         def emit(**record):
             out.write(json.dumps(record,allow_nan=False)+"\n")
 
         emit(kind="setup",model=args.family,depths=depths,bins=EDGES,torch=str(torch.__version__),
+             **({"cache_storage":args.cache_storage} if args.cache_storage!="native" else {}),
              torch_musa=str(torch_musa.__version__),transformers=transformers.__version__,
              manifest_sha256=hashlib.sha256(args.manifest.read_bytes()).hexdigest(),
              rows=[[r["row"] for _,r in group] for group in groups],parent_sha256=parent_sha,
              release_free_for_new_cases=args.release_free,previously_measured=sorted(inherited))
         first=groups[0][0][1]
         try:
-            warm=generate(model,args.family,first,inputs[str(first["row"])][args.family][:64],2)
+            warm=generate(model,args.family,first,inputs[str(first["row"])][args.family][:64],2,cache_storage=args.cache_storage)
         except Exception as err:
             emit(kind="failure",during="warmup",row=first["row"],error=repr(err)[:600])
             raise
@@ -147,7 +155,7 @@ def main(args):
                 if token_sha(ids)!=row["models"][args.family]["sha256"]:
                     raise ValueError(f"different tokenization at Azure row {row['row']}")
                 try:
-                    result=generate(model,args.family,row,ids,6,release_free=args.release_free)
+                    result=generate(model,args.family,row,ids,6,release_free=args.release_free,cache_storage=args.cache_storage)
                 except Exception as err:
                     emit(kind="failure",row=row["row"],depth=row[args.family+"_depth"],
                          upper=upper,error=repr(err)[:600])
@@ -167,4 +175,5 @@ if __name__=="__main__":
         parser.add_argument(field,type=Path)
     parser.add_argument("--resume-from",type=Path)
     parser.add_argument("--release-free",action="store_true")
+    parser.add_argument("--cache-storage",choices=("native","prefill-owned"),default="native")
     main(parser.parse_args())

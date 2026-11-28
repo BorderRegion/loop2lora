@@ -1,0 +1,198 @@
+{
+  "python": "3.12.3",
+  "cpu_only": true,
+  "previous_archive": "de63b3d0829d082ded817175d146ccd2df937d62",
+  "registrations": [
+    "e944134b707cbeb2b4ea6f71d04b457f8bc2f20d",
+    "71983d7d2b8c86290bcfd9cea7950ee564fd3bfb",
+    "99fcac51ed5772e8d228aebd3287526dfd92919a"
+  ],
+  "datasets": {
+    "Azure LLM Inference Trace": "790921015d50dd6aae7f7e47f39ba0e235ad6b08",
+    "ShareGPT": "192ab2185289094fc556ec8ce5ce1e8e587154ca"
+  },
+  "model_releases": {
+    "huginn": {
+      "model": "tomg-group-umd/huginn-0125",
+      "url": "https://huggingface.co/api/models/tomg-group-umd/huginn-0125/revision/bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+      "sha": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+      "safetensors": {
+        "parameters": {
+          "F32": 3911400096
+        },
+        "total": 3911400096
+      }
+    },
+    "ouro": {
+      "model": "ByteDance/Ouro-1.4B",
+      "url": "https://huggingface.co/api/models/ByteDance/Ouro-1.4B/revision/574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+      "sha": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+      "safetensors": {
+        "parameters": {
+          "BF16": 1434652673
+        },
+        "total": 1434652673
+      }
+    }
+  },
+  "frozen_device_software": {
+    "torch": "2.11.0.post1",
+    "torch_musa": "2.11.0.post1+b431668",
+    "transformers_huginn": "4.57.3",
+    "transformers_ouro": "4.55.0"
+  },
+  "sha256": {
+    "evidence/207/cohort-capacity.json": "16f3fe930ccda37e5df9b32cd69f8fbdd9fa155164aa56134b177384f0bc5059",
+    "evidence/207/huginn-native-hold3.jsonl": "7a6be9b3259c5a1991ba5abaa1b7f383729421638f90c40ba3336cefdf8c7307",
+    "evidence/207/huginn-native-slo.jsonl": "bb2e6ae9360d470f3db66bf58aa232b54edc39d23a35ccf1c0a09d5926f22a4c",
+    "evidence/207/huginn-raw-native-open.jsonl": "254578005838faadd37826f85fe52aae1466d64b93ab371c9c52498efb96ad4a",
+    "evidence/207/huginn-recovered-prefill-bound.json": "d0a1b17cbef34d40b5a5b3a26f4e14c9b2f15f6c82ea0cfb01675136df3517f4",
+    "evidence/207/huginn-slo-recovery.jsonl": "a5097f378114296cf405a90a6adb324dd3653b5771a2b5a67a497df51c20d4ac",
+    "evidence/207/huginn16-l128-curves.jsonl": "1fd0f50b9106c536b3143c5747f32f98d0ef74ee3eb2f83935bebb12a41542c1",
+    "evidence/207/huginn16-l2048.jsonl": "6fbf721fe4181b001c1dc2cfbdff3904cbaecf2fb6a34a7433cb28a0a040b5d6",
+    "evidence/207/huginn16-l512-curves.jsonl": "5bbf740ac34efb4c0c80c9a5e324982ee84a7959331d1613481e57cf5ca540e8",
+    "evidence/207/huginn16-natural-widths.jsonl": "e4770c19f7effe102764297e7fd52a892887393da436eb955f37c21abe4d5c9a",
+    "evidence/207/huginn16-real-b1.jsonl": "6ee9add8e0e198876211760f1ed4dbbf466c10a2a770d3405d2b857b60e68c06",
+    "evidence/207/huginn16-real-b8.jsonl": "87fa0ba93f6fccd4f6a4e54d0ac59ca1d34656f98a68fd3a082d24a051bc897b",
+    "evidence/207/huginn32-l2048.jsonl": "7c37bcdc8788c2d95425a9a84297c3e427fdbdec0f76d0abf4088137c9eec01b",
+    "evidence/207/huginn32-main-curves.jsonl": "32ad69cd02008292ed9339ce0ec7f9b59e22a81698e7a620d5e5ca5420f26f38",
+    "evidence/207/ouro-cdb-hold2.jsonl": "66c09fb31df819b351633532ed9c14b22ae3c284bb2a687030e39a37a09c1195",
+    "evidence/207/ouro-cdb-hold3.jsonl": "245ee68bf917c06a856eab65b3b5da4dcc5fba2c5cff69dc37d2740f4ed9ae12",
+    "evidence/207/ouro-layered-cdb-hold2.jsonl": "a40aa917a6fc7bce74c2981a09f708b8e8442a01475bb22b5577bb5fcbd1eb80",
+    "evidence/207/ouro-margin-open-hold2.jsonl": "d26409eb7355c079182c3aceddbd9167ddf3d24f785b7fd68981c4dd4dfd6c3d",
+    "evidence/207/ouro-prefill-deadline-bound.json": "71bb5e57a9d8234810b661221cc38a391f5931c70fe86a14aeaf39301947974d",
+    "evidence/207/ouro-uniform-open-hold2.jsonl": "e11ab383007ef48e1b2be49a143ad293feaf9d09cbda2a7cb619d4aac36e6c14",
+    "evidence/207/ouro4-intermediate-widths.jsonl": "c03ade6538750e9ede6934c6fd155d356cba6b06a346ca625ca2077c52d6a617",
+    "evidence/207/ouro4-l128-curves.jsonl": "b032d325229b2a97dc7d6cc4882c05259a9f2ddf9c1a00a20b2da08d6987f648",
+    "evidence/207/ouro4-l2048.jsonl": "5d8daa6e82b3868479e7544562a92638630cca77cc2d1e04084fb01c83f19f8b",
+    "evidence/207/ouro4-l512-curves.jsonl": "c769fabfa212fee51195d4ae882104954b1c01d3a7bcb24a6e0649e66e24e7c1",
+    "evidence/207/ouro4-natural-widths.jsonl": "1c9042036089bab099b98df75463beb920bdd27bd84f61ad632386ef7983a735",
+    "evidence/207/ouro4-nine-longer.jsonl": "c5e28967a2c892980861d221be4ca2b6ee0d9e00677978a45dcc84f0dfaa21db",
+    "evidence/207/ouro4-real-b32.jsonl": "219a1b08dab9ede252cba3db4b821d32a7c40ca2237184773c36a07cd7c43d9b",
+    "evidence/207/ouro8-l2048.jsonl": "8cb9a14ed332a732e016b8fa883c5044405cc6a4bbe8063b8b5efe578bf2b666",
+    "evidence/207/ouro8-main-curves.jsonl": "57d26fb9ac88baa7c34123b208b4a5573ba28b74a4be7a1ba532417a0905c745",
+    "evidence/207/trace-prompts.json": "a3ecfce5a5a6d03c36d3b5a8b71ae6ca33da88b9bf45fefa9fad45dbfb940a31",
+    "experiments/232-active-history-capacity/replay.py": "121d620755666531a2ecc2f71370555a0643c436bd191c938890dcc6d999b008",
+    "scripts/elastic_arrival_envelope.py": "167f3cc0ea8c43065ca2468786660a6f966548b0ea34fb8a4ee6762d454f7061",
+    "scripts/elastic_history_audit.py": "e474c7cc3a2fd4e22b5f8d2247074a83a6f6f814d3e690871d7b5d684d262314",
+    "scripts/elastic_history_deadlines.py": "650cbd9d65b94e9214a91e3ec2c3ed9cd399e95fa14e8ea0e809484048b43611",
+    "scripts/elastic_history_debt.py": "6de95db2d432935f5e42c1874c99eb0052dd20b3ccfa33136c0168eb0c6b57cd",
+    "scripts/elastic_history_pressure.py": "5366031f96cdbc354c26c63daa85f165d59f2292d49e324fefc9a5bd398cf060",
+    "scripts/elastic_history_service.py": "996b474deeb726dc38787de3dae7f8564a18b9289b497858601efd75fbc8b337"
+  },
+  "input_token_cache": {
+    "path": "scratch/207-inputs/request-token-ids.json",
+    "sha256": "7da201ef4e813cb468f818d7fca685788b1065750199c1d874fbc939b4620f54"
+  },
+  "official_command": "python3 experiments/232-active-history-capacity/replay.py EMPTY_OUTPUT --token-cache scratch/207-inputs/request-token-ids.json --timings NEW_TIMINGS_FILE",
+  "offline_command": "python3 experiments/232-active-history-capacity/replay.py EMPTY_OUTPUT",
+  "offline_inputs": "Frozen release metadata and the compact per-tokenizer trie membership table suffice. If the local hashed token cache is available, the first command rebuilds memberships and checks every prompt ID digest. Every generated result is compared to the archive.",
+  "limits": {
+    "single_core": true,
+    "total_cpu_seconds": 120,
+    "per_program_wall_seconds": 30,
+    "per_program_address_space_bytes": 1073741824,
+    "device_seconds": 0
+  },
+  "sha256_results": {
+    "evidence/232/audit.json": "2d802cf99317f3a2dd2125d69fc2f11c2f7b848841840646e0f64316488feb35",
+    "evidence/232/calendars.json": "89e868bd8b9ecc32ce203dec0abf468ee5a37b405f1f89d7b9b2d857362ee5b6",
+    "evidence/232/deadlines.json": "1aa63a6ac743ec9a416239ccf1a5f2bd3517827ecb4457b43f3317a26f35d806",
+    "evidence/232/debt.json": "79fd733cba2d09cc6ce19fd4395f92483213ae3b124b78f251a968a859834e69",
+    "evidence/232/pressure.json": "0f9b9c302642162ad2f5583be22cf3b8887665be112c45d7adac7ba2db452356",
+    "evidence/232/releases.json": "9d185fd52bad1f660e4c616cefee463043987f1440b397b06c300062768b3653",
+    "evidence/232/topology.json": "40b7ad67c6b3c9dc51faaa7f3f926dd1002f3cf507a7decd28c8be6b910cd420"
+  },
+  "resource_observations": {
+    "processes": {
+      "calactual": {
+        "wall_seconds": 0.15,
+        "user_cpu_seconds": 0.07,
+        "sys_cpu_seconds": 0.0,
+        "max_rss_kib": 22388
+      },
+      "calendar": {
+        "wall_seconds": 0.07,
+        "user_cpu_seconds": 0.06,
+        "sys_cpu_seconds": 0.0,
+        "max_rss_kib": 22364
+      },
+      "clean": {
+        "wall_seconds": 3.53,
+        "user_cpu_seconds": 3.33,
+        "sys_cpu_seconds": 0.04,
+        "max_rss_kib": 25900
+      },
+      "dead": {
+        "wall_seconds": 1.21,
+        "user_cpu_seconds": 1.2,
+        "sys_cpu_seconds": 0.0,
+        "max_rss_kib": 23956
+      },
+      "debt": {
+        "wall_seconds": 0.21,
+        "user_cpu_seconds": 0.12,
+        "sys_cpu_seconds": 0.0,
+        "max_rss_kib": 23708
+      },
+      "final": {
+        "wall_seconds": 7.15,
+        "user_cpu_seconds": 3.45,
+        "sys_cpu_seconds": 0.04,
+        "max_rss_kib": 36188
+      },
+      "official": {
+        "wall_seconds": 3.64,
+        "user_cpu_seconds": 3.36,
+        "sys_cpu_seconds": 0.05,
+        "max_rss_kib": 36188
+      },
+      "pressure": {
+        "wall_seconds": 0.32,
+        "user_cpu_seconds": 0.31,
+        "sys_cpu_seconds": 0.0,
+        "max_rss_kib": 21924
+      },
+      "tight": {
+        "wall_seconds": 0.4,
+        "user_cpu_seconds": 0.32,
+        "sys_cpu_seconds": 0.0,
+        "max_rss_kib": 22088
+      },
+      "top": {
+        "wall_seconds": 0.13,
+        "user_cpu_seconds": 0.06,
+        "sys_cpu_seconds": 0.0,
+        "max_rss_kib": 36168
+      }
+    },
+    "measured_cpu_seconds": 12.41
+  },
+  "independent_clean_outputs": "all seven byte-identical, both from saved membership and from the local token cache",
+  "final_subprocess_charges": {
+    "topology": {
+      "wall_s": 0.1688,
+      "cpu_s": 0.0668
+    },
+    "pressure": {
+      "wall_s": 0.7159,
+      "cpu_s": 0.3336
+    },
+    "calendars": {
+      "wall_s": 0.164,
+      "cpu_s": 0.0754
+    },
+    "deadlines": {
+      "wall_s": 2.5211,
+      "cpu_s": 1.2413
+    },
+    "debt": {
+      "wall_s": 0.4163,
+      "cpu_s": 0.1973
+    },
+    "audit": {
+      "wall_s": 3.1233,
+      "cpu_s": 1.5583
+    }
+  }
+}

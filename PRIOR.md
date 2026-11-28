@@ -4,6 +4,10 @@
 
 ## ElasticLoop 多请求精确服务　截至 2026-11-28（北京时间）
 
+E232 将一般无损编码、换入和重建开放给普通调度器。LoomKV 保留 BF16 低八位，以逐头字典和至少三位主码存高八位，两个层次的编码均要付载荷。HCache 以隐藏态重新投影 K/V 并可混合读盘与重算。NEO 还可把部分注意力放在主机执行，因而 E232 的链路下界只约束由设备读取或从输入重建历史的路径。三者在相同逐位参照下的设备服务时间须单独核验。[LoomKV 编码与服务](https://arxiv.org/html/2611.32954) · [HCache](https://arxiv.org/html/2410.05004) · [NEO](https://arxiv.org/abs/2411.01142) · [S4000 规格](https://mthreads.com/product/S4000)
+
+Huginn 发布的动态缓存逐词保存投影视图再做两次紧凑 stack，同一源码已有预分配静态池。E233 的所有权修改仅复用这两份紧凑读出，通用调度与循环调度都可使用。普通逐张量克隆也能获得相同的预填后存储量。[发布的旋转、投影和缓存代码](https://huggingface.co/tomg-group-umd/huginn-0125/blob/bb6621b65e90b6a4b9b29ef88dc83866d450470c/raven_modeling_minimal.py) · [PyTorch 的张量视图](https://docs.pytorch.org/docs/stable/tensor_view.html) · [四种缓存的逐项比较](experiments/233-huginn-prefill-storage/review.md)
+
 核对了下列 arXiv 正文、作者材料及本机归档。检索同时覆盖 looped serving、concurrency、row packing、speculative admission、confidence、SLO 和 KV replay。下表用于决定 E207 必须复现什么。作者报告的倍率均属于各自的模型、数值参照、硬件及负载。[E207 对照与停止条件](experiments/207-elastic-core-slots/protocol.md)
 
 11 月 28 日再次核对指定的十一篇论文、下表的 PackLoop、ForeSpark、Floodgates 和本机 TaH2 固定提交。PackLoop 已做并发下的行内打包，并测试了低、高、低三个连续负载阶段。Floodgates 的 A100 连续合批在 Ouro-1.4B 的最大可容纳批量上仍达到普通解码约 2.1 倍吞吐。因而，1.5 倍双向交叉必须在指定设备、同一精确后端和可执行的强对照上实测。可供 ElasticLoop 检验的差异进一步缩小到同一共享 Core 上，跨请求安排原生验证、草拟和首次真读前的合法补算，能否在同样的草稿和预算下额外救回全程守约的请求。[PackLoop 图 7–8](https://arxiv.org/html/2611.30205) · [Floodgates §4.4](https://arxiv.org/html/2611.33896) · [ForeSpark §5](https://arxiv.org/html/2611.13442v2) · [本机阶段审计](https://github.com/BorderRegion/loop-decode-lab/blob/3e187c855c07c7101981d62ba397b695ebb0ebff/STATE.md)
