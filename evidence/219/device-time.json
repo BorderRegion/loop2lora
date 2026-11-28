@@ -1,0 +1,27 @@
+{
+  "parent": "evidence/218/device-time.json",
+  "parent_sha256": "74776d416ba0266107725a1476c5fb417031326de9b64f960ad1630c42b23b43",
+  "processes": [],
+  "this_stage_charged_ns": {
+    "semantics": 0,
+    "curves": 0,
+    "concurrency": 0,
+    "trace": 0
+  },
+  "this_stage_ns": 0,
+  "combined_ns": 7114127029708,
+  "total_cap_seconds": 7200,
+  "remaining_sections_ns": {
+    "semantics": 73216296435,
+    "curves": 256554724,
+    "concurrency": 765925854,
+    "trace": 11634193279
+  },
+  "cpu_acquisition_elapsed_ns": 198704509489,
+  "cpu_collector_clocks": {
+    "public-cpu-time.json": "dfbcb1a0fa24c64025e0d1275da6aaa878a5d027c1b7579a2a81caf1c44a7738",
+    "public-cpu-time-2.json": "0d0b923c1363df590ee217c74d5222645e2ed1b9701f2d68bb303640026dab40",
+    "remaining-cpu-time.json": "f93d2b6c2e9b0e94d312633afe714b5594c27244cdf499e0159df2bac5b5b085"
+  },
+  "scope": "Only CPU host work. Both accelerator visibility variables were empty for model acquisition. Existing device measurements carried forward unchanged."
+}

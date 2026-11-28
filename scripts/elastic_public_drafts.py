@@ -29,8 +29,11 @@ ANCHORS = 8
 
 
 def digest(path):
+    result = hashlib.sha256()
     with path.open("rb") as stream:
-        return hashlib.file_digest(stream, "sha256").hexdigest()
+        while buffer := stream.read(4 << 20):
+            result.update(buffer)
+    return result.hexdigest()
 
 
 def checked_module(directory, name):

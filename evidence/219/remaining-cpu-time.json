@@ -1,0 +1,1 @@
+{"command": ["timeout", "--kill-after=5s", "480s", "/usr/bin/python", "-u", "scripts/elastic_public_drafts.py", "assets/ouro", "scratch/219-floodgates", "evidence/219/public-remaining.jsonl", "14126", "14129", "14120", "14121"], "cores": [0, 1, 2, 3], "elapsed_ns": 110602397306, "user_s": 369.513632, "system_s": 18.77676, "maxrss_kib": 9683800, "exit": 0}

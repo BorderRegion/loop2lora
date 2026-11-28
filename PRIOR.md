@@ -6,6 +6,8 @@
 
 核对了下列 arXiv 正文、作者材料及本机归档。检索同时覆盖 looped serving、concurrency、row packing、speculative admission、confidence、SLO 和 KV replay。下表用于决定 E207 必须复现什么。作者报告的倍率均属于各自的模型、数值参照、硬件及负载。[E207 对照与停止条件](experiments/207-elastic-core-slots/protocol.md)
 
+11 月 28 日再次核对指定的十一篇论文、下表的 PackLoop、ForeSpark、Floodgates 和本机 TaH2 固定提交。PackLoop 已做并发下的行内打包，并测试了低、高、低三个连续负载阶段。Floodgates 的 A100 连续合批在 Ouro-1.4B 的最大可容纳批量上仍达到普通解码约 2.1 倍吞吐。因而，1.5 倍双向交叉必须在指定设备、同一精确后端和可执行的强对照上实测。可供 ElasticLoop 检验的差异进一步缩小到同一共享 Core 上，跨请求安排原生验证、草拟和首次真读前的合法补算，能否在同样的草稿和预算下额外救回全程守约的请求。[PackLoop 图 7–8](https://arxiv.org/html/2611.30205) · [Floodgates §4.4](https://arxiv.org/html/2611.33896) · [ForeSpark §5](https://arxiv.org/html/2611.13442v2) · [本机阶段审计](https://github.com/BorderRegion/loop-decode-lab/blob/3e187c855c07c7101981d62ba397b695ebb0ebff/STATE.md)
+
 | 工作 | 与本课题实际重合之处 | E207 的处理 |
 |---|---|---|
 | **PackLoop**，2611.30205，11 月 23 日提交 | 同请求同循环的多个位置共读一条 KV 历史，深轮攒块，浅轮行内加复制草稿。深轮注意力占整拍时长低于 0.4 时走流水，达到阈值后按到达率、丢弃率与实测行价攒块。首轮还使用 1–4 词后缀从上下文复制后续提议。已经测过开放 Poisson 到达、低→高→低阶跃、CDB 和常规波前。164 个负载点中 161 个胜过逐点最佳既有排程。Ouro 是实机，Huginn-32 是校验过的回放。FP32 实测同词，BF16 记录了近分歧。 | 必比同引擎的行内打包＋EOQ 准入。分别计 GEMM 位置数与独立 KV 读行数。并发投机、随负载切换和波峰波谷实验本身均已有先例。[§§3–5、附录 E 的阶跃与精度实验](https://arxiv.org/html/2611.30205) |
@@ -31,6 +33,8 @@
 | Layered Prefill、FlowPrefill、SLOWeave | Layered Prefill 在 MoE 上沿连续层组交错预填与解码。FlowPrefill 已把算子级抢占与事件驱动派发分开。SLOWeave 用迭代价格预测选择能赶上最近解码期限的最大提示块。 | 连续长预填造成 ITL 违约、在层间让路、用剩余时限选择块大小均有先例。给强普通调度相同的可抢占边界、期限与图，并逐项计成本。若能找到循环模型独有的收益，要在这些能力之上验证。[Layered Prefill](https://arxiv.org/abs/2510.08055) · [FlowPrefill](https://arxiv.org/abs/2602.16603) · [SLOWeave](https://arxiv.org/abs/2609.07883) |
 | VelServe，2611.18392 | 根据实测迭代时长的尾部给每拍预留余量，再填入预填工作，减少同一拍拖慢多条解码流的情况。作者用每请求 P99 词间隔评估。 | 若声称改善来自给时限预留余量，普通 CDB 也应能从开发计时估计该余量。E207 的主指标要求同一请求的所有间隔达标，跨论文比较须使用同一交付时钟和达标定义。[§§II–III](https://arxiv.org/html/2611.18392) |
 | Sparse Prefix Caching for Hybrid and Recurrent LLM Serving，2605.05219 | 沿词序给递归状态选检查点，公共前缀命中后精确重算剩余后缀，按前缀重合分布用动态规划选位置。ExactLoop 也测过循环语言模型的会话复用。 | 单列同一输入前缀从浅目标深度升到深目标深度的额外工作，给普通臂全部已留存深前缀。Huginn 还须保住原生随机流和预填归约。ExactLoop 换位置键随机数后，GPU 上全缓存命中对冷运行逐词一致为 108/128。现有独立请求的可复用量已有逐项上界。[检查点论文](https://arxiv.org/abs/2605.05219) · [ExactLoop §4.4](https://arxiv.org/html/2611.05150) · [E207 前缀计数](evidence/207/prefix-debt.json) |
+
+Floodgates 批引擎的 `calibrate` 实际逐档重放草拟、分配、验证三张图，并计主机开销。普通臂据此可以按整周期价格选择预算，同时拥有已支付的全批置信度。Ouro 的开放到达 SLO 比较还须加上请求准入、首次读出以及客户端交付时刻。[作者计时实现](https://github.com/MisakiTaro0414/floodgates/blob/351b77a66f18b7e0bd1eee1c651e49345e34fe04/floodgates/engines/engine_batch.py#L416) · [E219 对应的请求级检查](experiments/219-shared-draft-pass/review.md)
 
 PackLoop 的采样证明给同一请求、同一输出位置的每次读出使用同一组 Gumbel 噪声，对照也使用这组噪声。E207 的 Ouro 参照恢复发布环境中该请求的目标 RNG 状态，经原采样过滤后执行 `torch.multinomial`。因此，复现 PackLoop 时要分别标出与哪一个采样器逐词相同，以及哪些批形已经对过有效 KV。两套采样器即使表达相同的概率分布，同一个整数种子也不足以建立逐串相等。[PackLoop §4 与附录 E](https://arxiv.org/html/2611.30205) · [本机原生采样核对](scripts/elastic_ouro_reference.py)
 
