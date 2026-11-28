@@ -1,0 +1,30 @@
+{
+  "parent": "evidence/221/device-time.json",
+  "parent_sha256": "c098f73107332abc88369ecffba15d5627feb69d45de230792f5817904d62309",
+  "processes": [],
+  "this_stage_charged_ns": {
+    "semantics": 0,
+    "curves": 0,
+    "concurrency": 0,
+    "trace": 0
+  },
+  "this_stage_ns": 0,
+  "combined_ns": 7114127029708,
+  "total_cap_seconds": 7200,
+  "remaining_sections_ns": {
+    "semantics": 73216296435,
+    "curves": 256554724,
+    "concurrency": 765925854,
+    "trace": 11634193279
+  },
+  "read_only_observation": {
+    "local_timestamp": "2026-11-28T10:55:11+08:00",
+    "name": "MTT S4000",
+    "total_mib": 49152,
+    "used_mib": 0,
+    "gpu_utilization_percent": 0,
+    "running_processes": 0,
+    "source": "mthreads-gmi"
+  },
+  "scope": "Single-CPU replay of archived device continuations, draft predictions, first-token samples and core tariffs. No new accelerator job."
+}

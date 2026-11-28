@@ -1,0 +1,167 @@
+{
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "affinity_cpu": 0,
+  "threads_per_blas": 1,
+  "device_visibility": "empty on clean replay",
+  "clean_replay": {
+    "wall_seconds": "36.15",
+    "user_seconds": "34.13",
+    "system_seconds": "1.98",
+    "max_rss_kib": 416296
+  },
+  "byte_identical": {
+    "audit.json": {
+      "bytes": 3989,
+      "sha256": "b98602a3d4d065e485dddb78ac5ab9ad51faf78c5c9ac3bc164eadd3e9fa86c3"
+    },
+    "blocks-actions.jsonl.gz": {
+      "bytes": 389627,
+      "sha256": "049e49cceca34fbd7b9f310924027ceb4f2dd58ecf2bdd3097cad1f6abf7d645"
+    },
+    "blocks.json": {
+      "bytes": 219312,
+      "sha256": "189a5c370e448f5a39a5cfc384608ea889b4873fde7700e66280fc0f14e69f7a"
+    },
+    "bound.json": {
+      "bytes": 95312,
+      "sha256": "1a19597eef23ea28e703b5cb30b88e9ac6ab9503f97b0e76afe26f14d34d2624"
+    },
+    "cohorts.json": {
+      "bytes": 56667,
+      "sha256": "b9cceec3ef35a79a4444d3817f962be30a6e648f525a1df73367634f4c6f315b"
+    },
+    "identification.json": {
+      "bytes": 21952,
+      "sha256": "88d86a4e3047ab783d3b0184c56fea617578967da422723649ff985d3c1bf540"
+    },
+    "reserve-actions.jsonl.gz": {
+      "bytes": 457028,
+      "sha256": "c4c233392cfcb7df5ef068e2fb638e96c79ebfda6b66460b9bd2560b9e6922fb"
+    },
+    "reserve.json": {
+      "bytes": 313770,
+      "sha256": "98ae2ec6e9b00fa59ed2eac3683de00a46aadc32cd294f3c424eadd424b601a9"
+    },
+    "serialize.json": {
+      "bytes": 119107,
+      "sha256": "411eaafd4a4d53d9fd33dec11d1a2151204c89a4f41de46d546ab98cd5c0ca6d"
+    },
+    "sets.json": {
+      "bytes": 24889,
+      "sha256": "72f79962b4515cb64c933cc75e5668710c94440d9b94f0e53564f45971bfd2d9"
+    },
+    "tight.json": {
+      "bytes": 85408,
+      "sha256": "d8c3e5afd548e4818c347d2d1b2d35722860279b54e28d80cda53f84fb4a6842"
+    }
+  },
+  "field_runs": {
+    "audit": {
+      "wall_seconds": "1.63",
+      "user_seconds": "1.58",
+      "system_seconds": "0.04",
+      "max_rss_kib": 119236
+    },
+    "audit2": {
+      "wall_seconds": "1.81",
+      "user_seconds": "1.76",
+      "system_seconds": "0.04",
+      "max_rss_kib": 121236
+    },
+    "blocks": {
+      "wall_seconds": "1.99",
+      "user_seconds": "1.97",
+      "system_seconds": "0.02",
+      "max_rss_kib": 83328
+    },
+    "bound": {
+      "wall_seconds": "7.90",
+      "user_seconds": "7.25",
+      "system_seconds": "0.64",
+      "max_rss_kib": 284108
+    },
+    "canonical": {
+      "wall_seconds": "30.02",
+      "user_seconds": "28.01",
+      "system_seconds": "1.97",
+      "max_rss_kib": 429716
+    },
+    "cohorts": {
+      "wall_seconds": "1.12",
+      "user_seconds": "1.08",
+      "system_seconds": "0.03",
+      "max_rss_kib": 80876
+    },
+    "cohorts2": {
+      "wall_seconds": "3.57",
+      "user_seconds": "3.53",
+      "system_seconds": "0.03",
+      "max_rss_kib": 81360
+    },
+    "fields": {
+      "wall_seconds": "2.10",
+      "user_seconds": "2.01",
+      "system_seconds": "0.09",
+      "max_rss_kib": 121172
+    },
+    "finalrepro": {
+      "wall_seconds": "36.15",
+      "user_seconds": "34.13",
+      "system_seconds": "1.98",
+      "max_rss_kib": 416296
+    },
+    "ident": {
+      "wall_seconds": "0.28",
+      "user_seconds": "0.25",
+      "system_seconds": "0.03",
+      "max_rss_kib": 81720
+    },
+    "reproduce": {
+      "wall_seconds": "36.42",
+      "user_seconds": "34.24",
+      "system_seconds": "2.15",
+      "max_rss_kib": 455060
+    },
+    "reserve": {
+      "wall_seconds": "0.68",
+      "user_seconds": "0.63",
+      "system_seconds": "0.03",
+      "max_rss_kib": 78712
+    },
+    "reserve2": {
+      "wall_seconds": "0.79",
+      "user_seconds": "0.74",
+      "system_seconds": "0.03",
+      "max_rss_kib": 78756
+    },
+    "serialize": {
+      "wall_seconds": "0.46",
+      "user_seconds": "0.41",
+      "system_seconds": "0.04",
+      "max_rss_kib": 80288
+    },
+    "sets": {
+      "wall_seconds": "0.36",
+      "user_seconds": "0.31",
+      "system_seconds": "0.03",
+      "max_rss_kib": 82400
+    },
+    "sets2": {
+      "wall_seconds": "0.34",
+      "user_seconds": "0.30",
+      "system_seconds": "0.04",
+      "max_rss_kib": 85016
+    },
+    "tight": {
+      "wall_seconds": "17.84",
+      "user_seconds": "16.54",
+      "system_seconds": "1.26",
+      "max_rss_kib": 428672
+    }
+  },
+  "recorded_single_core_seconds": "143.19",
+  "registered_cpu_seconds": 1200,
+  "scope": "The exact-byte comparison covers the nine generated result JSON files and two gzipped action logs. field_runs covers timed construction, bounded searches, audits and clean replays."
+}
