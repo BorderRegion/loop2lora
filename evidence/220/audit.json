@@ -1,0 +1,420 @@
+{
+  "complete_streams": 23,
+  "anchors": 2563,
+  "censored": {
+    "14125": 289,
+    "14128": 207
+  },
+  "precision_controls": [
+    {
+      "kind": "weight_control",
+      "row": 14119,
+      "unmerged": [
+        198,
+        15798,
+        33,
+        26803,
+        1000,
+        24,
+        24,
+        198,
+        25,
+        198,
+        198,
+        198
+      ],
+      "merged": [
+        198,
+        15798,
+        33,
+        26803,
+        1000,
+        24,
+        24,
+        198,
+        198,
+        198,
+        198,
+        198
+      ]
+    },
+    {
+      "kind": "weight_control",
+      "row": 14123,
+      "unmerged": [
+        198,
+        18,
+        64,
+        10549,
+        10549,
+        280,
+        468,
+        468,
+        280,
+        280,
+        280,
+        280
+      ],
+      "merged": [
+        198,
+        18,
+        64,
+        10549,
+        391,
+        280,
+        468,
+        468,
+        280,
+        280,
+        280,
+        280
+      ]
+    },
+    {
+      "kind": "native_prefix_control",
+      "row": 14119,
+      "paid_snapshot": [
+        198,
+        15798,
+        33,
+        26803,
+        1000,
+        24,
+        24,
+        198,
+        198,
+        198,
+        198,
+        198
+      ],
+      "paid_author_single": [
+        198,
+        15798,
+        33,
+        26803,
+        1000,
+        24,
+        24,
+        198,
+        25,
+        198,
+        198,
+        198
+      ],
+      "cpu_context": [
+        198,
+        15798,
+        33,
+        26803,
+        1000,
+        24,
+        24,
+        198,
+        198,
+        198,
+        198,
+        198
+      ]
+    },
+    {
+      "kind": "future_control",
+      "row": 14119,
+      "anchor": 109,
+      "altered_positions": 111,
+      "equal_prefix_kv_tensors": 48,
+      "equal_ids_and_confidences": true
+    },
+    {
+      "kind": "native_prefix_control",
+      "row": 14123,
+      "paid_snapshot": [
+        198,
+        18,
+        64,
+        10549,
+        391,
+        280,
+        468,
+        468,
+        280,
+        280,
+        280,
+        280
+      ],
+      "paid_author_single": [
+        198,
+        18,
+        64,
+        10549,
+        10549,
+        280,
+        468,
+        468,
+        280,
+        280,
+        280,
+        280
+      ],
+      "cpu_context": [
+        198,
+        18,
+        64,
+        10549,
+        391,
+        280,
+        468,
+        468,
+        280,
+        280,
+        280,
+        280
+      ]
+    },
+    {
+      "kind": "future_control",
+      "row": 14123,
+      "anchor": 6,
+      "altered_positions": 7,
+      "equal_prefix_kv_tensors": 48,
+      "equal_ids_and_confidences": true
+    }
+  ],
+  "matched_control_ids_out_of_12": {
+    "14119": {
+      "merged_vs_unmerged_packed_ids": 11,
+      "paid_kv_vs_cpu_kv_packed_ids": 12,
+      "packed_vs_author_single_ids": 11
+    },
+    "14123": {
+      "merged_vs_unmerged_packed_ids": 11,
+      "paid_kv_vs_cpu_kv_packed_ids": 12,
+      "packed_vs_author_single_ids": 11
+    }
+  },
+  "checks": {
+    "handback_paid_guest": {
+      "client_replays": {
+        "split": {
+          "split": {
+            "paid_actions": 386,
+            "native_successors": 453
+          }
+        },
+        "mixed": {
+          "mixed": {
+            "paid_actions": 351,
+            "native_successors": 453
+          }
+        }
+      },
+      "split": {
+        "upper": 4,
+        "cohorts": 2048,
+        "certificates": 10,
+        "verified_routes": [
+          [
+            14119,
+            14122,
+            14124,
+            14130
+          ]
+        ]
+      },
+      "history-split": {
+        "upper": 4,
+        "cohorts": 2048,
+        "certificates": 10,
+        "verified_routes": [
+          [
+            14119,
+            14122,
+            14124,
+            14130
+          ]
+        ]
+      },
+      "overlap": {
+        "upper": 4,
+        "cohorts": 2048,
+        "certificates": 10,
+        "verified_routes": [
+          [
+            14119,
+            14122,
+            14124,
+            14127
+          ],
+          [
+            14119,
+            14122,
+            14124,
+            14130
+          ]
+        ]
+      },
+      "history-overlap": {
+        "upper": 4,
+        "cohorts": 2048,
+        "certificates": 10,
+        "verified_routes": [
+          [
+            14119,
+            14122,
+            14124,
+            14127
+          ],
+          [
+            14119,
+            14122,
+            14124,
+            14130
+          ]
+        ]
+      }
+    },
+    "handback_dev": {
+      "client_replays": {
+        "split": {
+          "split": {
+            "paid_actions": 386,
+            "native_successors": 453
+          }
+        },
+        "mixed": {
+          "mixed": {
+            "paid_actions": 351,
+            "native_successors": 453
+          }
+        }
+      },
+      "split": {
+        "upper": 5,
+        "cohorts": 2048,
+        "certificates": 13,
+        "verified_routes": []
+      },
+      "history-split": {
+        "upper": 5,
+        "cohorts": 2048,
+        "certificates": 13,
+        "verified_routes": []
+      },
+      "overlap": {
+        "upper": 5,
+        "cohorts": 2048,
+        "certificates": 13,
+        "verified_routes": [
+          [
+            14119,
+            14122,
+            14123,
+            14124,
+            14130
+          ]
+        ]
+      },
+      "history-overlap": {
+        "upper": 5,
+        "cohorts": 2048,
+        "certificates": 13,
+        "verified_routes": [
+          [
+            14119,
+            14122,
+            14123,
+            14124,
+            14130
+          ]
+        ]
+      }
+    },
+    "q2_x1": {
+      "client_replays": {
+        "split": {
+          "split": {
+            "paid_actions": 302,
+            "native_successors": 160
+          }
+        },
+        "mixed": {
+          "mixed": {
+            "paid_actions": 302,
+            "native_successors": 160
+          }
+        }
+      }
+    },
+    "q2_x20": {
+      "client_replays": {
+        "split": {
+          "split": {
+            "paid_actions": 1956,
+            "native_successors": 1044
+          }
+        },
+        "mixed": {
+          "mixed": {
+            "paid_actions": 1928,
+            "native_successors": 1044
+          }
+        }
+      }
+    },
+    "q3_x1": {
+      "client_replays": {
+        "split": {
+          "split": {
+            "paid_actions": 81,
+            "native_successors": 126
+          }
+        },
+        "mixed": {
+          "mixed": {
+            "paid_actions": 81,
+            "native_successors": 126
+          }
+        }
+      }
+    },
+    "q3_x20": {
+      "client_replays": {
+        "split": {
+          "split": {
+            "paid_actions": 81,
+            "native_successors": 126
+          }
+        },
+        "mixed": {
+          "mixed": {
+            "paid_actions": 81,
+            "native_successors": 126
+          }
+        }
+      }
+    }
+  },
+  "late_isolated_controls": {
+    "14127": {
+      "available_after_prefill_ns": 10795411435,
+      "native_decode_ns": 10091477106,
+      "packet_regular_decode_ns": 13345384322,
+      "packet_two_word_pause_decode_ns": 11565710321,
+      "shallow_half_first_delivery_ns": 17578226442,
+      "shallow_half_last_delivery_ns": 27143747248,
+      "shallow_half_max_gap_ns": 135982893,
+      "shallow_half_buffer": 32,
+      "shallow_half_words": 115
+    },
+    "14130": {
+      "available_after_prefill_ns": 8376771435,
+      "native_decode_ns": 8498085984,
+      "packet_regular_decode_ns": 9030387390,
+      "packet_two_word_pause_decode_ns": 9088624695,
+      "shallow_half_first_delivery_ns": 19996866442,
+      "shallow_half_last_delivery_ns": 27650563652,
+      "shallow_half_max_gap_ns": 135982893,
+      "shallow_half_buffer": 32,
+      "shallow_half_words": 97
+    }
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "parent": "evidence/219/device-time.json",
+  "parent_sha256": "c8f0f6e203a40cd123ca87c01f98edbae948a8950bbdb2045c2d4d36f97ac396",
+  "processes": [],
+  "this_stage_charged_ns": {
+    "semantics": 0,
+    "curves": 0,
+    "concurrency": 0,
+    "trace": 0
+  },
+  "this_stage_ns": 0,
+  "combined_ns": 7114127029708,
+  "total_cap_seconds": 7200,
+  "remaining_sections_ns": {
+    "semantics": 73216296435,
+    "curves": 256554724,
+    "concurrency": 765925854,
+    "trace": 11634193279
+  },
+  "cpu_acquisition_elapsed_ns": 310610974293,
+  "cpu_collector_clocks": {
+    "merged-clock.json": "346497331a13d15b50876d7f987d72852bde25f15862bb08a9c7972b8577bc10"
+  },
+  "scope": "One CPU-only merged-proposal collection. Both accelerator visibility variables were empty. All service times in E220 use the archived S4000 tariffs."
+}

@@ -153,6 +153,45 @@ def separate(rows, joint, head_floor):
     return None
 
 
+def count_panel(offers, end, refs, tapes, core, tested_head, joint, pref, head_floor, free_heads):
+    rows, excluded = [], []
+    for o in offers:
+        words = refs[o.row]["words"]
+        source = "actual" if o.row in tapes else "perfect"
+        tape = tapes.get(o.row, [])
+        solo = isolated(o, end, pref[o.row], words, tape, core, tested_head, joint(1,0), source,
+                        check_each_block=not free_heads)
+        if solo["finish_ns"] is None:
+            excluded.append(dict(row=o.row, source=source, observed_words=len(words), complete=refs[o.row]["complete"],
+                                 reachable_words=solo["reachable_words"]))
+            continue
+        n = len(words)-1
+        hits = [matched(t[0],words[i+1:]) for i,t in enumerate(tape)] if tape else [PACKET-1]*n
+        rows.append(dict(row=o.row, depth=o.depth, successors=n, frontier=block_frontier(hits),
+                         prefill=pref[o.row], release=o.release, first_due=o.first_due, begin=o.release+pref[o.row],
+                         end=min(end, o.first_due+n*o.gap)))
+    assert rows[0]["row"] == offers[0].row
+    excluded_sets = []
+    possible = [[rows[0]["row"]]]
+    for size in range(2,len(rows)+1):
+        survive = []
+        for rest in combinations(rows[1:],size-1):
+            group = [rows[0], *rest]
+            ids = [r["row"] for r in group]
+            if any(set(c["rows"]) <= set(ids) for c in excluded_sets):
+                continue
+            proof = separate(group, joint, head_floor)
+            if proof:
+                excluded_sets.append(dict(rows=ids, proof=proof))
+            else:
+                survive.append(ids)
+        if not survive:
+            break
+        possible = survive
+    return dict(rows=rows, single_lane_excluded=excluded, exclusions=excluded_sets, head_floor_ns=head_floor,
+                upper=len(possible[0]), largest_unexcluded=possible)
+
+
 def main(path):
     offers, end, est, core, head = costs()
     refs = load_refs(LOGS)
@@ -164,43 +203,8 @@ def main(path):
         head_floor = 0 if free_heads else usual_head_floor
         tested_head = [0] * len(head) if free_heads else head
         pref = prefill_prices(label, est)
-        rows, excluded = [], []
-        for o in offers:
-            words = refs[o.row]["words"]
-            source = "actual" if o.row in tapes else "perfect"
-            tape = tapes.get(o.row, [])
-            solo = isolated(o, end, pref[o.row], words, tape, core, tested_head, joint(1,0), source,
-                            check_each_block=not free_heads)
-            if solo["finish_ns"] is None:
-                excluded.append(dict(row=o.row, source=source, observed_words=len(words), complete=refs[o.row]["complete"],
-                                     reachable_words=solo["reachable_words"]))
-                continue
-            n = len(words)-1
-            hits = [matched(t[0],words[i+1:]) for i,t in enumerate(tape)] if tape else [PACKET-1]*n
-            rows.append(dict(row=o.row, depth=o.depth, successors=n, frontier=block_frontier(hits),
-                             prefill=pref[o.row], release=o.release, first_due=o.first_due, begin=o.release+pref[o.row],
-                             end=min(end, o.first_due+n*o.gap)))
-        assert rows[0]["row"] == offers[0].row
-        excluded_sets = []
-        possible = [[rows[0]["row"]]]
-        for size in range(2,len(rows)+1):
-            survive = []
-            for rest in combinations(rows[1:],size-1):
-                group = [rows[0], *rest]
-                ids = [r["row"] for r in group]
-                if any(set(c["rows"]) <= set(ids) for c in excluded_sets):
-                    continue
-                proof = separate(group, joint, head_floor)
-                if proof:
-                    excluded_sets.append(dict(rows=ids, proof=proof))
-                else:
-                    survive.append(ids)
-            if not survive:
-                break
-            possible = survive
         key = label + ("_free_heads_terminal_only" if free_heads else "")
-        panels[key] = dict(rows=rows, single_lane_excluded=excluded, exclusions=excluded_sets, head_floor_ns=head_floor,
-                             upper=len(possible[0]), largest_unexcluded=possible)
+        panels[key] = count_panel(offers, end, refs, tapes, core, tested_head, joint, pref, head_floor, free_heads)
     with path.open("x") as stream:
         json.dump(dict(sources={str(p):digest(p) for p in [CORE,*TAPES,*LOGS]}, panels=panels,
                        scope="Whole verified blocks with a native single-token alternative and actual draft hits. "

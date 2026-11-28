@@ -260,7 +260,7 @@ def check_service(label, panel, offers, end, estimates, head, hits, prices):
                     paid.pop(r,None)
                     commits += take
             assert action["committed"] == expected
-        assert last == run["end_ns"]
+        assert max(last,offers[-1].release) == run["end_ns"]
         for client in run["clients"]:
             r = client["row"]
             o = by_id[r]

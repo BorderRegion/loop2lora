@@ -18,9 +18,9 @@ ROOT = Path("evidence/219")
 TAPES = [ROOT / "public-drafts.jsonl", ROOT / "public-remaining.jsonl"]
 
 
-def load_tapes(refs):
+def load_tapes(refs, paths=None):
     tapes = {}
-    for path in TAPES:
+    for path in TAPES if paths is None else paths:
         records = [json.loads(line) for line in path.read_bytes().splitlines()]
         assert records[-1]["kind"] == "complete"
         for r in records:
@@ -60,7 +60,7 @@ def isolated(offer, end, prefill, gold, tape, core, head, draft_price, source, c
         for count in range(1, limit + 1):
             price = offer.depth * core[count] + head[count]
             if count > 1 and source != "free_actual":
-                price += draft_price + head[PACKET]
+                price += (draft_price(i) if callable(draft_price) else draft_price) + head[PACKET]
             finish = times[i] + price
             due = offer.first_due + (i+1)*offer.gap if check_each_block else offer.first_due + (n-1)*offer.gap
             if finish > min(end, due):
@@ -106,7 +106,7 @@ class Lane:
 def choose_phase(lane, arm, now, core, head, draft):
     if arm == "native" or lane.remaining() == 1:
         return "verify"
-    if arm == "deadline":
+    if arm in ("deadline","bounded"):
         one = lane.offer.depth * core[1] + head[1]
         if now + draft + one > lane.deadline():
             return "verify"
@@ -116,7 +116,7 @@ def choose_phase(lane, arm, now, core, head, draft):
     return "draft"
 
 
-def allocate(lanes, tapes, arm, core, head, joint):
+def allocate(lanes, tapes, arm, core, head, joint, now=None):
     # Only the just-paid predictions enter this decision. Each selected prefix gets a bonus target position.
     scores = []
     for i, lane in enumerate(lanes):
@@ -126,19 +126,32 @@ def allocate(lanes, tapes, arm, core, head, joint):
         if 0 in words[:eligible]:
             eligible = words.index(0) + 1
         scores.extend((p, i, pos) for pos, p in enumerate(accumulate(probs[:eligible], operator.mul)))
-    scores.sort(key=lambda x: (-x[0], x[2], x[1]))
+    if arm == "uniform":
+        scores.sort(key=lambda x:(x[2],x[1]))
+    else:
+        scores.sort(key=lambda x: (-x[0], x[2], x[1]))
     widths = [1] * len(lanes)
     best = None
     gain = float(len(lanes))
     draft_price = joint(len(lanes), 0) + head[len(lanes)*PACKET]
     depths = [s.offer.depth for s in lanes]
+    due = [s.deadline() for s in lanes] if arm == "bounded" else []
     for k in range(len(scores)+1):
         if arm != "full" or k == len(scores):
             stage = sum(core[sum(w for w, d in zip(widths, depths) if d > v)] for v in range(max(depths)))
             heads = sum(head[sum(w for w, z in zip(widths, depths) if z == d)] for d in set(depths))
-            utility = gain / (draft_price + stage + heads)
-            if best is None or utility > best[0]:
-                best = utility, widths[:]
+            lateness = 0
+            if arm == "bounded":
+                elapsed = now
+                for step in range(1,max(depths)+1):
+                    elapsed += core[sum(w for w,d in zip(widths,depths) if d >= step)]
+                    elapsed += head[sum(w for w,d in zip(widths,depths) if d == step)]
+                    for depth,deadline in zip(depths,due):
+                        if depth == step:
+                            lateness = max(lateness,elapsed-deadline)
+            priority = -lateness, gain / (draft_price + stage + heads)
+            if best is None or priority > best[0]:
+                best = priority, widths[:]
         if k < len(scores):
             p, i, j = scores[k]
             assert widths[i] == j + 1
@@ -148,7 +161,8 @@ def allocate(lanes, tapes, arm, core, head, joint):
         lane.width, lane.phase, lane.visit = w, "verify", 0
 
 
-def replay(offers, end, estimates, pref, refs, tapes, core, head, joint, arm, policy, assigned=None):
+def replay(offers, end, estimates, pref, refs, tapes, core, head, joint, arm, policy, assigned=None,
+           protect_ingress=False, admit_idle=False, capacity=3):
     cutoff = json.loads(RULE.read_bytes())["selected"]["cutoff_ns"]
     todo, active, done, declined = list(offers), [], [], []
     now = offers[0].release
@@ -159,7 +173,11 @@ def replay(offers, end, estimates, pref, refs, tapes, core, head, joint, arm, po
         if todo and todo[0].release <= now:
             o = todo.pop(0)
             if assigned is None:
-                admit = len(active) < 3 and estimates[o.row][1] <= cutoff and now + pref[o.row] <= o.first_due
+                within_work_limit = estimates[o.row][1] <= cutoff or (admit_idle and not active)
+                admit = len(active) < capacity and within_work_limit and now + pref[o.row] <= o.first_due
+                if admit and protect_ingress:
+                    admit = all(now + pref[o.row] + (s.offer.depth-s.visit)*core[s.width]+head[s.width]
+                                <= s.deadline() for s in active)
             else:
                 admit = o.row in assigned
             if not admit:
@@ -174,7 +192,8 @@ def replay(offers, end, estimates, pref, refs, tapes, core, head, joint, arm, po
             continue
         for s in active:
             if s.phase == "choose":
-                s.phase = choose_phase(s, arm, now, core, head, joint(1, 0) + head[PACKET])
+                effective = "native" if arm.startswith("binary") and len(active) > int(arm[6:]) else arm
+                s.phase = choose_phase(s, effective, now, core, head, joint(1, 0) + head[PACKET])
         d = [s for s in active if s.phase == "draft"]
         v = [s for s in active if s.phase == "verify"]
         if policy == "separate_edf" and d and v:
@@ -196,7 +215,7 @@ def replay(offers, end, estimates, pref, refs, tapes, core, head, joint, arm, po
                        verifies=[[s.offer.row, s.visit+1, s.width] for s in v],
                        head_rows=projections, committed=[])
         if d:
-            allocate(d, tapes, arm, core, head, joint)
+            allocate(d, tapes, arm, core, head, joint, now)
         for s in v:
             s.visit += 1
         for s in final:
