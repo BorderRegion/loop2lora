@@ -85,6 +85,8 @@ Vidur 已按实测算子费用模拟服务负载。E223 进一步核对原始公
 
 Dechter、Meiri 和 Pearl 已给出时间差约束网络及其求解方法，Chronos 已分析普通解码与分块预填的最坏期限。E224 将真实已交付词、32 词缓冲、原生循环边界和独占预填同时代入，求出一位新客户实际到达以后最晚还能保留哪一拍原派发。普通真轮本身就能改变这一边界。与 PackLoop、Floodgates 的比较仍需把额外达标客户归因到同草稿、同信息普通调度所欠缺的执行能力。[Temporal Constraint Networks](https://www.sciencedirect.com/science/article/pii/0004370291900066) · [Chronos](https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2026.1873627/full) · [E224 的实际期限](experiments/224-sixth-arrival/review.md)
 
+11 月 28 日再次对照 CDB 的预填规则。CDB 会把长提示切成有上限的段，各段按队列处理，最后一段完成才产生首词。Sarathi-Serve 也将分块预填和进行中的解码共同安排。E230 的七人排除只适用于已测、独占且不可中断的原生预填。若开放切块或混合预填，普通 CDB 与候选都获得同一原语，并重新计段开销、有效 KV 与首词时钟。用流图编码一拍所有合法装箱也有已有方法。E230 将这种计算用于核算给定真实价格和请求期限的可行性，系统贡献仍需实机证明。[CDB 的 chunked prefill](https://arxiv.org/html/2608.09444) · [Sarathi-Serve](https://www.usenix.org/conference/osdi24/presentation/agrawal) · [Brandão 与 Pedroso 的 arc-flow 方法](https://arxiv.org/abs/1310.6887) · [E230 的适用范围](experiments/230-seven-prefill-barriers/review.md)
+
 ### 到达前的前缀补算与缓存淘汰
 
 HCache 已使用中间隐藏态恢复 KV 并调度计算和传输。ShadowPrefill 已在代理应用的逐步模型路由中提前填充下一个模型，用空闲计算减轻切换时的冷预填。PPD 已将首次长预填与有历史的后续轮预填分开，Fairway 则随负载在前缀复用和队龄之间取舍。E208 给普通对照每个浅块的完整循环边界，也给积极对照提前补深的权利。可归因于共享循环权重的额外收益，须超过这些普通能力。[HCache](https://arxiv.org/abs/2410.05004) · [ShadowPrefill](https://arxiv.org/abs/2611.13176) · [PPD](https://arxiv.org/abs/2603.13358) · [Fairway](https://arxiv.org/abs/2611.02082)

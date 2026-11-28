@@ -1,0 +1,455 @@
+{
+  "command": "python experiments/230-seven-prefill-barriers/replay.py <empty-output-directory>",
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "compiler": "g++ (Ubuntu 13.3.0-6ubuntu2~24.04.1) 13.3.0",
+  "initial_registration": "0d5b7e73cdc183f9285c92805fb5c1979e4190e7",
+  "conditional_source_and_native_registration": "a427eb094ed2f5743dfbe83867467fa6bfeca943",
+  "previous_archive": "ce8ed3917f35b6da19725ada5adc82fdfebca20f",
+  "model_revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "target_safetensors_sha256": "58872a72616c736595b8b7662079c5b12c5a162ec16eae94f21c348dfa9885af",
+  "public_draft_code": "351b77a66f18b7e0bd1eee1c651e49345e34fe04",
+  "public_draft_weights": "da3c33bd03573f846e53186e7c37e9ef6c438229",
+  "public_draft_files": {
+    "ouro_min.py": "5fb3b11b3d2aee68d9cd16d8d61a4167e172f43972db1cf89497c48bea42806c",
+    "drafter.py": "95cfc98b94123f7386d4a000391ba4807e459bf4191ff36fdbaf67dbcda556e1",
+    "args.json": "fbb69b308c92802f24f619a68d1bbd6d5f49e19cd4d5100b8de3c801aefa214a",
+    "drafter.pt": "09ad7071f8fb6dd0c133c92967159730df2773e9c3e653de7b50241f2fb1533a"
+  },
+  "dataset_revisions": {
+    "Azure LLM Inference Trace": "790921015d50dd6aae7f7e47f39ba0e235ad6b08",
+    "ShareGPT": "192ab2185289094fc556ec8ce5ce1e8e587154ca"
+  },
+  "frozen_token_cache_sha256": "7da201ef4e813cb468f818d7fca685788b1065750199c1d874fbc939b4620f54",
+  "source_sha256": {
+    "evidence/207/trace-prompts.json": "a3ecfce5a5a6d03c36d3b5a8b71ae6ca33da88b9bf45fefa9fad45dbfb940a31",
+    "evidence/207/ouro-prefill-deadline-bound.json": "71bb5e57a9d8234810b661221cc38a391f5931c70fe86a14aeaf39301947974d",
+    "evidence/216/service.json": "8a34596077d959c3d1108c646c504b43624b2ab3ad2f0e3dad0c65d7326965ad",
+    "evidence/207/ouro-admission-rule.json": "a5adc1e5c8ebc77c77edf1c5010158ffcf2379fe3530db66426842e2599f57be",
+    "evidence/220/native-index.json": "97aa1126908d7cc6493d2c54ca783b22ddeed8660d286cee9d41ab435a9c8e27",
+    "evidence/220/merged.jsonl": "a0758ab2e2120785d47e243e88d5b1648c4cd400ab68d3c056def289fc693fe2",
+    "evidence/207/capacity.json": "f3841cebf08b7e9638d7ac22676c9245511ae21709211caa73ef65d73a1ef613",
+    "evidence/214/entry-clocks.json": "4c2d10b5b4351dd38f5fc4b72288d7c7a02b76a063c82197900637d4392db398",
+    "evidence/215/schedule-budget.json": "036eeab90249d3e39409095e48d5102bfbb313ebe0aa6755e80142eb2f511024",
+    "evidence/207/slot-prices.json": "5d62fefae3bce779fd6ce2976e7c811a317b1291a3856ca023a5554c2eeb73da",
+    "evidence/207/ouro-edf-stretch2.jsonl": "b9d5be7e07b8b3a6d8d19761db63284742b28bd92e663f38238887768b5be35b",
+    "evidence/207/ouro-raw-native-open.jsonl": "b90a068f76d6433b5403a33b4aa712d0814618f7ca3cbb7dc0c15f52bde73fa7",
+    "evidence/207/ouro-admission-hold3.jsonl": "bdb6282a358884ecec224f0810d7da396c3134a4bb9c0c29c40c4398c0d11e2c",
+    "evidence/207/ouro-cdb-hold2.jsonl": "66c09fb31df819b351633532ed9c14b22ae3c284bb2a687030e39a37a09c1195",
+    "evidence/207/ouro-cdb-hold3.jsonl": "245ee68bf917c06a856eab65b3b5da4dcc5fba2c5cff69dc37d2740f4ed9ae12",
+    "evidence/210/hold-b2.jsonl": "3b0c9100bbd303fcef613ba09d667f32034e328691e2e06749808fbf6797ff0a",
+    "evidence/211/two-clients.jsonl": "bef69eb04dd7c4dc4cf764b978264455b6e94040a6731aee3fd5446b81b7ad1c",
+    "evidence/223/native.jsonl": "0496ec2568519fa5a47f1dc2d63c3d4601687f1fd8473947ffd59f55d6a1f6f2",
+    "evidence/223/controls.json": "3d27596f019a8e998d56fd743efa069c823d5c01018216593e78554c10404b62",
+    "evidence/223/cases.json": "73c00cd37261a0039e1485b91657fdcbf125ea0976dd635ec848e32bbb09ae23",
+    "evidence/223/capacity.json": "aea9545709e7f003716e7c136240d2dc1eb973aa29c6f26c8ff93d545ae70d59",
+    "evidence/224/clock.json": "94ba0f3838747429804e49a2f4e35c802fce90784035ac0df07c9bdc6c31b6a4",
+    "evidence/224/boundary-audit.json": "d80e4e131280d0a933900c2da5c88761e1f6c0e3930c343a3ee8ac1fbaf74db0",
+    "evidence/224/notice.json": "13335a515413b872055244e6ae264342c8e6bb2b4af8fed2cca46fbeb7d9f04b",
+    "evidence/224/notice-actions.jsonl.gz": "c23db745b5e9365e2cfd2e55c6f7e08efb45c8fee402300e398dbeea57b5701e",
+    "evidence/224/reproduction.json": "7d646562a4e2e6c7c85a64e5e80073536223686fa03f56e1c60a76d789aa54d1",
+    "evidence/220/prices.json": "4827175bd7b0dd8adef0a8cdc8b0d8d49b94b6c5c22ab99cef3957aaf7971979",
+    "evidence/225/critical.json": "db08860de1f1e67c260da38ae5683731847fb378e7a9a2aa0eeed83934af4e4a",
+    "evidence/225/cutoff.json": "3e23e8c1f76cb9a24ab4da112e868790fbf8b6d2d686fcd9ef1f5b1f2c0f01b6",
+    "evidence/225/prices.json": "3a7cf615bf13b98c96df8bed0ca69a5a03ba787866f27a042152b2bf6c2a674e",
+    "evidence/225/reproduction.json": "1635bfc9fc26ea48e77df25944222be3ed5ae20b7f117038a7595e02b4fd02dd",
+    "evidence/225/service-actions.jsonl.gz": "527e00fd09b126ecd48a87437b7d65f76e74a5a2771a426b8b491cb885459a62",
+    "evidence/226/drafts.jsonl": "fd17730b7fdbddf5c44fb6185545b808f7d1d0a37234add6742b3ffd555eee63",
+    "evidence/226/measure.json": "9dd042b6c2fa25a306aee105cc88b781548fdf69938a71efcd78f9d7cb536f99",
+    "evidence/226/readouts.json": "29a7bb2555f1199e182c31174ae5dd2e18e809eb0a61a9bad1ef47d6e87001df",
+    "evidence/227/accounts.json": "4df2a219eb027b69f1c7c3a316c7e45dda4a54bc2046be75deeb860218ec6cdb",
+    "evidence/227/detached-101.json": "e891011b952536ebb6d4923f908e16f327d0e4880cd51fe6be7c831e759edec7",
+    "evidence/229/device-time.json": "db29e515bdf283cca2a71a9623a3b953999700bb487971e384c6546d01d79ca6",
+    "evidence/207/input-audit.json": "86bcad5a65de69cbc255cbddfdaa12c8cb7231005e1da9acce58bc176d1f52d5"
+  },
+  "code_sha256": {
+    "scripts/elastic_barrier_work.py": "6d5b401ee7415bf3361a3264992a07c228d9483b4977539755987ae802938627",
+    "scripts/elastic_barrier_paths.py": "250961dc17fd1bbd4f549710bee8eff888a6e4efd030e1de79d57a6593d8d1c0",
+    "scripts/elastic_barrier_cohorts.py": "29c8ff0cfe53b4ce757f064775b02a2df350ebe6d139a77b5522e61d732e89b8",
+    "scripts/elastic_barrier_additions.py": "9f10e1cc60eb679160f1a54e708c775338a4ac858bffa9da957ef5d9d311d5d9",
+    "scripts/elastic_barrier_audit.py": "061e7c090253f798a7e66da0b47325ddeb3b3f9f29e6e79ac316440a07a69269",
+    "scripts/elastic_native_cohort_screen.cpp": "cc678241187d2b34940ad80507c7b48755d8fc48bec1d40324b883cbf48d0c3f",
+    "scripts/elastic_seven_interleave.py": "1c9971d7719e21286078225d3d10a176c32978d48361a9771a769525592cb3a2",
+    "scripts/elastic_seven_case.py": "c884f2524491bf6e8dbf7a8351cff1b1c8936435c4deab1a3dd229b9e9b7bdcb",
+    "scripts/elastic_seven_calendar.cpp": "15f961375f2c96f198d99a66671f12878c9eceda91a0d4315d89f69d7b096e97",
+    "scripts/elastic_insertion_align.cpp": "1b4a73e9ed8d164f49e0e68f087f5873035ff4df321fddf541a1afed538851bc",
+    "scripts/elastic_insertion_cohorts.py": "040f709baaaa3ea6d5db37e8e4224813010f4f1e46987f579e66dfa4b7e427d2",
+    "scripts/elastic_insertion_reorder.py": "caf73afc621e354c5d271db162c790cc5893259de3f357061298e2e3bb88401e",
+    "scripts/elastic_deadline_graph.py": "62f65a46b2fd7ed02a909e71de00c2a72e1716badf2b72b424924a33451216dd",
+    "scripts/elastic_deadline_programs.py": "b3df9a58fc03b85fca7e9dc9c0e258ea6082538efb639be66e932e39c0305b2f",
+    "scripts/elastic_insertion_order_bounds.py": "2842b9b50ebe67c85b35ccfafb536c66b539ca3ecda2e6ffacad7d73ebb53c5e",
+    "scripts/elastic_seven_windows.py": "1bbc7ec840c9ee293f3022da881157f418d49ee7b4c77288dc364ed0eb5a66b4",
+    "scripts/elastic_source_program.py": "f7fbe364154569517b51fd24ecbc45dc0304c0602561897e3162711e2c37f03c",
+    "scripts/elastic_role_prices.py": "4e725347e484291a3485fe6075e1caca20995b7f4cce226b63245dc246b2bc56",
+    "scripts/elastic_whole_inputs.py": "350bc9f1ee2b35ba1bb1fc427e4f0ddaf03223beaa25aa2e2f58904407e0da45",
+    "scripts/elastic_whole_audit.py": "005fcb561906c39bd63eeb47234d0656f3ad95912edc0f4640ee9ee86253db62",
+    "scripts/elastic_source_audit.py": "6202c884e47c1d740d22cdb41f0fc7e9dc1f1858eb424e6abd02467baf4738b9",
+    "scripts/elastic_insertion_clock.py": "dcd082a8ffbd59409216610f69a5b3f9b12ba938d02f35a45941358d4d9941c2",
+    "experiments/230-seven-prefill-barriers/replay.py": "7a9245e2a9094d16ee357afc3e63c0dd65c311a6f9856bdf8aa083e7039692f2"
+  },
+  "reproduced_sha256": {
+    "add2.json": "1222023ffac622f194ac70f936cd127be10629991cf2643d0c511dd23eb0d594",
+    "add3.json": "f1d2e224b0c2dd094a22e5e411f182a1f805758e9653c87a27b25ece7dc231de",
+    "audit.json": "16bb0fa0ebbf54974c412ae1f4eb119a2612e37a75cd6ec2562520455b757c97",
+    "bound-conflict-late.json": "5dd820f7aa2f6e3e41fa63d8cbb8af34622eb96aac02069dc9e5d8801d55388f",
+    "bound-conflict-paid.json": "dd0dab01e9627e93f35a3026440793f063b4b39321d3e71b5d4706099f6f1c24",
+    "bound-copy.json": "68d477b0f69a0100e771c69a5f6ce3cd175de7eccb78ebdb366be196d5424228",
+    "bound-early.json": "f212f3ccf8c9d586f071b874c9740c9909d9ed0a3fd490f27df99aa196ea995a",
+    "bound-free.json": "ae072c30a0c2705a7a712268d76521fcde72b3ea9a36c331bd1a3af141edd224",
+    "bound-late.json": "bf9aefd507eb8b96d635dff48088f8099e727802df63c1c2abb0c13ac3c37fab",
+    "bound-one.json": "47aebcef93a505144240f6751f5ee9fb9b934f4912211afa62a4bf4931e85d43",
+    "bound-paid.json": "cae4df53f393c80bb8c9797e96d3f3029bdc46f17807007b26f7b4985b522cba",
+    "bound-two.json": "8be59b33cf493d15ea7933a95020847f9e4b0b46c1a8a8f07d64ac5197c206cd",
+    "bound-unknown-free.json": "ee3e4e051b09890b190318b5225489522bb4025d3d8e97bc8623565959f421e7",
+    "ordinary-actions.jsonl.gz": "e84a5317e7736d8f44364a2e50eb719493ea1f5343f334a5d416478daa8b3532",
+    "ordinary.json": "82688a1ecbd32cb82948ab8a2d43f019250e34ae7ebad23b0d764324c39071ff",
+    "paths-given.json": "4a57ff6e5de1c63bb7cfff949cebe72dde9ce39d32a2a09e6f978e016f5c288c",
+    "paths-paid.json": "0f46b10e9246555b0da28df02af0c6e3de44b97ace485ee74eac3cc902b40cca"
+  },
+  "timed_processes": {
+    "add2": {
+      "wall_s": 0.7,
+      "user_s": 0.65,
+      "system_s": 0.03,
+      "max_rss_kib": 98888
+    },
+    "add3": {
+      "wall_s": 1.02,
+      "user_s": 0.95,
+      "system_s": 0.05,
+      "max_rss_kib": 123800
+    },
+    "all-add2": {
+      "wall_s": 5.56,
+      "user_s": 5.47,
+      "system_s": 0.05,
+      "max_rss_kib": 166676
+    },
+    "all-add3": {
+      "wall_s": 8.95,
+      "user_s": 8.83,
+      "system_s": 0.07,
+      "max_rss_kib": 175920
+    },
+    "all_free": {
+      "wall_s": 1.14,
+      "user_s": 1.08,
+      "system_s": 0.04,
+      "max_rss_kib": 103092
+    },
+    "check-perfect": {
+      "wall_s": 30.13,
+      "user_s": 30.46,
+      "system_s": 0.18,
+      "max_rss_kib": 532316
+    },
+    "clean": {
+      "wall_s": 48.76,
+      "user_s": 47.85,
+      "system_s": 0.85,
+      "max_rss_kib": 173376
+    },
+    "compile-full": {
+      "wall_s": 0.14,
+      "user_s": 0.12,
+      "system_s": 0.01,
+      "max_rss_kib": 47568
+    },
+    "compile-joins": {
+      "wall_s": 0.18,
+      "user_s": 0.16,
+      "system_s": 0.02,
+      "max_rss_kib": 57236
+    },
+    "compile-path": {
+      "wall_s": 0.45,
+      "user_s": 0.28,
+      "system_s": 0.03,
+      "max_rss_kib": 80212
+    },
+    "compile": {
+      "wall_s": 0.16,
+      "user_s": 0.11,
+      "system_s": 0.02,
+      "max_rss_kib": 47600
+    },
+    "copy_only": {
+      "wall_s": 3.95,
+      "user_s": 3.88,
+      "system_s": 0.04,
+      "max_rss_kib": 108340
+    },
+    "early": {
+      "wall_s": 2.14,
+      "user_s": 2.1,
+      "system_s": 0.03,
+      "max_rss_kib": 110952
+    },
+    "ends-ipm": {
+      "wall_s": 16.47,
+      "user_s": 16.66,
+      "system_s": 0.05,
+      "max_rss_kib": 149356
+    },
+    "ends-perfect": {
+      "wall_s": 29.7,
+      "user_s": 30.02,
+      "system_s": 0.08,
+      "max_rss_kib": 149508
+    },
+    "first-conflict": {
+      "wall_s": 2.18,
+      "user_s": 2.12,
+      "system_s": 0.03,
+      "max_rss_kib": 120144
+    },
+    "first-late": {
+      "wall_s": 1.99,
+      "user_s": 1.95,
+      "system_s": 0.03,
+      "max_rss_kib": 117668
+    },
+    "joint-free": {
+      "wall_s": 1.09,
+      "user_s": 0.71,
+      "system_s": 0.07,
+      "max_rss_kib": 98748
+    },
+    "joint-perfect": {
+      "wall_s": 0.86,
+      "user_s": 0.8,
+      "system_s": 0.04,
+      "max_rss_kib": 110620
+    },
+    "late": {
+      "wall_s": 5.69,
+      "user_s": 5.65,
+      "system_s": 0.04,
+      "max_rss_kib": 113972
+    },
+    "official": {
+      "wall_s": 49.25,
+      "user_s": 47.98,
+      "system_s": 0.89,
+      "max_rss_kib": 176144
+    },
+    "one": {
+      "wall_s": 3.55,
+      "user_s": 3.49,
+      "system_s": 0.04,
+      "max_rss_kib": 109352
+    },
+    "ordinary-full": {
+      "wall_s": 0.79,
+      "user_s": 0.76,
+      "system_s": 0.02,
+      "max_rss_kib": 81464
+    },
+    "ordinary": {
+      "wall_s": 0.46,
+      "user_s": 0.43,
+      "system_s": 0.02,
+      "max_rss_kib": 81132
+    },
+    "paid_perfect": {
+      "wall_s": 3.18,
+      "user_s": 3.11,
+      "system_s": 0.04,
+      "max_rss_kib": 116324
+    },
+    "path-free": {
+      "wall_s": 0.49,
+      "user_s": 0.45,
+      "system_s": 0.03,
+      "max_rss_kib": 84276
+    },
+    "path-perfect": {
+      "wall_s": 0.54,
+      "user_s": 0.5,
+      "system_s": 0.02,
+      "max_rss_kib": 84188
+    },
+    "two": {
+      "wall_s": 2.73,
+      "user_s": 2.68,
+      "system_s": 0.05,
+      "max_rss_kib": 109364
+    },
+    "unknown_free": {
+      "wall_s": 3.04,
+      "user_s": 3.0,
+      "system_s": 0.03,
+      "max_rss_kib": 115568
+    }
+  },
+  "timed_process_cpu_seconds": 225.15,
+  "official_child_seconds": {
+    "free": {
+      "wall_s": 1.3205,
+      "cpu_s": 1.1466
+    },
+    "unknown-free": {
+      "wall_s": 3.0214,
+      "cpu_s": 3.0701
+    },
+    "paid": {
+      "wall_s": 3.1716,
+      "cpu_s": 3.1836
+    },
+    "copy": {
+      "wall_s": 3.9243,
+      "cpu_s": 3.9233
+    },
+    "one": {
+      "wall_s": 3.4724,
+      "cpu_s": 3.4795
+    },
+    "two": {
+      "wall_s": 2.7706,
+      "cpu_s": 2.7313
+    },
+    "early": {
+      "wall_s": 2.1702,
+      "cpu_s": 2.1542
+    },
+    "late": {
+      "wall_s": 5.78,
+      "cpu_s": 5.7439
+    },
+    "conflict-paid": {
+      "wall_s": 2.1699,
+      "cpu_s": 2.1478
+    },
+    "conflict-late": {
+      "wall_s": 2.02,
+      "cpu_s": 1.9828
+    },
+    "compile-seven_calendar": {
+      "wall_s": 0.52,
+      "cpu_s": 0.3255
+    },
+    "previous-calendar": {
+      "wall_s": 0.3668,
+      "cpu_s": 0.3465
+    },
+    "paths-given": {
+      "wall_s": 0.7178,
+      "cpu_s": 0.7137
+    },
+    "paths-paid": {
+      "wall_s": 0.8171,
+      "cpu_s": 0.7694
+    },
+    "compile-native_cohort_screen": {
+      "wall_s": 0.1657,
+      "cpu_s": 0.1413
+    },
+    "ordinary": {
+      "wall_s": 0.8173,
+      "cpu_s": 0.7962
+    },
+    "compile-insertion_align": {
+      "wall_s": 0.2178,
+      "cpu_s": 0.1675
+    },
+    "add2": {
+      "wall_s": 5.4262,
+      "cpu_s": 5.5562
+    },
+    "add3": {
+      "wall_s": 8.9349,
+      "cpu_s": 9.02
+    },
+    "audit": {
+      "wall_s": 1.4186,
+      "cpu_s": 1.4166
+    }
+  },
+  "clean_child_seconds": {
+    "free": {
+      "wall_s": 1.1687,
+      "cpu_s": 1.1266
+    },
+    "unknown-free": {
+      "wall_s": 3.0723,
+      "cpu_s": 3.0448
+    },
+    "paid": {
+      "wall_s": 3.222,
+      "cpu_s": 3.1734
+    },
+    "copy": {
+      "wall_s": 3.9756,
+      "cpu_s": 3.9311
+    },
+    "one": {
+      "wall_s": 3.4727,
+      "cpu_s": 3.4397
+    },
+    "two": {
+      "wall_s": 2.7707,
+      "cpu_s": 2.742
+    },
+    "early": {
+      "wall_s": 2.1701,
+      "cpu_s": 2.1466
+    },
+    "late": {
+      "wall_s": 5.7278,
+      "cpu_s": 5.7152
+    },
+    "conflict-paid": {
+      "wall_s": 2.1703,
+      "cpu_s": 2.1433
+    },
+    "conflict-late": {
+      "wall_s": 1.9695,
+      "cpu_s": 1.9631
+    },
+    "compile-seven_calendar": {
+      "wall_s": 0.3153,
+      "cpu_s": 0.3082
+    },
+    "previous-calendar": {
+      "wall_s": 0.3663,
+      "cpu_s": 0.3497
+    },
+    "paths-given": {
+      "wall_s": 0.7677,
+      "cpu_s": 0.728
+    },
+    "paths-paid": {
+      "wall_s": 0.818,
+      "cpu_s": 0.7787
+    },
+    "compile-native_cohort_screen": {
+      "wall_s": 0.1654,
+      "cpu_s": 0.1429
+    },
+    "ordinary": {
+      "wall_s": 0.8175,
+      "cpu_s": 0.7939
+    },
+    "compile-insertion_align": {
+      "wall_s": 0.2193,
+      "cpu_s": 0.1765
+    },
+    "add2": {
+      "wall_s": 5.5284,
+      "cpu_s": 5.492
+    },
+    "add3": {
+      "wall_s": 8.986,
+      "cpu_s": 8.9797
+    },
+    "audit": {
+      "wall_s": 1.5204,
+      "cpu_s": 1.4647
+    }
+  },
+  "cpu_limit_seconds": 240,
+  "per_solver_wall_limit_seconds": 40,
+  "per_child_address_limit_gib": 3,
+  "scope": "Compilation, tested variants, time-limited runs and two complete independent productions are counted once. Child breakdowns are included in their parent totals. One CPU, hidden GPUs. Only the original open arrivals, real source records and previously measured S4000 prices were used."
+}

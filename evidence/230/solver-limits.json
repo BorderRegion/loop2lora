@@ -1,0 +1,47 @@
+{
+  "attempts": [
+    {
+      "checkpoint_selection": "all",
+      "mode": "paid_perfect",
+      "method": "highs",
+      "time_limit_seconds": 29,
+      "prefill_barriers": 7,
+      "additional_word_deadlines": 52,
+      "status": 1,
+      "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+      "variables": 251200,
+      "equalities": 81566,
+      "inequalities": 887,
+      "wall_s": 30.13
+    },
+    {
+      "checkpoint_selection": "ends",
+      "mode": "paid_perfect",
+      "method": "highs",
+      "time_limit_seconds": 29,
+      "prefill_barriers": 7,
+      "additional_word_deadlines": 8,
+      "status": 1,
+      "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+      "variables": 43013,
+      "equalities": 15872,
+      "inequalities": 227,
+      "wall_s": 29.7
+    },
+    {
+      "checkpoint_selection": "ends",
+      "mode": "paid_perfect",
+      "method": "highs-ipm",
+      "time_limit_seconds": 16,
+      "prefill_barriers": 7,
+      "additional_word_deadlines": 8,
+      "status": 1,
+      "message": "Time limit reached. (HiGHS Status 13: model_status is Time limit reached; primal_status is None)",
+      "variables": 43013,
+      "equalities": 15872,
+      "inequalities": 227,
+      "wall_s": 16.47
+    }
+  ],
+  "interpretation": "No feasible or infeasible conclusion from any of these three timed-out attempts. Only the separate one-cut paid/late certificates were used. The omitted jobs need not be rerun for reproduction."
+}

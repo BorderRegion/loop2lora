@@ -60,6 +60,10 @@ class Interleave:
 
     def solve(self, master, modes, keep):
         graphs = [self.guest_graph(r, mode) for r, mode in zip(GUESTS, modes, strict=True)]
+        return self.interleave(master, GUESTS, graphs, modes, keep)
+
+    def interleave(self, master, rows, graphs, modes, keep):
+        assert len(rows)==len(graphs)==3
         local = []
         events = master["events"]
         master_types = [EMPTY]
@@ -77,7 +81,7 @@ class Interleave:
                 due = min((self.p.by[r].first_due + (anchor+1)*self.p.by[r].gap
                            for r, anchor, _, _, _, _, got in info if got), default=self.end)
                 local.append((0, min(due, self.end), -1, master_types.index(shape)))
-        gates = np.array([prefixes[r] for r in GUESTS], dtype=np.int32)
+        gates = np.array([prefixes[r] for r in rows], dtype=np.int32)
         groups = []
         args = []
         for size, arcs in graphs:
@@ -128,7 +132,7 @@ class Interleave:
                     edge = graphs[j][1][chosen-1]
                     assert step > gates[j] and edge.source == current[j]
                     current[j] = edge.target
-                    guest_work.append([GUESTS[j], edge.anchor, edge.method, *edge.kind, edge.emitted])
+                    guest_work.append([rows[j], edge.anchor, edge.method, *edge.kind, edge.emitted])
             if joint[0]:
                 _, kind, info = events[step]
                 step += 1
