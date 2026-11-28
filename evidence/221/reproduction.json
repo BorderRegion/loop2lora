@@ -1,0 +1,151 @@
+{
+  "python": "3.12.3",
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "affinity_cpu": 0,
+  "threads_per_blas": 1,
+  "device_visibility": "empty on clean replay",
+  "clean_replay": {
+    "user_seconds": "86.48",
+    "system_seconds": "0.38",
+    "wall_seconds": "87.03",
+    "max_rss_kib": 115432
+  },
+  "byte_identical": {
+    "audit.json": {
+      "bytes": 10319,
+      "sha256": "ba739d5fff0d0c0521358f12284a496827c86b3870b5bdebf00fe8554206893e"
+    },
+    "bound.json": {
+      "bytes": 102896,
+      "sha256": "88f60bb34733d0cfa3e1441b0d93c9cb22ef6951a07d8693d77219667b7c40f2"
+    },
+    "confidence.json": {
+      "bytes": 37072,
+      "sha256": "3107440d453e22c9be55b4c114dba0ddec2eb941a6e998a1e53327f99e30fcc0"
+    },
+    "information.json": {
+      "bytes": 592575,
+      "sha256": "251c67f465aa241e36e2305ab1c391f4c2b1cbc4df48e8da03cbc21e75ed904a"
+    },
+    "intervals.json": {
+      "bytes": 13567,
+      "sha256": "bec6c4bcebb4729061f1c9da7f1b80926347f38991c5cf30df4c3ff4d83b6dd5"
+    },
+    "orders.json": {
+      "bytes": 241114,
+      "sha256": "0e244101e66413854fded7b72ce8e0102493781ca5cefc85d82a8f40b409e034"
+    },
+    "service-actions.jsonl": {
+      "bytes": 1445838,
+      "sha256": "213b163a79aba95d0442bd2ae63cb5b24e88bbbd6972e8af676fa93e2cca73bb"
+    },
+    "service.json": {
+      "bytes": 610188,
+      "sha256": "baf5bde4f2c1abe7e97c81095a9db4b9eb6d18e64004ae15a00337bec20c2f62"
+    },
+    "tolerance.json": {
+      "bytes": 198240,
+      "sha256": "0d49ff10a88bf010ecd8d291c6fb45ce318f40cbe61707f9927ba8530d064f97"
+    }
+  },
+  "field_runs": {
+    "audit-final": {
+      "user_seconds": "2.43",
+      "system_seconds": "0.05",
+      "wall_seconds": "2.51",
+      "max_rss_kib": 115712
+    },
+    "audit": {
+      "user_seconds": "2.15",
+      "system_seconds": "0.04",
+      "wall_seconds": "2.23"
+    },
+    "audit2": {
+      "user_seconds": "2.21",
+      "system_seconds": "0.04",
+      "wall_seconds": "2.25"
+    },
+    "audit3": {
+      "user_seconds": "2.21",
+      "system_seconds": "0.03",
+      "wall_seconds": "2.26"
+    },
+    "audit4": {
+      "user_seconds": "2.38",
+      "system_seconds": "0.04",
+      "wall_seconds": "2.43"
+    },
+    "bound": {
+      "user_seconds": "9.45",
+      "system_seconds": "0.06",
+      "wall_seconds": "9.53"
+    },
+    "confidence": {
+      "user_seconds": "0.31",
+      "system_seconds": "0.03",
+      "wall_seconds": "0.35"
+    },
+    "confidence2": {
+      "user_seconds": "0.35",
+      "system_seconds": "0.03",
+      "wall_seconds": "0.39"
+    },
+    "info2": {
+      "user_seconds": "36.01",
+      "system_seconds": "0.07",
+      "wall_seconds": "36.09"
+    },
+    "info3": {
+      "user_seconds": "40.77",
+      "system_seconds": "0.06",
+      "wall_seconds": "41.19"
+    },
+    "information": {
+      "user_seconds": "13.81",
+      "system_seconds": "0.07",
+      "wall_seconds": "13.89"
+    },
+    "intervals": {
+      "user_seconds": "4.90",
+      "system_seconds": "0.04",
+      "wall_seconds": "4.95"
+    },
+    "orders": {
+      "user_seconds": "13.62",
+      "system_seconds": "0.04",
+      "wall_seconds": "13.67"
+    },
+    "orders2": {
+      "user_seconds": "23.66",
+      "system_seconds": "0.04",
+      "wall_seconds": "23.73"
+    },
+    "reproduction": {
+      "user_seconds": "86.48",
+      "system_seconds": "0.38",
+      "wall_seconds": "87.03",
+      "max_rss_kib": 115432
+    },
+    "service": {
+      "user_seconds": "4.30",
+      "system_seconds": "0.03",
+      "wall_seconds": "4.72"
+    },
+    "service2": {
+      "user_seconds": "4.21",
+      "system_seconds": "0.03",
+      "wall_seconds": "4.25"
+    },
+    "tolerance": {
+      "user_seconds": "0.45",
+      "system_seconds": "0.02",
+      "wall_seconds": "0.48"
+    }
+  },
+  "metered_user_seconds": "249.70",
+  "metered_system_seconds": "1.10",
+  "metered_cpu_seconds": "250.80",
+  "planned_single_core_budget_seconds": 900,
+  "scope": "All recorded timed research runs, development reruns and clean reproduction. Short interactive inspection, repository I/O and authoring are outside the timed subprocesses."
+}
