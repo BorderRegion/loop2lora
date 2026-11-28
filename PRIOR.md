@@ -12,6 +12,8 @@ Chronos 已在每拍优先服务活跃解码、从队首请求取预填块的模
 
 **跨请求分槽对采样的影响。** DSpark 已用各请求草稿前缀的存活概率和实测批宽价格，逐位置决定验证预算。作者指出，若回看后继分数再决定是否保留其祖先，便可能通过后继分数间接选中某个已抽出的词。D-Cut 附录 B 给出二词表反例，目标概率为 0.5 的词在这种筛选后以 0.55 的概率输出。两篇都给出了只依据候选前缀作出拒绝采样准入决定的办法。E207 给通用对照同样的因果分配权。主结果采用更强的逐请求原生种子重放契约，另核改变分槽和回滚是否改变最终采样串。[DSpark §3.2 与附录 A](https://arxiv.org/html/2607.05147) · [D-Cut 附录 B](https://arxiv.org/html/2607.14647#A2) · [本项目的两类核验](experiments/207-elastic-core-slots/protocol.md#gate0-sampling-allocation)
 
+**共享同一次前向的归因。** ASPIRE 明确允许同一拍里请求 A 用部分历史草拟，请求 B 用完整历史验证。两者共享模型权重与 MLP，各请求按接受率和整批代价独立决定何时验证。若另用 LoRA 提高草稿命中，Punica 已将共享主干的矩阵乘与各请求的适配器增量分开合批，S-LoRA 还支持异秩适配器与 KV 共用页池。因此普通策略也应拿到相同的混合派发能力。ElasticLoop 需要回答的更窄问题是，在同一真实到达流、草稿器和可执行算子下，利用原生循环 KV 的首次读取期限改变分配，能额外使几个请求从首词到末词都守约。[ASPIRE §3](https://arxiv.org/html/2609.17943) · [Punica，MLSys 2024](https://proceedings.mlsys.org/paper_files/paper/2024/file/054de805fcceb78a201f5e9d53c85908-Paper-Conference.pdf) · [S-LoRA，MLSys 2024](https://proceedings.mlsys.org/paper_files/paper/2024/file/906419cd502575b617cc489a1a696a67-Paper-Conference.pdf) · [E207 同算子对照](experiments/207-elastic-core-slots/protocol.md#gate0-shared-dispatch)
+
 | 工作 | 与本课题实际重合之处 | E207 的处理 |
 |---|---|---|
 | **PackLoop**，2611.30205，11 月 23 日提交 | 同请求同循环的多个位置共读一条 KV 历史，深轮攒块，浅轮行内加复制草稿。深轮注意力占整拍时长低于 0.4 时走流水，达到阈值后按到达率、丢弃率与实测行价攒块。首轮还使用 1–4 词后缀从上下文复制后续提议。已经测过开放 Poisson 到达、低→高→低阶跃、CDB 和常规波前。164 个负载点中 161 个胜过逐点最佳既有排程。Ouro 是实机，Huginn-32 是校验过的回放。FP32 实测同词，BF16 记录了近分歧。 | 必比同引擎的行内打包＋EOQ 准入。分别计 GEMM 位置数与独立 KV 读行数。并发投机、随负载切换和波峰波谷实验本身均已有先例。[§§3–5、附录 E 的阶跃与精度实验](https://arxiv.org/html/2611.30205) |
