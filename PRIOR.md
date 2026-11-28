@@ -8,6 +8,8 @@
 
 11 月 28 日再次核对指定的十一篇论文、下表的 PackLoop、ForeSpark、Floodgates 和本机 TaH2 固定提交。PackLoop 已做并发下的行内打包，并测试了低、高、低三个连续负载阶段。Floodgates 的 A100 连续合批在 Ouro-1.4B 的最大可容纳批量上仍达到普通解码约 2.1 倍吞吐。因而，1.5 倍双向交叉必须在指定设备、同一精确后端和可执行的强对照上实测。可供 ElasticLoop 检验的差异进一步缩小到同一共享 Core 上，跨请求安排原生验证、草拟和首次真读前的合法补算，能否在同样的草稿和预算下额外救回全程守约的请求。[PackLoop 图 7–8](https://arxiv.org/html/2611.30205) · [Floodgates §4.4](https://arxiv.org/html/2611.33896) · [ForeSpark §5](https://arxiv.org/html/2611.13442v2) · [本机阶段审计](https://github.com/BorderRegion/loop-decode-lab/blob/3e187c855c07c7101981d62ba397b695ebb0ebff/STATE.md)
 
+Chronos 已在每拍优先服务活跃解码、从队首请求取预填块的模型中，联合分析首词最坏响应时间和词间隔，并据此做准入。其保证取决于迭代耗时模型和派发规则。一条请求未通过该准入试验时，其他合法次序仍可能守住期限。E207 给普通对照相同的预填让路机会、已验证词缓冲和重排权限，再测共享循环 Core 上跨请求混排实际多交付几条。[Chronos §§4–6](https://www.frontiersin.org/journals/computer-science/articles/10.3389/fcomp.2026.1873627/full) · [可复核的整数门槛](experiments/207-elastic-core-slots/protocol.md#gate0-count-check)
+
 | 工作 | 与本课题实际重合之处 | E207 的处理 |
 |---|---|---|
 | **PackLoop**，2611.30205，11 月 23 日提交 | 同请求同循环的多个位置共读一条 KV 历史，深轮攒块，浅轮行内加复制草稿。深轮注意力占整拍时长低于 0.4 时走流水，达到阈值后按到达率、丢弃率与实测行价攒块。首轮还使用 1–4 词后缀从上下文复制后续提议。已经测过开放 Poisson 到达、低→高→低阶跃、CDB 和常规波前。164 个负载点中 161 个胜过逐点最佳既有排程。Ouro 是实机，Huginn-32 是校验过的回放。FP32 实测同词，BF16 记录了近分歧。 | 必比同引擎的行内打包＋EOQ 准入。分别计 GEMM 位置数与独立 KV 读行数。并发投机、随负载切换和波峰波谷实验本身均已有先例。[§§3–5、附录 E 的阶跃与精度实验](https://arxiv.org/html/2611.30205) |
