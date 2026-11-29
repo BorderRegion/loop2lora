@@ -1,5 +1,7 @@
 # 当前研究状态
 
+[按编号查实验](experiments/README.md) · [查原始记录与复现命令](evidence/README.md) · [源码入口](scripts/README.md)
+
 ## 第二阶段　ElasticLoop 多请求精确服务（2026-11-27）
 
 **11 月 28 日，本轮结束后停止自动迭代。** E207 的两项系统门槛仍无实机证据：同一精确后端的 1.5× 双向交叉，以及相对最强普通排程的 1.15× 整窗守约收益。本轮也未实测到原先 OOM 的请求恢复完成。按用户的停止条件收口，保留全部提交、证据与原协议。Gate 0 累计 119.545/120 卡分钟，本轮新增 0 卡分钟。[阶段协议](experiments/207-elastic-core-slots/protocol.md) · [最终设备账本](evidence/233/device-time.json)
